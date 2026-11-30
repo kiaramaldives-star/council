@@ -950,16 +950,16 @@ async function blDocOpen(path){const w=window.open("","_blank");try{const r=awai
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bldoc]");if(b){e.stopPropagation();e.preventDefault();blDocOpen(b.dataset.bldoc);}},true);
 /* ---------- uniform orders (public order portal management) ---------- */
 const UN={f:"all",q:""};
-const UNST={pending:["ސްލިޕް މަޑުކުރަނީ","Awaiting slip"],slip:["ސްލިޕް ބަލަން","Check slip"],paid:["ފައިސާ ލިބިފައި","Paid"],ready:["ނަގަން ތައްޔާރު","Ready"],delivered:["ދެވިފައި","Delivered"],rejected:["ސްލިޕް ނުގަބޫލު","Slip rejected"],cancelled:["ކެންސަލް","Cancelled"]};
+const UNST={pending:["ސްލިޕް މަޑުކުރަނީ","Awaiting slip"],slip:["ސްލިޕް ބަލަން","Check slip"],paid:["ފައިސާ ލިބިފައި","Paid"],ordered:["އޯޑަރު ޖަހާފައި","Order placed"],ready:["ނަގަން ތައްޔާރު","Ready"],delivered:["ދެވިފައި","Delivered"],rejected:["ސްލިޕް ނުގަބޫލު","Slip rejected"],cancelled:["ކެންސަލް","Cancelled"]};
 async function unLoad(){UN.loading=true;try{const r=await rpc("uniform_admin_list");UN.list=r.orders||[];if(CAN("uniform","manage")){const m=await rpc("uniform_admin_items");UN.items=m.items||[];UN.set=m.settings||{};}UN.err="";}catch(e){UN.err=e.message;}UN.loading=false;render();}
-const unTag=s=>`<span class="pyt ${s==="paid"||s==="ready"||s==="delivered"?"paid":s==="rejected"||s==="cancelled"?"late":"due"}">${LG(UNST[s]?UNST[s][0]:s,UNST[s]?UNST[s][1]:s)}</span>`;
+const unTag=s=>`<span class="pyt ${s==="paid"||s==="ordered"||s==="ready"||s==="delivered"?"paid":s==="rejected"||s==="cancelled"?"late":"due"}">${LG(UNST[s]?UNST[s][0]:s,UNST[s]?UNST[s][1]:s)}</span>`;
 function unView(){
   if(!UN.list&&!UN.loading&&!UN.err)unLoad();
   if(UN.err)return `<div class="card"><div class="msg err">${esc(UN.err)}</div><button class="btn ghost sm" data-unreload>${LG("އަލުން","Retry")}</button></div>`;
   if(!UN.list)return `<div class="card sk" aria-busy="true"><i class="skl" style="width:45%;height:16px"></i><i class="skb"></i><i class="skb"></i></div>`;
   const L=UN.list,q=(UN.q||"").toLowerCase().trim(),cnt=s=>L.filter(o=>o.status===s).length;
   const F=L.filter(o=>(UN.f==="all"||o.status===UN.f)&&(!q||[o.ref,o.student_name,o.guardian_name,o.phone].some(x=>String(x||"").toLowerCase().includes(q))));
-  const chips=[["all",LG("ހުރިހާ","All")],["slip",LG("ސްލިޕް ބަލަން","Check slip")+(cnt("slip")?` (${cnt("slip")})`:"")],["pending",LG("ސްލިޕް މަޑުކުރަނީ","Awaiting slip")],["paid",LG("ފައިސާ ލިބިފައި","Paid")],["ready",LG("ތައްޔާރު","Ready")],["delivered",LG("ދެވިފައި","Delivered")],["rejected",LG("ނުގަބޫލު","Rejected")],["cancelled",LG("ކެންސަލް","Cancelled")]];
+  const chips=[["all",LG("ހުރިހާ","All")],["slip",LG("ސްލިޕް ބަލަން","Check slip")+(cnt("slip")?` (${cnt("slip")})`:"")],["pending",LG("ސްލިޕް މަޑުކުރަނީ","Awaiting slip")],["paid",LG("ފައިސާ ލިބިފައި","Paid")],["ordered",LG("އޯޑަރު ޖަހާފައި","Order placed")],["ready",LG("ތައްޔާރު","Ready")],["delivered",LG("ދެވިފައި","Delivered")],["rejected",LG("ނުގަބޫލު","Rejected")],["cancelled",LG("ކެންސަލް","Cancelled")]];
   const money=n=>poMoney(n);
   return `<div class="card"><div class="vdh" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b class="h">${LG("ޔުނީފޯމް އޯޑަރުތައް","Uniform orders")}</b>${CAN("uniform","manage")?`<button class="btn sm" data-unset>${LG("ސެޓިންގސް / އައިޓަމް","Settings & items")}</button>`:""}</div>
   <small>${CAN("uniform","manage")&&UN.set?(UN.set.open?`<span class="pyt paid">${LG("އޯޑަރު ހުޅުވިފައި","Ordering open")}</span>`:`<span class="pyt late">${LG("އޯޑަރު ބަންދު","Ordering closed")}</span>`):""} <bdi dir="ltr">order.kondeyschool.edu.mv</bdi></small>
@@ -973,8 +973,9 @@ function unView(){
    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${o.slip_path?`<button class="btn sm ghost" data-unslip="${esc(o.slip_path)}">📎 ${LG("ސްލިޕް ބަލާ","View slip")}</button>`:""}
    ${CAN("uniform","approve")&&["slip","pending","rejected"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|paid">${LG("ފައިސާ ލިބުނު","Mark paid")}</button>`:""}
    ${CAN("uniform","approve")&&o.status==="slip"?`<button class="btn sm ghost" data-unst="${o.id}|rejected">${LG("ސްލިޕް ނުގަބޫލު","Reject slip")}</button>`:""}
-   ${CAN("uniform","issue")&&o.status==="paid"?`<button class="btn sm" data-unst="${o.id}|ready">${LG("ތައްޔާރު","Ready")}</button>`:""}
-   ${CAN("uniform","issue")&&["paid","ready"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|delivered">${LG("ދޫކުރެވުނު","Delivered")}</button>`:""}
+   ${CAN("uniform","issue")&&o.status==="paid"?`<button class="btn sm" data-unst="${o.id}|ordered">${LG("އޯޑަރު ޖަހާފައި","Order placed")}</button>`:""}
+   ${CAN("uniform","issue")&&["paid","ordered"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|ready">${LG("ތައްޔާރު","Ready")}</button>`:""}
+   ${CAN("uniform","issue")&&["paid","ordered","ready"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|delivered">${LG("ދޫކުރެވުނު","Delivered")}</button>`:""}
    ${CAN("uniform","approve")&&!["delivered","cancelled"].includes(o.status)?`<button class="btn sm ghost" data-unst="${o.id}|cancelled">${LG("ކެންސަލް","Cancel")}</button>`:""}</div></div>`).join(""):`<div class="card empty">${LG("އޯޑަރެއް ނެތް","No orders")}</div>`}`;
 }
 async function unSlip(path){const w=window.open("","_blank");try{const r=await fetch(`${SB_URL}/storage/v1/object/sign/uniform-slips/${path}`,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+await token(),"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300})});const j=await r.json();if(!r.ok||!j.signedURL)throw new Error(j.message||"not found");const u=`${SB_URL}/storage/v1${j.signedURL}`;if(w)w.location=u;else location.href=u;}catch(e){if(w)w.close();alert(e.message);}}
