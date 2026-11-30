@@ -2243,12 +2243,12 @@ function otRows(p){const D=p.days||{},SC=p.sched||{},shOf=d=>SC[new Date(d+"T00:
   return Object.keys(D).sort().map(d=>{const x=D[d],sh=shOf(d),w=workMin(x.ts||(x.n>1?[x.in,x.out]:[x.in]),sh),sat=isSat(d),fri=new Date(d+"T00:00:00").getDay()===5,hx=holOf(d),ph=(hx&&hx.kind==="official")||HL.includes(d),pub=hx&&hx.kind==="public";let r;
     if((fri||ph)&&w!=null)r={ok:true,extra:w,hol:true,rate:rH,why:ph?"ph":"fri"};
     else if(pub&&w!=null)r={ok:w>=480,extra:Math.max(0,w-480),hol:true,rate:rH,why:"pub"};
-    else if(sat&&p.etype==="contract"&&w!=null)r={ok:true,extra:w,hol:true,rate:rN,why:"sat"};
+    else if(sat&&p.etype==="contract"&&w!=null)r={ok:true,extra:w,hol:true,rate:rH,why:"sat"};
     else r={ok:need!=null&&w!=null&&w>=need,extra:need!=null&&w!=null?Math.max(0,w-need):0,hol:false,rate:rN};
     r.pay=hr!=null&&r.ok?Math.round(hr*r.rate*r.extra/60*100)/100:null;r.aa=p.etype==="permanent"&&!fri&&!ph&&!pub&&w!=null&&w>=(C.aa_min_h??4)*60;return {d,x,sh,w,sat,...r};});}
-/* OT pay with the permanent-staff cap: normal-day OT (incl. Saturday) at most 10% of basic salary per month; holidays have no limit */
+/* OT pay with the permanent-staff cap: normal-day OT at most 10% of basic salary per month; holidays (incl. Saturdays for contract staff) have no limit */
 function otSum(p,R){R=R||otRows(p);const basic=OT.sal?OT.sal[p.emp_code]:null;if(basic==null)return null;const cap=p.etype==="permanent"?basic*0.10:null,M={};
-  R.forEach(r=>{if(!r.ok||!r.pay)return;const k=maCycle(r.d),o=M[k]||(M[k]={n:0,h:0});if(r.hol&&r.why!=="sat")o.h+=r.pay;else o.n+=r.pay;});
+  R.forEach(r=>{if(!r.ok||!r.pay)return;const k=maCycle(r.d),o=M[k]||(M[k]={n:0,h:0});if(r.hol)o.h+=r.pay;else o.n+=r.pay;});
   let n=0,nc=0,h=0,capped=false;Object.values(M).forEach(o=>{n+=o.n;h+=o.h;if(cap!=null&&o.n>cap){nc+=cap;capped=true;}else nc+=o.n;});
   const rd=v=>Math.round(v*100)/100;return {normal:rd(n),normalPaid:rd(nc),hol:rd(h),total:rd(nc+h),capped,cap:cap!=null?rd(cap):null};}
 const AAOFF=["OL","TR","OTR"],aaOff=l=>!!l&&AAOFF.includes(String(l.short||"").toUpperCase());
@@ -2316,7 +2316,7 @@ th.tot{background:#E6F4EA}th.hol,td.hol{background:#FFF7E0}th.sch,td.sch{backgro
 <table><thead><tr><th colspan="4">Date</th><th rowspan="2">Authorised<br>Sign</th><th rowspan="2">Details of the Work</th><th colspan="2">Work Starting</th><th colspan="2">Work Finishing</th><th colspan="2" class="tot">Total</th><th rowspan="2">Checked<br>Sign</th></tr>
 <tr><th>Year</th><th>Month</th><th colspan="2">Day</th><th>Signature</th><th>Time</th><th>Signature</th><th>Time</th><th class="hol">Holiday<br>Time</th><th class="sch">School Day<br>Time</th></tr></thead>
 <tbody>${rows}${blank}</tbody><tfoot><tr><td colspan="10" style="text-align:right">Total</td><td class="c">${hm(hol)}</td><td class="c">${hm(sch)}</td><td></td></tr><tr><td colspan="10" style="text-align:right">Total OT (holiday + school day)</td><td colspan="2" class="c" style="font-size:14px">${hm(hol+sch)}</td><td></td></tr></tfoot></table>
-${(()=>{const hr=otHr(p),S=otSum(p,R);if(hr==null||!S)return "";const C=OT.cfg||{},mN=R.filter(r=>!(r.hol&&r.why!=="sat")).reduce((a,r)=>a+r.extra,0),mH=R.filter(r=>r.hol&&r.why!=="sat").reduce((a,r)=>a+r.extra,0),f2=v=>Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+${(()=>{const hr=otHr(p),S=otSum(p,R);if(hr==null||!S)return "";const C=OT.cfg||{},mN=R.filter(r=>!r.hol).reduce((a,r)=>a+r.extra,0),mH=R.filter(r=>r.hol).reduce((a,r)=>a+r.extra,0),f2=v=>Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
   return `<table class="pay"><tr><th>Basic salary (MVR)</th><th>Hourly rate (MVR)</th><th>Normal days OT at ×${C.r_norm||1.25}</th><th>Friday / public holiday OT at ×${C.r_hol||1.5}</th><th>Total OT pay (MVR)</th></tr><tr><td>${f2(OT.sal[p.emp_code])}</td><td>${f2(hr)}</td><td>${hm(mN)} → ${f2(S.normal)}${S.capped?`<br><b>Paid ${f2(S.normalPaid)}</b> (capped at 10% of basic salary a month)`:""}</td><td>${hm(mH)} → ${f2(S.hol)}</td><td><b>${f2(S.total)}</b></td></tr></table><p class="note">Hourly rate = basic salary × 12 ÷ (52 × ${C.hpw||48} hours a week).${p.etype==="permanent"?" For permanent staff, OT on normal working days (including Saturday) is capped at 10% of the basic salary each month; Friday and public holiday OT has no limit.":""}</p>`;})()}
 <p class="note">Work Starting is the time OT begins: after ${n?n/60:"the required"} hours from check-in on school days, or from check-in on a holiday. Work Finishing is the check-out time from the fingerprint machine. Generated from the staff portal on ${e(enDate(todayMV()))}.</p>
 <div class="sig"><div>Staff signature</div><div>Checked by</div><div>Authorised by (Principal)</div></div>
