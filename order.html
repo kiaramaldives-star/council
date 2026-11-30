@@ -14,7 +14,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#111827;font:15px/1.5 ExoL,"Exo 2",system-ui,sans-serif}
 body.dv{font-family:ExoL,Waheed,"Exo 2",sans-serif;direction:rtl;font-size:17px;line-height:1.7}
-h1,h2,.btn,.tabs button,.seg button,.big,.sz b,.badge,.dvt,.tot,header h1{font-family:ExoL,Waheed,"Exo 2",sans-serif}
+h1,h2,.btn,.ddb,.ddo,.tabs button,.seg button,.big,.sz b,.badge,.dvt,.tot,header h1{font-family:ExoL,Waheed,"Exo 2",sans-serif}
 main{max-width:720px;margin:0 auto;padding:14px;margin-top:-8px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #0000000a}
 .card h2{margin:0 0 10px;font-size:20px;color:var(--p)}
@@ -58,6 +58,14 @@ table.ch th{background:var(--ps)}
 .hide{display:none}
 .big{font-size:22px;font-weight:700;color:var(--p);letter-spacing:.5px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+.dd{position:relative}
+.ddb{width:100%;display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:19px;font-weight:600;padding:12px 14px;border:1.5px solid var(--p);border-radius:12px;background:#fff;color:var(--p);cursor:pointer}
+.ddb i{width:10px;height:10px;border:solid var(--p);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-4px;transition:.2s}
+.dd.open .ddb i{transform:rotate(-135deg);margin-top:4px}
+.ddl{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1.5px solid var(--p);border-radius:12px;box-shadow:0 10px 26px #0002;overflow:hidden}
+.dd.open .ddl{display:block;animation:up .18s}
+.ddo{display:block;width:100%;text-align:start;font:inherit;font-size:19px;padding:13px 14px;border:0;border-bottom:1px solid var(--line);background:#fff;color:#111827;cursor:pointer}
+.ddo:last-child{border:0}.ddo.on{background:var(--ps);color:var(--p);font-weight:600}
 .slsel{font-size:18px;font-weight:600;padding:12px;border:1.5px solid var(--p);border-radius:12px;background:#fff;color:var(--p);appearance:auto}
 .sz:active{transform:scale(.97);background:var(--ps)}
 .item img{box-shadow:0 4px 14px #00000018}
@@ -182,7 +190,7 @@ function renderForm(open){
    ${item.image?`<img src="${E(item.image)}" alt="" id="pimg"><div class="zh">${t("zm")}</div>`:""}
    <p><b class="${L==="dv"?"dvt":""}">${E(iname(item))}</b><br><small>${E(L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"")}</small></p>
    <div class="seg">${hasAd?`<button type="button" data-g="adult" class="${grp==="adult"?"on":""}">${t("adult")}</button>`:""}${hasKids?`<button type="button" data-g="kids" class="${grp==="kids"?"on":""}">${t("kids")}</button>`:""}</div>
-   <label for="slsel" style="margin-top:0">${t("sleeve")}</label><select id="slsel" class="slsel">${["short","long"].filter(k=>item.variants.some(x=>(x.sleeve||"short")===k)).map(k=>`<option value="${k}" ${slv===k?"selected":""}>${t(k)}</option>`).join("")}</select><div style="height:10px"></div>
+   <label style="margin-top:0">${t("sleeve")}</label><div class="dd" id="sldd"><button type="button" class="ddb" id="slbtn"><span>${t(slv)}</span><i></i></button><div class="ddl" id="sllist">${["short","long"].filter(k=>item.variants.some(x=>(x.sleeve||"short")===k)).map(k=>`<button type="button" class="ddo ${slv===k?"on":""}" data-sv="${k}">${slv===k?"✓ ":""}${t(k)}</button>`).join("")}</div></div><div style="height:10px"></div>
    <div class="sizes">${vs.map(x=>`<button type="button" class="sz" data-v="${x.id}"><b>${E(x.size)}</b><span class="ms">${x.shoulder!=null?`<i>${t("sh")} <em>${x.shoulder}<u>${t("in")}</u></em></i>`:""}${x.chest!=null?`<i>${t("ch")} <em>${x.chest}<u>${t("in")}</u></em></i>`:""}${x.height!=null?`<i>${t("ht")} <em>${x.height}<u>${t("in")}</u></em></i>`:""}</span><small class="pr">${t("cur")} ${money(x.price)}</small></button>`).join("")}</div>
   </div>
   <div class="card"><h2>${t("cart")}</h2><div id="cl"></div></div>
@@ -197,7 +205,8 @@ function renderForm(open){
   ["gn","gp","nt"].forEach(k=>$(k).oninput=()=>{window.__g=window.__g||{};window.__g[k]=$(k).value});
   if(!stu){const q=$("sq");let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>search(q.value),350)}}else $("stc").onclick=()=>{stu=null;render()};
   v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;render()});
-  $("slsel").onchange=e=>{slv=e.target.value;render()};
+  $("slbtn").onclick=e=>{e.stopPropagation();$("sldd").classList.toggle("open")};
+  v.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{slv=b.dataset.sv;render()});
   v.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>add(+b.dataset.v));
   if($("pimg"))$("pimg").onclick=()=>{const z=$("zoom");z.querySelector("img").src=item.image;z.classList.add("show")};
   $("go").onclick=place;
@@ -310,6 +319,7 @@ function showFound(){
   if(f.can_upload&&f.token)bindUpload(f.ref,f.token,f.phone,()=>{$("ud2").innerHTML=`<div class="msg ok">${t("sent")}</div>`;lookup()});
 }
 $("bb").onclick=()=>{const g=$("gn");if(g){g.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>g.focus({preventScroll:true}),450)}};
+document.addEventListener("click",e=>{const d=$("sldd");if(d&&!e.target.closest("#sldd"))d.classList.remove("open")});
 $("zoom").onclick=()=>$("zoom").classList.remove("show");
 document.addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t("copied"))).catch(()=>{const i=document.createElement("input");i.value=v;document.body.appendChild(i);i.select();try{document.execCommand("copy");toast(t("copied"))}catch(_){}i.remove()})}});
 $("t1").onclick=()=>{$("t1").classList.add("on");$("t2").classList.remove("on");$("v1").classList.remove("hide");$("v2").classList.add("hide")};
