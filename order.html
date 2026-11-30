@@ -34,7 +34,7 @@ input:focus,textarea:focus{outline:2px solid var(--ps);border-color:var(--p)}
 .pick div{padding:10px;cursor:pointer;border-bottom:1px solid var(--line)}
 .pick div:last-child{border:0}.pick div:hover{background:var(--ps)}
 .sel{background:var(--ps);border:1px solid var(--p);border-radius:10px;padding:10px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.item img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.item img{width:100%;min-height:1px;border-radius:10px;border:1px solid var(--line)}
 .seg{display:flex;gap:8px;margin:10px 0}.seg button{flex:1;padding:8px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
 .seg button.on{border-color:var(--p);background:var(--ps);color:var(--p);font-weight:600}
 .sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
@@ -183,6 +183,7 @@ function render(){
 function gdv(g){g=String(g||"").trim();const u=g.toUpperCase();if(u==="LKG")return"އެލް.ކޭ.ޖީ";if(u==="UKG")return"ޔޫ.ކޭ.ޖީ";const m=g.match(/^grade\s*(\d+)$/i);return m?"ގްރޭޑް "+m[1]:g}
 function renderForm(open){
   const v=$("v1");if(!CAT||!open){v.innerHTML="";return}
+  const sy=window.scrollY,hold=v.offsetHeight;if(hold)v.style.minHeight=hold+"px";
   item=CAT.items[0];
   const vs=item.variants.filter(x=>x.grp===grp&&(x.sleeve||"short")===slv);
   const hasKids=item.variants.some(x=>x.grp==="kids"),hasAd=item.variants.some(x=>x.grp==="adult");
@@ -222,6 +223,8 @@ function renderForm(open){
     $("upi").innerHTML=(img?`<img src="${URL.createObjectURL(f)}" alt="">`:"")+`<b dir="ltr">${E(f.name)}</b><span>${t("upc")}</span>`};
   $("go").onclick=place;
   drawCart();
+  if(hold){const fix=()=>window.scrollTo(0,sy),rel=()=>{v.style.minHeight="";fix()};fix();
+    const im=$("pimg");if(im&&!im.complete){im.onload=im.onerror=rel;setTimeout(rel,1500)}else requestAnimationFrame(rel)}
 }
 async function search(q){
   const r=$("sr");if(!r)return;q=q.trim();
