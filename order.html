@@ -199,8 +199,8 @@ function renderForm(open){
   <div class="card"><h2>${t("cart")}</h2><div id="cl"></div></div>
   <div class="card"><h2>${t("par")}</h2>
    <label>${t("pn")}</label><input id="gn" maxlength="80" autocomplete="name">
-   <label>${t("ph")}</label><input id="gp" inputmode="numeric" maxlength="12" autocomplete="tel" dir="ltr">
-   <label>${t("nt")}</label><textarea id="nt" rows="2" maxlength="300"></textarea>
+   <div style="height:10px"></div><input id="gp" inputmode="numeric" maxlength="12" autocomplete="tel" dir="ltr">
+   <div style="height:10px"></div><textarea id="nt" rows="2" maxlength="300"></textarea>
    <div id="er"></div>
    <button class="btn" id="go" type="button" style="margin-top:12px">${t("place")}</button>
   </div>`;
