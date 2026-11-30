@@ -389,6 +389,7 @@ html[lang=en] .pmk{font-family:"Exo 2",sans-serif}
 .chk.act{margin:16px 0 4px;padding:10px 12px;background:#F9FAFB;border-radius:10px}
 .mdlf{display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}.mdlf .msg{flex:1;margin:0}.mdlf .btn{width:auto;min-width:120px}
 body.mdl-open{overflow:hidden}
+html[lang=dv] .unchips{direction:rtl}
 .mdlf.unf{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mdlf.unf .btn{width:100%;min-width:0;min-height:52px;margin:0;padding:8px 10px;font-size:15px;line-height:1.4;white-space:normal;text-align:center}
 @media (max-width:600px){.mdl{padding:0;align-items:flex-end}.mdlc{border-radius:16px 16px 0 0;max-height:92vh}.mdlf .btn{flex:1;min-width:0}}
 @media (min-width:900px){html{overflow-y:scroll;scrollbar-gutter:stable}.side{scrollbar-width:none;overscroll-behavior:contain}.side::-webkit-scrollbar{display:none}.side,.side *{box-sizing:border-box}.side{width:272px!important;min-width:272px;max-width:272px}}
@@ -964,7 +965,7 @@ function unView(){
   const money=n=>poMoney(n);
   return `<div class="card"><div class="vdh" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b class="h">${LG("ޔުނީފޯމް އޯޑަރުތައް","Uniform orders")}</b>${CAN("uniform","manage")?`<button class="btn sm" data-unset>${LG("ސެޓިންގސް / އައިޓަމް","Settings & items")}</button>`:""}</div>
   <small>${CAN("uniform","manage")&&UN.set?(UN.set.open?`<span class="pyt paid">${LG("އޯޑަރު ހުޅުވިފައި","Ordering open")}</span>`:`<span class="pyt late">${LG("އޯޑަރު ބަންދު","Ordering closed")}</span>`):""} <bdi dir="ltr">order.kondeyschool.edu.mv</bdi></small>
-  <div class="chips" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${chips.map(c=>`<button type="button" class="btn sm ${UN.f===c[0]?"":"ghost"}" data-unf="${c[0]}">${c[1]}</button>`).join("")}</div>
+  <div class="chips unchips" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${chips.map(c=>`<button type="button" class="btn sm ${UN.f===c[0]?"":"ghost"}" data-unf="${c[0]}">${c[1]}</button>`).join("")}</div>
   <input id="unq" placeholder="${TX("ހޯދާ: ނަންބަރު، ދަރިވަރު، ފޯނު","Search: number, student, phone")}" value="${esc(UN.q||"")}" style="width:100%"></div>
   ${F.length?F.map(o=>`<div class="card" data-undet="${esc(o.id)}" style="cursor:pointer"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b dir="ltr">${esc(o.ref)}</b>${unTag(o.status)}</div>
    <div><b>${esc(o.student_name)}</b> <small>${esc(o.grade||"")} ${esc(o.section||"")}</small></div>
