@@ -78,6 +78,7 @@ body.hasbar main{padding-bottom:90px}
 #zoom.show{display:flex;animation:up .2s}#zoom img{max-width:100%;max-height:100%;border-radius:12px}
 .item img{cursor:zoom-in}
 .zh{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.chartbox{margin-top:12px;overflow-x:auto}
 .finder{background:var(--ps);border-radius:12px;padding:10px;margin-top:10px}
 .finder .row input{max-width:130px}
 .okc{width:76px;height:76px;border-radius:50%;background:#16a34a;color:#fff;font-size:44px;line-height:76px;text-align:center;margin:4px auto 10px;animation:pop .5s}
@@ -170,11 +171,10 @@ function renderForm(open){
   </div>
   <div class="card item"><h2>${t("itm")}</h2>
    ${item.image?`<img src="${E(item.image)}" alt="" id="pimg"><div class="zh">${t("zm")}</div>`:""}
+   <div id="chb" class="chartbox"></div>
    <p><b class="${L==="dv"?"dvt":""}">${E(iname(item))}</b><br><small>${E(L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"")}</small></p>
    <div class="seg">${hasAd?`<button type="button" data-g="adult" class="${grp==="adult"?"on":""}">${t("adult")}</button>`:""}${hasKids?`<button type="button" data-g="kids" class="${grp==="kids"?"on":""}">${t("kids")}</button>`:""}</div>
    <div class="sizes">${vs.map(x=>`<button type="button" class="sz" data-v="${x.id}"><b>${E(x.size)}</b><small>${t("cur")} ${money(x.price)}</small></button>`).join("")}</div>
-   <div class="finder"><b>${t("fnd")}</b><div class="row" style="margin-top:6px"><input id="fc" type="number" inputmode="decimal" min="10" max="60" step="0.5" placeholder="${E(t("chl"))}" dir="ltr"><span id="fr"></span></div><small id="fg" class="hide">${t("gd")}</small></div>
-   <p><a href="#" id="chl" style="color:var(--p)">${t("chart")}</a></p><div id="chb" class="hide"></div>
   </div>
   <div class="card"><h2>${t("cart")}</h2><div id="cl"></div></div>
   <div class="card"><h2>${t("par")}</h2>
@@ -190,8 +190,7 @@ function renderForm(open){
   v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;render()});
   v.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>add(+b.dataset.v));
   if($("pimg"))$("pimg").onclick=()=>{const z=$("zoom");z.querySelector("img").src=item.image;z.classList.add("show")};
-  $("fc").oninput=finder;
-  $("chl").onclick=e=>{e.preventDefault();$("chb").classList.toggle("hide");drawChart()};
+  drawChart();
   $("go").onclick=place;
   drawCart();
 }
@@ -206,13 +205,6 @@ async function search(q){
     $("sr").querySelectorAll("[data-i]").forEach(d=>d.onclick=()=>{stu=rows[+d.dataset.i];render()});
   }catch(e){$("sr").innerHTML=`<div class="msg err">${E(e.message)}</div>`}
 }
-function finder(){
-  const v=parseFloat($("fc").value),vs=item.variants.filter(x=>x.grp===grp&&x.chest!=null);
-  document.querySelectorAll(".sz.hint").forEach(b=>b.classList.remove("hint"));
-  if(!(v>0)){$("fr").textContent="";$("fg").classList.add("hide");return}
-  const m=vs.find(x=>x.chest*2>=v+2)||vs[vs.length-1];
-  if(m){$("fr").innerHTML=`${t("sug")}: <b style="color:#16a34a;font-size:20px">${E(m.size)}</b>`;$("fg").classList.remove("hide");const b=document.querySelector(`.sz[data-v="${m.id}"]`);if(b)b.classList.add("hint")}
-}
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
 function bar(){
   const b=$("bar"),n=cart.reduce((a,c)=>a+c.qty,0),show=n>0&&!last&&$("v2").classList.contains("hide");
@@ -220,10 +212,10 @@ function bar(){
   if(show){$("bn").textContent=n+" "+t("pcs");$("bt").textContent=t("cur")+" "+money(cart.reduce((a,c)=>a+c.price*c.qty,0));$("bb").textContent=t("bar")}
 }
 function drawChart(){
-  const b=$("chb");if(!b||b.classList.contains("hide"))return;
+  const b=$("chb");if(!b)return;
   const vs=item.variants.filter(x=>x.grp===grp);
   const has=k=>vs.some(x=>x[k]!=null);
-  b.innerHTML=`<p><small>${t("inch")}</small></p><table class="ch"><tr><th></th>${has("shoulder")?`<th>${t("sh")}</th>`:""}<th>${t("ch")}</th><th>${t("ht")}</th></tr>${vs.map(x=>`<tr><th>${E(x.size)}</th>${has("shoulder")?`<td>${x.shoulder??""}</td>`:""}<td>${x.chest??""}</td><td>${x.height??""}</td></tr>`).join("")}</table>`;
+  b.innerHTML=`<p style="margin:0 0 6px"><b>${t("chart")} · ${t(grp)}</b> <small>(${t("inch")})</small></p><table class="ch"><tr><th></th>${has("shoulder")?`<th>${t("sh")}</th>`:""}<th>${t("ch")}</th><th>${t("ht")}</th></tr>${vs.map(x=>`<tr><th>${E(x.size)}</th>${has("shoulder")?`<td>${x.shoulder??""}</td>`:""}<td>${x.chest??""}</td><td>${x.height??""}</td></tr>`).join("")}</table>`;
 }
 function add(id){
   const v=item.variants.find(x=>x.id===id);if(!v)return;
