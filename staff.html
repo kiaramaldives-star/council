@@ -890,6 +890,7 @@ html[lang=dv] #rgModal input[type=number],html[lang=dv] #rgModal input[type=date
 html[lang=en] body,html[lang=en] button,html[lang=en] input,html[lang=en] select,html[lang=en] textarea,html[lang=en] .h,html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .btn{font-family:"Exo 2","Faruma",sans-serif}
 .smslv{display:flex!important;flex-direction:row!important;align-items:center;gap:8px}.smslv input{width:auto!important}
 .cmt{font-family:ExoL,"Faruma",sans-serif}
+.rvcp{display:grid;gap:6px;margin:6px 0 10px}.rvcr{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}.rvcn{display:flex;flex-direction:column;font-weight:600;font-size:13.5px}.rvcn .pvc{font-weight:400}.rvcr .chp{pointer-events:none;cursor:default}.rvno{color:#9CA3AF;font-size:13px}
 </style>
 </head>
 <body>
@@ -1967,6 +1968,7 @@ function rcReview(L){const all=rvItems(L),st=RC.rs||"pending",ff=RC.rf||"";
    <div class="rvl">${sel.map(({r,f})=>{const v=(r.rev||{})[f],key=r.id+"|"+f;return `<div class="rvc ${v?v.status:""}"><div class="rvch"><b>${esc(NM(r.name_dv,r.name_en))}</b><span class="rvsub">${fieldName(f)}</span></div>
      <div class="rvtx" dir="auto">${esc(r.data[f]).replace(/\n/g,"<br>")}</div>
      ${(()=>{const sb=f.replace("_comment","");if(!RSUB.some(x=>x[0]===sb))return "";const d=r.data,it=[];if(d[sb+"_marks"]!=null&&d[sb+"_marks"]!=="")it.push([LG("މާކްސް","Marks"),d[sb+"_marks"]]);it.push(["FA",d[sb+"_fa"]],["MA",d[sb+"_ma"]],["A",d[sb+"_a"]]);return `<div class="rvsc">${it.map(([k,v])=>`<span><small>${k}</small><b class="num">${esc(v??"–")||"–"}</b></span>`).join("")}</div>`;})()}
+     ${(()=>{const sb=f.replace("_comment",""),cs=CSUB[sb];if(!cs)return "";const d=r.data,p=pvD(r)||{};return `<div class="rvcp">${COMP.filter(c=>c[0].startsWith(cs)).map(([k,a,b])=>`<div class="rvcr"><span class="rvcn">${b}${p[k]?`<small class="pvc">${pvName()}: <b>${esc(p[k])}</b></small>`:""}</span>${d[k]?`<span class="chp on c-${esc(String(d[k]).toLowerCase().replace(/\s+/g,"-"))}">${esc(d[k])}</span>`:`<span class="rvno">${LG("ނުފުރާ","Not filled")}</span>`}</div>`).join("")}</div>`;})()}
      ${(()=>{const p=pvD(r);if(!p||!(p[f]||"").trim())return "";const sb=f.replace("_comment",""),sc=RSUB.some(x=>x[0]===sb)?["fa","ma","a"].filter(k=>p[sb+"_"+k]!=null&&p[sb+"_"+k]!=="").map(k=>`<span><small>${k.toUpperCase()}</small><b class="num">${esc(p[sb+"_"+k])}</b></span>`).join(""):"";
        return `<div class="rvpv"><div class="rvpvh">${pvName()}</div><div class="rvpvt" dir="auto">${esc(p[f]).replace(/\n/g,"<br>")}</div>${sc?`<div class="rvsc">${sc}</div>`:""}</div>`;})()}
      ${v?revTag(r,f):""}
@@ -1979,7 +1981,7 @@ async function rcRev(key,status,note){const [sid,f]=key.split("|"),r=RC.rows.fin
 async function rcSave(btn){const msg=$("#rcMsg");btn.disabled=true;msg.className="msg";msg.textContent="...";let n=0;
   try{for(const box of document.querySelectorAll(".rcs[data-sid]")){const r=RC.rows.find(x=>x.id===box.dataset.sid),p={};
       box.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k,v=el.value.trim(),old=r.data[k]??"";if(String(old)!==v)p[k]=v;});
-      if(Object.keys(p).length){r.data=await rpc("rc_save",{p_term:RC.term,p_student:r.id,p_patch:p});Object.keys(p).forEach(k=>{if(r.rev&&k.endsWith("_comment"))delete r.rev[k];});n++;}}
+      if(Object.keys(p).length){r.data=await rpc("rc_save",{p_term:RC.term,p_student:r.id,p_patch:p});Object.keys(p).forEach(k=>{if(!r.rev)return;if(k.endsWith("_comment"))delete r.rev[k];const cm=k.match(/^comp_(en|dv|ma)_/);if(cm)delete r.rev[{en:"english",dv:"dhivehi",ma:"maths"}[cm[1]]+"_comment"];});n++;}}
     await rcRet();
     RC.msg=`<span class="ok">${LANG==="en"?`Saved (${n} student${n===1?"":"s"} updated).`:`ރައްކާކުރެވިއްޖެ (${n} ދަރިވަރުން).`}</span>`;if(btn.dataset.rcsave==="next"&&RC.stu<RC.rows.length-1){RC.stu++;window.scrollTo(0,0);}render();}
   catch(e){btn.disabled=false;msg.className="msg err";msg.textContent=e.message;}}
