@@ -134,7 +134,7 @@ const T={
  closed:["Uniform ordering is closed right now. Please check again later.","މިހާރު ޔުނީފޯމް އޯޑަރު ބަންދު ކުރެވިފައި ވޭ. ފަހުން ބަލާލައްވާ."],
  stu:["1. Student","1. ދަރިވަރު"],sq:["Type at least 3 letters of the student's name","ދަރިވަރުގެ ނަމުގެ މަދުވެގެން 3 އަކުރު ލިޔުއްވާ"],
  nores:["No student found. Check the spelling.","ދަރިވަރެއް ނުފެނުނު. ނަން ރަނގަޅަށް ލިޔެ ބަލާ."],change:["Change","ބަދަލު"],
- itm:["2. Choose items","2. ތަކެތި ހޮވާ"],gtype:["Type","ބާވަތް"],sleeve:["Sleeve","އަތް"],short:["Short sleeve","އަތްކުރު"],long:["Long sleeve","އަތްދިގު"],adult:["Adult","ބޮޑެތި"],kids:["Kids","ކުޑަކުދިން"],chart:["Size chart","ސައިޒް ޗާޓް"],
+ itm:["2. Choose items","2. ތަކެތި ހޮވާ"],gtype:["Size","ސައިޒް"],sleeve:["Sleeve","އަތް"],short:["Short sleeve","އަތްކުރު"],long:["Long sleeve","އަތްދިގު"],adult:["Adult","ބޮޑެތި މީހުން"],kids:["Kids","ކުޑަކުދިން"],chart:["Size chart","ސައިޒް ޗާޓް"],
  in:["in","އިންޗި"],inch:["Measurements in inches","މިންތައް އިންޗިން"],sh:["Shoulder","ކޮނޑު"],ch:["Chest","ޗެސްޓް"],ht:["Length","ދިގުމިން"],
  cart:["Your order","ތިޔަ އޯޑަރު"],empty:["Nothing added yet. Tap a size above.","އެއްޗެއް ނެތް. މަތީގައިވާ ސައިޒެއް އައްސަވާ."],
  total:["Total","ޖުމްލަ"],par:["3. Parent / guardian","3. ބެލެނިވެރިޔާ"],pn:["Full name","ފުރިހަމަ ނަން"],ph:["Mobile number (7 digits)","ފޯނު ނަންބަރު (7 އަކުރު)"],
@@ -189,7 +189,7 @@ function renderForm(open){
   <div class="card item"><h2>${t("itm")}</h2>
    ${item.image?`<img src="${E(item.image)}" alt="" id="pimg"><div class="zh">${t("zm")}</div>`:""}
    <p><b class="${L==="dv"?"dvt":""}">${E(iname(item))}</b><br><small>${E(L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"")}</small></p>
-   <label style="margin-top:0">${t("gtype")}</label><div class="dd" id="grdd"><button type="button" class="ddb" id="grbtn"><span>${t(grp)}</span><i></i></button><div class="ddl">${[hasAd?"adult":"",hasKids?"kids":""].filter(Boolean).map(k=>`<button type="button" class="ddo ${grp===k?"on":""}" data-gv="${k}">${grp===k?"✓ ":""}${t(k)}</button>`).join("")}</div></div><div style="height:10px"></div>
+   <label style="margin-top:0">${t("gtype")}</label><div class="dd" id="grdd"><button type="button" class="ddb" id="grbtn"><span>${t(grp)}</span><i></i></button><div class="ddl">${[hasKids?"kids":"",hasAd?"adult":""].filter(Boolean).map(k=>`<button type="button" class="ddo ${grp===k?"on":""}" data-gv="${k}">${grp===k?"✓ ":""}${t(k)}</button>`).join("")}</div></div><div style="height:10px"></div>
    <label style="margin-top:0">${t("sleeve")}</label><div class="dd" id="sldd"><button type="button" class="ddb" id="slbtn"><span>${t(slv)}</span><i></i></button><div class="ddl" id="sllist">${["short","long"].filter(k=>item.variants.some(x=>(x.sleeve||"short")===k)).map(k=>`<button type="button" class="ddo ${slv===k?"on":""}" data-sv="${k}">${slv===k?"✓ ":""}${t(k)}</button>`).join("")}</div></div><div style="height:10px"></div>
    <div class="sizes">${vs.map(x=>`<button type="button" class="sz" data-v="${x.id}"><b>${E(x.size)}</b><span class="ms">${x.shoulder!=null?`<i>${t("sh")} <em>${x.shoulder}<u>${t("in")}</u></em></i>`:""}${x.chest!=null?`<i>${t("ch")} <em>${x.chest}<u>${t("in")}</u></em></i>`:""}${x.height!=null?`<i>${t("ht")} <em>${x.height}<u>${t("in")}</u></em></i>`:""}</span><small class="pr">${t("cur")} ${money(x.price)}</small></button>`).join("")}</div>
   </div>
