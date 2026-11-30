@@ -1549,10 +1549,10 @@ function mTabs(){let n=document.getElementById("mtab");const on=document.body.cl
   n.innerHTML=L.map(x=>`<button type="button" data-tab="${x[0]}" class="${TAB===x[0]?"on":""}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[x[0]]}</svg><span class="h">${x[1]}</span></button>`).join("");
 }
 function bellItems(){const o=[];if(ME&&ME.lead){if(SA.lpend)o.push(["leave",LG("ޗުއްޓީ ރިކުއެސްޓް","Leave requests"),SA.lpend]);if(SA.pend)o.push(["req",LG("މެނުއަލް ރިކުއެސްޓް","Manual requests"),SA.pend]);}
-  const c=STK.ov&&STK.ov.can;if(c&&(c.approve||c.issue||STK.ov.manage)&&STK.ov.pending)o.push(["stock",LG("ސްޓޮކް ރިކުއެސްޓް (GRF)","Stock requests (GRF)"),STK.ov.pending]);return o;}
+  if(RC.ret&&RC.ret.length)o.push(["report",LG("ރިޕޯޓް ކާޑު ރަނގަޅުކުރަން","Report cards to fix"),RC.ret.length]);const c=STK.ov&&STK.ov.can;if(c&&(c.approve||c.issue||STK.ov.manage)&&STK.ov.pending)o.push(["stock",LG("ސްޓޮކް ރިކުއެސްޓް (GRF)","Stock requests (GRF)"),STK.ov.pending]);return o;}
 function bellSync(){const b=document.getElementById("bellB");if(!b)return;const on=document.body.classList.contains("in")&&ME&&ME.staff;
   if(on&&!STK.ov&&!STK.loading&&!STK.err&&CAN("stock"))stkLoad();
-  const c=STK.ov&&STK.ov.can,show=on&&(ME.lead||(c&&(c.approve||c.issue||STK.ov.manage)));b.hidden=!show;if(!show){bellClose();return;}
+  const c=STK.ov&&STK.ov.can,show=on&&(ME.lead||(RC.ret&&RC.ret.length)||(c&&(c.approve||c.issue||STK.ov.manage)));b.hidden=!show;if(!show){bellClose();return;}
   const n=bellItems().reduce((a,x)=>a+x[2],0),i=document.getElementById("bellN");i.hidden=!n;i.textContent=n>99?"99+":n;}
 function bellClose(){const p=document.getElementById("bellP");if(p)p.remove();}
 function bellOpen(){if(document.getElementById("bellP")){bellClose();return;}const L=bellItems(),p=document.createElement("div");p.id="bellP";
@@ -1674,7 +1674,7 @@ document.addEventListener("click",async e=>{
    if(e.target.closest("[data-arall]")){AR.all=1;render();return;}
    if(e.target.closest("[data-arcsv]")){arCSV();return;}
    if(e.target.closest("[data-arprint]")){window.print();return;}}
-  const bg=e.target.closest("[data-bellgo]");if(bg){const k=bg.dataset.bellgo;bellClose();if(k==="stock"){TAB="stock";STK.view="req";STK.rs="pending";}else{TAB="staff";SA.mode=k;if(k==="leave"){SA.lvf="pending";SA.lv=null;}else{SA.mlf="pending";SA.ml=null;}}render();window.scrollTo(0,0);return;}
+  const bg=e.target.closest("[data-bellgo]");if(bg){const k=bg.dataset.bellgo;bellClose();if(k==="stock"){TAB="stock";STK.view="req";STK.rs="pending";}else if(k==="report"){TAB="report";}else{TAB="staff";SA.mode=k;if(k==="leave"){SA.lvf="pending";SA.lv=null;}else{SA.mlf="pending";SA.ml=null;}}render();window.scrollTo(0,0);return;}
   if(e.target.closest("#bellB")){bellOpen();return;}if(!e.target.closest("#bellP"))bellClose();
   const dg=e.target.closest("[data-dgo]");if(dg){const [t,m]=dg.dataset.dgo.split(":");TAB=t;if(m){SA.mode=m;if(m==="leave"){SA.lvf="pending";SA.lv=null;}if(m==="req"){SA.mlf="pending";SA.ml=null;}}render();window.scrollTo(0,0);return;}
   const tb=e.target.closest("[data-tab]");if(tb){TAB=tb.dataset.tab;render();window.scrollTo(0,0);return;}
