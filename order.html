@@ -179,6 +179,7 @@ function render(){
   renderForm(open);
   if(!$("v2").classList.contains("hide"))renderCheck();
 }
+function gdv(g){g=String(g||"").trim();const u=g.toUpperCase();if(u==="LKG")return"އެލް.ކޭ.ޖީ";if(u==="UKG")return"ޔޫ.ކޭ.ޖީ";const m=g.match(/^grade\s*(\d+)$/i);return m?"ގްރޭޑް "+m[1]:g}
 function renderForm(open){
   const v=$("v1");if(!CAT||!open){v.innerHTML="";return}
   item=CAT.items[0];
@@ -186,7 +187,7 @@ function renderForm(open){
   const hasKids=item.variants.some(x=>x.grp==="kids"),hasAd=item.variants.some(x=>x.grp==="adult");
   v.innerHTML=`
   <div class="card"><h2>${t("stu")}</h2>
-   ${stu?`<div class="sel"><div><b>${E(L==="dv"&&stu.name_dv?stu.name_dv:stu.name_en)}</b><br><small>${E(stu.grade||"")} ${E(stu.section||"")}</small></div><button class="btn sec" style="width:auto" id="stc" type="button">${t("change")}</button></div>`
+   ${stu?`<div class="sel"><div><b>${E(L==="dv"&&stu.name_dv?stu.name_dv:stu.name_en)}</b><br><small>${E(gdv(stu.grade))} ${E(stu.section||"")}</small></div><button class="btn sec" style="width:auto" id="stc" type="button">${t("change")}</button></div>`
    :`<input id="sq" placeholder="${E(t("sq"))}" autocomplete="off"><div id="sr"></div>`}
   </div>
   <div class="card item"><h2>${t("itm")}</h2>
@@ -221,7 +222,7 @@ async function search(q){
   try{
     const rows=await rpc("uniform_student_search",{p_q:q});
     if(!$("sr"))return;
-    $("sr").innerHTML=rows.length?`<div class="pick">${rows.map((s,i)=>`<div data-i="${i}"><b>${E(s.name_en)}</b> <small>${E(s.grade||"")} ${E(s.section||"")}</small></div>`).join("")}</div>`:`<div class="msg">${t("nores")}</div>`;
+    $("sr").innerHTML=rows.length?`<div class="pick">${rows.map((s,i)=>`<div data-i="${i}"><b>${E(s.name_en)}</b> <small>${E(gdv(s.grade))} ${E(s.section||"")}</small></div>`).join("")}</div>`:`<div class="msg">${t("nores")}</div>`;
     $("sr").querySelectorAll("[data-i]").forEach(d=>d.onclick=async()=>{stu=rows[+d.dataset.i];try{const g=await rpc("uniform_student_guardian",{p_id:stu.id});window.__g=window.__g||{};window.__g.gn=(g&&g.name)||"";window.__g.gp=(g&&g.phone)||""}catch(e){}render()});
   }catch(e){$("sr").innerHTML=`<div class="msg err">${E(e.message)}</div>`}
 }
