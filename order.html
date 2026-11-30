@@ -17,7 +17,8 @@ body.dv{font-family:ExoL,Waheed,"Exo 2",sans-serif;direction:rtl;font-size:17px;
 h1,h2,.btn,.tabs button,.seg button,.big,.sz b,.badge,.dvt,.tot,header h1{font-family:ExoL,Waheed,"Exo 2",sans-serif}
 header{background:linear-gradient(135deg,#C8102E,#8f0a20);color:#fff;padding:18px 16px 22px;display:flex;align-items:center;gap:12px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px #c8102e33}
 header img{height:46px;width:auto}
-header h1{margin:0;font-size:24px;flex:1;line-height:1.3}
+header{position:relative;min-height:74px}
+header h1{margin:0;font-size:26px;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;line-height:1.3;pointer-events:none}
 header h1 small{display:block;font-size:14px;opacity:.85;font-family:ExoL,Waheed,sans-serif;font-weight:400}
 header button{background:#fff2;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
 main{max-width:720px;margin:0 auto;padding:14px;margin-top:-8px}
@@ -97,7 +98,7 @@ body.hasbar main{padding-bottom:90px}
 <body class="dv">
 <header>
   <img src="/logo-white.png" alt="" onerror="this.style.display='none'">
-  <h1><span id="ttl"></span><small>ކޮނޑޭ ސްކޫލް · ގއ. ކޮނޑޭ</small></h1>
+  <h1 id="ttl"></h1>
   
 </header>
 <main>
@@ -114,7 +115,7 @@ body.hasbar main{padding-bottom:90px}
 const SB_URL="https://tmjjrhdwuoencmtmolvs.supabase.co",SB_KEY="sb_publishable_BG4KiDiwGlQUmMb9vDqG2g_KvrRmhdx";
 const L="dv";
 const T={
- title:["Uniform orders · Kon'dey School","ޔުނީފޯމު އޯޑަރުކުރުން · ކޮނޑޭ ސްކޫލް"],
+ title:["Uniform orders","ޔުނީފޯމު އޯޑަރުކުރުން"],
  new:["New order","އަލަށް އޯޑަރު ކުރުން"],chk:["Check my order","އޯޑަރު ބެލުން"],
  closed:["Uniform ordering is closed right now. Please check again later.","މިހާރު ޔުނީފޯމް އޯޑަރު ބަންދު ކުރެވިފައި ވޭ. ފަހުން ބަލާލައްވާ."],
  stu:["1. Student","1. ދަރިވަރު"],sq:["Type at least 3 letters of the student's name","ދަރިވަރުގެ ނަމުގެ މަދުވެގެން 3 އަކުރު ލިޔުއްވާ"],
