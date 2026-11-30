@@ -207,7 +207,7 @@ async function search(q){
     const rows=await rpc("uniform_student_search",{p_q:q});
     if(!$("sr"))return;
     $("sr").innerHTML=rows.length?`<div class="pick">${rows.map((s,i)=>`<div data-i="${i}"><b>${E(s.name_en)}</b> <small>${E(s.grade||"")} ${E(s.section||"")}</small></div>`).join("")}</div>`:`<div class="msg">${t("nores")}</div>`;
-    $("sr").querySelectorAll("[data-i]").forEach(d=>d.onclick=()=>{stu=rows[+d.dataset.i];render()});
+    $("sr").querySelectorAll("[data-i]").forEach(d=>d.onclick=async()=>{stu=rows[+d.dataset.i];try{const g=await rpc("uniform_student_guardian",{p_id:stu.id});window.__g=window.__g||{};window.__g.gn=(g&&g.name)||"";window.__g.gp=(g&&g.phone)||""}catch(e){}render()});
   }catch(e){$("sr").innerHTML=`<div class="msg err">${E(e.message)}</div>`}
 }
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
