@@ -116,7 +116,7 @@ const T={
  closed:["Uniform ordering is closed right now. Please check again later.","މިހާރު ޔުނީފޯމް އޯޑަރު ބަންދު ކުރެވިފައި ވޭ. ފަހުން ބަލާލައްވާ."],
  stu:["1. Student","1. ދަރިވަރު"],sq:["Type at least 3 letters of the student's name","ދަރިވަރުގެ ނަމުގެ މަދުވެގެން 3 އަކުރު ލިޔުއްވާ"],
  nores:["No student found. Check the spelling.","ދަރިވަރެއް ނުފެނުނު. ނަން ރަނގަޅަށް ލިޔެ ބަލާ."],change:["Change","ބަދަލު"],
- itm:["2. Choose items","2. ތަކެތި ހޮވާ"],adult:["Adult","ބޮޑެތި"],kids:["Kids","ކުޑަކުދިން"],chart:["Size chart","ސައިޒް ޗާޓް"],
+ itm:["2. Choose items","2. ތަކެތި ހޮވާ"],sleeve:["Sleeve","ސްލީވް"],short:["Short sleeve","ޝޯޓް ސްލީވް"],long:["Long sleeve","ލޮންގް ސްލީވް"],adult:["Adult","ބޮޑެތި"],kids:["Kids","ކުޑަކުދިން"],chart:["Size chart","ސައިޒް ޗާޓް"],
  inch:["Measurements in inches","މިންތައް އިންޗިން"],sh:["Shoulder","ކޮނޑު"],ch:["Chest","ޗެސްޓް"],ht:["Length","ދިގުމިން"],
  cart:["Your order","ތިޔަ އޯޑަރު"],empty:["Nothing added yet. Tap a size above.","އެއްޗެއް ނެތް. މަތީގައިވާ ސައިޒެއް އައްސަވާ."],
  total:["Total","ޖުމްލަ"],par:["3. Parent / guardian","3. ބެލެނިވެރިޔާ"],pn:["Full name","ފުރިހަމަ ނަން"],ph:["Mobile number (7 digits)","ފޯނު ނަންބަރު (7 އަކުރު)"],
@@ -147,7 +147,7 @@ async function rpc(fn,args){
   if(!r.ok)throw new Error((j&&j.message)||"Error");
   return j;
 }
-let CAT=null,stu=null,grp="adult",cart=[],last=null,item=null;
+let CAT=null,stu=null,grp="adult",slv="short",cart=[],last=null,item=null;
 
 function iname(i){return L==="dv"&&i.name_dv?i.name_dv:i.name_en}
 function render(){
@@ -161,7 +161,7 @@ function render(){
 function renderForm(open){
   const v=$("v1");if(!CAT||!open){v.innerHTML="";return}
   item=CAT.items[0];
-  const vs=item.variants.filter(x=>x.grp===grp);
+  const vs=item.variants.filter(x=>x.grp===grp&&(x.sleeve||"short")===slv);
   const hasKids=item.variants.some(x=>x.grp==="kids"),hasAd=item.variants.some(x=>x.grp==="adult");
   v.innerHTML=`
   <div class="card"><h2>${t("stu")}</h2>
@@ -173,6 +173,7 @@ function renderForm(open){
    <div id="chb" class="chartbox"></div>
    <p><b class="${L==="dv"?"dvt":""}">${E(iname(item))}</b><br><small>${E(L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"")}</small></p>
    <div class="seg">${hasAd?`<button type="button" data-g="adult" class="${grp==="adult"?"on":""}">${t("adult")}</button>`:""}${hasKids?`<button type="button" data-g="kids" class="${grp==="kids"?"on":""}">${t("kids")}</button>`:""}</div>
+   <div class="seg" id="slg">${["short","long"].filter(k=>item.variants.some(x=>(x.sleeve||"short")===k)).map(k=>`<button type="button" data-s="${k}" class="${slv===k?"on":""}">${t(k)}</button>`).join("")}</div>
    <div class="sizes">${vs.map(x=>`<button type="button" class="sz" data-v="${x.id}"><b>${E(x.size)}</b><small>${t("cur")} ${money(x.price)}</small></button>`).join("")}</div>
   </div>
   <div class="card"><h2>${t("cart")}</h2><div id="cl"></div></div>
@@ -187,6 +188,7 @@ function renderForm(open){
   ["gn","gp","nt"].forEach(k=>$(k).oninput=()=>{window.__g=window.__g||{};window.__g[k]=$(k).value});
   if(!stu){const q=$("sq");let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>search(q.value),350)}}else $("stc").onclick=()=>{stu=null;render()};
   v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;render()});
+  v.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{slv=b.dataset.s;render()});
   v.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>add(+b.dataset.v));
   if($("pimg"))$("pimg").onclick=()=>{const z=$("zoom");z.querySelector("img").src=item.image;z.classList.add("show")};
   drawChart();
@@ -213,15 +215,15 @@ function bar(){
 function drawChart(){
   const b=$("chb");if(!b)return;
   b.innerHTML=["adult","kids"].map(g=>{
-    const vs=item.variants.filter(x=>x.grp===g);if(!vs.length)return "";
+    const seen={},vs=item.variants.filter(x=>x.grp===g&&!seen[x.size]&&(seen[x.size]=1));if(!vs.length)return "";
     const has=k=>vs.some(x=>x[k]!=null);
     return `<p style="margin:10px 0 6px"><b>${t("chart")} · ${t(g)}</b> <small>(${t("inch")})</small></p><table class="ch"><tr><th></th>${has("shoulder")?`<th>${t("sh")}</th>`:""}<th>${t("ch")}</th><th>${t("ht")}</th></tr>${vs.map(x=>`<tr><th>${E(x.size)}</th>${has("shoulder")?`<td>${x.shoulder??""}</td>`:""}<td>${x.chest??""}</td><td>${x.height??""}</td></tr>`).join("")}</table>`;
   }).join("");
 }
 function add(id){
   const v=item.variants.find(x=>x.id===id);if(!v)return;
-  const c=cart.find(x=>x.id===id);if(c){if(c.qty<10)c.qty++}else cart.push({id,grp:v.grp,size:v.size,price:v.price,qty:1});
-  toast(t("added")+" · "+v.size);drawCart();
+  const c=cart.find(x=>x.id===id);if(c){if(c.qty<10)c.qty++}else cart.push({id,grp:v.grp,sleeve:v.sleeve||"short",size:v.size,price:v.price,qty:1});
+  toast(t("added")+" · "+v.size+" · "+t(v.sleeve||"short"));drawCart();
 }
 function badges(){
   document.querySelectorAll(".sz[data-v]").forEach(b=>{const c=cart.find(x=>x.id===+b.dataset.v);b.classList.toggle("on",!!c);let d=b.querySelector(".bd");if(c){if(!d){d=document.createElement("span");d.className="bd";b.appendChild(d)}d.textContent=c.qty}else if(d)d.remove()});
@@ -231,7 +233,7 @@ function drawCart(){
   const el=$("cl");if(!el)return;
   if(!cart.length){el.innerHTML=`<p style="color:var(--muted)">${t("empty")}</p>`;return}
   const tot=cart.reduce((a,c)=>a+c.price*c.qty,0);
-  el.innerHTML=cart.map((c,i)=>`<div class="line"><div>${E(iname(item))}<br><small>${t(c.grp)} · ${E(c.size)} · ${t("cur")} ${money(c.price)}</small></div><div class="q"><button type="button" data-m="${i}">−</button><b>${c.qty}</b><button type="button" data-p="${i}">+</button></div></div>`).join("")+`<div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(tot)}</span></div>`;
+  el.innerHTML=cart.map((c,i)=>`<div class="line"><div>${E(iname(item))}<br><small>${t(c.grp)} · ${t(c.sleeve)} · ${E(c.size)} · ${t("cur")} ${money(c.price)}</small></div><div class="q"><button type="button" data-m="${i}">−</button><b>${c.qty}</b><button type="button" data-p="${i}">+</button></div></div>`).join("")+`<div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(tot)}</span></div>`;
   el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.m];c.qty--;if(c.qty<1)cart.splice(+b.dataset.m,1);drawCart()});
   el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.p];if(c.qty<10)c.qty++;drawCart()});
 }
@@ -301,7 +303,7 @@ function tl(s){
 }
 function showFound(){
   const f=found,s=(f.status||"pending");
-  const lines=(f.lines||[]).map(l=>`<div class="line"><div>${E(l.item||l.item_name||"")}<br><small>${t(l.grp)} · ${E(l.size)} × ${l.qty}</small></div><div>${t("cur")} ${money((l.price??l.unit_price??0)*l.qty)}</div></div>`).join("");
+  const lines=(f.lines||[]).map(l=>`<div class="line"><div>${E(l.item||l.item_name||"")}<br><small>${t(l.grp)} · ${t(l.sleeve||"short")} · ${E(l.size)} × ${l.qty}</small></div><div>${t("cur")} ${money((l.price??l.unit_price??0)*l.qty)}</div></div>`).join("");
   $("cres").innerHTML=`<div class="card"><div class="big" dir="ltr">${E(f.ref)}</div>${tl(s)}<p><span class="badge s-${E(s)}">${E(t("st")[s]?t("st")[s][L==="dv"?1:0]:s)}</span></p>
    ${f.admin_note?`<div class="msg err">${E(f.admin_note)}</div>`:""}${lines}<div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(f.total||0)}</span></div>
    ${f.can_upload&&f.token?`<p><b>${t("pay")}</b></p>${bankHtml()}<div id="ud2">${uploadHtml()}</div>`:""}</div>`;
