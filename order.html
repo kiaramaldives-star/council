@@ -38,7 +38,8 @@ input:focus,textarea:focus{outline:2px solid var(--ps);border-color:var(--p)}
 .seg{display:flex;gap:8px;margin:10px 0}.seg button{flex:1;padding:8px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
 .seg button.on{border-color:var(--p);background:var(--ps);color:var(--p);font-weight:600}
 .sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.ms{display:block;margin:4px 0 6px;font-size:12px;color:#374151;line-height:1.5}.ms i{display:flex;justify-content:space-between;gap:6px;font-style:normal;border-top:1px dashed #e5e7eb;padding:1px 2px}.ms em{font-style:normal;font-family:"Exo 2",sans-serif;font-weight:600}
+.ms{display:block;margin:4px 0 6px;font-size:12px;color:#374151;line-height:1.5}.ms i{display:flex;justify-content:space-between;gap:6px;font-style:normal;border-top:1px dashed #e5e7eb;padding:1px 2px}.ms u{text-decoration:none;font-family:ExoL,Waheed,sans-serif;font-weight:400;font-size:11px;color:#6b7280;margin-inline-start:4px}
+.ms em{font-style:normal;font-family:"Exo 2",sans-serif;font-weight:600}
 .sz .pr{color:var(--p);font-weight:600}
 .sz{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;background:#fff;font:inherit}
 .sz b{display:block;font-size:19px}.sz small{color:var(--muted)}
@@ -126,7 +127,7 @@ const T={
  stu:["1. Student","1. ދަރިވަރު"],sq:["Type at least 3 letters of the student's name","ދަރިވަރުގެ ނަމުގެ މަދުވެގެން 3 އަކުރު ލިޔުއްވާ"],
  nores:["No student found. Check the spelling.","ދަރިވަރެއް ނުފެނުނު. ނަން ރަނގަޅަށް ލިޔެ ބަލާ."],change:["Change","ބަދަލު"],
  itm:["2. Choose items","2. ތަކެތި ހޮވާ"],sleeve:["Sleeve","އަތް"],short:["Short sleeve","އަތްކުރު"],long:["Long sleeve","އަތްދިގު"],adult:["Adult","ބޮޑެތި"],kids:["Kids","ކުޑަކުދިން"],chart:["Size chart","ސައިޒް ޗާޓް"],
- inch:["Measurements in inches","މިންތައް އިންޗިން"],sh:["Shoulder","ކޮނޑު"],ch:["Chest","ޗެސްޓް"],ht:["Length","ދިގުމިން"],
+ in:["in","އިންޗި"],inch:["Measurements in inches","މިންތައް އިންޗިން"],sh:["Shoulder","ކޮނޑު"],ch:["Chest","ޗެސްޓް"],ht:["Length","ދިގުމިން"],
  cart:["Your order","ތިޔަ އޯޑަރު"],empty:["Nothing added yet. Tap a size above.","އެއްޗެއް ނެތް. މަތީގައިވާ ސައިޒެއް އައްސަވާ."],
  total:["Total","ޖުމްލަ"],par:["3. Parent / guardian","3. ބެލެނިވެރިޔާ"],pn:["Full name","ފުރިހަމަ ނަން"],ph:["Mobile number (7 digits)","ފޯނު ނަންބަރު (7 އަކުރު)"],
  nt:["Note (optional)","ނޯޓް (ބޭނުންނަމަ)"],place:["Place order","އޯޑަރު ކުރައްވާ"],
@@ -182,7 +183,7 @@ function renderForm(open){
    <p><b class="${L==="dv"?"dvt":""}">${E(iname(item))}</b><br><small>${E(L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"")}</small></p>
    <div class="seg">${hasAd?`<button type="button" data-g="adult" class="${grp==="adult"?"on":""}">${t("adult")}</button>`:""}${hasKids?`<button type="button" data-g="kids" class="${grp==="kids"?"on":""}">${t("kids")}</button>`:""}</div>
    <label for="slsel" style="margin-top:0">${t("sleeve")}</label><select id="slsel" class="slsel">${["short","long"].filter(k=>item.variants.some(x=>(x.sleeve||"short")===k)).map(k=>`<option value="${k}" ${slv===k?"selected":""}>${t(k)}</option>`).join("")}</select><div style="height:10px"></div>
-   <div class="sizes">${vs.map(x=>`<button type="button" class="sz" data-v="${x.id}"><b>${E(x.size)}</b><span class="ms">${x.shoulder!=null?`<i>${t("sh")} <em>${x.shoulder}</em></i>`:""}${x.chest!=null?`<i>${t("ch")} <em>${x.chest}</em></i>`:""}${x.height!=null?`<i>${t("ht")} <em>${x.height}</em></i>`:""}</span><small class="pr">${t("cur")} ${money(x.price)}</small></button>`).join("")}</div>
+   <div class="sizes">${vs.map(x=>`<button type="button" class="sz" data-v="${x.id}"><b>${E(x.size)}</b><span class="ms">${x.shoulder!=null?`<i>${t("sh")} <em>${x.shoulder}<u>${t("in")}</u></em></i>`:""}${x.chest!=null?`<i>${t("ch")} <em>${x.chest}<u>${t("in")}</u></em></i>`:""}${x.height!=null?`<i>${t("ht")} <em>${x.height}<u>${t("in")}</u></em></i>`:""}</span><small class="pr">${t("cur")} ${money(x.price)}</small></button>`).join("")}</div>
   </div>
   <div class="card"><h2>${t("cart")}</h2><div id="cl"></div></div>
   <div class="card"><h2>${t("par")}</h2>
