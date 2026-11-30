@@ -965,7 +965,7 @@ function unView(){
   <small>${CAN("uniform","manage")&&UN.set?(UN.set.open?`<span class="pyt paid">${LG("އޯޑަރު ހުޅުވިފައި","Ordering open")}</span>`:`<span class="pyt late">${LG("އޯޑަރު ބަންދު","Ordering closed")}</span>`):""} <bdi dir="ltr">order.kondeyschool.edu.mv</bdi></small>
   <div class="chips" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${chips.map(c=>`<button type="button" class="btn sm ${UN.f===c[0]?"":"ghost"}" data-unf="${c[0]}">${c[1]}</button>`).join("")}</div>
   <input id="unq" placeholder="${TX("ހޯދާ: ނަންބަރު، ދަރިވަރު، ފޯނު","Search: number, student, phone")}" value="${esc(UN.q||"")}" style="width:100%"></div>
-  ${F.length?F.map(o=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b dir="ltr">${esc(o.ref)}</b>${unTag(o.status)}</div>
+  ${F.length?F.map(o=>`<div class="card" data-undet="${esc(o.id)}" style="cursor:pointer"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b dir="ltr">${esc(o.ref)}</b>${unTag(o.status)}</div>
    <div><b>${esc(o.student_name)}</b> <small>${esc(o.grade||"")} ${esc(o.section||"")}</small></div>
    <small>${esc(o.guardian_name)} · <bdi dir="ltr">${esc(o.phone)}</bdi> · ${sdt(o.created_at)}</small>
    <div style="margin:8px 0">${(o.lines||[]).map(l=>`<div style="display:flex;justify-content:space-between"><span>${esc(l.item)} · ${l.grp==="kids"?LG("ކުޑަ","Kids"):LG("ބޮޑު","Adult")} ${l.sleeve==="long"?LG("އަތްދިގު","Long"):LG("އަތްކުރު","Short")} ${esc(l.size)} × ${l.qty}</span><span>${money(l.price*l.qty)}</span></div>`).join("")}<div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid #e7e9ee;margin-top:4px;padding-top:4px"><span>${LG("ޖުމްލަ","Total")}</span><span>MVR ${money(o.total)}</span></div></div>
@@ -977,6 +977,25 @@ function unView(){
    ${CAN("uniform","issue")&&["paid","ordered"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|ready">${LG("ތައްޔާރު","Ready")}</button>`:""}
    ${CAN("uniform","issue")&&["paid","ordered","ready"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|delivered">${LG("ދޫކުރެވުނު","Delivered")}</button>`:""}
    ${CAN("uniform","approve")&&!["delivered","cancelled"].includes(o.status)?`<button class="btn sm ghost" data-unst="${o.id}|cancelled">${LG("ކެންސަލް","Cancel")}</button>`:""}</div></div>`).join(""):`<div class="card empty">${LG("އޯޑަރެއް ނެތް","No orders")}</div>`}`;
+}
+function unDetail(id){
+  const o=(UN.list||[]).find(x=>String(x.id)===String(id));if(!o)return;
+  rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  const money=n=>poMoney(n),row=(k,v)=>v?`<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eef0f3"><small>${k}</small><span style="text-align:end">${v}</span></div>`:"";
+  const lines=(o.lines||[]).map(l=>`<tr><td>${esc(l.item)}<br><small>${l.grp==="kids"?LG("ކުޑަ","Kids"):LG("ބޮޑު","Adult")} · ${l.sleeve==="long"?LG("އަތްދިގު","Long"):LG("އަތްކުރު","Short")} · ${esc(l.size)}</small></td><td dir="ltr" style="text-align:center">${money(l.price)} × ${l.qty}</td><td dir="ltr" style="text-align:end"><b>${money(l.price*l.qty)}</b></td></tr>`).join("");
+  const qty=(o.lines||[]).reduce((n,l)=>n+(+l.qty||0),0);
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(560px,100%)"><div class="mdlh"><div><b class="h" dir="ltr">${esc(o.ref)}</b>${unTag(o.status)}</div><button type="button" class="mdlx" data-rcecancel>✕</button></div>
+  <div class="mdlbd"><div class="vdh">${LG("ދަރިވަރު","Student")}</div>
+  ${row(LG("ނަން","Name"),`<b>${esc(o.student_name||"")}</b>`)}${row(LG("ގްރޭޑް","Grade"),esc(((o.grade||"")+" "+(o.section||"")).trim()))}
+  <div class="vdh" style="margin-top:14px">${LG("ބެލެނިވެރިޔާ","Guardian")}</div>
+  ${row(LG("ނަން","Name"),esc(o.guardian_name||""))}${row(LG("ފޯނު","Phone"),o.phone?`<a href="tel:${esc(o.phone)}" dir="ltr">${esc(o.phone)}</a>`:"")}
+  <div class="vdh" style="margin-top:14px">${LG("އޯޑަރު","Order")}</div>
+  ${row(LG("ތާރީޚް","Date"),sdt(o.created_at))}
+  <table style="width:100%;margin-top:8px"><tbody>${lines}</tbody></table>
+  <div style="display:flex;justify-content:space-between;font-weight:700;border-top:2px solid #e7e9ee;margin-top:6px;padding-top:8px"><span>${LG("ޖުމްލަ","Total")} (${qty})</span><span dir="ltr">MVR ${money(o.total)}</span></div>
+  ${o.note?`<div class="note" style="margin-top:12px"><small>${LG("ނޯޓް","Note")}</small><br>${esc(o.note)}</div>`:""}${o.admin_note?`<div class="note" style="margin-top:8px"><small>${LG("އެޑްމިން ނޯޓް","Admin note")}</small><br>${esc(o.admin_note)}</div>`:""}</div>
+  <div class="mdlf">${o.slip_path?`<button class="btn ghost" data-unslip="${esc(o.slip_path)}">📎 ${LG("ސްލިޕް ބަލާ","View slip")}</button>`:""}<button class="btn" data-rcecancel>${LG("ބަންދުކުރޭ","Close")}</button></div></div>`;
+  document.body.appendChild(m);document.body.classList.add("mdl-open");
 }
 async function unSlip(path){const w=window.open("","_blank");try{const r=await fetch(`${SB_URL}/storage/v1/object/sign/uniform-slips/${path}`,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+await token(),"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300})});const j=await r.json();if(!r.ok||!j.signedURL)throw new Error(j.message||"not found");const u=`${SB_URL}/storage/v1${j.signedURL}`;if(w)w.location=u;else location.href=u;}catch(e){if(w)w.close();alert(e.message);}}
 function unSetOpen(){
@@ -999,6 +1018,7 @@ function unSetOpen(){
 document.addEventListener("click",async e=>{const t=e.target;let b;
   if(t.closest("[data-unreload]")){UN.err="";UN.list=null;render();return;}
   if(b=t.closest("[data-unf]")){UN.f=b.dataset.unf;render();return;}
+  if((b=t.closest("[data-undet]"))&&!t.closest("button,a,input")){unDetail(b.dataset.undet);return;}
   if(t.closest("[data-unset]")){unSetOpen();return;}
   if(b=t.closest("[data-unslip]")){unSlip(b.dataset.unslip);return;}
   if(b=t.closest("[data-unst]")){const [id,st]=b.dataset.unst.split("|");let note=null;
