@@ -63,6 +63,32 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
 .item img{box-shadow:0 4px 14px #00000018}
 .card h2::before{content:"";display:inline-block;width:6px;height:18px;background:var(--p);border-radius:3px;margin-inline-end:8px;vertical-align:-2px}
 footer{font-family:Faruma,sans-serif}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.card{animation:up .45s ease both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
+.sz{position:relative;transition:.15s}.sz.on{border-color:var(--p);background:var(--ps)}
+.sz .bd{position:absolute;top:-8px;inset-inline-start:-6px;background:var(--p);color:#fff;border-radius:99px;min-width:22px;height:22px;font:700 13px/22px "Exo 2",sans-serif;text-align:center;animation:pop .25s}
+.sz.hint{border-color:#16a34a;background:#f0fdf4;box-shadow:0 0 0 3px #16a34a33}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:99px;z-index:60;animation:pop .25s;box-shadow:0 6px 20px #0004;max-width:90%}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px #0000001a;display:none;animation:up .3s}
+#bar.show{display:block}#bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+#bar .sm{flex:1;line-height:1.3}#bar .sm b{font-size:20px;color:var(--p)}#bar button{width:auto;padding:12px 22px}
+body.hasbar main{padding-bottom:90px}
+#zoom{position:fixed;inset:0;background:#000d;z-index:70;display:none;align-items:center;justify-content:center;padding:10px}
+#zoom.show{display:flex;animation:up .2s}#zoom img{max-width:100%;max-height:100%;border-radius:12px}
+.item img{cursor:zoom-in}
+.zh{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.finder{background:var(--ps);border-radius:12px;padding:10px;margin-top:10px}
+.finder .row input{max-width:130px}
+.okc{width:76px;height:76px;border-radius:50%;background:#16a34a;color:#fff;font-size:44px;line-height:76px;text-align:center;margin:4px auto 10px;animation:pop .5s}
+.cp{background:#fff;border:1px solid var(--p);color:var(--p);border-radius:8px;padding:2px 12px;cursor:pointer;font:inherit;font-size:14px;margin-inline-start:8px}
+.tl{display:flex;justify-content:space-between;margin:14px 0;position:relative}
+.tl i{flex:1;text-align:center;font-style:normal;font-size:12px;color:var(--muted);position:relative}
+.tl i::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#e5e7eb;margin:0 auto 4px}
+.tl i.d::before{background:#16a34a}.tl i.c::before{background:var(--p);animation:pop .4s}.tl i.c{color:var(--p);font-weight:700}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--ps);border-top-color:var(--p);border-radius:50%;animation:rot .7s linear infinite;vertical-align:middle}
+@keyframes rot{to{transform:rotate(360deg)}}
+.pick div{transition:.12s}.btn{transition:.12s}.btn:active{transform:scale(.97)}
 </style>
 </head>
 <body class="dv">
@@ -78,6 +104,8 @@ footer{font-family:Faruma,sans-serif}
   <section id="v2" class="hide"></section>
 </main>
 <footer id="ft"></footer>
+<div id="bar"><div class="in"><div class="sm"><small id="bn"></small><br><b id="bt"></b></div><button class="btn" id="bb" type="button"></button></div></div>
+<div id="zoom"><img alt=""></div>
 <script>
 "use strict";
 const SB_URL="https://tmjjrhdwuoencmtmolvs.supabase.co",SB_KEY="sb_publishable_BG4KiDiwGlQUmMb9vDqG2g_KvrRmhdx";
@@ -101,6 +129,8 @@ const T={
  sent:["Slip received. We will check it and update your order.","ސްލިޕް ލިބުނު. ބަލާފައި އޯޑަރު އަދާކުރާނެ."],
  ref:["Order number","އޯޑަރު ނަންބަރު"],find:["Find order","އޯޑަރު ހޯދާ"],
  st:{pending:["Waiting for payment slip","ސްލިޕް މަޑުކުރަނީ"],slip:["Slip received, being checked","ސްލިޕް ބަލަނީ"],paid:["Payment confirmed","ފައިސާ ޔަޤީންކުރެވުނު"],ready:["Ready to collect","ނަގަން ތައްޔާރު"],delivered:["Delivered","ދެވިފައި"],rejected:["Slip rejected, please upload again","ސްލިޕް ނުއިޤްބާލުކުރެވުނު، އަލުން އަޕްލޯޑް ކުރައްވާ"],cancelled:["Cancelled","ކެންސަލްކުރެވުނު"]},
+ added:["Added","އިތުރުކުރެވުނު ✓"],copy:["Copy","ކޮޕީ"],copied:["Copied","ކޮޕީ ކުރެވުނު ✓"],bar:["Continue","ކުރިއަށް"],pcs:["items","އިތުރު"],
+ fnd:["Find my size","ތިޔަ ސައިޒް ހޯދާ"],chl:["Chest measurement (inches)","ޗެސްޓްގެ މިން (އިންޗި)"],sug:["Best fit (guide)","ގާތްގަނޑަކަށް ރަނގަޅީ"],gd:["This is only a guide. Check the size chart too.","މިއީ އަންދާޒާއެއް ކަމުގައި ބެލުއްވާ. ސައިޒް ޗާޓާ ވެސް އަޅާބަލާ."],zm:["Tap the picture to enlarge","ފޮޓޯއަށް ފިއްތާލައިގެން ބޮޑުކޮށް ބަލާ"],
  contact:["Questions? Contact","ސުވާލު ހުރިނަމަ"],
  e_stu:["Choose the student first.","ފުރަތަމަ ދަރިވަރު ހޮވާ."],e_cart:["Add at least one item.","މަދުވެގެން އެއްޗެއް އިތުރުކުރައްވާ."],
  e_nm:["Write the parent/guardian name.","ބެލެނިވެރިޔާގެ ނަން ލިޔުއްވާ."],e_ph:["Enter a 7-digit mobile number.","7 އަކުރުގެ ފޯނު ނަންބަރެއް ލިޔުއްވާ."],
@@ -139,10 +169,11 @@ function renderForm(open){
    :`<input id="sq" placeholder="${E(t("sq"))}" autocomplete="off"><div id="sr"></div>`}
   </div>
   <div class="card item"><h2>${t("itm")}</h2>
-   ${item.image?`<img src="${E(item.image)}" alt="">`:""}
+   ${item.image?`<img src="${E(item.image)}" alt="" id="pimg"><div class="zh">${t("zm")}</div>`:""}
    <p><b class="${L==="dv"?"dvt":""}">${E(iname(item))}</b><br><small>${E(L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"")}</small></p>
    <div class="seg">${hasAd?`<button type="button" data-g="adult" class="${grp==="adult"?"on":""}">${t("adult")}</button>`:""}${hasKids?`<button type="button" data-g="kids" class="${grp==="kids"?"on":""}">${t("kids")}</button>`:""}</div>
    <div class="sizes">${vs.map(x=>`<button type="button" class="sz" data-v="${x.id}"><b>${E(x.size)}</b><small>${t("cur")} ${money(x.price)}</small></button>`).join("")}</div>
+   <div class="finder"><b>${t("fnd")}</b><div class="row" style="margin-top:6px"><input id="fc" type="number" inputmode="decimal" min="10" max="60" step="0.5" placeholder="${E(t("chl"))}" dir="ltr"><span id="fr"></span></div><small id="fg" class="hide">${t("gd")}</small></div>
    <p><a href="#" id="chl" style="color:var(--p)">${t("chart")}</a></p><div id="chb" class="hide"></div>
   </div>
   <div class="card"><h2>${t("cart")}</h2><div id="cl"></div></div>
@@ -158,6 +189,8 @@ function renderForm(open){
   if(!stu){const q=$("sq");let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>search(q.value),350)}}else $("stc").onclick=()=>{stu=null;render()};
   v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;render()});
   v.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>add(+b.dataset.v));
+  if($("pimg"))$("pimg").onclick=()=>{const z=$("zoom");z.querySelector("img").src=item.image;z.classList.add("show")};
+  $("fc").oninput=finder;
   $("chl").onclick=e=>{e.preventDefault();$("chb").classList.toggle("hide");drawChart()};
   $("go").onclick=place;
   drawCart();
@@ -165,12 +198,26 @@ function renderForm(open){
 async function search(q){
   const r=$("sr");if(!r)return;q=q.trim();
   if(q.length<3){r.innerHTML="";return}
+  r.innerHTML=`<p><span class="spin"></span></p>`;
   try{
     const rows=await rpc("uniform_student_search",{p_q:q});
     if(!$("sr"))return;
     $("sr").innerHTML=rows.length?`<div class="pick">${rows.map((s,i)=>`<div data-i="${i}"><b>${E(s.name_en)}</b> <small>${E(s.grade||"")} ${E(s.section||"")}</small></div>`).join("")}</div>`:`<div class="msg">${t("nores")}</div>`;
     $("sr").querySelectorAll("[data-i]").forEach(d=>d.onclick=()=>{stu=rows[+d.dataset.i];render()});
   }catch(e){$("sr").innerHTML=`<div class="msg err">${E(e.message)}</div>`}
+}
+function finder(){
+  const v=parseFloat($("fc").value),vs=item.variants.filter(x=>x.grp===grp&&x.chest!=null);
+  document.querySelectorAll(".sz.hint").forEach(b=>b.classList.remove("hint"));
+  if(!(v>0)){$("fr").textContent="";$("fg").classList.add("hide");return}
+  const m=vs.find(x=>x.chest*2>=v+2)||vs[vs.length-1];
+  if(m){$("fr").innerHTML=`${t("sug")}: <b style="color:#16a34a;font-size:20px">${E(m.size)}</b>`;$("fg").classList.remove("hide");const b=document.querySelector(`.sz[data-v="${m.id}"]`);if(b)b.classList.add("hint")}
+}
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+function bar(){
+  const b=$("bar"),n=cart.reduce((a,c)=>a+c.qty,0),show=n>0&&!last&&$("v2").classList.contains("hide");
+  b.classList.toggle("show",show);document.body.classList.toggle("hasbar",show);
+  if(show){$("bn").textContent=n+" "+t("pcs");$("bt").textContent=t("cur")+" "+money(cart.reduce((a,c)=>a+c.price*c.qty,0));$("bb").textContent=t("bar")}
 }
 function drawChart(){
   const b=$("chb");if(!b||b.classList.contains("hide"))return;
@@ -181,9 +228,13 @@ function drawChart(){
 function add(id){
   const v=item.variants.find(x=>x.id===id);if(!v)return;
   const c=cart.find(x=>x.id===id);if(c){if(c.qty<10)c.qty++}else cart.push({id,grp:v.grp,size:v.size,price:v.price,qty:1});
-  drawCart();
+  toast(t("added")+" · "+v.size);drawCart();
+}
+function badges(){
+  document.querySelectorAll(".sz[data-v]").forEach(b=>{const c=cart.find(x=>x.id===+b.dataset.v);b.classList.toggle("on",!!c);let d=b.querySelector(".bd");if(c){if(!d){d=document.createElement("span");d.className="bd";b.appendChild(d)}d.textContent=c.qty}else if(d)d.remove()});
 }
 function drawCart(){
+  badges();bar();
   const el=$("cl");if(!el)return;
   if(!cart.length){el.innerHTML=`<p style="color:var(--muted)">${t("empty")}</p>`;return}
   const tot=cart.reduce((a,c)=>a+c.price*c.qty,0);
@@ -203,8 +254,8 @@ async function place(){
 }
 function bankHtml(){
   const s=(CAT&&CAT.settings)||{};const n=L==="dv"&&s.note_dv?s.note_dv:s.note_en;
-  const rows=[[t("bank"),s.bank_name],[t("acn"),s.account_name],[t("acc"),s.account_no]].filter(r=>r[1]);
-  return `<div class="bank" dir="ltr" style="${L==="dv"?"text-align:right":""}">${rows.map(r=>`${E(r[0])}: <b>${E(r[1])}</b>`).join("\n")}</div>${n?`<p>${E(n)}</p>`:""}${s.contact?`<p><small>${t("contact")}: <span dir="ltr">${E(s.contact)}</span></small></p>`:""}`;
+  const rows=[[t("bank"),s.bank_name],[t("acn"),s.account_name],[t("acc"),s.account_no,1]].filter(r=>r[1]);
+  return `<div class="bank" dir="ltr" style="${L==="dv"?"text-align:right":""}">${rows.map(r=>`${E(r[0])}: <b>${E(r[1])}</b>${r[2]?`<button class="cp" type="button" data-copy="${E(r[1])}">${t("copy")}</button>`:""}`).join("\n")}</div>${n?`<p>${E(n)}</p>`:""}${s.contact?`<p><small>${t("contact")}: <span dir="ltr">${E(s.contact)}</span></small></p>`:""}`;
 }
 function uploadHtml(ref,token){
   return `<label>${t("up")}</label><input type="file" id="fl" accept="image/jpeg,image/png,image/webp,application/pdf"><div id="ue"></div><button class="btn" id="ub" type="button" style="margin-top:10px">${t("send")}</button>`;
@@ -227,7 +278,8 @@ function bindUpload(ref,token,phone,after){
 }
 function renderDone(){
   const v=$("v1");
-  v.innerHTML=`<div class="card"><h2>${t("done")}</h2><p>${t("refl")}</p><div class="big" dir="ltr">${E(last.ref)}</div>
+  $("bar").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});
+  v.innerHTML=`<div class="card" style="text-align:center"><div class="okc">✓</div><h2>${t("done")}</h2><p>${t("refl")}</p><div class="big" dir="ltr">${E(last.ref)}<button class="cp" type="button" data-copy="${E(last.ref)}">${t("copy")}</button></div>
    <div class="msg">${t("keep")}</div><div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(last.total)}</span></div>
    <p><b>${t("pay")}</b></p>${bankHtml()}<div id="ud">${uploadHtml()}</div>
    <button class="btn sec" id="nw" type="button" style="margin-top:10px">${t("new")}</button></div>`;
@@ -235,7 +287,7 @@ function renderDone(){
   $("nw").onclick=()=>{last=null;render()};
 }
 let found=null;
-function renderCheck(){
+function renderCheck(){bar();
   const v=$("v2");
   v.innerHTML=`<div class="card"><h2>${t("chk")}</h2><label>${t("ref")}</label><input id="cr" dir="ltr" placeholder="UNI/2026/0001" value="${E(window.__cr||"")}">
    <label>${t("ph")}</label><input id="cp" dir="ltr" inputmode="numeric" maxlength="12" value="${E(window.__cp||"")}"><div id="ce"></div>
@@ -250,16 +302,23 @@ async function lookup(){
   catch(e){found=null;$("cres").innerHTML="";$("ce").innerHTML=`<div class="msg err">${E(e.message)}</div>`}
   b.disabled=false;
 }
+function tl(s){
+  const o=["pending","slip","paid","ready","delivered"],i=o.indexOf(s);if(i<0)return "";
+  return `<div class="tl">${o.map((k,j)=>`<i class="${j<i?"d":j===i?"c":""}">${t("st")[k][1]}</i>`).join("")}</div>`;
+}
 function showFound(){
   const f=found,s=(f.status||"pending");
   const lines=(f.lines||[]).map(l=>`<div class="line"><div>${E(l.item||l.item_name||"")}<br><small>${t(l.grp)} · ${E(l.size)} × ${l.qty}</small></div><div>${t("cur")} ${money((l.price??l.unit_price??0)*l.qty)}</div></div>`).join("");
-  $("cres").innerHTML=`<div class="card"><div class="big" dir="ltr">${E(f.ref)}</div><p><span class="badge s-${E(s)}">${E(t("st")[s]?t("st")[s][L==="dv"?1:0]:s)}</span></p>
+  $("cres").innerHTML=`<div class="card"><div class="big" dir="ltr">${E(f.ref)}</div>${tl(s)}<p><span class="badge s-${E(s)}">${E(t("st")[s]?t("st")[s][L==="dv"?1:0]:s)}</span></p>
    ${f.admin_note?`<div class="msg err">${E(f.admin_note)}</div>`:""}${lines}<div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(f.total||0)}</span></div>
    ${f.can_upload&&f.token?`<p><b>${t("pay")}</b></p>${bankHtml()}<div id="ud2">${uploadHtml()}</div>`:""}</div>`;
   if(f.can_upload&&f.token)bindUpload(f.ref,f.token,f.phone,()=>{$("ud2").innerHTML=`<div class="msg ok">${t("sent")}</div>`;lookup()});
 }
+$("bb").onclick=()=>{const g=$("gn");if(g){g.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>g.focus({preventScroll:true}),450)}};
+$("zoom").onclick=()=>$("zoom").classList.remove("show");
+document.addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t("copied"))).catch(()=>{const i=document.createElement("input");i.value=v;document.body.appendChild(i);i.select();try{document.execCommand("copy");toast(t("copied"))}catch(_){}i.remove()})}});
 $("t1").onclick=()=>{$("t1").classList.add("on");$("t2").classList.remove("on");$("v1").classList.remove("hide");$("v2").classList.add("hide")};
-$("t2").onclick=()=>{$("t2").classList.add("on");$("t1").classList.remove("on");$("v2").classList.remove("hide");$("v1").classList.add("hide");renderCheck()};
+$("t2").onclick=()=>{$("bar").classList.remove("show");$("t2").classList.add("on");$("t1").classList.remove("on");$("v2").classList.remove("hide");$("v1").classList.add("hide");renderCheck()};
 (async()=>{
   render();
   try{CAT=await rpc("uniform_catalog");}catch(e){CAT={settings:{open:false},items:[]}}
