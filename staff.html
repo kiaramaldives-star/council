@@ -2157,11 +2157,12 @@ function myHistModal(){const H=SA.hist||[];rgClose();const m=document.createElem
 
 async function stLoad(){SA.loading=true;render();try{SA.data=await rpc("staff_att_day",{p_date:SA.date});}catch(e){SA.data={err:e.message};}SA.loading=false;render();}
 function stSeg(){if(!SA.mode&&!CAN("staffatt"))SA.mode=CAN("leave")?"leave":"sched";const md=SA.mode||"day";return `<div class="ctseg stseg">${CAN("staffatt")?`<button type="button" class="${md==="day"?"on":""}" data-stmode="day">${LG("ދުވަސް","Day")}</button><button type="button" class="${md==="hist"?"on":""}" data-stmode="hist">${LG("ތާރީޚު (މަހު)","History (month)")}</button><button type="button" class="${md==="req"?"on":""}" data-stmode="req">${LG("މެނުއަލް ރިކުއެސްޓް","Manual requests")}${SA.pend?` <i class="bdg num">${SA.pend}</i>`:""}</button>`:""}${CAN("leave")?`<button type="button" class="${md==="leave"?"on":""}" data-stmode="leave">${LG("ޗުއްޓީ","Leave")}${SA.lpend?` <i class="bdg num">${SA.lpend}</i>`:""}</button>`:""}${CAN("schedule")?`<button type="button" class="${md==="sched"?"on":""}" data-stmode="sched">${LG("ޝެޑިއުލް","Schedules")}</button>`:""}</div>`;}
-async function shLoad(){SA.hl=true;render();const mo=SA.month,a=mo+"-01",t=todayMV();let e=addDays(addDays(a,32).slice(0,7)+"-01",-1);if(e>t)e=t;try{SA.hdata=await rpc("staff_att_range",{p_from:a,p_to:e});}catch(er){SA.hdata={err:er.message};}SA.hl=false;render();}
-function shView(){const t=todayMV();if(!SA.month)SA.month=t.slice(0,7);if(!SA.hdata&&!SA.hl)shLoad();
-  const box=`<div class="card datec shm"><label>${LG("މަސް","Month")}</label><input type="month" id="stMonth" value="${SA.month}" max="${t.slice(0,7)}"></div>`;
+function shRange(){const [y,m]=SA.month.split("-").map(Number),p=new Date(y,m-2,1);return [p.getFullYear()+"-"+String(p.getMonth()+1).padStart(2,"0")+"-16",SA.month+"-15"];}
+async function shLoad(){SA.hl=true;render();const t=todayMV();let [a,e]=shRange();if(e>t)e=t;try{SA.hdata=await rpc("staff_att_range",{p_from:a,p_to:e});}catch(er){SA.hdata={err:er.message};}SA.hl=false;render();}
+function shView(){const t=todayMV();if(!SA.month)SA.month=maCycle(t);if(!SA.hdata&&!SA.hl)shLoad();
+  const box=`<div class="card datec shm"><label>${LG("މަސް","Month")}</label><input type="month" id="stMonth" value="${SA.month}" max="${maCycle(t)}"><small class="num" style="display:block;margin-top:6px;color:var(--muted)">${dvDate(shRange()[0])} – ${dvDate(shRange()[1])}</small></div>`;
   const H=SA.hdata;if(!H||SA.hl)return stSeg()+box+`<div class="card sk" aria-busy="true"><i class="skl" style="width:45%;height:16px"></i><i class="skl" style="width:70%;height:11px"></i><i class="skb"></i><i class="skb"></i><i class="skb"></i></div>`;if(H.err)return stSeg()+box+`<div class="card"><div class="msg err">${esc(H.err)}</div></div>`;
-  const a=SA.month+"-01";let e=addDays(addDays(a,32).slice(0,7)+"-01",-1);const days=[];for(let d=a;d<=e;d=addDays(d,1))days.push(d);
+  const [a,e]=shRange();const days=[];for(let d=a;d<=e;d=addDays(d,1))days.push(d);
   const sch=d=>{const w=new Date(d+"T00:00:00").getDay();return w!==5&&w!==6;},past=d=>d<=t,SD=days.filter(d=>sch(d)&&past(d));
   const row=p=>{const D=p.days||{},LV=p.leaves||{},SC=p.sched||null,wd=d=>new Date(d+"T00:00:00").getDay(),shOf=d=>SC?SC[wd(d)]:null,work=d=>SC?!!shOf(d)&&!isSat(d):sch(d);
     const WK0=days.filter(d=>past(d)&&work(d)),lvd=WK0.filter(d=>LV[d]&&!D[d]).length,WK=WK0.filter(d=>!(LV[d]&&!D[d])),pres=WK.filter(d=>D[d]).length,lates=WK.filter(d=>D[d]&&lateBy(D[d].in,shOf(d))>0).length;
@@ -2877,7 +2878,7 @@ document.addEventListener("change",async e=>{const t=e.target;
   if(t.dataset&&t.dataset.jobgender!=null){const m=$("#jobMsg");try{await rpc("job_set_gender",{p_emp:t.dataset.jobgender,p_gender:t.value});if(m){m.className="msg ok";m.textContent=LANG==="en"?"Saved ✓":"ރައްކާވެއްޖެ ✓";}SA.lvb=null;SA.lv=null;}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}return;}
   if(t.dataset&&t.dataset.jobtype!=null){const m=$("#jobMsg");try{await rpc("job_set_type",{p_emp:t.dataset.jobtype,p_type:t.value});t.className="jtsel "+t.value;if(m){m.className="msg ok";m.textContent=LANG==="en"?"Saved ✓":"ރައްކާވެއްޖެ ✓";}SA.lvb=null;}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}return;}
   if(t.dataset&&t.dataset.jobset!=null){const m=$("#jobMsg");try{await rpc("job_set",{p_emp:t.dataset.jobset,p_start:t.value||null});if(m){m.className="msg ok";m.textContent=LANG==="en"?"Saved ✓":"ރައްކާވެއްޖެ ✓";}SA.lv=null;}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}return;}
-  if(t.id==="stMonth"){SA.month=t.value||todayMV().slice(0,7);SA.hdata=null;render();return;}
+  if(t.id==="stMonth"){SA.month=t.value||maCycle(todayMV());SA.hdata=null;render();return;}
   if(t.id==="stDate"){SA.date=t.value||todayMV();SA.data=null;render();return;}
   if(t.id==="rgG"){RC.rg=t.value;render();return;}if(t.id==="rgS"){RC.rst=t.value;render();return;}
   if(t.id==="rvF"){RC.rf=t.value;render();return;}
