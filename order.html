@@ -143,7 +143,8 @@ const T={
  total:["Total","ޖުމްލަ"],par:["3. Parent / guardian","3. ބެލެނިވެރިޔާ"],pn:["Full name","ފުރިހަމަ ނަން"],ph:["Mobile number (7 digits)","ފޯނު ނަންބަރު (7 އަކުރު)"],
  nt:["Note (optional)","ނޯޓް (ބޭނުންނަމަ)"],place:["Place order","އޯޑަރު ކުރައްވާ"],
  done:["Order placed","އޯޑަރު ކުރެވުނު"],refl:["Your order number","ތިޔަ ފަރާތުގެ އޯޑަރު ނަންބަރު"],
- keep:["Save this number. You need it with your phone number to check your order.","މި ނަންބަރު ރައްކާކުރައްވާ. އޯޑަރު ބެލުމަށް ފޯނު ނަންބަރާ އެކު ބޭނުންވާނެ."],
+ keep:["Save this number. Use it in \"Check my order\" to see updates. We will check your slip and update your order here.","މި ނަންބަރު ރައްކާކުރައްވާ. އޯޑަރުގެ ހާލަތު ބެލުމަށް \"އޯޑަރު ބެލުން\" ގައި މި ނަންބަރު ލިޔުއްވާ. ތިޔަ ސްލިޕް ބަލާފައި މިތަނުގައި އޯޑަރު އަދާކުރާނެ."],
+ e_slip:["Upload the photo of your payment slip.","ފައިސާ ދެއްކި ސްލިޕްގެ ފޮޓޯ އަޕްލޯޑް ކުރައްވާ."],slipn:["Your order number is given only after the slip is submitted.","ސްލިޕް ފޮނުވުމަށްފަހު އޯޑަރު ނަންބަރު ލިބޭނެ."],
  pay:["Pay by bank transfer, then upload the slip.","ބޭންކް ޓްރާންސްފަރ ކޮށް ސްލިޕް އަޕްލޯޑް ކުރައްވާ."],
  bank:["Bank","ބޭންކް"],acn:["Account name","އެކައުންޓް ނަން"],acc:["Account number","އެކައުންޓް ނަންބަރު"],
  up:["Upload payment slip (photo or PDF, max 5 MB)","ފައިސާ ދެއްކި ސްލިޕް (ފޮޓޯ ނުވަތަ PDF، 5MB އަށްވުރެ ކުޑަ)"],send:["Upload slip","ސްލިޕް އަޕްލޯޑް"],
@@ -200,6 +201,9 @@ function renderForm(open){
   <div class="card"><h2>${t("cart")}</h2><div id="cl"></div></div>
   <div class="card"><h2>${t("par")}</h2>
    <label>${t("pn")}</label><input id="gn" maxlength="80" autocomplete="name">
+   <p style="margin:14px 0 6px"><b>${t("pay")}</b></p>${bankHtml()}
+   <label>${t("up")}</label><input type="file" id="sf" accept="image/jpeg,image/png,image/webp,application/pdf">
+   <p><small style="color:var(--muted)">${t("slipn")}</small></p>
    <div id="er"></div>
    <button class="btn" id="go" type="button" style="margin-top:12px">${t("place")}</button>
   </div>`;
@@ -254,10 +258,18 @@ function err(m){$("er").innerHTML=m?`<div class="msg err">${E(m)}</div>`:""}
 async function place(){
   const gn=$("gn").value.trim(),gp=String((window.__g&&window.__g.gp)||"").replace(/\D/g,"").replace(/^960/,"").slice(-7);
   if(!stu)return err(t("e_stu"));if(!cart.length)return err(t("e_cart"));if(gn.length<2)return err(t("e_nm"));
+  const f=$("sf").files[0];
+  if(!f)return err(t("e_slip"));
+  if(!/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type)||f.size>5*1024*1024)return err(t("e_file"));
   err("");const b=$("go");b.disabled=true;b.textContent=t("wait");
   try{
-    const r=await rpc("uniform_order_create",{p:{student_id:stu.id,guardian_name:gn,phone:gp,lines:cart.map(c=>({variant_id:c.id,qty:c.qty}))}});
-    last={ref:r.ref,token:r.token,total:r.total,phone:gp};cart=[];stu=null;window.__g=null;render();
+    const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","application/pdf":"pdf"}[f.type];
+    const token=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,"0")).join("");
+    const path=token+"/"+Date.now()+"."+ext;
+    const u=await fetch(SB_URL+"/storage/v1/object/uniform-slips/"+path,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":f.type,"x-upsert":"false"},body:f});
+    if(!u.ok)throw new Error("Upload failed ("+u.status+")");
+    const r=await rpc("uniform_order_create",{p:{student_id:stu.id,guardian_name:gn,phone:gp,token,slip_path:path,lines:cart.map(c=>({variant_id:c.id,qty:c.qty}))}});
+    last={ref:r.ref,total:r.total};cart=[];stu=null;window.__g=null;render();
   }catch(e){err(e.message);b.disabled=false;b.textContent=t("place")}
 }
 function bankHtml(){
@@ -289,9 +301,8 @@ function renderDone(){
   $("bar").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});
   v.innerHTML=`<div class="card" style="text-align:center"><div class="okc">✓</div><h2>${t("done")}</h2><p>${t("refl")}</p><div class="big" dir="ltr">${E(last.ref)}<button class="cp" type="button" data-copy="${E(last.ref)}">${t("copy")}</button></div>
    <div class="msg">${t("keep")}</div><div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(last.total)}</span></div>
-   <p><b>${t("pay")}</b></p>${bankHtml()}<div id="ud">${uploadHtml()}</div>
+   <div class="msg ok">${t("sent")}</div>
    <button class="btn sec" id="nw" type="button" style="margin-top:10px">${t("new")}</button></div>`;
-  bindUpload(last.ref,last.token,last.phone,()=>{$("ud").innerHTML=`<div class="msg ok">${t("sent")}</div>`});
   $("nw").onclick=()=>{last=null;render()};
 }
 let found=null;
