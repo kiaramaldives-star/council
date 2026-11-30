@@ -332,7 +332,7 @@ function tl(s){
 function showFound(){
   const f=found,s=(f.status||"pending");
   const lines=(f.lines||[]).map(l=>`<div class="line"><div>އެކްޓިވިޓީ ޔުނިފޯމް<br><small>${t(l.grp)} · ${t(l.sleeve||"short")} · ${E(l.size)} × ${l.qty}</small></div><div>${t("cur")} ${money((l.price??l.unit_price??0)*l.qty)}</div></div>`).join("");
-  $("cres").innerHTML=`<div class="card"><div class="big" dir="ltr">${E(f.ref)}</div>${tl(s)}<p><span class="badge s-${E(s)}">${E(t("st")[s]?t("st")[s][L==="dv"?1:0]:s)}</span></p>
+  $("cres").innerHTML=`<div class="card"><div class="big" dir="ltr">${E(f.ref)}</div>${tl(s)}${s==="cancelled"||s==="rejected"?`<div class="msg err">${E(t("st")[s][1])}</div>`:`<p><span class="badge s-${E(s)}">${E(t("st")[s]?t("st")[s][L==="dv"?1:0]:s)}</span></p>`}
    ${f.admin_note?`<div class="msg err">${E(f.admin_note)}</div>`:""}${lines}<div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(f.total||0)}</span></div>
    ${f.can_upload&&f.token?`<p><b>${t("pay")}</b></p>${bankHtml()}<div id="ud2">${uploadHtml()}</div>`:""}</div>`;
   if(f.can_upload&&f.token)bindUpload(f.ref,f.token,f.phone,()=>{$("ud2").innerHTML=`<div class="msg ok">${t("sent")}</div>`;lookup()});
