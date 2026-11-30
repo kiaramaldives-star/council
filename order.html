@@ -57,7 +57,7 @@ table.ch th{background:var(--ps)}
 .bank{background:#fafafa;border:1px dashed #bbb;border-radius:10px;padding:10px;margin:8px 0}.upz{display:block;cursor:pointer;text-align:center;border:2px dashed var(--p);border-radius:14px;background:#fff5f5;color:var(--p);padding:18px 12px;margin:12px 0 6px;font-size:16px}.upz b,.upz span{display:block;font-size:16px;font-weight:400}.upz b{margin-top:6px;font-weight:700}.upz span{color:var(--muted)}.upz.has{border-style:solid;background:#fff}.upz img{max-width:100%;max-height:220px;border-radius:10px;display:block;margin:0 auto 8px}.upn{font-size:16px;color:var(--muted);margin:6px 0}.br{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.bl{white-space:nowrap}.bv{text-align:left}
 .hide{display:none}
 .big{font-size:22px;font-weight:700;color:var(--p);letter-spacing:.5px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+footer{position:relative;overflow:hidden;text-align:center;color:#fff;margin-top:28px;padding:30px 16px calc(26px + env(safe-area-inset-bottom));background:radial-gradient(circle at 85% 100%,#ff4d63 0,#C8102E 40%,#7d0719 100%);border-radius:34px 34px 0 0;box-shadow:0 -10px 28px #c8102e30}footer::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff12;left:-70px;top:-90px}footer img{position:relative;height:46px;display:block;margin:0 auto 10px}footer .fn{position:relative;font-size:20px;line-height:1.5}footer .fl{position:relative;width:46px;height:3px;border-radius:3px;background:#fff8;margin:10px auto}footer .fs{position:relative;font-size:16px;opacity:.9}footer .fc{position:relative;display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff44;font-size:16px;color:#fff;text-decoration:none}
 .dd{position:relative}
 .ddb{width:100%;display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:19px;font-weight:600;padding:12px 14px;border:1.5px solid var(--p);border-radius:12px;background:#fff;color:var(--p);cursor:pointer}
 .ddb i{width:10px;height:10px;border:solid var(--p);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-4px;transition:.2s}
@@ -173,7 +173,7 @@ let CAT=null,stu=null,grp="adult",slv="short",cart=[],last=null,item=null;
 
 function iname(i){return L==="dv"&&i.name_dv?i.name_dv:i.name_en}
 function render(){
-  document.title=t("title");$("ttl").textContent="ޔުނީފޯމު އޯޑަރުކުރުން";$("t1").textContent=t("new");$("t2").textContent=t("chk");$("ft").textContent=t("ft");
+  document.title=t("title");$("ttl").textContent="ޔުނީފޯމު އޯޑަރުކުރުން";$("t1").textContent=t("new");$("t2").textContent=t("chk");$("ft").innerHTML=`<img src="/logo-white.png" alt=""><div class="fn">ކޮނޑޭ ސްކޫލް</div><div class="fl"></div><div class="fs">ގއ. ކޮނޑޭ · ދިވެހިރާއްޖެ</div>${CAT&&CAT.settings&&CAT.settings.contact?`<a class="fc" href="tel:${E(CAT.settings.contact)}"><span dir="ltr">${E(CAT.settings.contact)}</span></a>`:""}`;
   const open=CAT&&CAT.settings&&CAT.settings.open&&CAT.items&&CAT.items.length;
   $("closed").classList.toggle("hide",!CAT||!!open);$("closed").textContent=t("closed");
   if(last){renderDone();return}
