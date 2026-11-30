@@ -1660,9 +1660,10 @@ const dvDayShort=w=>["އާދިއްތަ","ހޯމަ","އަންގާރަ","ބުދަ"
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mydate]");if(b){DB.sel=b.dataset.mydate;render();}});
 
 const MA={};
-function maRange(){const m=MA.m||todayMV().slice(0,7),[y,mo]=m.split("-").map(Number),last=new Date(y,mo,0).getDate();return [m+"-01",m+"-"+String(last).padStart(2,"0")];}
+function maCycle(d){const [y,m,x]=d.split("-").map(Number),q=new Date(y,m-1+(x>=16?1:0),1);return q.getFullYear()+"-"+String(q.getMonth()+1).padStart(2,"0");}
+function maRange(){const m=MA.m||maCycle(todayMV()),[y,mo]=m.split("-").map(Number),p=new Date(y,mo-2,1);return [p.getFullYear()+"-"+String(p.getMonth()+1).padStart(2,"0")+"-16",m+"-15"];}
 async function maLoad(){const [f,t]=maRange(),k=f;MA.loading=1;MA.err="";try{await holLoad();const [r,lv]=await Promise.all([rpc("my_punch_history",{p_from:f,p_to:t}),DB.lv?null:rpc("my_leaves").catch(()=>null)]);if(lv)DB.lv=lv;MA.data=r||[];MA.key=k;}catch(e){MA.err=e.message;}MA.loading=0;render();}
-function maView(){const td=todayMV();if(!MA.m)MA.m=td.slice(0,7);const [f,t]=maRange();if(MA.key!==f&&!MA.loading&&!MA.err)maLoad();
+function maView(){const td=todayMV();if(!MA.m)MA.m=maCycle(td);const [f,t]=maRange();if(MA.key!==f&&!MA.loading&&!MA.err)maLoad();
   const nav=d=>{const [y,m]=MA.m.split("-").map(Number),x=new Date(y,m-1+d,1);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");};
   const MN=["January","February","March","April","May","June","July","August","September","October","November","December"],[yy,mm]=MA.m.split("-").map(Number),mName=LANG==="en"?`${MN[mm-1]} ${yy}`:`${dvMonthShort(new Date(yy,mm-1,1))} ${yy}`;
   if(MA.err)return `<div class="card"><div class="msg err">${esc(MA.err)}</div><button type="button" class="btn sm" data-maretry style="margin-top:10px">↻ ${LG("އަލުން މަސައްކަތްކުރޭ","Try again")}</button></div>`;
@@ -1678,7 +1679,7 @@ function maView(){const td=todayMV();if(!MA.m)MA.m=td.slice(0,7);const [f,t]=maR
   const DW=["SUN","MON","TUE","WED","THU","FRI","SAT"],longD=d=>LANG==="en"?new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}):dvDate(d);
   const box=(v,l,c)=>`<div class="mab"><b class="num">${v}</b><span><i class="${c}"></i>${l}</span></div>`;
   return `<div class="masum"><div class="masumh"><span class="masi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><div><b class="h">${LG("ހާޒިރީގެ ޚުލާޞާ","Attendance summary")}</b><small>${dvDate(f)} – ${dvDate(t)}</small></div>
-     <div class="manav"><button type="button" data-mam="${nav(-1)}" aria-label="Previous">${LANG==="en"?"‹":"›"}</button><span>${mName}</span><button type="button" data-mam="${nav(1)}" ${nav(1)>td.slice(0,7)?"disabled":""} aria-label="Next">${LANG==="en"?"›":"‹"}</button></div></div>
+     <div class="manav"><button type="button" data-mam="${nav(-1)}" aria-label="Previous">${LANG==="en"?"‹":"›"}</button><span>${mName}</span><button type="button" data-mam="${nav(1)}" ${nav(1)>maCycle(td)?"disabled":""} aria-label="Next">${LANG==="en"?"›":"‹"}</button></div></div>
     <div class="maspan"><div class="mabar">${[[P,"#fff"],[O,"#FBBF24"],[LV,"#C4B5FD"],[A,"#1F2937"]].map(([v,c])=>v?`<i style="flex:${v};background:${c}"></i>`:"").join("")}</div>
      <div class="mass">${stat(P,LG("ހާޒިރު","Present"),"#fff")}${stat(O,LG("ބަންދު","Off/Holiday"),"#FBBF24")}${stat(LV,LG("ޗުއްޓީ","Leave"),"#C4B5FD")}${stat(A,LG("ހާޟިރުނުވާ","Absent"),"#1F2937")}</div></div></div>
    <div class="mdh mah"><h3 class="h">${LG("ހާޒިރީގެ ރެކޯޑު","Attendance records")}</h3><span class="mcnt num">${R.length}</span></div>
@@ -2845,7 +2846,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-mlno]")){mlDecide(+b.dataset.mlno,false,($("#mlN")||{}).value);return;}
   if(b=t.closest("[data-stmode]")){SA.mode=b.dataset.stmode;render();return;}
   if(b=t.closest("[data-sthist]")){shDetail(b.dataset.sthist);return;}
-  if(t.closest("[data-myhist]")){TAB="myatt";MA.m=(DB.sel||todayMV()).slice(0,7);render();window.scrollTo(0,0);return;}
+  if(t.closest("[data-myhist]")){TAB="myatt";MA.m=maCycle(DB.sel||todayMV());render();window.scrollTo(0,0);return;}
   if(t.closest("[data-newkey]")){if(SA.sync&&SA.sync.has_key&&!confirm(LANG==="en"?"Replace the sync key? The sync program will stop until you paste the new key into its config.txt.":"އާ ކީއެއް ހެދުމުން ސިންކް ޕްރޮގްރާމް ހުއްޓޭނެ، އާ ކީ config.txt ގައި ލުމަށްދާންދެން. ކުރިއަށް ދާންތޯ؟"))return;try{SA.newKey=await rpc("sync_key_create");SA.sync=null;}catch(er){alert(er.message);}render();return;}
   if(t.closest("[data-copykey]")){try{await navigator.clipboard.writeText(SA.newKey);t.closest("[data-copykey]").textContent="✓";}catch(er){}return;}
   if(b=t.closest("[data-rgg]")){RC.rg=b.dataset.rgg;render();return;}
