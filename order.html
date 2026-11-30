@@ -54,7 +54,7 @@ table.ch th,table.ch td{border:1px solid var(--line);padding:5px}
 table.ch th{background:var(--ps)}
 .badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:#eee}
 .s-pending{background:#FEF3C7}.s-slip{background:#DBEAFE}.s-paid,.s-ready,.s-delivered{background:#DCFCE7}.s-rejected,.s-cancelled{background:var(--ps)}
-.bank{background:#fafafa;border:1px dashed #bbb;border-radius:10px;padding:10px;margin:8px 0}.br{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.bl{white-space:nowrap}.bv{text-align:left}
+.bank{background:#fafafa;border:1px dashed #bbb;border-radius:10px;padding:10px;margin:8px 0}.upz{display:block;cursor:pointer;text-align:center;border:2px dashed var(--p);border-radius:14px;background:#fff5f5;color:var(--p);padding:18px 12px;margin:12px 0 6px;font-size:16px}.upz b,.upz span{display:block;font-size:16px;font-weight:400}.upz b{margin-top:6px;font-weight:700}.upz span{color:var(--muted)}.upz.has{border-style:solid;background:#fff}.upz img{max-width:100%;max-height:220px;border-radius:10px;display:block;margin:0 auto 8px}.upn{font-size:16px;color:var(--muted);margin:6px 0}.br{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.bl{white-space:nowrap}.bv{text-align:left}
 .hide{display:none}
 .big{font-size:22px;font-weight:700;color:var(--p);letter-spacing:.5px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
@@ -144,7 +144,7 @@ const T={
  nt:["Note (optional)","ނޯޓް (ބޭނުންނަމަ)"],place:["Place order","އޯޑަރު ކުރައްވާ"],
  done:["Order placed","އޯޑަރު ކުރެވުނު"],refl:["Your order number","ތިޔަ ފަރާތުގެ އޯޑަރު ނަންބަރު"],
  keep:["Save this number. Use it in \"Check my order\" to see updates. We will check your slip and update your order here.","މި ނަންބަރު ރައްކާކުރައްވާ. އޯޑަރުގެ ހާލަތު ބެލުމަށް \"އޯޑަރު ބެލުން\" ގައި މި ނަންބަރު ލިޔުއްވާ. ތިޔަ ސްލިޕް ބަލާފައި މިތަނުގައި އޯޑަރު އަދާކުރާނެ."],
- e_slip:["Upload the photo of your payment slip.","ފައިސާ ދެއްކި ސްލިޕްގެ ފޮޓޯ އަޕްލޯޑް ކުރައްވާ."],slipn:["Your order number is given only after the slip is submitted.","ސްލިޕް ފޮނުވުމަށްފަހު އޯޑަރު ނަންބަރު ލިބޭނެ."],
+ upt:["Upload slip photo","ސްލިޕްގެ ފޮޓޯ އަޕްލޯޑް ކުރައްވާ"],ups:["Photo or PDF, up to 5 MB","ފޮޓޯ ނުވަތަ PDF، 5MB އަށްވުރެ ކުޑަ"],upc:["Tap to change","ބަދަލުކުރަން ފިތާލައްވާ"],e_slip:["Upload the photo of your payment slip.","ފައިސާ ދެއްކި ސްލިޕްގެ ފޮޓޯ އަޕްލޯޑް ކުރައްވާ."],slipn:["Your order number is given only after the slip is submitted.","ސްލިޕް ފޮނުވުމަށްފަހު އޯޑަރު ނަންބަރު ލިބޭނެ."],
  pay:["Pay by bank transfer, then upload the slip.","ބޭންކް ޓްރާންސްފަރ ކޮށް ސްލިޕް އަޕްލޯޑް ކުރައްވާ."],
  bank:["Bank","ބޭންކް"],acn:["Account name","އެކައުންޓް ނަން"],acc:["Account number","އެކައުންޓް ނަންބަރު"],
  up:["Upload payment slip (photo or PDF, max 5 MB)","ފައިސާ ދެއްކި ސްލިޕް (ފޮޓޯ ނުވަތަ PDF، 5MB އަށްވުރެ ކުޑަ)"],send:["Upload slip","ސްލިޕް އަޕްލޯޑް"],
@@ -202,8 +202,9 @@ function renderForm(open){
   <div class="card"><h2>${t("par")}</h2>
    <label>${t("pn")}</label><input id="gn" maxlength="80" autocomplete="name">
    <p style="margin:14px 0 6px"><b>${t("pay")}</b></p>${bankHtml()}
-   <label>${t("up")}</label><input type="file" id="sf" accept="image/jpeg,image/png,image/webp,application/pdf">
-   <p><small style="color:var(--muted)">${t("slipn")}</small></p>
+   <label for="sf" class="upz" id="upz"><input type="file" id="sf" hidden accept="image/jpeg,image/png,image/webp,application/pdf">
+    <div id="upi"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b>${t("upt")}</b><span>${t("ups")}</span></div></label>
+   <p class="upn">${t("slipn")}</p>
    <div id="er"></div>
    <button class="btn" id="go" type="button" style="margin-top:12px">${t("place")}</button>
   </div>`;
@@ -216,6 +217,9 @@ function renderForm(open){
   v.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{slv=b.dataset.sv;render()});
   v.querySelectorAll("[data-v]").forEach(b=>b.onclick=e=>{if(e.target.closest(".mn"))dec(+b.dataset.v);else add(+b.dataset.v)});
   if($("pimg"))$("pimg").onclick=()=>{const z=$("zoom");z.querySelector("img").src=item.image;z.classList.add("show")};
+  $("sf").onchange=()=>{const f=$("sf").files[0],z=$("upz");if(!f){z.classList.remove("has");return}
+    z.classList.add("has");const img=/^image\//.test(f.type);
+    $("upi").innerHTML=(img?`<img src="${URL.createObjectURL(f)}" alt="">`:"")+`<b dir="ltr">${E(f.name)}</b><span>${t("upc")}</span>`};
   $("go").onclick=place;
   drawCart();
 }
