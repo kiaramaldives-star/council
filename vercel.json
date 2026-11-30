@@ -70,6 +70,31 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/order.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "order.kondeyschool.edu.mv"
+        }
+      ],
+      "destination": "/order.html"
     }
   ]
 }

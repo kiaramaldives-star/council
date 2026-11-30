@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Uniform orders · Kon'dey School</title>
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:"Exo 2";src:url("/Exo2-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:ExoL;src:url("/Exo2-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-display:swap;unicode-range:U+0023-0025,U+002B-003A,U+0041-005A,U+0061-007A,U+00C0-024F}
+@font-face{font-family:Waheed;src:url("/MV_A_Waheed_Bold.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{--p:#C8102E;--ps:#FCE8EB;--k:#0B0B0B;--line:#E7E9EE;--muted:#6B7280;--bg:#F4F4F6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#111827;font:15px/1.5 ExoL,"Exo 2",system-ui,sans-serif}
+body.dv{font-family:ExoL,Waheed,"Exo 2",sans-serif;direction:rtl;font-size:16px}
+body.dv .dvt{font-family:Waheed,sans-serif}
+header{background:var(--p);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header img{height:40px;width:auto}
+header h1{margin:0;font-size:17px;flex:1;line-height:1.25}
+header button{background:#fff2;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:16px;color:var(--p)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #cfd3da;border-radius:10px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--ps);border-color:var(--p)}
+.btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.btn.sec{background:#fff;color:var(--p);border:1px solid var(--p)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}
+.pick{border:1px solid var(--line);border-radius:10px;margin-top:6px;overflow:hidden}
+.pick div{padding:10px;cursor:pointer;border-bottom:1px solid var(--line)}
+.pick div:last-child{border:0}.pick div:hover{background:var(--ps)}
+.sel{background:var(--ps);border:1px solid var(--p);border-radius:10px;padding:10px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.item img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.seg{display:flex;gap:8px;margin:10px 0}.seg button{flex:1;padding:8px;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.seg button.on{border-color:var(--p);background:var(--ps);color:var(--p);font-weight:600}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.sz{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;cursor:pointer;background:#fff;font:inherit}
+.sz b{display:block}.sz small{color:var(--muted)}
+.sz:hover{border-color:var(--p)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.q{display:flex;align-items:center;gap:6px}.q button{width:30px;height:30px;border-radius:8px;border:1px solid #cfd3da;background:#fff;font-size:16px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding:10px 0}
+.msg{padding:10px;border-radius:10px;margin:8px 0;background:#FEF3C7}
+.msg.err{background:var(--ps);color:#7f0a1c}.msg.ok{background:#DCFCE7;color:#14532d}
+table.ch{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
+table.ch th,table.ch td{border:1px solid var(--line);padding:5px}
+table.ch th{background:var(--ps)}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:#eee}
+.s-pending{background:#FEF3C7}.s-slip{background:#DBEAFE}.s-paid,.s-ready,.s-delivered{background:#DCFCE7}.s-rejected,.s-cancelled{background:var(--ps)}
+.bank{background:#fafafa;border:1px dashed #bbb;border-radius:10px;padding:10px;margin:8px 0;white-space:pre-line}
+.hide{display:none}
+.big{font-size:22px;font-weight:700;color:var(--p);letter-spacing:.5px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+</style>
+</head>
+<body>
+<header>
+  <img src="/logo-white.png" alt="" onerror="this.style.display='none'">
+  <h1 id="ttl"></h1>
+  <button id="lg" type="button">ދިވެހި</button>
+</header>
+<main>
+  <div class="tabs"><button id="t1" class="on" type="button"></button><button id="t2" type="button"></button></div>
+  <div id="closed" class="msg hide"></div>
+  <section id="v1"></section>
+  <section id="v2" class="hide"></section>
+</main>
+<footer id="ft"></footer>
+<script>
+"use strict";
+const SB_URL="https://tmjjrhdwuoencmtmolvs.supabase.co",SB_KEY="sb_publishable_BG4KiDiwGlQUmMb9vDqG2g_KvrRmhdx";
+let L=localStorage.getItem("uo_lang")||"en";
+const T={
+ title:["Uniform orders · Kon'dey School","ޔުނީފޯމް އޯޑަރު · ކޮނޑޭ ސްކޫލް"],
+ new:["New order","އަލަށް އޯޑަރު ކުރުން"],chk:["Check my order","އޯޑަރު ބެލުން"],
+ closed:["Uniform ordering is closed right now. Please check again later.","މިހާރު ޔުނީފޯމް އޯޑަރު ބަންދު ކުރެވިފައި ވޭ. ފަހުން ބަލާލައްވާ."],
+ stu:["1. Student","1. ދަރިވަރު"],sq:["Type at least 3 letters of the student's name","ދަރިވަރުގެ ނަމުގެ މަދުވެގެން 3 އަކުރު ލިޔުއްވާ"],
+ nores:["No student found. Check the spelling.","ދަރިވަރެއް ނުފެނުނު. ނަން ރަނގަޅަށް ލިޔެ ބަލާ."],change:["Change","ބަދަލު"],
+ itm:["2. Choose items","2. ތަކެތި ހޮވާ"],adult:["Adult","ބޮޑެތި"],kids:["Kids","ކުޑަކުދިން"],chart:["Size chart","ސައިޒް ޗާޓް"],
+ inch:["Measurements in inches","މިންތައް އިންޗިން"],sh:["Shoulder","ކޮނޑު"],ch:["Chest","ޗެސްޓް"],ht:["Length","ދިގުމިން"],
+ cart:["Your order","ތިޔަ އޯޑަރު"],empty:["Nothing added yet. Tap a size above.","އެއްޗެއް ނެތް. މަތީގައިވާ ސައިޒެއް އައްސަވާ."],
+ total:["Total","ޖުމްލަ"],par:["3. Parent / guardian","3. ބެލެނިވެރިޔާ"],pn:["Full name","ފުރިހަމަ ނަން"],ph:["Mobile number (7 digits)","ފޯނު ނަންބަރު (7 އަކުރު)"],
+ nt:["Note (optional)","ނޯޓް (ބޭނުންނަމަ)"],place:["Place order","އޯޑަރު ކުރޮ"],
+ done:["Order placed","އޯޑަރު ކުރެވުނު"],refl:["Your order number","ތިޔަ އޯޑަރު ނަންބަރު"],
+ keep:["Save this number. You need it with your phone number to check your order.","މި ނަންބަރު ރައްކާކުރައްވާ. އޯޑަރު ބެލުމަށް ފޯނު ނަންބަރާ އެކު ބޭނުންވާނެ."],
+ pay:["Pay by bank transfer, then upload the slip.","ބޭންކް ޓްރާންސްފަރ ކޮށް ސްލިޕް އަޕްލޯޑް ކުރައްވާ."],
+ bank:["Bank","ބޭންކް"],acn:["Account name","އެކައުންޓް ނަން"],acc:["Account number","އެކައުންޓް ނަންބަރު"],
+ up:["Upload payment slip (photo or PDF, max 5 MB)","ފައިސާ ދެއްކި ސްލިޕް (ފޮޓޯ ނުވަތަ PDF، 5MB އަށްވުރެ ކުޑަ)"],send:["Upload slip","ސްލިޕް އަޕްލޯޑް"],
+ sent:["Slip received. We will check it and update your order.","ސްލިޕް ލިބުނު. ބަލާފައި އޯޑަރު އަދާކުރާނެ."],
+ ref:["Order number","އޯޑަރު ނަންބަރު"],find:["Find order","އޯޑަރު ހޯދާ"],
+ st:{pending:["Waiting for payment slip","ސްލިޕް މަޑުކުރަނީ"],slip:["Slip received, being checked","ސްލިޕް ބަލަނީ"],paid:["Payment confirmed","ފައިސާ ޔަޤީންކުރެވުނު"],ready:["Ready to collect","ނަގަން ތައްޔާރު"],delivered:["Delivered","ދެވިފައި"],rejected:["Slip rejected, please upload again","ސްލިޕް ނުއިޤްބާލުކުރެވުނު، އަލުން އަޕްލޯޑް ކުރައްވާ"],cancelled:["Cancelled","ކެންސަލްކުރެވުނު"]},
+ contact:["Questions? Contact","ސުވާލު ހުރިނަމަ"],
+ e_stu:["Choose the student first.","ފުރަތަމަ ދަރިވަރު ހޮވާ."],e_cart:["Add at least one item.","މަދުވެގެން އެއްޗެއް އިތުރުކުރައްވާ."],
+ e_nm:["Write the parent/guardian name.","ބެލެނިވެރިޔާގެ ނަން ލިޔުއްވާ."],e_ph:["Enter a 7-digit mobile number.","7 އަކުރުގެ ފޯނު ނަންބަރެއް ލިޔުއްވާ."],
+ e_file:["Choose a JPG, PNG, WEBP or PDF file up to 5 MB.","JPG، PNG، WEBP ނުވަތަ PDF (5MB އަށްވުރެ ކުޑަ) ހޮވާ."],
+ wait:["Please wait…","މަޑުކުރައްވާ…"],ft:["Kon'dey School · Ga. Kondey, Maldives","ކޮނޑޭ ސްކޫލް · ގއ. ކޮނޑޭ"],cur:["MVR","ރ."]
+};
+const t=k=>{const v=T[k];return Array.isArray(v)?v[L==="dv"?1:0]:v};
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>(Math.round(n*100)/100).toLocaleString("en",{minimumFractionDigits:0,maximumFractionDigits:2});
+async function rpc(fn,args){
+  const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error((j&&j.message)||"Error");
+  return j;
+}
+let CAT=null,stu=null,grp="adult",cart=[],last=null,item=null;
+function setLang(l){L=l;localStorage.setItem("uo_lang",l);document.body.classList.toggle("dv",l==="dv");document.documentElement.lang=l==="dv"?"dv":"en";document.documentElement.dir=l==="dv"?"rtl":"ltr";$("lg").textContent=l==="dv"?"English":"ދިވެހި";render()}
+function iname(i){return L==="dv"&&i.name_dv?i.name_dv:i.name_en}
+function render(){
+  document.title=t("title");$("ttl").textContent=t("title");$("t1").textContent=t("new");$("t2").textContent=t("chk");$("ft").textContent=t("ft");
+  const open=CAT&&CAT.settings&&CAT.settings.open&&CAT.items&&CAT.items.length;
+  $("closed").classList.toggle("hide",!CAT||!!open);$("closed").textContent=t("closed");
+  if(last){renderDone();return}
+  renderForm(open);
+  if(!$("v2").classList.contains("hide"))renderCheck();
+}
+function renderForm(open){
+  const v=$("v1");if(!CAT||!open){v.innerHTML="";return}
+  item=CAT.items[0];
+  const vs=item.variants.filter(x=>x.grp===grp);
+  const hasKids=item.variants.some(x=>x.grp==="kids"),hasAd=item.variants.some(x=>x.grp==="adult");
+  v.innerHTML=`
+  <div class="card"><h2>${t("stu")}</h2>
+   ${stu?`<div class="sel"><div><b>${E(L==="dv"&&stu.name_dv?stu.name_dv:stu.name_en)}</b><br><small>${E(stu.grade||"")} ${E(stu.section||"")}</small></div><button class="btn sec" style="width:auto" id="stc" type="button">${t("change")}</button></div>`
+   :`<input id="sq" placeholder="${E(t("sq"))}" autocomplete="off"><div id="sr"></div>`}
+  </div>
+  <div class="card item"><h2>${t("itm")}</h2>
+   ${item.image?`<img src="${E(item.image)}" alt="">`:""}
+   <p><b class="${L==="dv"?"dvt":""}">${E(iname(item))}</b><br><small>${E(L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"")}</small></p>
+   <div class="seg">${hasAd?`<button type="button" data-g="adult" class="${grp==="adult"?"on":""}">${t("adult")}</button>`:""}${hasKids?`<button type="button" data-g="kids" class="${grp==="kids"?"on":""}">${t("kids")}</button>`:""}</div>
+   <div class="sizes">${vs.map(x=>`<button type="button" class="sz" data-v="${x.id}"><b>${E(x.size)}</b><small>${t("cur")} ${money(x.price)}</small></button>`).join("")}</div>
+   <p><a href="#" id="chl" style="color:var(--p)">${t("chart")}</a></p><div id="chb" class="hide"></div>
+  </div>
+  <div class="card"><h2>${t("cart")}</h2><div id="cl"></div></div>
+  <div class="card"><h2>${t("par")}</h2>
+   <label>${t("pn")}</label><input id="gn" maxlength="80" autocomplete="name">
+   <label>${t("ph")}</label><input id="gp" inputmode="numeric" maxlength="12" autocomplete="tel" dir="ltr">
+   <label>${t("nt")}</label><textarea id="nt" rows="2" maxlength="300"></textarea>
+   <div id="er"></div>
+   <button class="btn" id="go" type="button" style="margin-top:12px">${t("place")}</button>
+  </div>`;
+  const keepG=window.__g||{};["gn","gp","nt"].forEach(k=>{if(keepG[k])$(k).value=keepG[k]});
+  ["gn","gp","nt"].forEach(k=>$(k).oninput=()=>{window.__g=window.__g||{};window.__g[k]=$(k).value});
+  if(!stu){const q=$("sq");let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>search(q.value),350)}}else $("stc").onclick=()=>{stu=null;render()};
+  v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{grp=b.dataset.g;render()});
+  v.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>add(+b.dataset.v));
+  $("chl").onclick=e=>{e.preventDefault();$("chb").classList.toggle("hide");drawChart()};
+  $("go").onclick=place;
+  drawCart();
+}
+async function search(q){
+  const r=$("sr");if(!r)return;q=q.trim();
+  if(q.length<3){r.innerHTML="";return}
+  try{
+    const rows=await rpc("uniform_student_search",{p_q:q});
+    if(!$("sr"))return;
+    $("sr").innerHTML=rows.length?`<div class="pick">${rows.map((s,i)=>`<div data-i="${i}"><b>${E(s.name_en)}</b> <small>${E(s.grade||"")} ${E(s.section||"")}</small></div>`).join("")}</div>`:`<div class="msg">${t("nores")}</div>`;
+    $("sr").querySelectorAll("[data-i]").forEach(d=>d.onclick=()=>{stu=rows[+d.dataset.i];render()});
+  }catch(e){$("sr").innerHTML=`<div class="msg err">${E(e.message)}</div>`}
+}
+function drawChart(){
+  const b=$("chb");if(!b||b.classList.contains("hide"))return;
+  const vs=item.variants.filter(x=>x.grp===grp);
+  const has=k=>vs.some(x=>x[k]!=null);
+  b.innerHTML=`<p><small>${t("inch")}</small></p><table class="ch"><tr><th></th>${has("shoulder")?`<th>${t("sh")}</th>`:""}<th>${t("ch")}</th><th>${t("ht")}</th></tr>${vs.map(x=>`<tr><th>${E(x.size)}</th>${has("shoulder")?`<td>${x.shoulder??""}</td>`:""}<td>${x.chest??""}</td><td>${x.height??""}</td></tr>`).join("")}</table>`;
+}
+function add(id){
+  const v=item.variants.find(x=>x.id===id);if(!v)return;
+  const c=cart.find(x=>x.id===id);if(c){if(c.qty<10)c.qty++}else cart.push({id,grp:v.grp,size:v.size,price:v.price,qty:1});
+  drawCart();
+}
+function drawCart(){
+  const el=$("cl");if(!el)return;
+  if(!cart.length){el.innerHTML=`<p style="color:var(--muted)">${t("empty")}</p>`;return}
+  const tot=cart.reduce((a,c)=>a+c.price*c.qty,0);
+  el.innerHTML=cart.map((c,i)=>`<div class="line"><div>${E(iname(item))}<br><small>${t(c.grp)} · ${E(c.size)} · ${t("cur")} ${money(c.price)}</small></div><div class="q"><button type="button" data-m="${i}">−</button><b>${c.qty}</b><button type="button" data-p="${i}">+</button></div></div>`).join("")+`<div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(tot)}</span></div>`;
+  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.m];c.qty--;if(c.qty<1)cart.splice(+b.dataset.m,1);drawCart()});
+  el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.p];if(c.qty<10)c.qty++;drawCart()});
+}
+function err(m){$("er").innerHTML=m?`<div class="msg err">${E(m)}</div>`:""}
+async function place(){
+  const gn=$("gn").value.trim(),gp=$("gp").value.replace(/\D/g,"").replace(/^960/,"");
+  if(!stu)return err(t("e_stu"));if(!cart.length)return err(t("e_cart"));if(gn.length<2)return err(t("e_nm"));if(gp.length!==7)return err(t("e_ph"));
+  err("");const b=$("go");b.disabled=true;b.textContent=t("wait");
+  try{
+    const r=await rpc("uniform_order_create",{p:{student_id:stu.id,guardian_name:gn,phone:gp,note:$("nt").value.trim(),lines:cart.map(c=>({variant_id:c.id,qty:c.qty}))}});
+    last={ref:r.ref,token:r.token,total:r.total,phone:gp};cart=[];stu=null;window.__g=null;render();
+  }catch(e){err(e.message);b.disabled=false;b.textContent=t("place")}
+}
+function bankHtml(){
+  const s=(CAT&&CAT.settings)||{};const n=L==="dv"&&s.note_dv?s.note_dv:s.note_en;
+  const rows=[[t("bank"),s.bank_name],[t("acn"),s.account_name],[t("acc"),s.account_no]].filter(r=>r[1]);
+  return `<div class="bank" dir="ltr" style="${L==="dv"?"text-align:right":""}">${rows.map(r=>`${E(r[0])}: <b>${E(r[1])}</b>`).join("\n")}</div>${n?`<p>${E(n)}</p>`:""}${s.contact?`<p><small>${t("contact")}: <span dir="ltr">${E(s.contact)}</span></small></p>`:""}`;
+}
+function uploadHtml(ref,token){
+  return `<label>${t("up")}</label><input type="file" id="fl" accept="image/jpeg,image/png,image/webp,application/pdf"><div id="ue"></div><button class="btn" id="ub" type="button" style="margin-top:10px">${t("send")}</button>`;
+}
+function bindUpload(ref,token,phone,after){
+  $("ub").onclick=async()=>{
+    const f=$("fl").files[0],ue=$("ue");
+    const ok=f&&/^(image\/(jpeg|png|webp)|application\/pdf)$/.test(f.type)&&f.size<=5*1024*1024;
+    if(!ok){ue.innerHTML=`<div class="msg err">${t("e_file")}</div>`;return}
+    const b=$("ub");b.disabled=true;b.textContent=t("wait");
+    const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","application/pdf":"pdf"}[f.type];
+    const path=token+"/"+Date.now()+"."+ext;
+    try{
+      const r=await fetch(SB_URL+"/storage/v1/object/uniform-slips/"+path,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":f.type,"x-upsert":"false"},body:f});
+      if(!r.ok)throw new Error("Upload failed ("+r.status+")");
+      await rpc("uniform_slip_attach",{p_ref:ref,p_token:token,p_path:path});
+      after();
+    }catch(e){ue.innerHTML=`<div class="msg err">${E(e.message)}</div>`;b.disabled=false;b.textContent=t("send")}
+  };
+}
+function renderDone(){
+  const v=$("v1");
+  v.innerHTML=`<div class="card"><h2>${t("done")}</h2><p>${t("refl")}</p><div class="big" dir="ltr">${E(last.ref)}</div>
+   <div class="msg">${t("keep")}</div><div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(last.total)}</span></div>
+   <p><b>${t("pay")}</b></p>${bankHtml()}<div id="ud">${uploadHtml()}</div>
+   <button class="btn sec" id="nw" type="button" style="margin-top:10px">${t("new")}</button></div>`;
+  bindUpload(last.ref,last.token,last.phone,()=>{$("ud").innerHTML=`<div class="msg ok">${t("sent")}</div>`});
+  $("nw").onclick=()=>{last=null;render()};
+}
+let found=null;
+function renderCheck(){
+  const v=$("v2");
+  v.innerHTML=`<div class="card"><h2>${t("chk")}</h2><label>${t("ref")}</label><input id="cr" dir="ltr" placeholder="UNI/2026/0001" value="${E(window.__cr||"")}">
+   <label>${t("ph")}</label><input id="cp" dir="ltr" inputmode="numeric" maxlength="12" value="${E(window.__cp||"")}"><div id="ce"></div>
+   <button class="btn" id="cb" type="button" style="margin-top:12px">${t("find")}</button></div><div id="cres"></div>`;
+  $("cb").onclick=lookup;if(found)showFound();
+}
+async function lookup(){
+  const ref=$("cr").value.trim().toUpperCase(),ph=$("cp").value.replace(/\D/g,"").replace(/^960/,"");
+  window.__cr=ref;window.__cp=ph;$("ce").innerHTML="";
+  const b=$("cb");b.disabled=true;
+  try{found=await rpc("uniform_order_status",{p_ref:ref,p_phone:ph});found.ref=ref;found.phone=ph;showFound()}
+  catch(e){found=null;$("cres").innerHTML="";$("ce").innerHTML=`<div class="msg err">${E(e.message)}</div>`}
+  b.disabled=false;
+}
+function showFound(){
+  const f=found,s=(f.status||"pending");
+  const lines=(f.lines||[]).map(l=>`<div class="line"><div>${E(l.item||l.item_name||"")}<br><small>${t(l.grp)} · ${E(l.size)} × ${l.qty}</small></div><div>${t("cur")} ${money((l.price??l.unit_price??0)*l.qty)}</div></div>`).join("");
+  $("cres").innerHTML=`<div class="card"><div class="big" dir="ltr">${E(f.ref)}</div><p><span class="badge s-${E(s)}">${E(t("st")[s]?t("st")[s][L==="dv"?1:0]:s)}</span></p>
+   ${f.admin_note?`<div class="msg err">${E(f.admin_note)}</div>`:""}${lines}<div class="tot"><span>${t("total")}</span><span>${t("cur")} ${money(f.total||0)}</span></div>
+   ${f.can_upload&&f.token?`<p><b>${t("pay")}</b></p>${bankHtml()}<div id="ud2">${uploadHtml()}</div>`:""}</div>`;
+  if(f.can_upload&&f.token)bindUpload(f.ref,f.token,f.phone,()=>{$("ud2").innerHTML=`<div class="msg ok">${t("sent")}</div>`;lookup()});
+}
+$("lg").onclick=()=>setLang(L==="dv"?"en":"dv");
+$("t1").onclick=()=>{$("t1").classList.add("on");$("t2").classList.remove("on");$("v1").classList.remove("hide");$("v2").classList.add("hide")};
+$("t2").onclick=()=>{$("t2").classList.add("on");$("t1").classList.remove("on");$("v2").classList.remove("hide");$("v1").classList.add("hide");renderCheck()};
+(async()=>{
+  setLang(L);
+  try{CAT=await rpc("uniform_catalog");}catch(e){CAT={settings:{open:false},items:[]}}
+  render();
+})();
+</script>
+</body>
+</html>
