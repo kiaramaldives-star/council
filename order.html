@@ -74,6 +74,7 @@ footer{font-family:ExoL,Waheed,sans-serif}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 .card{animation:up .45s ease both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
+#v1.rr .card{animation:none}
 .sz{position:relative;transition:.15s}.sz.on{border-color:var(--p);background:var(--ps)}
 .sz .bd{position:absolute;top:-8px;inset-inline-start:-6px;background:var(--p);color:#fff;border-radius:99px;min-width:22px;height:22px;font:700 13px/22px "Exo 2",sans-serif;text-align:center;animation:pop .25s}
 .sz .mn{position:absolute;top:-10px;inset-inline-end:-8px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--p);border:2px solid var(--p);font:700 22px/24px "Exo 2",sans-serif;text-align:center;box-shadow:0 2px 8px #0002;animation:pop .25s}
@@ -182,7 +183,7 @@ function render(){
 }
 function gdv(g){g=String(g||"").trim();const u=g.toUpperCase();if(u==="LKG")return"އެލް.ކޭ.ޖީ";if(u==="UKG")return"ޔޫ.ކޭ.ޖީ";const m=g.match(/^grade\s*(\d+)$/i);return m?"ގްރޭޑް "+m[1]:g}
 function renderForm(open){
-  const v=$("v1");if(!CAT||!open){v.innerHTML="";return}
+  const v=$("v1");if(!CAT||!open){v.innerHTML="";v.classList.remove("rr");return}
   const sy=window.scrollY,hold=v.offsetHeight;if(hold)v.style.minHeight=hold+"px";
   item=CAT.items[0];
   const vs=item.variants.filter(x=>x.grp===grp&&(x.sleeve||"short")===slv);
@@ -223,6 +224,7 @@ function renderForm(open){
     $("upi").innerHTML=(img?`<img src="${URL.createObjectURL(f)}" alt="">`:"")+`<b dir="ltr">${E(f.name)}</b><span>${t("upc")}</span>`};
   $("go").onclick=place;
   drawCart();
+  v.classList.add("rr");
   if(hold){const fix=()=>window.scrollTo(0,sy),rel=()=>{v.style.minHeight="";fix()};fix();
     const im=$("pimg");if(im&&!im.complete){im.onload=im.onerror=rel;setTimeout(rel,1500)}else requestAnimationFrame(rel)}
 }
