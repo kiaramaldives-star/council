@@ -2212,6 +2212,9 @@ function otSum(p,R){R=R||otRows(p);const basic=OT.sal?OT.sal[p.emp_code]:null;if
   R.forEach(r=>{if(!r.ok||!r.pay)return;const k=maCycle(r.d),o=M[k]||(M[k]={n:0,h:0});if(r.hol&&r.why!=="sat")o.h+=r.pay;else o.n+=r.pay;});
   let n=0,nc=0,h=0,capped=false;Object.values(M).forEach(o=>{n+=o.n;h+=o.h;if(cap!=null&&o.n>cap){nc+=cap;capped=true;}else nc+=o.n;});
   const rd=v=>Math.round(v*100)/100;return {normal:rd(n),normalPaid:rd(nc),hol:rd(h),total:rd(nc+h),capped,cap:cap!=null?rd(cap):null};}
+const AAOFF=["OL","TR","OTR"],aaOff=l=>!!l&&AAOFF.includes(String(l.short||"").toUpperCase());
+function aaLv(p,R){if(p.etype!=="permanent")return 0;const LV=p.leaves||{},SC=p.sched||null,got=new Set(R.filter(r=>r.aa).map(r=>r.d));let n=0;
+  for(let d=OT.from;d<=OT.to;d=addDays(d,1)){const l=LV[d];if(!aaOff(l)||got.has(d))continue;const w=new Date(d+"T00:00:00").getDay();if(w===5||holOf(d))continue;const sh=SC?SC[w]:null;if(SC?!sh:w===6)continue;n++;}return n;}
 const aaRate=p=>OT.aa&&OT.aa[p.emp_code]!=null?OT.aa[p.emp_code]:((OT.cfg||{}).aa_day??null);
 const mvr=v=>v==null?"—":Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const otHr=p=>{const C=OT.cfg||{},b=OT.sal?OT.sal[p.emp_code]:null;return b!=null&&+C.hpw?b*12/(52*+C.hpw):null;};
@@ -2240,9 +2243,9 @@ function otView(mode){const AA=mode==="aa";otDefaults();if((!OT.data||OT.key!==O
   const bar=otBar();
   if(OT.err)return bar+`<div class="card"><div class="msg err">${esc(OT.err)}</div><button type="button" class="btn sm" data-otretry style="margin-top:10px">↻ ${LG("އަލުން މަސައްކަތްކުރޭ","Try again")}</button></div>`;
   const H=OT.data;if(!H||OT.loading)return bar+`<div class="card sk" aria-busy="true"><i class="skl" style="width:45%;height:16px"></i><i class="skl" style="width:70%;height:11px"></i><i class="skb"></i><i class="skb"></i><i class="skb"></i></div>`;
-  const rows=H.filter(p=>p.onlist).map(p=>{const R=otRows(p),W=R.filter(r=>r.w!=null);return {p,R,days:W.length,tot:W.reduce((a,r)=>a+r.w,0),okd:R.filter(r=>r.ok).length,extra:R.reduce((a,r)=>a+r.extra,0),sum:otSum(p,R),hr:otHr(p),aa:R.filter(r=>r.aa).length};});
+  const rows=H.filter(p=>p.onlist).map(p=>{const R=otRows(p),W=R.filter(r=>r.w!=null);return {p,R,days:W.length,tot:W.reduce((a,r)=>a+r.w,0),okd:R.filter(r=>r.ok).length,extra:R.reduce((a,r)=>a+r.extra,0),sum:otSum(p,R),hr:otHr(p),aa:R.filter(r=>r.aa).length+aaLv(p,R)};});
   if(AA){const P=rows.filter(r=>r.p.etype==="permanent"),oth=rows.filter(r=>r.p.etype!=="permanent"),mh=(OT.cfg||{}).aa_min_h??4;
-    return bar+`<div class="card"><p class="pct" style="margin:0 0 10px">${LG(`ދާއިމީ މުވައްޒަފުން މާމޫލީ ދުވަހެއްގައި (ހޮނިހިރު ހިމެނޭގޮތަށް) ${mh} ގަޑިއިރު ނުވަތަ އެއަށްވުރެ ގިނައިން މަސައްކަތްކޮށްފިނަމަ ހާޒިރީ އެލަވަންސް ލިބޭނެ. ހުކުރު އަދި ސަރުކާރު ބަންދު ދުވަސްތައް ނުގުނޭނެ.`,`Permanent staff get attendance allowance for each normal day (including Saturday) they work ${mh} hours or more. Fridays and public holidays are not counted.`)}</p>
+    return bar+`<div class="card"><p class="pct" style="margin:0 0 10px">${LG(`ދާއިމީ މުވައްޒަފުން މާމޫލީ ދުވަހެއްގައި (ހޮނިހިރު ހިމެނޭގޮތަށް) ${mh} ގަޑިއިރު ނުވަތަ އެއަށްވުރެ ގިނައިން މަސައްކަތްކޮށްފިނަމަ ހާޒިރީ އެލަވަންސް ލިބޭނެ. ރަސްމީ ކަންކަމުގެ ވީއްލާފައި ދުވަސް އަދި ރަސްމީ ދަތުރު ދުވަސްތައްވެސް ގުނޭނެ. ހުކުރު އަދި ސަރުކާރު ބަންދު ދުވަސްތައް ނުގުނޭނެ.`,`Permanent staff get attendance allowance for each normal day (including Saturday) they work ${mh} hours or more. Official duty and official trip leave days also count. Fridays and public holidays are not counted.`)}</p>
      <div class="otbtns"><button type="button" class="btn ghost sm" data-salmodal>${LG("މުސާރަ އަދި އެލަވަންސް","Salary and allowance")}</button><button type="button" class="btn ghost sm" data-otcfg>${LG("ސެޓިންގްސް (ރޭޓް، އެލަވަންސް، ބަންދު)","Settings (rates, allowance, holidays)")}</button></div>
      <div class="lbw"><table class="rct art ott"><thead><tr><th>${LG("މުވައްޒަފު","Staff")}</th><th>${LG("ދުވަސް","Days")}</th><th>${LG("އެލަވަންސް ލިބޭ ދުވަސް","Allowance days")}</th><th>${LG("ދުވަހަކަށް (ރ.)","Per day (MVR)")}</th><th>${LG("ހާޒިރީ އެލަވަންސް (ރ.)","Attendance allowance (MVR)")}</th></tr></thead><tbody>
      ${P.map(r=>{const a=aaRate(r.p);return `<tr class="lbr" data-otdet="${esc(r.p.emp_code)}"><td class="nm"><b>${esc(NM(r.p.name_dv,r.p.name_en))}</b> <span class="lbe">›</span></td><td class="num">${r.days}</td><td class="num"><b class="${r.aa?"ok":""}">${r.aa}</b></td><td class="num">${a==null?`<span class="pct">${LG("ކަނޑައަޅާފައެއް ނެތް","Not set")}</span>`:mvr(a)}</td><td class="num">${a!=null&&r.aa?`<b class="ok">${mvr(a*r.aa)}</b>`:"—"}</td></tr>`;}).join("")||`<tr><td colspan="5" class="empty">${LG("ދާއިމީ މުވައްޒަފުން ނެތް. ވަޒީފާގެ ބާވަތް ކަނޑައަޅާ.","No permanent staff yet. Set staff types in Job details.")}</td></tr>`}
@@ -2347,7 +2350,8 @@ function hrCalc(A,S,from,to){const C=(S&&S.ot)||{},aaMin=(+C.aa_min_h||4)*60,by=
   const staff=(S.staff||[]).filter(x=>x.emp_code&&by[x.emp_code]);let f0=null;(A||[]).forEach(a=>Object.keys(a.days||{}).forEach(d=>{if(!f0||d<f0)f0=d;}));if(!f0)f0=addDays(to,1);if(f0>from){from=f0;HR.f0=f0;}else HR.f0=null;
   return staff.map(x=>{const a=by[x.emp_code],D=a.days||{},LV=a.leaves||{},sc=a.sched||null,r={x,req:0,att:0,abs:0,late:0,aa:0,lv:{}};HRC.forEach(c=>r.lv[c[0]]=0);
     for(let d=from;d<=to;d=addDays(d,1)){const w=new Date(d+"T00:00:00").getDay(),sh=sc?sc[w]:null,work=sc?!!sh:(w!==5&&w!==6),hol=holOf(d),p=D[d],l=LV[d];
-      if(p&&w!==5&&!(hol&&!hol.fri)&&x.type==="permanent"){const wm=workMin(p.ts||(p.n>1?[p.in,p.out]:[p.in]),sh);if(wm!=null&&wm>=aaMin)r.aa++;}
+      let aaGot=false;if(p&&w!==5&&!(hol&&!hol.fri)&&x.type==="permanent"){const wm=workMin(p.ts||(p.n>1?[p.in,p.out]:[p.in]),sh);if(wm!=null&&wm>=aaMin){r.aa++;aaGot=true;}}
+      if(!aaGot&&l&&aaOff(l)&&w!==5&&!hol&&work&&x.type==="permanent")r.aa++;
       if(!work||hol)continue;r.req++;
       if(l){const c=HRC.find(c=>c[1].includes((l.short||"").toUpperCase()));const v=l.half?.5:1;if(c)r.lv[c[0]]+=v;else r.lv.other=(r.lv.other||0)+v;if(l.half&&p&&p.n>1)r.att+=.5;continue;}
       if(p&&(p.n>1||(a.conf&&a.conf[d]))){r.att++;const lt=lateBy(p.in,sh);if(lt>0)r.late+=lt;}}
