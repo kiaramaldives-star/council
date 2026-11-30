@@ -94,8 +94,8 @@ header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:26
 header::before,header::after{content:"";position:absolute;border-radius:50%;background:#ffffff14;pointer-events:none}
 header::before{width:220px;height:220px;top:-90px;inset-inline-start:-60px}
 header::after{width:160px;height:160px;bottom:-70px;inset-inline-end:-30px;background:#ffffff10}
-.logo{position:relative;width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #00000040,0 0 0 6px #ffffff33;animation:pop .6s}
-.logo img{width:62px;height:62px;object-fit:contain}
+.logo{position:relative;width:84px;height:84px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;animation:pop .6s;filter:drop-shadow(0 4px 10px #00000040)}
+.logo img{width:84px;height:84px;object-fit:contain}
 header h1{position:relative;margin:0;font-size:30px;line-height:1.4;text-shadow:0 2px 8px #0003}
 .hl{position:relative;width:64px;height:4px;border-radius:4px;background:#fff;opacity:.8;margin:10px auto 0}
 main{margin-top:6px!important}
@@ -103,7 +103,7 @@ main{margin-top:6px!important}
 </head>
 <body class="dv">
 <header>
-  <div class="logo"><img src="/logo.png" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="logo"><img src="/logo-white.png" alt="" onerror="this.parentNode.style.display='none'"></div>
   <h1 id="ttl"></h1>
   <div class="hl"></div>
 </header>
