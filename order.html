@@ -176,7 +176,6 @@ function renderForm(open){
   </div>
   <div class="card item"><h2>${t("itm")}</h2>
    ${item.image?`<img src="${E(item.image)}" alt="" id="pimg"><div class="zh">${t("zm")}</div>`:""}
-   <div id="chb" class="chartbox"></div>
    <p><b class="${L==="dv"?"dvt":""}">${E(iname(item))}</b><br><small>${E(L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"")}</small></p>
    <div class="seg">${hasAd?`<button type="button" data-g="adult" class="${grp==="adult"?"on":""}">${t("adult")}</button>`:""}${hasKids?`<button type="button" data-g="kids" class="${grp==="kids"?"on":""}">${t("kids")}</button>`:""}</div>
    <label for="slsel" style="margin-top:0">${t("sleeve")}</label><select id="slsel" class="slsel">${["short","long"].filter(k=>item.variants.some(x=>(x.sleeve||"short")===k)).map(k=>`<option value="${k}" ${slv===k?"selected":""}>${t(k)}</option>`).join("")}</select><div style="height:10px"></div>
@@ -197,7 +196,6 @@ function renderForm(open){
   $("slsel").onchange=e=>{slv=e.target.value;render()};
   v.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>add(+b.dataset.v));
   if($("pimg"))$("pimg").onclick=()=>{const z=$("zoom");z.querySelector("img").src=item.image;z.classList.add("show")};
-  drawChart();
   $("go").onclick=place;
   drawCart();
 }
@@ -217,14 +215,6 @@ function bar(){
   const b=$("bar"),n=cart.reduce((a,c)=>a+c.qty,0),show=n>0&&!last&&$("v2").classList.contains("hide");
   b.classList.toggle("show",show);document.body.classList.toggle("hasbar",show);
   if(show){$("bn").textContent=n+" "+t("pcs");$("bt").textContent=t("cur")+" "+money(cart.reduce((a,c)=>a+c.price*c.qty,0));$("bb").textContent=t("bar")}
-}
-function drawChart(){
-  const b=$("chb");if(!b)return;
-  b.innerHTML=["adult","kids"].map(g=>{
-    const seen={},vs=item.variants.filter(x=>x.grp===g&&!seen[x.size]&&(seen[x.size]=1));if(!vs.length)return "";
-    const has=k=>vs.some(x=>x[k]!=null);
-    return `<p style="margin:10px 0 6px"><b>${t("chart")} · ${t(g)}</b> <small>(${t("inch")})</small></p><table class="ch"><tr><th></th>${has("shoulder")?`<th>${t("sh")}</th>`:""}<th>${t("ch")}</th><th>${t("ht")}</th></tr>${vs.map(x=>`<tr><th>${E(x.size)}</th>${has("shoulder")?`<td>${x.shoulder??""}</td>`:""}<td>${x.chest??""}</td><td>${x.height??""}</td></tr>`).join("")}</table>`;
-  }).join("");
 }
 function add(id){
   const v=item.variants.find(x=>x.id===id);if(!v)return;
