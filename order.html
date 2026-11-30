@@ -213,9 +213,11 @@ function bar(){
 }
 function drawChart(){
   const b=$("chb");if(!b)return;
-  const vs=item.variants.filter(x=>x.grp===grp);
-  const has=k=>vs.some(x=>x[k]!=null);
-  b.innerHTML=`<p style="margin:0 0 6px"><b>${t("chart")} · ${t(grp)}</b> <small>(${t("inch")})</small></p><table class="ch"><tr><th></th>${has("shoulder")?`<th>${t("sh")}</th>`:""}<th>${t("ch")}</th><th>${t("ht")}</th></tr>${vs.map(x=>`<tr><th>${E(x.size)}</th>${has("shoulder")?`<td>${x.shoulder??""}</td>`:""}<td>${x.chest??""}</td><td>${x.height??""}</td></tr>`).join("")}</table>`;
+  b.innerHTML=["adult","kids"].map(g=>{
+    const vs=item.variants.filter(x=>x.grp===g);if(!vs.length)return "";
+    const has=k=>vs.some(x=>x[k]!=null);
+    return `<p style="margin:10px 0 6px"><b>${t("chart")} · ${t(g)}</b> <small>(${t("inch")})</small></p><table class="ch"><tr><th></th>${has("shoulder")?`<th>${t("sh")}</th>`:""}<th>${t("ch")}</th><th>${t("ht")}</th></tr>${vs.map(x=>`<tr><th>${E(x.size)}</th>${has("shoulder")?`<td>${x.shoulder??""}</td>`:""}<td>${x.chest??""}</td><td>${x.height??""}</td></tr>`).join("")}</table>`;
+  }).join("");
 }
 function add(id){
   const v=item.variants.find(x=>x.id===id);if(!v)return;
