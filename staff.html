@@ -389,6 +389,7 @@ html[lang=en] .pmk{font-family:"Exo 2",sans-serif}
 .chk.act{margin:16px 0 4px;padding:10px 12px;background:#F9FAFB;border-radius:10px}
 .mdlf{display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}.mdlf .msg{flex:1;margin:0}.mdlf .btn{width:auto;min-width:120px}
 body.mdl-open{overflow:hidden}
+.mdlf.unf{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mdlf.unf .btn{width:100%;min-width:0;min-height:52px;margin:0;padding:8px 10px;font-size:15px;line-height:1.4;white-space:normal;text-align:center}
 @media (max-width:600px){.mdl{padding:0;align-items:flex-end}.mdlc{border-radius:16px 16px 0 0;max-height:92vh}.mdlf .btn{flex:1;min-width:0}}
 @media (min-width:900px){html{overflow-y:scroll;scrollbar-gutter:stable}.side{scrollbar-width:none;overscroll-behavior:contain}.side::-webkit-scrollbar{display:none}.side,.side *{box-sizing:border-box}.side{width:272px!important;min-width:272px;max-width:272px}}
 .mypunch{display:flex;align-items:center;gap:12px;padding:12px 16px;border-color:#BBF7D0;background:#F0FDF4}.mpi{width:40px;height:40px;border-radius:12px;background:#DCFCE7;color:#15803D;display:grid;place-items:center;flex:none}.mpi svg{width:22px;height:22px}
@@ -995,7 +996,7 @@ function unDetail(id){
   <table style="width:100%;margin-top:8px"><tbody>${lines}</tbody></table>
   <div style="display:flex;justify-content:space-between;font-weight:700;border-top:2px solid #e7e9ee;margin-top:6px;padding-top:8px"><span>${LG("ޖުމްލަ","Total")} (${qty})</span><span dir="ltr">MVR ${money(o.total)}</span></div>
   ${o.note?`<div class="note" style="margin-top:12px"><small>${LG("ނޯޓް","Note")}</small><br>${esc(o.note)}</div>`:""}${o.admin_note?`<div class="note" style="margin-top:8px"><small>${LG("އެޑްމިން ނޯޓް","Admin note")}</small><br>${esc(o.admin_note)}</div>`:""}</div>
-  <div class="mdlf" style="flex-wrap:wrap">${unActs(o)}${o.slip_path?`<button class="btn ghost" data-unslip="${esc(o.slip_path)}">📎 ${LG("ސްލިޕް ބަލާ","View slip")}</button>`:""}<button class="btn" data-rcecancel>${LG("ބަންދުކުރޭ","Close")}</button></div></div>`;
+  <div class="mdlf unf">${unActs(o)}${o.slip_path?`<button class="btn ghost" data-unslip="${esc(o.slip_path)}">📎 ${LG("ސްލިޕް ބަލާ","View slip")}</button>`:""}<button class="btn" data-rcecancel>${LG("ބަންދުކުރޭ","Close")}</button></div></div>`;
   document.body.appendChild(m);document.body.classList.add("mdl-open");
 }
 async function unSlip(path){const w=window.open("","_blank");try{const r=await fetch(`${SB_URL}/storage/v1/object/sign/uniform-slips/${path}`,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+await token(),"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300})});const j=await r.json();if(!r.ok||!j.signedURL)throw new Error(j.message||"not found");const u=`${SB_URL}/storage/v1${j.signedURL}`;if(w)w.location=u;else location.href=u;}catch(e){if(w)w.close();alert(e.message);}}
