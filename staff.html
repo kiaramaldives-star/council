@@ -389,6 +389,11 @@ html[lang=en] .pmk{font-family:"Exo 2",sans-serif}
 .chk.act{margin:16px 0 4px;padding:10px 12px;background:#F9FAFB;border-radius:10px}
 .mdlf{display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--line)}.mdlf .msg{flex:1;margin:0}.mdlf .btn{width:auto;min-width:120px}
 body.mdl-open{overflow:hidden}
+#mtab{display:none}
+@media (max-width:899px){body.in #mtab{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:85;padding:7px 4px;border-radius:26px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 10px 30px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.7)}
+#mtab button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;border:0;background:none;color:#374151;border-radius:18px;font:inherit;font-size:12.5px;line-height:1.35;cursor:pointer}
+#mtab button svg{width:24px;height:24px}#mtab button.on{color:#C8102E;background:rgba(200,16,46,.1)}
+body.in .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}}
 .mlogb.mredb{background:#C8102E;color:#fff;border-radius:12px;padding:8px 14px}.mlogb.mredb svg{stroke:#fff}
 html[lang=dv] .lbu{font-family:Waheed,ExoL,"Faruma",sans-serif;font-size:13px}
 html[lang=dv] .unchips{direction:rtl}
@@ -1492,7 +1497,14 @@ async function start(){
   document.body.classList.add("in");$("#loginView").hidden=true;$("#appView").hidden=false;$("#logout").hidden=false;render();document.documentElement.classList.remove("boot");rcLoad();setTimeout(manPend,300);
 }
 function marked(c,d){return (ME.marked||[]).find(a=>a.class_en===c.class_en&&a.date===d);}
-function render(){render0();layout();topMe();if((TAB==="ot"||TAB==="aa")&&OT.sk!==OT.from+OT.to+TAB){OT.sk=OT.from+OT.to+TAB;requestAnimationFrame(otScroll);}if(TAB==="hrep"&&HR.sk!==hrMonth()){HR.sk=hrMonth();requestAnimationFrame(otScroll);}const m=document.querySelector(".mds");if(m&&DB.mdsX!=null){m.style.scrollSnapType="none";m.scrollLeft=DB.mdsX;requestAnimationFrame(()=>{m.style.scrollSnapType="";});}}
+function mTabs(){let n=document.getElementById("mtab");const on=document.body.classList.contains("in")&&ME&&ME.staff;
+  if(!on){if(n)n.remove();return;}
+  if(!n){n=document.createElement("nav");n.id="mtab";document.body.appendChild(n);}
+  const I={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',myatt:'<path d="M12 11c0 3.5-1 6.5-3 9M8.5 6.5A6 6 0 0 1 18 11c0 2-.3 4-.9 5.8M6 9.5A6 6 0 0 0 6 11c0 2.2-.6 4.2-1.6 5.8M12 7a4 4 0 0 1 4 4c0 1-.1 2-.3 3M15 21c.5-1 1-2.2 1.3-3.4"/>',myleave:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'};
+  const L=[["home",LG("ޑޭޝްބޯޑް","Dashboard")],["myatt",LG("މަގޭ ހާޒިރީ","My attendance")],["myleave",LG("ޗުއްޓީ","Leave")]];
+  n.innerHTML=L.map(x=>`<button type="button" data-tab="${x[0]}" class="${TAB===x[0]?"on":""}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[x[0]]}</svg><span class="h">${x[1]}</span></button>`).join("");
+}
+function render(){render0();layout();topMe();mTabs();if((TAB==="ot"||TAB==="aa")&&OT.sk!==OT.from+OT.to+TAB){OT.sk=OT.from+OT.to+TAB;requestAnimationFrame(otScroll);}if(TAB==="hrep"&&HR.sk!==hrMonth()){HR.sk=hrMonth();requestAnimationFrame(otScroll);}const m=document.querySelector(".mds");if(m&&DB.mdsX!=null){m.style.scrollSnapType="none";m.scrollLeft=DB.mdsX;requestAnimationFrame(()=>{m.style.scrollSnapType="";});}}
 document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("mds"))DB.mdsX=t.scrollLeft;},true);
 function topMe(){const el=$("#tMe");if(!el)return;const inn=document.body.classList.contains("in"),on=inn&&TAB==="home"&&ME&&ME.staff,h1=document.querySelector(".mainc>.phead h1"),ttx=h1?h1.innerHTML.trim():"",tt=inn&&!on&&!!ttx;document.body.classList.toggle("tab-home",!!on);document.body.classList.toggle("tab-title",!!tt);el.hidden=!(on||tt);
   if(tt){el.innerHTML=`<span class="ttl h">${ttx}</span>`;return;}if(!on)return;
