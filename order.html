@@ -312,7 +312,7 @@ function renderDone(){
 let found=null;
 function renderCheck(){bar();
   const v=$("v2");
-  v.innerHTML=`<div class="card"><h2>${t("chk")}</h2><label>${t("ref")}</label><input id="cr" dir="ltr" placeholder="UNI/2026/0001" value="${E(window.__cr||"")}">
+  v.innerHTML=`<div class="card"><h2>${t("chk")}</h2><label>${t("ref")}</label><input id="cr" dir="ltr" placeholder="(UNI) 1074/2026/001" value="${E(window.__cr||"")}">
    <div id="ce"></div>
    <button class="btn" id="cb" type="button" style="margin-top:12px">${t("find")}</button></div><div id="cres"></div>`;
   $("cb").onclick=lookup;if(found)showFound();
