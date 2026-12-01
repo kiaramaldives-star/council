@@ -2980,9 +2980,9 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
     const lvc=v=>({Exceeding:"l4",Proficient:"l3",Developing:"l2","Need Support":"l1"}[v]||"");
     const subj=k=>{const s0=RSUB.find(x=>x[0]===k),fa=num(d[k+"_fa"]),ma=num(d[k+"_ma"]),a=num(d[k+"_a"]),t=(fa||0)+(ma||0)+(a||0),w=x=>t?(x||0)/t*100:0;
       const cm=CMAP[k]?`<div class="lv">${CMAP[k].map(([ck,n])=>`<span class="${lvc(d[ck])}"><small>${n}</small>${esc(d[ck]||"—")}</span>`).join("")}</div>`:"";
-      return `<div class="sj"><div class="sjh"><div><b>${s0[2]}</b><span class="tn">${s0[1]}</span></div>
+      return `<div class="sj"><div class="sjh"><div><b>${s0[2]}</b></div>
         <div class="oc">${t?`<div class="bar3"><i class="fa" style="width:${w(fa)}%"></i><i class="ma" style="width:${w(ma)}%"></i><i class="a" style="width:${w(a)}%"></i></div>`:""}
-        <div class="ocn"><span class="fa">FA <b>${fa??"–"}</b> <em>${fa==null?"":pct(fa,t)+"%"}</em></span><span class="ma">MA <b>${ma??"–"}</b> <em>${ma==null?"":pct(ma,t)+"%"}</em></span><span class="a">A <b>${a??"–"}</b> <em>${a==null?"":pct(a,t)+"%"}</em></span><span class="tt">Total <b>${t||"–"}</b></span></div></div></div>
+        <div class="ocn"><span class="fa">FA <b>${fa??"–"}</b> <em>${fa==null?"":pct(fa,t)+"%"}</em></span><span class="ma">MA <b>${ma??"–"}</b> <em>${ma==null?"":pct(ma,t)+"%"}</em></span><span class="a">A <b>${a??"–"}</b> <em>${a==null?"":pct(a,t)+"%"}</em></span><span class="tt">Total <b>${t||"–"}</b></span></div></div><span class="tn sjd">${s0[1]}</span></div>
         <div class="cmt" dir="auto">${esc(d[k+"_comment"]||"")||'<span class="none">No comment</span>'}</div>${cm}</div>`;};
     const ks=["quran","islam","dhivehi","english","maths","science","social","hpe","arts","business"].filter(k=>filled(k)||(k!=="quran"&&k!=="business"));
     const est=k=>{const c=String(d[k+"_comment"]||""),lines=Math.max(1,c.split("\n").reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/(/[\u0780-\u07BF]/.test(l)?105:125))),0));return 16+lines*6.3+(CMAP[k]?8:0);};
@@ -3035,8 +3035,8 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
   i.fa,.bar3 .fa{background:#16A34A}i.ma,.bar3 .ma{background:#F59E0B}i.a,.bar3 .a{background:#94A3B8}
   .sj{border:1px solid var(--ln);border-radius:8px;margin-bottom:3mm;overflow:hidden;break-inside:avoid}
   .sjh{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:6px 10px;border-bottom:1px solid var(--ln)}
-  .sjh>div:first-child b{font-size:11pt;font-weight:800;margin-inline-end:8px}.sjh>div:first-child .tn{font-family:ExoL,Waheed,Faruma,sans-serif;font-size:11pt;color:var(--rd)}
-  .oc{min-width:58%}.bar3{display:flex;height:6px;border-radius:99px;overflow:hidden;background:#EEF0F3;margin-bottom:4px}.bar3 i{display:block;height:100%}
+  .sjh>div:first-child b{font-size:11pt;font-weight:800;margin-inline-end:8px}.sjh .sjd{font-family:ExoL,Waheed,Faruma,sans-serif;font-size:11pt;color:var(--rd);flex:none}
+  .oc{min-width:58%;margin-inline-start:auto}.bar3{display:flex;height:6px;border-radius:99px;overflow:hidden;background:#EEF0F3;margin-bottom:4px}.bar3 i{display:block;height:100%}
   .ocn{display:flex;gap:10px;justify-content:flex-end;font-size:8.5pt;color:var(--mu);font-weight:600}.ocn b{color:var(--ink);font-size:9.5pt}.ocn em{font-style:normal;font-weight:500}.ocn .tt{border-inline-start:1px solid var(--ln);padding-inline-start:10px}
   .ocn .fa b{color:#15803D}.ocn .ma b{color:#B45309}
   .cmt{padding:7px 11px;font-family:"Exo 2",Arial,Faruma,"MV Faseyha",sans-serif;font-size:10pt;line-height:1.85;unicode-bidi:plaintext;text-align:start;white-space:pre-line}
