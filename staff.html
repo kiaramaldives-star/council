@@ -2021,12 +2021,12 @@ const GORD=["LKG","UKG","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade
 const paPrev=()=>{const t=todayMV(),d=new Date(+t.slice(0,4),+t.slice(5,7)-2,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");};
 async function paLoad(){if(DB.paBusy||!ME||!ME.staff&&!ME.admin)return;DB.paBusy=1;const pm=paPrev();
   try{try{DB.pa=await rpc("perfect_att_get");}catch(e){DB.pa=null;}
-    const fresh=!DB.paForce&&DB.pa&&DB.pa.month===pm&&(Date.now()-Date.parse(DB.pa.at))<6*3600e3&&(!(DB.pa.names||[]).length||DB.pa.names[0].v===2);
+    const fresh=!DB.paForce&&DB.pa&&DB.pa.month===pm&&(Date.now()-Date.parse(DB.pa.at))<((DB.pa.names||[]).length?6*3600e3:5*60e3)&&(!(DB.pa.names||[]).length||DB.pa.names[0].v===3);
     if(!fresh&&(ME.admin||CAN("hrep"))){
       const from=pm+"-01",to=otMEnd(pm),keep=HR.f0;
       try{const [A,S]=await Promise.all([rpc("staff_att_range",{p_from:from,p_to:to}),rpc("staff_admin_list"),holLoad()]);
         const rows=hrCalc(A,S,from,to),partial=!!HR.f0;HR.f0=keep;
-        if(!partial){const names=rows.filter(r=>r.req>0&&r.abs===0&&r.late===0&&Object.entries(r.lv).every(([k,v])=>k==="duty"||!v)).map(r=>({n_en:r.x.data.name_en,n_dv:r.x.data.name_dv,t_en:r.x.data.title_en,t_dv:r.x.data.title_dv,ph:r.x.data.photo||"",v:2}));
+        if(!partial){const names=rows.filter(r=>r.req>0&&r.abs===0&&r.late===0&&Object.entries(r.lv).every(([k,v])=>k==="duty"||!v)).map(r=>({n_en:r.x.data.name_en,n_dv:r.x.data.name_dv,t_en:r.x.data.title_en,t_dv:r.x.data.title_dv,ph:r.x.data.photo||"",v:3}));
           await rpc("perfect_att_save",{p_month:pm,p_names:names});DB.pa=await rpc("perfect_att_get");}
       }catch(e){HR.f0=keep;}
     }
