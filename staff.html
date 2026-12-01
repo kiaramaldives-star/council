@@ -324,7 +324,7 @@ html[lang=en] .rct .nm,html[lang=en] .stu .nm,html[lang=en] .rcsn b,html[lang=en
 @media (min-width:900px){.side .tabs button .bdg{position:static;margin-inline-start:auto}}
 .rvb{border-color:var(--p)!important;color:var(--p)}.rvb.on{color:#fff}.rvb.on .bdg{background:#fff;color:var(--p)}
 .rvt{font-size:13px;border-radius:8px;padding:5px 10px;margin:0 0 6px;display:inline-block}
-.rvt.pend{background:#F3F4F6;color:#6B7280}.rvt.ok{background:#DCFCE7;color:#166534}
+.rvt.ok{display:inline-flex;align-items:center;gap:12px;padding:6px 14px;word-spacing:.3em}.rvt .rvdot{font-style:normal;opacity:.6}.rvt.pend{background:#F3F4F6;color:#6B7280}.rvt.ok{background:#DCFCE7;color:#166534}
 .rvt.back{display:block;background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}.rvt.back p{margin:4px 0 0;color:#7F1D1D;font-size:14px;line-height:1.8}
 .rvn{border:1px solid #FCA5A5;background:#FFF7F7}.rvnh{display:flex;align-items:center;gap:8px;color:#B91C1C;margin-bottom:10px}.rvnh b{font-size:17px;font-weight:400}html[lang=en] .rvnh b{font-weight:700}
 .rvnl{display:grid;gap:6px}.rvni{display:flex;flex-direction:column;gap:2px;text-align:start;border:1px solid #FECACA;background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--text)}.rvni:hover{border-color:#DC2626}
@@ -2130,7 +2130,7 @@ async function rcRet(){if(!RC.term)return;try{RC.ret=await rpc("rc_returned",{p_
 const fieldName=f=>f==="key_comment"?LG("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key competencies comment"):f==="general_comment"?LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class teacher's comment"):subName(f.replace("_comment",""));
 const fieldText=f=>{if(f==="key_comment")return LANG==="en"?"Key competencies comment":"މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން";if(f==="general_comment")return LANG==="en"?"Class teacher's comment":"ކްލާސް ޓީޗަރުގެ ބަޔާން";const x=RSUB.find(y=>y[0]+"_comment"===f);return x?(LANG==="en"?x[2]:x[1]):f;};
 function revTag(r,f){const v=(r.rev||{})[f];if(!v)return (r.data[f]?`<div class="rvt pend">${LG("ރިވިއު ކުރަން ބާކީ","Waiting for review")}</div>`:"");
-  if(v.status==="approved")return `<div class="rvt ok">✓ ${LG("އެޕްރޫވް ކުރެވިފައި","Approved")} · ${esc(NM(v.by_dv,v.by)||"")}</div>`;
+  if(v.status==="approved")return `<div class="rvt ok"><span>${LG("އެޕްރޫވް ކުރެވިފައި","Approved")}</span><i class="rvdot">·</i><span>${esc(NM(v.by_dv,v.by)||"")}</span></div>`;
   return `<div class="rvt back"><b>↩ ${LG("އިސްލާހަށް ފޮނުވާލެވިފައި","Sent back for editing")}</b> · ${esc(NM(v.by_dv,v.by)||"")}<p>${esc(v.note||"")}</p></div>`;}
 const clsName=en=>{const c=((RC.me&&RC.me.classes)||[]).find(y=>y.class_en===en);return c?NM(c.class_dv,c.class_en):en;};
 function rcNotice(){const R=RC.ret||[];if(!R.length)return "";
