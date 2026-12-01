@@ -768,15 +768,20 @@ html[lang=dv] .mchip{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}.
 .paw .pap span:hover{transform:translateY(-3px) scale(1.06)}.paw .pap img{width:100%;height:100%;object-fit:cover;display:block}
 @media(min-width:900px){.paw{max-width:none!important;margin:0 0 16px!important;padding:16px 28px!important;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:32px;align-items:center;text-align:start}.paw .pah{grid-column:1;grid-row:1;margin:0;justify-content:flex-start;align-self:end}.paw .pam{grid-column:1;grid-row:2;margin:2px 0 0;align-self:start}.paw .pap{grid-column:2;grid-row:1/3;justify-content:flex-end;flex-wrap:wrap;gap:10px 14px}.paw .pap span{width:68px;height:68px;line-height:68px;font-size:26px}}.myd{min-width:0;max-width:100%;overflow:hidden}.myd>*{min-width:0;max-width:100%}.mds{width:100%;min-width:0}.dash{min-width:0}.dash>*{min-width:0}
 .acal{display:none}
-@media(min-width:900px){.acal{display:block;margin:0 0 16px!important;padding:18px 24px!important}.acal .ccms{display:grid;grid-template-columns:1fr 1fr;gap:36px}.acal .ccm h4{margin:0 0 10px;text-align:center;font-size:15px;color:#374151}
-.acal .ccg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center}.acal .ccg small{font-size:14px;font-weight:400;color:#6B7280;padding-bottom:6px;font-family:Waheed,ExoL,"Faruma",sans-serif;white-space:nowrap}
-.acal .ccd{position:relative;display:grid;place-items:center;height:36px;font-size:14px;color:#6B7280}.acal .ccd b{font-weight:500}.acal .ccd:after{content:"";position:absolute;bottom:3px;left:28%;right:28%;height:3px;border-radius:2px;background:transparent}
-.acal .ccd.pres:after,.acal .ccd.late:after{background:#16A34A}.acal .ccd.lv:after{background:#F59E0B}.acal .ccd.off:after{background:#CBD5E1}.acal .ccd.abs:after{background:#DC2626}
-.acal .ccd.pres,.acal .ccd.late,.acal .ccd.lv,.acal .ccd.abs{color:#111827}
-.acal .ccd.late:before{content:"";position:absolute;top:3px;right:26%;border-top:7px solid #DC2626;border-left:7px solid transparent}
-.acal .ccd.today b{background:#1D4ED8;color:#fff;border-radius:6px;padding:4px 9px;font-weight:700}
-.acal .ccf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid #EEF0F3}.acal .ccl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#6B7280}.acal .ccl span{display:inline-flex;align-items:center;gap:6px}.acal .ccl i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.acal .ccl .lv{background:#F59E0B}.acal .ccl .off{background:#CBD5E1}.acal .ccl .pres{background:#16A34A}.acal .ccl .late{background:#DC2626;border-radius:0;width:0;height:0;border-top:9px solid #DC2626;border-left:9px solid transparent;background:none}.acal .ccl .abs{background:#DC2626}.acal .ccf .btn{width:auto;flex:none}}
+@media(min-width:900px){.acal{display:block;margin:0 0 16px!important;padding:0!important;overflow:hidden;border:1px solid #F3C9D0}
+.acal .acH{display:flex;align-items:center;gap:20px;padding:16px 24px;color:#fff;background:linear-gradient(120deg,#7A0C1E 0%,#A50E28 45%,#C8102E 100%)}
+.acal .acT{display:flex;flex-direction:column;gap:2px}.acal .acT b{font-size:20px;font-weight:400;color:#fff}.acal .acT small{color:rgba(255,255,255,.8);font-size:14px}
+.acal .acS{display:flex;gap:8px;margin-inline-start:auto;flex-wrap:wrap}.acal .acp{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}.acal .acp b{font-size:15px;font-weight:800}
+.acal .acb{flex:none;border:0;border-radius:12px;padding:10px 16px;background:#fff;color:#A50E28;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}.acal .acb:hover{filter:brightness(.96)}
+.acal .ccms{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:20px 24px 8px}.acal .ccm{background:#FAFAFB;border:1px solid #EEF0F3;border-radius:16px;padding:14px 16px 12px}
+.acal .ccm h4{margin:0 0 10px;text-align:center;font-size:16px;font-weight:400;color:#8E0B22}
+.acal .ccg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0;text-align:center}.acal .ccg small{font-size:13px;color:#9CA3AF;padding-bottom:4px;font-family:Waheed,ExoL,"Faruma",sans-serif;white-space:nowrap}
+.acal .ccd{position:relative;display:grid;place-items:center;height:38px;color:#4B5563}.acal .ccd b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:14px;font-weight:600}
+.acal .ccd.pres b,.acal .ccd.late b{background:#DCFCE7;color:#166534}.acal .ccd.lv b{background:#FEF3C7;color:#92400E}.acal .ccd.off b{background:#F1F2F4;color:#9CA3AF;font-weight:500}.acal .ccd.abs b{background:#FEE2E2;color:#B91C1C}
+.acal .ccd.late:before{content:"";position:absolute;top:2px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#C8102E;border:2px solid #fff;box-sizing:content-box}
+.acal .ccd.today b{background:linear-gradient(140deg,#E0304B,#A50E28);color:#fff;box-shadow:0 4px 10px rgba(160,14,40,.35)}
+.acal .ccl{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;padding:10px 24px 16px;font-size:13px;color:#6B7280}.acal .ccl span{display:inline-flex;align-items:center;gap:7px}.acal .ccl i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.acal .ccl .pres{background:#BBF7D0;border:1px solid #16A34A}.acal .ccl .late{background:#BBF7D0;border:1px solid #16A34A;position:relative;box-shadow:4px -4px 0 -2px #C8102E}.acal .ccl .lv{background:#FDE68A;border:1px solid #F59E0B}.acal .ccl .off{background:#F1F2F4;border:1px solid #CBD5E1}.acal .ccl .abs{background:#FECACA;border:1px solid #DC2626}}
 .tme{display:none}
 @media (max-width:899px){
  body.tab-home .top .brand{display:none!important}
@@ -2055,9 +2060,13 @@ function dashCal(){if(!CAL.data||CAL.err)return "";const td=todayMV(),[ty,tm]=td
   const month=(y,m)=>{const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let c="";for(let i=0;i<first;i++)c+="<i></i>";
     for(let d=1;d<=n;d++){const ds=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),st=calSt(ds,td);c+=`<span class="ccd ${st}${ds===td?" today":""}"><b class="num">${d}</b></span>`;}
     return `<div class="ccm"><h4 class="h">${LG(DVM[m]+" "+y,EM[m]+" "+y)}</h4><div class="ccg">${DW.map((x,i)=>`<small>${LG(dvDayShort(i),x)}</small>`).join("")}${c}</div></div>`;};
-  const pm=new Date(ty,tm-2,1);
-  return `<div class="card dcard acal"><div class="ccms">${month(pm.getFullYear(),pm.getMonth())}${month(ty,tm-1)}</div>
-   <div class="ccf"><div class="ccl"><span><i class="lv"></i>${LG("ޗުއްޓީ","Leave")}</span><span><i class="off"></i>${LG("ބަންދު","Off")}</span><span><i class="pres"></i>${LG("ހާޒިރު","Present")}</span><span><i class="late"></i>${LG("ލަސްވި","Late")}</span><span><i class="abs"></i>${LG("ހާޟިރުނުވި","Absent")}</span></div><button type="button" class="btn sm ghost" data-myhist>${LG("ހާޒިރީ ބައްލަވާ","View Attendance")}</button></div></div>`;}
+  const pm=new Date(ty,tm-2,1),cnt={pres:0,late:0,lv:0,abs:0};for(let d=1;d<=new Date(ty,tm,0).getDate();d++){const ds=ty+"-"+String(tm).padStart(2,"0")+"-"+String(d).padStart(2,"0"),st=calSt(ds,td);if(cnt[st]!=null)cnt[st]++;}
+  const pill=(k,v,l)=>`<span class="acp ${k}"><b class="num">${v}</b>${l}</span>`;
+  return `<div class="card dcard acal"><div class="acH"><div class="acT"><b class="h">${LG("ހާޒިރީ","Attendance")}</b><small>${LG(DVM[tm-1]+" "+ty,EM[tm-1]+" "+ty)}</small></div>
+   <div class="acS">${pill("pres",cnt.pres+cnt.late,LG("ހާޒިރު","Present"))}${pill("late",cnt.late,LG("ލަސްވި","Late"))}${pill("lv",cnt.lv,LG("ޗުއްޓީ","Leave"))}${pill("abs",cnt.abs,LG("ހާޟިރުނުވި","Absent"))}</div>
+   <button type="button" class="acb" data-myhist>${LG("ހާޒިރީ ބައްލަވާ","View Attendance")} <span>${LANG==="en"?"›":"‹"}</span></button></div>
+   <div class="ccms">${month(pm.getFullYear(),pm.getMonth())}${month(ty,tm-1)}</div>
+   <div class="ccl"><span><i class="pres"></i>${LG("ހާޒިރު","Present")}</span><span><i class="late"></i>${LG("ލަސްވި","Late")}</span><span><i class="lv"></i>${LG("ޗުއްޓީ","Leave")}</span><span><i class="off"></i>${LG("ބަންދު","Off")}</span><span><i class="abs"></i>${LG("ހާޟިރުނުވި","Absent")}</span></div></div>`;}
 function dashPerfect(){const P=DB.pa;if(!P||P.month!==paPrev()||!(P.names||[]).length)return "";const d=new Date(+P.month.slice(0,4),+P.month.slice(5,7)-1,1),EM=["January","February","March","April","May","June","July","August","September","October","November","December"];
   return `<div class="card dcard paw"><div class="pah"><h3 class="h">🏆 ${LG("100% ހާޒިރީ","100% attendance")}</h3><b class="pac num">${P.names.length}</b></div><small class="pam">${LG(DVM[d.getMonth()]+" "+d.getFullYear(),EM[d.getMonth()]+" "+d.getFullYear())}</small>
    <div class="pap">${P.names.map(x=>`<span title="${esc(NM(x.n_dv,x.n_en))}">${x.ph?`<img src="${esc(x.ph)}" alt="" onerror="this.remove()">`:""}${esc((x.n_en||"?").charAt(0))}</span>`).join("")}</div></div>`;}
