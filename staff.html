@@ -2859,7 +2859,7 @@ function lvAddModal(){const L=SA.lv||{};rgClose();const m=document.createElement
   m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(560px,100%)"><div class="mdlh"><div><b class="h">${LG("މުވައްޒަފަކަށް ޗުއްޓީ ލުން","Add leave for staff")}</b><small>${LG("މިގޮތަށް ލާ ޗުއްޓީ އަމިއްލައަށް އެޕްރޫވްވާނެ","Leave added here is approved straight away")}</small></div><button type="button" class="mdlx" data-rcecancel>✕</button></div>
    <div class="mdlbd">${lvForm(L.types||[],L.staff||[])}</div><div class="mdlf"><button class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button class="btn" data-lvaddsave>${LG("ރައްކާކުރައްވާ","Save")}</button></div></div>`;
   document.body.appendChild(m);document.body.classList.add("mdl-open");}
-async function lvDecide(id,ok,note){try{await rpc("leave_review",{p_id:id,p_approve:ok,p_note:note||null});SA.lvNote=null;SA.lv=null;SA.data=null;SA.hdata=null;manPend();render();}catch(e){const m=document.getElementById("lvm-"+id);if(m){m.className="msg err";m.textContent=e.message;}}}
+async function lvDecide(id,ok,note){try{await rpc("leave_review",{p_id:id,p_approve:ok,p_note:note||null});DB.paForce=1;paLoad();SA.lvNote=null;SA.lv=null;SA.data=null;SA.hdata=null;manPend();render();}catch(e){const m=document.getElementById("lvm-"+id);if(m){m.className="msg err";m.textContent=e.message;}}}
 /* ===== Staff schedules ===== */
 const WD=[["އާދިއްތަ","Sun"],["ހޯމަ","Mon"],["އަންގާރަ","Tue"],["ބުދަ","Wed"],["ބުރާސްފަތި","Thu"],["ހުކުރު","Fri"],["ހޮނިހިރު","Sat"]];
 const hm2m=s=>{const [h,m]=String(s||"0:0").split(":").map(Number);return h*60+(m||0);};
@@ -3116,13 +3116,13 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-ltedit]")){ltEdit(b.dataset.ltedit);return;}
   if(b=t.closest("[data-ltsave]")){const m=$("#ltMsg");try{await rpc("leave_type_save",{p:{id:b.dataset.ltsave||null,name_dv:$("#ltDv").value,name_en:$("#ltEn").value,allow:$("#ltA").value,months:$("#ltM").value,cal:$("#ltC").checked,short:$("#ltS").value,doc:$("#ltD").checked,active:$("#ltOn").checked,gender:$("#ltG").value,muslim:$("#ltMu").checked}});SA.lv=null;ltModal();render();}catch(er){m.className="msg err";m.textContent=er.message;}return;}
   if(b=t.closest("[data-ltdel]")){if(!confirm(LANG==="en"?"Delete this leave type?":"މި ބާވަތް ފޮހެލަންތޯ؟"))return;try{await rpc("leave_type_delete",{p_id:+b.dataset.ltdel});SA.lv=null;ltModal();render();}catch(er){const m=$("#ltMsg");if(m){m.className="msg err";m.textContent=er.message;}}return;}
-  if(t.closest("[data-lvaddsave]")){const msg=$("#lvMsg"),p=lvRead();if(!$("#lvS").value){msg.className="msg err";msg.textContent=LANG==="en"?"Choose a staff member.":"މުވައްޒަފު ހޮއްވަވާ.";return;}try{await rpc("leave_add_for",{p_emp:$("#lvS").value,p_type:p.p_type,p_from:p.p_from,p_to:p.p_to,p_half:p.p_half,p_reason:p.p_reason});rgClose();SA.lv=null;SA.data=null;SA.hdata=null;render();}catch(er){msg.className="msg err";msg.textContent=er.message;}return;}
+  if(t.closest("[data-lvaddsave]")){const msg=$("#lvMsg"),p=lvRead();if(!$("#lvS").value){msg.className="msg err";msg.textContent=LANG==="en"?"Choose a staff member.":"މުވައްޒަފު ހޮއްވަވާ.";return;}try{await rpc("leave_add_for",{p_emp:$("#lvS").value,p_type:p.p_type,p_from:p.p_from,p_to:p.p_to,p_half:p.p_half,p_reason:p.p_reason});DB.paForce=1;paLoad();rgClose();SA.lv=null;SA.data=null;SA.hdata=null;render();}catch(er){msg.className="msg err";msg.textContent=er.message;}return;}
   if(b=t.closest("[data-lvok]")){lvDecide(+b.dataset.lvok,true);return;}
   if(b=t.closest("[data-lvrej]")){SA.lvNote=+b.dataset.lvrej;render();const n=$("#lvN");if(n)n.focus();return;}
   if(b=t.closest("[data-lvwdask]")){SA.lvNote="w"+b.dataset.lvwdask;render();const n=$("#lvN");if(n)n.focus();return;}
   if(t.closest("[data-lvnocancel]")){SA.lvNote=null;render();return;}
   if(b=t.closest("[data-lvno]")){lvDecide(+b.dataset.lvno,false,($("#lvN")||{}).value);return;}
-  if(b=t.closest("[data-lvwd]")){const id=+b.dataset.lvwd;try{await rpc("leave_withdraw",{p_id:id,p_note:($("#lvN")||{}).value||""});SA.lvNote=null;SA.lv=null;SA.data=null;SA.hdata=null;render();}catch(er){const m=document.getElementById("lvm-"+id);if(m){m.className="msg err";m.textContent=er.message;}}return;}
+  if(b=t.closest("[data-lvwd]")){const id=+b.dataset.lvwd;try{await rpc("leave_withdraw",{p_id:id,p_note:($("#lvN")||{}).value||""});DB.paForce=1;paLoad();SA.lvNote=null;SA.lv=null;SA.data=null;SA.hdata=null;render();}catch(er){const m=document.getElementById("lvm-"+id);if(m){m.className="msg err";m.textContent=er.message;}}return;}
   if(t.closest("[data-myman]")){manModal();return;}
   if(b=t.closest("[data-mrdd]")){const d=$("#mrD");if(d){d.value=addDays(todayMV(),-(+b.dataset.mrdd));mrDsync();}return;}
   if(b=t.closest("[data-mrk]")){const k=$("#mrK");if(k){k.value=b.dataset.mrk;mrSync();}return;}
