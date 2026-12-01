@@ -768,10 +768,9 @@ html[lang=dv] .mchip{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}.
 .paw .pap span:hover{transform:translateY(-3px) scale(1.06)}.paw .pap img{width:100%;height:100%;object-fit:cover;display:block}
 @media(min-width:900px){.paw{max-width:none!important;margin:0 0 16px!important;padding:16px 28px!important;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:32px;align-items:center;text-align:start}.paw .pah{grid-column:1;grid-row:1;margin:0;justify-content:flex-start;align-self:end}.paw .pam{grid-column:1;grid-row:2;margin:2px 0 0;align-self:start}.paw .pap{grid-column:2;grid-row:1/3;justify-content:flex-end;flex-wrap:wrap;gap:10px 14px}.paw .pap span{width:68px;height:68px;line-height:68px;font-size:26px}}.myd{min-width:0;max-width:100%;overflow:hidden}.myd>*{min-width:0;max-width:100%}.mds{width:100%;min-width:0}.dash{min-width:0}.dash>*{min-width:0}
 .dhside{display:none}
-@media(min-width:900px){.pawtop{display:none}.dhside{display:block}.dhrow{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
+@media(min-width:900px){.dhside{display:block}.dhrow{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
 .dhrow>.dgrid1{max-width:none;margin:0;grid-column:2;grid-row:1}.dhrow>.dhmid{grid-column:1;grid-row:1;min-width:0}.dhrow>.dhside{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 html[lang=dv] .dhrow{grid-template-columns:1fr 400px}html[lang=dv] .dhrow>.dgrid1{grid-column:2}html[lang=dv] .dhrow>.dhmid{grid-column:1}
-.dhside .paw{display:block!important;max-width:none!important;margin:0!important;padding:16px!important;text-align:center!important}.dhside .paw .pah{justify-content:center;margin:0 0 6px}.dhside .paw .pam{margin:0 0 12px}.dhside .paw .pap{justify-content:center;flex-wrap:wrap;gap:10px 12px}.dhside .paw .pap span{width:58px;height:58px;line-height:58px;font-size:22px}
 .dhmid>.acal{margin:0!important}.dhml{display:block}.dhside .lvbl{display:flex}.dhside .dhml>.card{margin:0}
 .dhrow .acal .ccms{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;padding:16px 16px 8px}.dhrow .acal .ccm{padding:12px 10px 10px}
 .dhrow .myd>.mds{display:none}.dhrow .myd>.mdh:not(.mlh){display:none}}
@@ -2255,7 +2254,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   if(RC.ret&&RC.ret.length)T.push(`<button type="button" class="dtask bad" data-tab="report"><b><span class="num">${RC.ret.length}</span> ${LG("ބަޔާން އަނބުރާ ފޮނުވާފައި","comments sent back to fix")}</b><small>${LG("ރިޕޯޓް ކާޑު","Report cards")}</small></button>`);
   if(myPend.length)T.push(`<button type="button" class="dtask warn" data-mylv><b><span class="num">${myPend.length}</span> ${LG("ޗުއްޓީއަށް އެދުން ބަލަމުން","leave request(s) waiting for approval")}</b></button>`);
   const tk=`<div class="card dcard"><h3 class="h">${LG("ކުރަންޖެހޭ ކަންތައް","My tasks")}</h3>${T.length?`<div class="dtasks">${T.join("")}</div>`:`<div class="dbig muted">${LG("ކުރަންޖެހޭ އެއްވެސް ކަމެއް ނެތް ✓","Nothing to do ✓")}</div>`}</div>`;
-  const PF=dashPerfect();return `<div class="pawtop">${PF}</div><div class="dhrow"><div class="dgrid1">${my}</div><div class="dhmid">${dashCal()}</div><div class="dhside">${PF}<div class="dhml">${mld}</div></div></div>`;
+  const PF=dashPerfect();return `<div class="pawtop">${PF}</div><div class="dhrow"><div class="dgrid1">${my}</div><div class="dhmid">${dashCal()}</div><div class="dhside"><div class="dhml">${mld}</div></div></div>`;
   const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard" style="margin:0 0 16px"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
