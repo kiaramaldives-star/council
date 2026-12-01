@@ -2306,7 +2306,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
     ${sRow("abs",IC.out,LG("ނާންނަ","Absent"),sAb+" "+LG("ދުވަސް","day(s)"))}${sRow("late",IC.in,LG("ލަސްވި","Late"),sLt+" "+LG("ދުވަސް","day(s)")+" ("+ddm(sLm)+")")}${sRow("ot",IC.ot,LG("އޯވަޓައިމް","Overtime"),ddm(sOt))}${sRow("lv",IC.brk,LG("ޗުއްޓީ","Leave"),sLvd+" "+LG("ދުވަސް","day(s)"))}</div>`;
   const dduty=`<div class="card dcard dddty"><div class="ddsh"><b class="h">${LG("ޑިއުޓީ","Duty")}</b></div><div class="dddays">${[0,1,2].map(i=>{const d=addDays(td,i),w=new Date(d+"T00:00:00").getDay();return `<span class="${i?"":"on"}"><small>${LG(dvDayShort(w),DWn[w])}</small><b class="num">${d.slice(8)}</b></span>`;}).join("")}</div>
     <div class="dddt"><small>${LG("މިއަދުގެ ޑިއުޓީ","Today's Duty")}</small><b class="num">${sh0.start&&sh0.end?sh0.start+" – "+sh0.end:"—"}</b></div></div>`;
-  return `<div class="pawtop">${dashPerfect()}</div><div class="dhrow"><div class="dgrid1">${my}</div></div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhm">${dtod}${dsum}</div><div class="dhs">${dduty}${mld}</div></div>`;
+  return `<div class="pawtop">${dashPerfect()}</div><div class="dhrow"><div class="dgrid1">${my}</div></div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhm">${dtod}${dsum}</div><div class="dhs">${mld}</div></div>`;
   const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard" style="margin:0 0 16px"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
