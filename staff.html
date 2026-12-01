@@ -2239,9 +2239,11 @@ async function rcRev(key,status,note){const [sid,f]=key.split("|"),r=RC.rows.fin
   try{const v=await rpc("rc_review",{p_term:RC.term,p_student:sid,p_field:f,p_status:status,p_note:note||null});r.rev=r.rev||{};if(v)r.rev[f]={status:v.status,note:v.note,by:v.reviewed_by,by_dv:v.by_dv,at:v.reviewed_at};else delete r.rev[f];RC.rvNote="";await rcRet();render();rcWait();}
   catch(e){const m=document.getElementById("rvm-"+mid(key));if(m){m.className="msg err";m.textContent=e.message;}}}
 async function rcSave(btn){const msg=$("#rcMsg");btn.disabled=true;msg.className="msg";msg.textContent="...";let n=0;
-  try{for(const box of document.querySelectorAll(".rcs[data-sid]")){const r=RC.rows.find(x=>x.id===box.dataset.sid),p={};
+  try{const jobs=[];for(const box of document.querySelectorAll(".rcs[data-sid]")){const r=RC.rows.find(x=>x.id===box.dataset.sid),p={};
       box.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k,v=el.value.trim(),old=r.data[k]??"";if(String(old)!==v)p[k]=v;});
-      if(Object.keys(p).length){r.data=await rpc("rc_save",{p_term:RC.term,p_student:r.id,p_patch:p});Object.keys(p).forEach(k=>{if(!r.rev)return;if(k.endsWith("_comment"))delete r.rev[k];const cm=k.match(/^comp_(en|dv|ma)_/);if(cm)delete r.rev[{en:"english",dv:"dhivehi",ma:"maths"}[cm[1]]+"_comment"];});n++;}}
+      if(Object.keys(p).length)jobs.push([r,p]);}
+    let done=0,i=0;const run=async()=>{while(i<jobs.length){const [r,p]=jobs[i++];r.data=await rpc("rc_save",{p_term:RC.term,p_student:r.id,p_patch:p});Object.keys(p).forEach(k=>{if(!r.rev)return;if(k.endsWith("_comment"))delete r.rev[k];const cm=k.match(/^comp_(en|dv|ma)_/);if(cm)delete r.rev[{en:"english",dv:"dhivehi",ma:"maths"}[cm[1]]+"_comment"];});n++;done++;if(jobs.length>1)msg.textContent=done+" / "+jobs.length+" ...";}};
+    await Promise.all(Array.from({length:Math.min(6,jobs.length)},run));
     await rcRet();
     RC.msg=`<span class="ok">${LANG==="en"?`Saved (${n} student${n===1?"":"s"} updated).`:`ރައްކާކުރެވިއްޖެ (${n} ދަރިވަރުން).`}</span>`;if(btn.dataset.rcsave==="next"&&RC.stu<RC.rows.length-1){RC.stu++;window.scrollTo(0,0);}render();}
   catch(e){btn.disabled=false;msg.className="msg err";msg.textContent=e.message;}}
