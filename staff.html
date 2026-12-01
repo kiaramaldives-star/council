@@ -767,6 +767,16 @@ html[lang=dv] .mchip{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}.
 .paw .pap span{display:block;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#DCFCE7;color:#166534;font-weight:700;font-size:28px;line-height:72px;text-align:center;border:3px solid #fff;box-shadow:0 0 0 3px #F59E0B,0 3px 8px rgba(0,0,0,.18);transition:transform .15s}
 .paw .pap span:hover{transform:translateY(-3px) scale(1.06)}.paw .pap img{width:100%;height:100%;object-fit:cover;display:block}
 @media(min-width:900px){.paw{max-width:none!important;margin:0 0 16px!important;padding:16px 28px!important;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:32px;align-items:center;text-align:start}.paw .pah{grid-column:1;grid-row:1;margin:0;justify-content:flex-start;align-self:end}.paw .pam{grid-column:1;grid-row:2;margin:2px 0 0;align-self:start}.paw .pap{grid-column:2;grid-row:1/3;justify-content:flex-end;flex-wrap:wrap;gap:10px 14px}.paw .pap span{width:68px;height:68px;line-height:68px;font-size:26px}}.myd{min-width:0;max-width:100%;overflow:hidden}.myd>*{min-width:0;max-width:100%}.mds{width:100%;min-width:0}.dash{min-width:0}.dash>*{min-width:0}
+.acal{display:none}
+@media(min-width:900px){.acal{display:block;margin:0 0 16px!important;padding:18px 24px!important}.acal .ccms{display:grid;grid-template-columns:1fr 1fr;gap:36px}.acal .ccm h4{margin:0 0 10px;text-align:center;font-size:15px;color:#374151}
+.acal .ccg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;text-align:center}.acal .ccg small{font-size:12px;font-weight:700;color:#6B7280;padding-bottom:6px;font-family:ExoL,"Faruma",sans-serif}
+.acal .ccd{position:relative;display:grid;place-items:center;height:36px;font-size:14px;color:#6B7280}.acal .ccd b{font-weight:500}.acal .ccd:after{content:"";position:absolute;bottom:3px;left:28%;right:28%;height:3px;border-radius:2px;background:transparent}
+.acal .ccd.pres:after,.acal .ccd.late:after{background:#16A34A}.acal .ccd.lv:after{background:#F59E0B}.acal .ccd.off:after{background:#CBD5E1}.acal .ccd.abs:after{background:#DC2626}
+.acal .ccd.pres,.acal .ccd.late,.acal .ccd.lv,.acal .ccd.abs{color:#111827}
+.acal .ccd.late:before{content:"";position:absolute;top:3px;right:26%;border-top:7px solid #DC2626;border-left:7px solid transparent}
+.acal .ccd.today b{background:#1D4ED8;color:#fff;border-radius:6px;padding:4px 9px;font-weight:700}
+.acal .ccf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid #EEF0F3}.acal .ccl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:#6B7280}.acal .ccl span{display:inline-flex;align-items:center;gap:6px}.acal .ccl i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.acal .ccl .lv{background:#F59E0B}.acal .ccl .off{background:#CBD5E1}.acal .ccl .pres{background:#16A34A}.acal .ccl .late{background:#DC2626;border-radius:0;width:0;height:0;border-top:9px solid #DC2626;border-left:9px solid transparent;background:none}.acal .ccl .abs{background:#DC2626}.acal .ccf .btn{width:auto;flex:none}}
 .tme{display:none}
 @media (max-width:899px){
  body.tab-home .top .brand{display:none!important}
@@ -2009,7 +2019,7 @@ function mlvView(){if(!DB.lv&&!MLV.loading){MLV.loading=1;rpc("my_leaves").then(
    ${R.length?`<div class="mdh mah"><h3 class="h">${LG("ޗުއްޓީގެ ރިކުއެސްޓްތައް","My leave requests")}</h3><span class="mcnt num">${(L.requests||[]).length}</span></div><div class="mlvq">${R.map(r=>{const[c,t]=stc[r.status]||["pd",esc(r.status)];return `<div class="mlvqr"><div><b>${lvName(r)}</b><small>${lvRange(r.from,r.to,r.half)} · <span class="num">${dnum(r.days)}</span> ${LG("ދުވަސް","days")}</small></div><span class="mlvs ${c}">${t}</span></div>`;}).join("")}</div>`:""}</div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mlv]");if(b){MLV.sel=+b.dataset.mlv;render();}});
 const DB={};
-async function dashLoad(){if(DB.loading)return;DB.loading=1;const td=todayMV();setTimeout(paLoad,50);
+async function dashLoad(){if(DB.loading)return;DB.loading=1;const td=todayMV();setTimeout(paLoad,50);setTimeout(calLoad,80);
   try{holLoad().then(()=>{if(TAB==="home")render();});const jobs=[rpc("my_punch_history",{p_from:addDays(td,-13),p_to:td}).catch(()=>[]),rpc("my_leaves").catch(()=>null)];rpc("school_stats").then(x=>{DB.ss=x;if(TAB==="home")render();}).catch(()=>{});rpc("my_manual_requests").then(x=>{DB.mr=x||[];render();}).catch(()=>{DB.mr=[];});
     if(ME.lead)jobs.push(rpc("staff_att_day",{p_date:td}).catch(e=>({err:e.message})),rpc("dash_lead").catch(e=>({err:e.message})));
     rpc("staff_me").then(x=>{if(x&&x.staff){ME=x;if(TAB==="home")render();}}).catch(()=>{});const [pun,lv,day,dl]=await Promise.all(jobs);Object.assign(DB,{date:td,pun:pun||[],lv,day,dl,at:Date.now()});
@@ -2031,6 +2041,23 @@ async function paLoad(){if(DB.paBusy||!ME||!ME.staff&&!ME.admin)return;DB.paBusy
       }catch(e){HR.f0=keep;}
     }
   }finally{DB.paBusy=0;DB.paForce=0;}if(TAB==="home")render();}
+/* ===== Desktop attendance calendar (previous + current month) ===== */
+const CAL={};
+async function calLoad(){if(CAL.busy||!ME||!ME.staff&&!ME.admin||window.innerWidth<900)return;const td=todayMV(),[y,m]=td.split("-").map(Number),f=new Date(y,m-2,1),from=f.getFullYear()+"-"+String(f.getMonth()+1).padStart(2,"0")+"-01";
+  if(CAL.key===td&&Date.now()-CAL.at<3e5)return;CAL.busy=1;
+  try{await holLoad();const [r,lv]=await Promise.all([rpc("my_punch_history",{p_from:from,p_to:td}),rpc("my_leaves").catch(()=>null)]);if(lv)DB.lv=lv;CAL.data=r||[];CAL.key=td;CAL.at=Date.now();CAL.err=0;}catch(e){CAL.err=1;}
+  CAL.busy=0;if(TAB==="home")render();}
+function calSt(d,td){const x=(CAL.data||[]).find(y=>y.day===d),w=new Date(d+"T00:00:00").getDay(),L=(DB.lv&&DB.lv.requests)||[],lv=L.find(r=>r.status==="approved"&&r.from<=d&&r.to>=d),hl=holOf(d);
+  if(d>td)return "";
+  if(x){if(w===5||w===6||hl)return "pres";const lt=lateBy(x.in,x.shift);return lt>0?"late":"pres";}
+  if(lv)return "lv";if(hl||w===5||w===6)return "off";if(d===td)return "";return "abs";}
+function dashCal(){if(!CAL.data||CAL.err)return "";const td=todayMV(),[ty,tm]=td.split("-").map(Number),EM=["January","February","March","April","May","June","July","August","September","October","November","December"],DW=["Su","Mo","Tu","We","Th","Fr","Sa"];
+  const month=(y,m)=>{const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let c="";for(let i=0;i<first;i++)c+="<i></i>";
+    for(let d=1;d<=n;d++){const ds=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),st=calSt(ds,td);c+=`<span class="ccd ${st}${ds===td?" today":""}"><b class="num">${d}</b></span>`;}
+    return `<div class="ccm"><h4 class="h">${LG(DVM[m]+" "+y,EM[m]+" "+y)}</h4><div class="ccg">${DW.map((x,i)=>`<small>${LG(dvDayShort(i).slice(0,3),x)}</small>`).join("")}${c}</div></div>`;};
+  const pm=new Date(ty,tm-2,1);
+  return `<div class="card dcard acal"><div class="ccms">${month(pm.getFullYear(),pm.getMonth())}${month(ty,tm-1)}</div>
+   <div class="ccf"><div class="ccl"><span><i class="lv"></i>${LG("ޗުއްޓީ","Leave")}</span><span><i class="off"></i>${LG("ބަންދު","Off")}</span><span><i class="pres"></i>${LG("ހާޒިރު","Present")}</span><span><i class="late"></i>${LG("ލަސްވި","Late")}</span><span><i class="abs"></i>${LG("ހާޟިރުނުވި","Absent")}</span></div><button type="button" class="btn sm ghost" data-myhist>${LG("ހާޒިރީ ބައްލަވާ","View Attendance")}</button></div></div>`;}
 function dashPerfect(){const P=DB.pa;if(!P||P.month!==paPrev()||!(P.names||[]).length)return "";const d=new Date(+P.month.slice(0,4),+P.month.slice(5,7)-1,1),EM=["January","February","March","April","May","June","July","August","September","October","November","December"];
   return `<div class="card dcard paw"><div class="pah"><h3 class="h">🏆 ${LG("100% ހާޒިރީ","100% attendance")}</h3><b class="pac num">${P.names.length}</b></div><small class="pam">${LG(DVM[d.getMonth()]+" "+d.getFullYear(),EM[d.getMonth()]+" "+d.getFullYear())}</small>
    <div class="pap">${P.names.map(x=>`<span title="${esc(NM(x.n_dv,x.n_en))}">${x.ph?`<img src="${esc(x.ph)}" alt="" onerror="this.remove()">`:""}${esc((x.n_en||"?").charAt(0))}</span>`).join("")}</div></div>`;}
@@ -2102,8 +2129,8 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   if(RC.ret&&RC.ret.length)T.push(`<button type="button" class="dtask bad" data-tab="report"><b><span class="num">${RC.ret.length}</span> ${LG("ބަޔާން އަނބުރާ ފޮނުވާފައި","comments sent back to fix")}</b><small>${LG("ރިޕޯޓް ކާޑު","Report cards")}</small></button>`);
   if(myPend.length)T.push(`<button type="button" class="dtask warn" data-mylv><b><span class="num">${myPend.length}</span> ${LG("ޗުއްޓީއަށް އެދުން ބަލަމުން","leave request(s) waiting for approval")}</b></button>`);
   const tk=`<div class="card dcard"><h3 class="h">${LG("ކުރަންޖެހޭ ކަންތައް","My tasks")}</h3>${T.length?`<div class="dtasks">${T.join("")}</div>`:`<div class="dbig muted">${LG("ކުރަންޖެހޭ އެއްވެސް ކަމެއް ނެތް ✓","Nothing to do ✓")}</div>`}</div>`;
-  return dashPerfect()+`<div class="dgrid1">${my}</div>`;
-  const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard" style="margin:0 0 16px"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashSchool();
+  return dashPerfect()+dashCal()+`<div class="dgrid1">${my}</div>`;
+  const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard" style="margin:0 0 16px"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
   const D=DB.day||{},S=(D.staff||[]).filter(x=>x.emp_code),inn=S.filter(x=>x.first_in),lt=inn.filter(x=>lateBy(x.first_in,x.shift)>0),lvS=S.filter(x=>!x.first_in&&x.leave),abs=school?S.filter(x=>!x.first_in&&!x.leave&&x.shift):[];
