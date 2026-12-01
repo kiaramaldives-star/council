@@ -778,6 +778,8 @@ html[lang=dv] .mchip{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}.
 .mtc .mtpl{max-height:260px;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #EEF0F3;border-radius:12px;padding:6px}.mtc .mtpi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;margin:0}.mtc .mtpi:hover{background:#FDF2F4}.mtc .mtpi input{width:18px;height:18px;padding:0;flex:none;accent-color:#C8102E}.mtc .mtpi b{display:block;font-weight:600;font-size:15px}.mtc .mtpi small{display:block;color:#6B7280;font-size:13px}
 .mlog6,.mlh6{display:none}.mlog.mlnone{opacity:.55}
 @media(min-width:900px){.dhrow .myd .macs,.dhrow .myd>.mlh:not(.mlh6),.dhrow .myd>.mlogs:not(.mlog6){display:none}.dhrow .myd>.mlh6{display:flex}.dhrow .myd>.mlog6{display:block}}
+.dhml{display:none}
+@media(min-width:900px){.dhml{display:block;margin-top:16px}.dhml>.card{margin:0;border-top:3px solid #C8102E}.dhml .dring{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px 10px}}
 .acal{display:none}
 @media(min-width:900px){.acal{display:block;margin:0 0 16px!important;padding:0!important;overflow:hidden;border:1px solid #F3C9D0}
 .acal .acH{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:18px 24px;color:#fff;background:linear-gradient(120deg,#7A0C1E 0%,#A50E28 45%,#C8102E 100%)}
@@ -2239,7 +2241,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   if(RC.ret&&RC.ret.length)T.push(`<button type="button" class="dtask bad" data-tab="report"><b><span class="num">${RC.ret.length}</span> ${LG("ބަޔާން އަނބުރާ ފޮނުވާފައި","comments sent back to fix")}</b><small>${LG("ރިޕޯޓް ކާޑު","Report cards")}</small></button>`);
   if(myPend.length)T.push(`<button type="button" class="dtask warn" data-mylv><b><span class="num">${myPend.length}</span> ${LG("ޗުއްޓީއަށް އެދުން ބަލަމުން","leave request(s) waiting for approval")}</b></button>`);
   const tk=`<div class="card dcard"><h3 class="h">${LG("ކުރަންޖެހޭ ކަންތައް","My tasks")}</h3>${T.length?`<div class="dtasks">${T.join("")}</div>`:`<div class="dbig muted">${LG("ކުރަންޖެހޭ އެއްވެސް ކަމެއް ނެތް ✓","Nothing to do ✓")}</div>`}</div>`;
-  return dashPerfect()+`<div class="dhrow"><div class="dgrid1">${my}</div>${dashCal()}</div>`;
+  return dashPerfect()+`<div class="dhrow"><div class="dgrid1">${my}<div class="dhml">${ml}</div></div>${dashCal()}</div>`;
   const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard" style="margin:0 0 16px"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
