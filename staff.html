@@ -2000,7 +2000,7 @@ function mlvView(){if(!DB.lv&&!MLV.loading){MLV.loading=1;rpc("my_leaves").then(
    ${R.length?`<div class="mdh mah"><h3 class="h">${LG("ޗުއްޓީގެ ރިކުއެސްޓްތައް","My leave requests")}</h3><span class="mcnt num">${(L.requests||[]).length}</span></div><div class="mlvq">${R.map(r=>{const[c,t]=stc[r.status]||["pd",esc(r.status)];return `<div class="mlvqr"><div><b>${lvName(r)}</b><small>${lvRange(r.from,r.to,r.half)} · <span class="num">${dnum(r.days)}</span> ${LG("ދުވަސް","days")}</small></div><span class="mlvs ${c}">${t}</span></div>`;}).join("")}</div>`:""}</div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mlv]");if(b){MLV.sel=+b.dataset.mlv;render();}});
 const DB={};
-async function dashLoad(){if(DB.loading)return;DB.loading=1;const td=todayMV();
+async function dashLoad(){if(DB.loading)return;DB.loading=1;const td=todayMV();setTimeout(paLoad,50);
   try{holLoad().then(()=>{if(TAB==="home")render();});const jobs=[rpc("my_punch_history",{p_from:addDays(td,-13),p_to:td}).catch(()=>[]),rpc("my_leaves").catch(()=>null)];rpc("school_stats").then(x=>{DB.ss=x;if(TAB==="home")render();}).catch(()=>{});rpc("my_manual_requests").then(x=>{DB.mr=x||[];render();}).catch(()=>{DB.mr=[];});
     if(ME.lead)jobs.push(rpc("staff_att_day",{p_date:td}).catch(e=>({err:e.message})),rpc("dash_lead").catch(e=>({err:e.message})));
     rpc("staff_me").then(x=>{if(x&&x.staff){ME=x;if(TAB==="home")render();}}).catch(()=>{});const [pun,lv,day,dl]=await Promise.all(jobs);Object.assign(DB,{date:td,pun:pun||[],lv,day,dl,at:Date.now()});
@@ -2008,6 +2008,24 @@ async function dashLoad(){if(DB.loading)return;DB.loading=1;const td=todayMV();
   finally{DB.loading=0;}if(TAB==="home")render();}
 function dTile(n,label,cls,go,sub){return `<button type="button" class="dtile ${cls||""}" ${go?`data-dgo="${go}"`:""}><b class="num">${n}</b><span>${label}</span>${sub?`<small>${sub}</small>`:""}</button>`;}
 const GORD=["LKG","UKG","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"];
+/* ===== Perfect attendance (previous calendar month) ===== */
+const paPrev=()=>{const t=todayMV(),d=new Date(+t.slice(0,4),+t.slice(5,7)-2,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");};
+async function paLoad(){if(DB.paBusy||!ME||!ME.staff&&!ME.admin)return;DB.paBusy=1;const pm=paPrev();
+  try{try{DB.pa=await rpc("perfect_att_get");}catch(e){DB.pa=null;}
+    const fresh=DB.pa&&DB.pa.month===pm&&(Date.now()-Date.parse(DB.pa.at))<6*3600e3;
+    if(!fresh&&(ME.admin||CAN("hrep"))){
+      const from=pm+"-01",to=otMEnd(pm),keep=HR.f0;
+      try{const [A,S]=await Promise.all([rpc("staff_att_range",{p_from:from,p_to:to}),rpc("staff_admin_list"),holLoad()]);
+        const rows=hrCalc(A,S,from,to),partial=!!HR.f0;HR.f0=keep;
+        if(!partial){const names=rows.filter(r=>r.req>0&&r.abs===0&&r.late===0&&Object.entries(r.lv).every(([k,v])=>k==="duty"||!v)).map(r=>({n_en:r.x.data.name_en,n_dv:r.x.data.name_dv,t_en:r.x.data.title_en,t_dv:r.x.data.title_dv}));
+          await rpc("perfect_att_save",{p_month:pm,p_names:names});DB.pa=await rpc("perfect_att_get");}
+      }catch(e){HR.f0=keep;}
+    }
+  }finally{DB.paBusy=0;}if(TAB==="home")render();}
+function dashPerfect(){const P=DB.pa;if(!P||P.month!==paPrev()||!(P.names||[]).length)return "";const d=new Date(+P.month.slice(0,4),+P.month.slice(5,7)-1,1),EM=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return `<div class="card dcard" style="margin:0 0 16px"><h3 class="h">🏆 ${LG("100% ހާޒިރީ","100% attendance")} · ${LG(DVM[d.getMonth()]+" "+d.getFullYear(),EM[d.getMonth()]+" "+d.getFullYear())}</h3>
+   <p class="pct" style="margin:0 0 10px">${LG("ފާއިތުވި މަހު ހަމަ ހާޒިރުވެ، ލަސްނުވެ، ޗުއްޓީ (ރަސްމީ ޗުއްޓީ ފިޔަވައި) ނުނަގާ މުވައްޒަފުން.","Staff who attended every day last month, with no late and no leave (official leave excepted).")}</p>
+   <div style="display:flex;flex-wrap:wrap;gap:8px">${P.names.map(x=>`<span style="background:#ECFDF5;color:#166534;border:1px solid #BBF7D0;border-radius:999px;padding:6px 14px;font-weight:600">${esc(NM(x.n_dv,x.n_en))}</span>`).join("")}</div></div>`;}
 function dashSchool(){const X=DB.ss;if(!X)return "";const G=[...(X.grades||[])].sort((a,b)=>{const i=GORD.indexOf(a.grade),j=GORD.indexOf(b.grade);return (i<0?99:i)-(j<0?99:j)||a.grade.localeCompare(b.grade);});
   const sum=k=>G.reduce((t,g)=>t+(+g[k]||0),0),T=sum("total"),Bo=sum("boys"),Gi=sum("girls"),mx=Math.max(1,...G.map(g=>+g.total||0));
   const nm=g=>{const c=(ME.all_classes||[]).find(y=>y.class_en===g);return esc(NM(c&&c.class_dv,g));};
@@ -2077,7 +2095,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   if(myPend.length)T.push(`<button type="button" class="dtask warn" data-mylv><b><span class="num">${myPend.length}</span> ${LG("ޗުއްޓީއަށް އެދުން ބަލަމުން","leave request(s) waiting for approval")}</b></button>`);
   const tk=`<div class="card dcard"><h3 class="h">${LG("ކުރަންޖެހޭ ކަންތައް","My tasks")}</h3>${T.length?`<div class="dtasks">${T.join("")}</div>`:`<div class="dbig muted">${LG("ކުރަންޖެހޭ އެއްވެސް ކަމެއް ނެތް ✓","Nothing to do ✓")}</div>`}</div>`;
   return `<div class="dgrid1">${my}</div>`;
-  const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard" style="margin:0 0 16px"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashSchool();
+  const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard" style="margin:0 0 16px"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
   const D=DB.day||{},S=(D.staff||[]).filter(x=>x.emp_code),inn=S.filter(x=>x.first_in),lt=inn.filter(x=>lateBy(x.first_in,x.shift)>0),lvS=S.filter(x=>!x.first_in&&x.leave),abs=school?S.filter(x=>!x.first_in&&!x.leave&&x.shift):[];
