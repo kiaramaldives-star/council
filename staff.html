@@ -316,6 +316,15 @@ html[lang=en] .rcsn b,html[lang=en] select,html[lang=en] .rct .nm{font-family:Ex
 .chp:hover{border-color:var(--p)}.chp.on{background:var(--p);border-color:var(--p);color:#fff}
 .row2b{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:14px}
 @media (max-width:600px){.row2b{grid-template-columns:1fr}.lvr{flex-direction:column;align-items:stretch}}
+@media(min-width:900px){
+.rcs.lv .lvl{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 20px}
+.rcs.lv .lvr{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid #ECEDF1;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(16,24,40,.05)}
+.rcs.lv .lvr .lvn{font-size:17px;line-height:1.5;min-height:52px;display:block}
+.rcs.lv .lvr>div,.rcs.lv .lvr .chips,.rcs.lv .lvr .rcch{display:flex;flex-wrap:nowrap;gap:6px;width:100%}
+.rcs.lv .lvr button{flex:1;justify-content:center;white-space:nowrap;padding:8px 6px}
+.lvcms{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}.lvcm textarea{min-height:120px;width:100%}
+.rcs.lv>h4.h:first-child{font-size:19px;margin:6px 0 10px}
+}
 .rct .nm,.stu .nm,.rcsn b,.stuhd b,.ova span{font-family:ExoL,"KondeyHeading","Faruma",sans-serif!important;font-weight:400}
 html[lang=en] .rct .nm,html[lang=en] .stu .nm,html[lang=en] .rcsn b,html[lang=en] .stuhd b,html[lang=en] .ova span{font-family:ExoL,"KondeyHeading",sans-serif!important;font-weight:500}
 .rct .nm{font-size:15px}
@@ -2475,8 +2484,8 @@ function rcClassForm(L){const T=rcTerm(),TD=T.teaching_days||"",sub=RC.ct||"att"
   <div class="rcs lv" data-sid="${r.id}">
    <h4 class="h">${LG("އަޚްލާޤާއި ސުލޫކު","Student conduct")}</h4>
    <div class="lvl">${COND.map(([k,en,dv])=>`<div class="lvr"><span class="lvn">${LG(dv,en)}${(pvD(r)||{})[k]?`<small class="pvc">${pvName()}: <b>${esc(pvD(r)[k])}</b></small>`:""}</span>${rcChips(k,CONDV,d[k])}</div>`).join("")}</div>
-   <h4 class="h">${LG("މައިގަނޑު ޤާބިލިއްޔަތުތަކާ ގުޅޭ ބަޔާން","Comment on key competencies")}</h4>${pvBox((pvD(r)||{}).key_comment)}${revTag(r,"key_comment")}<textarea dir="auto" rows="3" data-k="key_comment">${esc(d.key_comment||"")}</textarea>
-   <h4 class="h">${LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","General comment by the class teacher")}</h4>${pvBox((pvD(r)||{}).general_comment)}${revTag(r,"general_comment")}<textarea dir="auto" rows="3" data-k="general_comment">${esc(d.general_comment||"")}</textarea>
+   <div class="lvcms"><div class="lvcm"><h4 class="h">${LG("މައިގަނޑު ޤާބިލިއްޔަތުތަކާ ގުޅޭ ބަޔާން","Comment on key competencies")}</h4>${pvBox((pvD(r)||{}).key_comment)}${revTag(r,"key_comment")}<textarea dir="auto" rows="3" data-k="key_comment">${esc(d.key_comment||"")}</textarea></div>
+   <div class="lvcm"><h4 class="h">${LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","General comment by the class teacher")}</h4>${pvBox((pvD(r)||{}).general_comment)}${revTag(r,"general_comment")}<textarea dir="auto" rows="3" data-k="general_comment">${esc(d.general_comment||"")}</textarea></div></div>
   </div>
   <div class="row2b">${RC.stu<L.length-1?`<button class="btn" data-rcsave="next">${LG("ސޭވް ކުރުމަށް ދެންހުރި ދަރިވަރަށް ދޭ","Save and go to next student")}</button>`:`<button class="btn" data-rcsave="class">${LG("ރައްކާކުރައްވާ","Save")}</button>`}<button class="btn ghost" data-rcdraft>${LG("ޑްރާފްޓެއްގެ ގޮތުގައި ރައްކާކުރައްވާ","Save as draft")}</button><button class="btn ghost" data-rcprint="${r.id}">${LG("ރިޕޯޓް ކާޑު ބައްލަވާ","View report card")}</button></div>
   <div class="msg" id="rcMsg">${RC.msg}</div></div>`;}
