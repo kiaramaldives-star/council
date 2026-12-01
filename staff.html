@@ -783,6 +783,8 @@ html[lang=dv] .mchip{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}.
 .mtc .mtl{display:flex;flex-direction:column;gap:8px}.mtc .mtr{display:grid;grid-template-columns:34px 1.4fr 1fr 38px;gap:8px;align-items:center}.mtc .mtn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FCE7EA;color:#C8102E;font-weight:700;font-size:13px}
 .mtc .mtx{border:0;background:#FEE2E2;color:#B91C1C;border-radius:10px;height:38px;font-size:20px;cursor:pointer}.mtc .mta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mtc .mta .btn,.mtc .mtbulk .btn{width:auto}.mtc .mtbulk{display:block;margin-top:14px}.mtc .mtbulk .btn{margin-top:8px}
 @media(max-width:600px){.mtc .mtg{grid-template-columns:1fr}.mtc .mtr{grid-template-columns:30px 1fr 38px}.mtc .mtr input[data-mtt]{grid-column:2/3}}
+.mtc .mtp{margin-top:16px;padding:14px;border:1px solid #EEF0F3;border-radius:16px;background:#FAFAFB}.mtc .mtps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#F3F4F6;border-radius:12px;padding:4px;margin:8px 0 10px}.mtc .mtps button{border:0;background:none;border-radius:9px;padding:9px 6px;font:inherit;font-size:15px;color:#6B7280;cursor:pointer}.mtc .mtps button.on{background:#fff;color:#A50E28;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.mtc .mtpl{max-height:260px;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #EEF0F3;border-radius:12px;padding:6px}.mtc .mtpi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;margin:0}.mtc .mtpi:hover{background:#FDF2F4}.mtc .mtpi input{width:18px;height:18px;padding:0;flex:none;accent-color:#C8102E}.mtc .mtpi b{display:block;font-weight:600;font-size:15px}.mtc .mtpi small{display:block;color:#6B7280;font-size:13px}
 .acal{display:none}
 @media(min-width:900px){.acal{display:block;margin:0 0 16px!important;padding:0!important;overflow:hidden;border:1px solid #F3C9D0}
 .acal .acH{display:flex;align-items:center;gap:14px;padding:16px 24px;color:#fff;background:linear-gradient(120deg,#7A0C1E 0%,#A50E28 45%,#C8102E 100%)}
@@ -2054,15 +2056,36 @@ const GORD=["LKG","UKG","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade
 /* ===== Meeting attendance sheet (downloads as image) ===== */
 const MT=(()=>{try{const x=JSON.parse(localStorage.getItem("ksMeet")||"null");if(x&&Array.isArray(x.rows))return x;}catch(e){}return {title:"",date:"",rows:[]};})();
 function mtSave(){try{localStorage.setItem("ksMeet",JSON.stringify(MT));}catch(e){}}
-function meetView(){if(!MT.date)MT.date=todayMV();
+function meetView(){if(!MT.date)MT.date=todayMV();if(!MTL.data.loaded){MTL.data.loaded=1;setTimeout(mtPickLoad,0);}
   const rows=MT.rows.map((r,i)=>`<div class="mtr"><span class="mtn num">${i+1}</span><input data-mtn="${i}" value="${esc(r.name)}" placeholder="${LG("ނަން","Name")}"><input data-mtt="${i}" value="${esc(r.title)}" placeholder="${LG("މަޤާމު","Title")}"><button type="button" class="mtx" data-mtdel="${i}" aria-label="Remove">×</button></div>`).join("");
   return `<div class="card mtc"><h3 class="h" style="margin:0 0 4px">${LG("ބައްދަލުވުމުގެ ހާޒިރީ","Meeting attendance")}</h3><p class="pct" style="margin:0 0 14px">${LG("ބައްދަލުވުމުގެ ސުރުޚީ އަދި ހާޒިރުވި މީހުން ލިޔުއްވާ، ދެން އިމޭޖެއްގެ ގޮތުގައި ޑައުންލޯޑް ކުރައްވާ.","Add the meeting title and who attended, then download it as an image.")}</p>
    <div class="mtg"><label><span>${LG("ސުރުޚީ","Title")}</span><input id="mtTitle" value="${esc(MT.title)}"></label><label><span>${LG("ތާރީޚު","Date")}</span><input id="mtDate" type="date" value="${esc(MT.date)}"></label></div>
    <div class="mth"><b class="h">${LG("ހާޒިރުވި މީހުން","Attendance")}</b><span class="mcnt num">${MT.rows.length}</span></div>
    <div class="mtl">${rows||`<div class="dbig muted">${LG("އެއްވެސް މީހަކު ނެތް","No one added yet")}</div>`}</div>
-   <div class="mta"><button type="button" class="btn sm ghost" data-mtadd>+ ${LG("މީހަކު އިތުރުކުރޭ","Add person")}</button>${ME&&(ME.admin||CAN("people")||CAN("hrep"))?`<button type="button" class="btn sm ghost" data-mtstaff>${LG("ހުރިހާ މުވައްޒަފުން އިތުރުކުރޭ","Add all staff")}</button>`:""}<button type="button" class="btn sm ghost" data-mtclear>${LG("ހުސްކުރޭ","Clear")}</button></div>
+   <div class="mtp"><div class="mth"><b class="h">${LG("ލިސްޓުން އިތުރުކުރޭ","Add from a list")}</b></div>
+    <div class="mtps">${[["staff",LG("މުވައްޒަފުން","Staffs")],["students",LG("ދަރިވަރުން","Students")],["parents",LG("މައިންބަފައިން","Parents")]].map(([k,l])=>`<button type="button" class="${MTL.src===k?"on":""}" data-mtsrc="${k}">${l}</button>`).join("")}</div>
+    <input id="mtQ" type="search" value="${esc(MTL.q)}" placeholder="${LG("ހޯދާ","Search")}">
+    <div class="mtpl" id="mtPl">${mtPickHTML()}</div>
+    <div class="mta"><button type="button" class="btn sm ghost" data-mtpall>${LG("ފެންނަ އެންމެންނަށް ޗެކްކުރޭ","Select all shown")}</button><button type="button" class="btn sm" data-mtpadd id="mtPadd">${LG("އިތުރުކުރޭ","Add selected")} (${MTL.sel.size})</button></div></div>
+   <div class="mta"><button type="button" class="btn sm ghost" data-mtadd>+ ${LG("މީހަކު އިތުރުކުރޭ","Add person")}</button><button type="button" class="btn sm ghost" data-mtclear>${LG("ހުސްކުރޭ","Clear")}</button></div>
    <label class="mtbulk"><span>${LG("ގިނަ ނަމުގައި ލިޔުއްވާ (ކޮންމެ ނަމެއް ވަކި ސަތަރެއްގައި: ނަން، މަޤާމު)","Paste several (one per line: name, title)")}</span><textarea id="mtBulk" rows="3"></textarea><button type="button" class="btn sm ghost" data-mtbulk>${LG("އިތުރުކުރޭ","Add")}</button></label>
    <button type="button" class="btn" data-mtdl style="margin-top:14px">⬇ ${LG("އިމޭޖެއްގެ ގޮތުގައި ޑައުންލޯޑް","Download as image")}</button><div class="msg" id="mtMsg"></div></div>`;}
+const MTL={src:"staff",q:"",sel:new Set(),data:{},busy:0,err:""};
+function mtItems(){const D=MTL.data,en=LANG==="en",pk=(a,b)=>en?(a||b||""):(b||a||"");
+  if(MTL.src==="staff")return(D.staff||[]).filter(x=>x.published!==false&&x.data).map(x=>({k:"s"+x.id,name:pk(x.data.name_en,x.data.name_dv),title:pk(x.data.title_en,x.data.title_dv)})).filter(x=>x.name);
+  const st=(D.reg||[]).filter(x=>x.active!==false);
+  if(MTL.src==="students")return st.map(x=>({k:"d"+x.id,name:pk(x.name_en,x.name_dv),title:[x.grade,x.section].filter(Boolean).join(" ")})).filter(x=>x.name).sort((a,b)=>(a.title+a.name).localeCompare(b.title+b.name));
+  const m=new Map();st.forEach(x=>{const g=pk(x.guardian_en,x.guardian_dv).trim();if(!g)return;const key=g.toLowerCase(),c=pk(x.name_en,x.name_dv);if(!m.has(key))m.set(key,{k:"p"+key,name:g,kids:[]});m.get(key).kids.push(c);});
+  return[...m.values()].map(x=>({k:x.k,name:x.name,title:(en?"Parent of ":"ދަރިވަރު: ")+x.kids.join(", ")})).sort((a,b)=>a.name.localeCompare(b.name));}
+function mtShown(){const q=MTL.q.trim().toLowerCase();return mtItems().filter(x=>!q||(x.name+" "+x.title).toLowerCase().includes(q));}
+function mtPickHTML(){if(MTL.busy)return `<div class="dbig muted">${LG("ލޯޑުކުރަނީ…","Loading…")}</div>`;if(MTL.err)return `<div class="msg err">${esc(MTL.err)}</div>`;
+  const L=mtShown();if(!L.length)return `<div class="dbig muted">${LG("އެއްވެސް ނަމެއް ނެތް","Nothing found")}</div>`;
+  return L.slice(0,300).map(x=>`<label class="mtpi"><input type="checkbox" data-mtpick="${esc(x.k)}" ${MTL.sel.has(x.k)?"checked":""}><span><b>${esc(x.name)}</b>${x.title?`<small>${esc(x.title)}</small>`:""}</span></label>`).join("")+(L.length>300?`<div class="pct">${LG("300 އަށް ހުރަސް","Showing 300 of")} ${L.length}</div>`:"");}
+function mtPickRefresh(){const l=document.getElementById("mtPl");if(l)l.innerHTML=mtPickHTML();const b=document.getElementById("mtPadd");if(b)b.textContent=LG("އިތުރުކުރޭ","Add selected")+" ("+MTL.sel.size+")";}
+async function mtPickLoad(){const need=MTL.src==="staff"?"staff":"reg";if(MTL.data[need])return;MTL.busy=1;MTL.err="";mtPickRefresh();
+  try{if(need==="staff"){const r=await rpc("staff_admin_list");MTL.data.staff=(r&&r.staff)||[];}else{MTL.data.reg=(await rpc("rc_registry"))||[];}}
+  catch(e){MTL.err=LG("މި ލިސްޓް ބެލުމުގެ ހުއްދަ ނެތް: ","No access to this list: ")+e.message;}
+  MTL.busy=0;mtPickRefresh();}
 async function mtImage(){
   const en=LANG==="en",rtl=!en,W=1080,P=70,IW=W-2*P,RED="#C8102E",DARK="#7A0A1C",HF='"KondeyHeading","Faruma",sans-serif',BF=en?'"Exo 2",Arial,sans-serif':'"Faruma",sans-serif',LF='"Exo 2",Arial,sans-serif';
   try{await Promise.all([document.fonts.load('40px KondeyHeading'),document.fonts.load('30px Faruma'),document.fonts.load('700 30px "Exo 2"')]);}catch(_){}
@@ -2095,12 +2118,17 @@ async function mtImage(){
   const blob=await new Promise(r=>cv.toBlob(r,"image/png")),name=`kondey-meeting-${MT.date||todayMV()}.png`,u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
 }
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="mtTitle"){MT.title=t.value;mtSave();}else if(t.id==="mtDate"){MT.date=t.value;mtSave();}else if(t.dataset&&t.dataset.mtn!=null){MT.rows[+t.dataset.mtn].name=t.value;mtSave();}else if(t.dataset&&t.dataset.mtt!=null){MT.rows[+t.dataset.mtt].title=t.value;mtSave();}});
-document.addEventListener("click",async e=>{const t=e.target,b=t.closest&&t.closest("[data-mtadd],[data-mtdel],[data-mtclear],[data-mtbulk],[data-mtstaff],[data-mtdl]");if(!b)return;
+document.addEventListener("click",e=>{const t=e.target,b=t.closest&&t.closest("[data-mtsrc],[data-mtpall],[data-mtpadd]");if(!b)return;
+  if(b.dataset.mtsrc){MTL.src=b.dataset.mtsrc;MTL.sel=new Set();MTL.q="";MTL.err="";render();mtPickLoad();}
+  else if(b.dataset.mtpall!=null){mtShown().forEach(x=>MTL.sel.add(x.k));mtPickRefresh();}
+  else if(b.dataset.mtpadd!=null){const have=new Set(MT.rows.map(x=>x.name.trim().toLowerCase()));mtItems().filter(x=>MTL.sel.has(x.k)).forEach(x=>{if(!have.has(x.name.trim().toLowerCase()))MT.rows.push({name:x.name,title:x.title});});MTL.sel=new Set();mtSave();render();}});
+document.addEventListener("change",e=>{const c=e.target;if(c.dataset&&c.dataset.mtpick!=null){c.checked?MTL.sel.add(c.dataset.mtpick):MTL.sel.delete(c.dataset.mtpick);mtPickRefresh();}});
+document.addEventListener("input",e=>{if(e.target.id==="mtQ"){MTL.q=e.target.value;mtPickRefresh();}});
+document.addEventListener("click",async e=>{const t=e.target,b=t.closest&&t.closest("[data-mtadd],[data-mtdel],[data-mtclear],[data-mtbulk],[data-mtdl]");if(!b)return;
   if(b.dataset.mtadd!=null){MT.rows.push({name:"",title:""});mtSave();render();setTimeout(()=>{const l=document.querySelectorAll("[data-mtn]");if(l.length)l[l.length-1].focus();},30);}
   else if(b.dataset.mtdel!=null){MT.rows.splice(+b.dataset.mtdel,1);mtSave();render();}
   else if(b.dataset.mtclear!=null){if(MT.rows.length&&!confirm(LG("ހުރިހާ ނަމެއް ފޮހެލަންތޯ؟","Clear all names?")))return;MT.rows=[];MT.title="";mtSave();render();}
   else if(b.dataset.mtbulk!=null){const ta=document.getElementById("mtBulk");(ta.value||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(l=>{const m=l.split(/\s*[|,،]\s*/);MT.rows.push({name:m[0]||"",title:m.slice(1).join(", ")});});mtSave();render();}
-  else if(b.dataset.mtstaff!=null){b.disabled=true;try{const r=await rpc("staff_admin_list"),have=new Set(MT.rows.map(x=>x.name.trim().toLowerCase()));((r&&r.staff)||[]).filter(x=>x.published!==false&&x.data).forEach(x=>{const n=(LANG==="en"?(x.data.name_en||x.data.name_dv):(x.data.name_dv||x.data.name_en))||"",tl=(LANG==="en"?(x.data.title_en||x.data.title_dv):(x.data.title_dv||x.data.title_en))||"";if(n&&!have.has(n.trim().toLowerCase()))MT.rows.push({name:n,title:tl});});mtSave();render();}catch(er){const m=document.getElementById("mtMsg");if(m){m.className="msg err";m.textContent=er.message;}b.disabled=false;}}
   else if(b.dataset.mtdl!=null){const m=document.getElementById("mtMsg");if(!MT.rows.some(x=>(x.name||"").trim())){if(m){m.className="msg err";m.textContent=LG("ކުޑަމިނުން ނަމެއް ލިޔުއްވާ","Add at least one name");}return;}b.disabled=true;try{await mtImage();if(m){m.className="msg ok";m.textContent=LG("ޑައުންލޯޑް ކުރެވުނު","Downloaded");}}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}b.disabled=false;}});
 /* ===== Perfect attendance (previous calendar month) ===== */
 const paPrev=()=>{const t=todayMV(),d=new Date(+t.slice(0,4),+t.slice(5,7)-2,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");};
