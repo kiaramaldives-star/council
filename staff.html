@@ -2982,7 +2982,7 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
       const cm=CMAP[k]?`<div class="lv">${CMAP[k].map(([ck,n])=>`<span class="${lvc(d[ck])}"><small>${n}</small>${esc(d[ck]||"—")}</span>`).join("")}</div>`:"";
       return `<div class="sj"><div class="sjh"><div><b>${s0[2]}</b></div>
         <div class="oc">${t?`<div class="bar3"><i class="fa" style="width:${w(fa)}%"></i><i class="ma" style="width:${w(ma)}%"></i><i class="a" style="width:${w(a)}%"></i></div>`:""}
-        <div class="ocn"><span class="fa">FA <b>${fa??"–"}</b> <em>${fa==null?"":pct(fa,t)+"%"}</em></span><span class="ma">MA <b>${ma??"–"}</b> <em>${ma==null?"":pct(ma,t)+"%"}</em></span><span class="a">A <b>${a??"–"}</b> <em>${a==null?"":pct(a,t)+"%"}</em></span><span class="tt">Total <b>${t||"–"}</b></span></div></div><span class="tn sjd">${s0[1]}</span></div>
+        <div class="ocn"><span class="fa"><i></i><b>${fa??"–"}</b><small>FA${fa==null?"":" · "+pct(fa,t)+"%"}</small></span><span class="ma"><i></i><b>${ma??"–"}</b><small>MA${ma==null?"":" · "+pct(ma,t)+"%"}</small></span><span class="a"><i></i><b>${a??"–"}</b><small>A${a==null?"":" · "+pct(a,t)+"%"}</small></span><span class="tt"><b>${t||"–"}</b><small>Total</small></span></div></div><span class="tn sjd">${s0[1]}</span></div>
         <div class="cmt" dir="auto">${esc(d[k+"_comment"]||"")||'<span class="none">No comment</span>'}</div>${cm}</div>`;};
     const ks=["quran","islam","dhivehi","english","maths","science","social","hpe","arts","business"].filter(k=>filled(k)||(k!=="quran"&&k!=="business"));
     const est=k=>{const c=String(d[k+"_comment"]||""),lines=Math.max(1,c.split("\n").reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/(/[\u0780-\u07BF]/.test(l)?105:125))),0));return 16+lines*6.3+(CMAP[k]?8:0);};
@@ -3037,8 +3037,14 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
   .sjh{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:6px 10px;border-bottom:1px solid var(--ln)}
   .sjh>div:first-child b{font-size:11pt;font-weight:800;margin-inline-end:8px}.sjh .sjd{font-family:ExoL,Waheed,Faruma,sans-serif;font-size:11pt;color:var(--rd);flex:none}
   .oc{min-width:58%;margin-inline-start:auto}.bar3{display:flex;height:6px;border-radius:99px;overflow:hidden;background:#EEF0F3;margin-bottom:4px}.bar3 i{display:block;height:100%}
-  .ocn{display:flex;gap:10px;justify-content:flex-end;font-size:8.5pt;color:var(--mu);font-weight:600}.ocn b{color:var(--ink);font-size:9.5pt}.ocn em{font-style:normal;font-weight:500}.ocn .tt{border-inline-start:1px solid var(--ln);padding-inline-start:10px}
-  .ocn .fa b{color:#15803D}.ocn .ma b{color:#B45309}
+  .oc{min-width:58%}.bar3{gap:2px;height:8px;background:none;margin-bottom:6px}.bar3 i{border-radius:99px;min-width:3px}
+  .ocn{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:6px;font-size:8pt;color:var(--mu);font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ocn>span{display:flex;align-items:baseline;gap:5px;background:#fff;border:1px solid var(--ln);border-radius:7px;padding:3px 8px;position:relative;padding-inline-start:16px;white-space:nowrap}
+  .ocn>span i{position:absolute;inset-inline-start:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%}
+  .ocn b{color:var(--ink);font-size:12pt;font-weight:800;line-height:1}.ocn small{font-size:7.5pt;font-weight:600}
+  .ocn .fa i{background:#16A34A}.ocn .ma i{background:#F59E0B}.ocn .a i{background:#94A3B8}
+  .ocn .fa b{color:#15803D}.ocn .ma b{color:#B45309}.ocn .a b{color:#475569}
+  .ocn .tt{background:#111827;border-color:#111827;padding-inline-start:10px}.ocn .tt b{color:#fff}.ocn .tt small{color:#D1D5DB}
   .cmt{padding:7px 11px;font-family:"Exo 2",Arial,Faruma,"MV Faseyha",sans-serif;font-size:10pt;line-height:1.85;unicode-bidi:plaintext;text-align:start;white-space:pre-line}
   .none{color:#9CA3AF;font-style:italic}
   .lv{display:flex;gap:6px;padding:0 10px 8px;flex-wrap:wrap}.lv span{border-radius:6px;padding:2px 9px;font-size:8.5pt;font-weight:700;background:#F3F4F6;color:#374151}.lv small{font-weight:500;margin-inline-end:5px;opacity:.85}
