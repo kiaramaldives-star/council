@@ -2147,18 +2147,18 @@ if(!MT.disc)MT.disc=[];if(!MT.dec)MT.dec=[];if(MT.type===undefined)MT.type="";
 const MM={mode:"list",cur:null,list:(()=>{try{const x=JSON.parse(localStorage.getItem("ksMeetList")||"[]");return Array.isArray(x)?x:[];}catch(e){return[];}})()};
 function mmSave(){try{localStorage.setItem("ksMeetList",JSON.stringify(MM.list));}catch(e){}}
 const MTYPES=[["parents","parents","މައިންބަފައިން","Parents"],["students","students","ދަރިވަރުން","Students"],["staff","staff","މުވައްޒަފުން","Staff"],["teachers","staff","ޓީޗަރުން","Teachers"]];
-const mtTypeL=k=>{const t=MTYPES.find(x=>x[0]===k);return t?LG(t[2],t[3]):"";};
+const mtTypeL=k=>{const t=MTYPES.find(x=>x[0]===k);return t?TX(t[2],t[3]):"";};
 function mtFmtDate(d){if(!d)return"";const[y,m,x]=d.split("-").map(Number);return LANG==="en"?`${x} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${y}`:`${x} ${DVM[m-1]} ${y}`;}
 function mtSave(){try{localStorage.setItem("ksMeet",JSON.stringify(MT));}catch(e){}}
 function meetEdit(){if(!MT.date)MT.date=todayMV();if(!MTL.data.loaded){MTL.data.loaded=1;setTimeout(mtPickLoad,0);}
-  const rows=MT.rows.map((r,i)=>`<div class="mtr"><span class="mtn num">${i+1}</span><input data-mtn="${i}" value="${esc(r.name)}" placeholder="${LG("ނަން","Name")}"><input data-mtt="${i}" value="${esc(r.title)}" placeholder="${LG("މަޤާމު","Title")}"><button type="button" class="mtx" data-mtdel="${i}" aria-label="Remove">×</button></div>`).join("");
+  const rows=MT.rows.map((r,i)=>`<div class="mtr"><span class="mtn num">${i+1}</span><input data-mtn="${i}" value="${esc(r.name)}" placeholder="${TX("ނަން","Name")}"><input data-mtt="${i}" value="${esc(r.title)}" placeholder="${TX("މަޤާމު","Title")}"><button type="button" class="mtx" data-mtdel="${i}" aria-label="Remove">×</button></div>`).join("");
   return `<div class="card mtc"><h3 class="h" style="margin:0 0 4px">${LG("ބައްދަލުވުން","Meeting attendance")}</h3><p class="pct" style="margin:0 0 14px">${LG("ބައްދަލުވުމުގެ ސުރުޚީ އަދި ހާޒިރުވި މީހުން ލިޔުއްވާ، ދެން އިމޭޖެއްގެ ގޮތުގައި ޑައުންލޯޑް ކުރައްވާ.","Add the meeting title and who attended, then download it as an image.")}</p>
    <div class="mtg"><label><span>${LG("ސުރުޚީ","Title")}</span><input id="mtTitle" value="${esc(MT.title)}"></label><label><span>${LG("ތާރީޚު","Date")}</span><input id="mtDate" type="date" value="${esc(MT.date)}"></label></div>
    <div class="mth"><b class="h">${LG("ހާޒިރުވި މީހުން","Attendance")}</b><span class="mcnt num">${MT.rows.length}</span></div>
    <div class="mtl">${rows||`<div class="dbig muted">${LG("އެއްވެސް މީހަކު ނެތް","No one added yet")}</div>`}</div>
    <div class="mtp"><div class="mth"><b class="h">${LG("ލިސްޓުން އިތުރުކުރޭ","Add from a list")}</b></div>
     <div class="mtps">${[["staff",LG("މުވައްޒަފުން","Staffs")],["students",LG("ދަރިވަރުން","Students")],["parents",LG("މައިންބަފައިން","Parents")]].map(([k,l])=>`<button type="button" class="${MTL.src===k?"on":""}" data-mtsrc="${k}">${l}</button>`).join("")}</div>
-    <input id="mtQ" type="search" value="${esc(MTL.q)}" placeholder="${LG("ހޯދާ","Search")}">
+    <input id="mtQ" type="search" value="${esc(MTL.q)}" placeholder="${TX("ހޯދާ","Search")}">
     <div class="mtpl" id="mtPl">${mtPickHTML()}</div>
     <div class="mta"><button type="button" class="btn sm ghost" data-mtpall>${LG("ފެންނަ އެންމެންނަށް ޗެކްކުރޭ","Select all shown")}</button><button type="button" class="btn sm" data-mtpadd id="mtPadd">${LG("އިތުރުކުރޭ","Add selected")} (${MTL.sel.size})</button></div></div>
    <div class="mta"><button type="button" class="btn sm ghost" data-mtadd>+ ${LG("މީހަކު އިތުރުކުރޭ","Add person")}</button><button type="button" class="btn sm ghost" data-mtclear>${LG("ހުސްކުރޭ","Clear")}</button></div>
@@ -2184,7 +2184,7 @@ function mtShown(){const q=MTL.q.trim().toLowerCase();return mtItems().filter(x=
 function mtPickHTML(){if(MTL.busy)return `<div class="dbig muted">${LG("ލޯޑުކުރަނީ…","Loading…")}</div>`;if(MTL.err)return `<div class="msg err">${esc(MTL.err)}</div>`;
   const L=mtShown();if(!L.length)return `<div class="dbig muted">${LG("އެއްވެސް ނަމެއް ނެތް","Nothing found")}</div>`;
   return L.slice(0,300).map(x=>`<label class="mtpi"><input type="checkbox" data-mtpick="${esc(x.k)}" ${MTL.sel.has(x.k)?"checked":""}><span><b>${esc(x.name)}</b>${x.title?`<small>${esc(x.title)}</small>`:""}</span></label>`).join("")+(L.length>300?`<div class="pct">${LG("300 އަށް ހުރަސް","Showing 300 of")} ${L.length}</div>`:"");}
-function mtPickRefresh(){const l=document.getElementById("mtPl");if(l)l.innerHTML=mtPickHTML();const b=document.getElementById("mtPadd");if(b)b.textContent=LG("އިތުރުކުރޭ","Add selected")+" ("+MTL.sel.size+")";}
+function mtPickRefresh(){const l=document.getElementById("mtPl");if(l)l.innerHTML=mtPickHTML();const b=document.getElementById("mtPadd");if(b)b.textContent=TX("އިތުރުކުރޭ","Add selected")+" ("+MTL.sel.size+")";}
 async function mtPickLoad(){const need=MTL.src==="staff"?"staff":"reg";if(MTL.data[need])return;MTL.busy=1;MTL.err="";mtPickRefresh();
   try{if(need==="staff"){const r=await rpc("staff_admin_list");MTL.data.staff=(r&&r.staff)||[];}else{MTL.data.reg=(await rpc("rc_registry"))||[];}}
   catch(e){MTL.err=LG("މި ލިސްޓް ބެލުމުގެ ހުއްދަ ނެތް: ","No access to this list: ")+e.message;}
@@ -2233,18 +2233,18 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(D.mtty){const t=MTYPES.find(x=>x[0]===D.mtty);MT.type=t[0];MTL.src=t[1];MTL.sel=new Set();MTL.q="";MTL.err="";MM.mode="edit";mtSave();render();mtPickLoad();}
   else if(D.mtcancel!=null||D.mtlist!=null){MM.mode="list";render();}
   else if(D.mtedit){const m=MM.list.find(x=>x.id===D.mtedit);if(!m)return;Object.assign(MT,JSON.parse(JSON.stringify(m)));if(!MT.disc.length)MT.disc=[""];if(!MT.dec.length)MT.dec=[""];const t=MTYPES.find(x=>x[0]===MT.type);MTL.src=t?t[1]:"staff";MTL.sel=new Set();MM.mode="edit";render();mtPickLoad();}
-  else if(D.mtrm){if(!confirm(LG("މި ބައްދަލުވުން ފޮހެލަންތޯ؟","Delete this meeting?")))return;MM.list=MM.list.filter(x=>x.id!==D.mtrm);mmSave();render();}
+  else if(D.mtrm){if(!confirm(TX("މި ބައްދަލުވުން ފޮހެލަންތޯ؟","Delete this meeting?")))return;MM.list=MM.list.filter(x=>x.id!==D.mtrm);mmSave();render();}
   else if(D.mtpa){MT[D.mtpa].push("");mtSave();render();setTimeout(()=>{const l=document.querySelectorAll(`[data-mtp^="${D.mtpa}:"]`);if(l.length)l[l.length-1].focus();},30);}
   else if(D.mtpx){const[k,i]=D.mtpx.split(":");MT[k].splice(+i,1);if(!MT[k].length)MT[k].push("");mtSave();render();}
-  else if(D.mtsave!=null){const m=document.getElementById("mtMsg");if(!(MT.title||"").trim()){if(m){m.className="msg err";m.textContent=LG("ބައްދަލުވުމުގެ ސުރުޚީ ލިޔުއްވާ","Enter the meeting title");}return;}
+  else if(D.mtsave!=null){const m=document.getElementById("mtMsg");if(!(MT.title||"").trim()){if(m){m.className="msg err";m.textContent=TX("ބައްދަލުވުމުގެ ސުރުޚީ ލިޔުއްވާ","Enter the meeting title");}return;}
     const rec={id:MT.id||("m"+Date.now()),type:MT.type,title:MT.title.trim(),date:MT.date||todayMV(),rows:MT.rows.filter(r=>(r.name||"").trim()),disc:(MT.disc||[]).map(x=>x.trim()).filter(Boolean),dec:(MT.dec||[]).map(x=>x.trim()).filter(Boolean)};
     const i=MM.list.findIndex(x=>x.id===rec.id);if(i>=0)MM.list[i]=rec;else MM.list.push(rec);mmSave();MT.id=rec.id;MM.cur=rec.id;MM.mode="done";render();}});
 document.addEventListener("click",async e=>{const t=e.target,b=t.closest&&t.closest("[data-mtadd],[data-mtdel],[data-mtclear],[data-mtbulk],[data-mtdl]");if(!b)return;
   if(b.dataset.mtadd!=null){MT.rows.push({name:"",title:""});mtSave();render();setTimeout(()=>{const l=document.querySelectorAll("[data-mtn]");if(l.length)l[l.length-1].focus();},30);}
   else if(b.dataset.mtdel!=null){MT.rows.splice(+b.dataset.mtdel,1);mtSave();render();}
-  else if(b.dataset.mtclear!=null){if(MT.rows.length&&!confirm(LG("ހުރިހާ ނަމެއް ފޮހެލަންތޯ؟","Clear all names?")))return;MT.rows=[];MT.title="";mtSave();render();}
+  else if(b.dataset.mtclear!=null){if(MT.rows.length&&!confirm(TX("ހުރިހާ ނަމެއް ފޮހެލަންތޯ؟","Clear all names?")))return;MT.rows=[];MT.title="";mtSave();render();}
   else if(b.dataset.mtbulk!=null){const ta=document.getElementById("mtBulk");(ta.value||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(l=>{const m=l.split(/\s*[|,،]\s*/);MT.rows.push({name:m[0]||"",title:m.slice(1).join(", ")});});mtSave();render();}
-  else if(b.dataset.mtdl!=null){if(b.dataset.mtid){const sv=MM.list.find(x=>x.id===b.dataset.mtid);if(sv)Object.assign(MT,JSON.parse(JSON.stringify(sv)));}const m=document.getElementById("mtMsg");if(!MT.rows.some(x=>(x.name||"").trim())){if(m){m.className="msg err";m.textContent=LG("ކުޑަމިނުން ނަމެއް ލިޔުއްވާ","Add at least one name");}return;}b.disabled=true;try{await mtImage();if(m){m.className="msg ok";m.textContent=LG("ޑައުންލޯޑް ކުރެވުނު","Downloaded");}}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}b.disabled=false;}});
+  else if(b.dataset.mtdl!=null){if(b.dataset.mtid){const sv=MM.list.find(x=>x.id===b.dataset.mtid);if(sv)Object.assign(MT,JSON.parse(JSON.stringify(sv)));}const m=document.getElementById("mtMsg");if(!MT.rows.some(x=>(x.name||"").trim())){if(m){m.className="msg err";m.textContent=TX("ކުޑަމިނުން ނަމެއް ލިޔުއްވާ","Add at least one name");}return;}b.disabled=true;try{await mtImage();if(m){m.className="msg ok";m.textContent=TX("ޑައުންލޯޑް ކުރެވުނު","Downloaded");}}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}b.disabled=false;}});
 /* ===== Perfect attendance (previous calendar month) ===== */
 const paPrev=()=>{const t=todayMV(),d=new Date(+t.slice(0,4),+t.slice(5,7)-2,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");};
 async function paLoad(){if(DB.paBusy||!ME||!ME.staff&&!ME.admin)return;DB.paBusy=1;const pm=paPrev();
