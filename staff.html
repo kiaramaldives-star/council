@@ -1804,9 +1804,59 @@ function psView(){if(!PS.staff&&!PS.loading&&!PS.err)psInit();
    <div class="spact"><button type="button" class="btn" data-psgen ${PS.busy?"disabled":""}>${PS.busy==="gen"?"…":LG("ޕޭސްލިޕް ތައްޔާރުކުރޭ","Generate salary slips")}</button><button type="button" class="btn ghost" data-pscancel>${LG("ބާތިލް","Cancel")}</button></div>`:""}</div>`;
   const ls=`<div class="card"><div class="spmeta"><label><span>${LG("ސެލެކްޓް ކުރެވޭ މަސް","Slips for")}</span><select id="psPer">${pers.map(p=>`<option value="${p}" ${p===PS.period?"selected":""}>${psMonthLbl(p)}</option>`).join("")}</select></label>${rows.length?`<b>${pub}/${rows.length} ${LG("ޕަބްލިޝްކުރެވި","published")}</b>`:""}</div>
    ${rows.length?`${unm?`<p class="pct warn" style="margin:0 0 10px">${unm} ${LG("ސްލިޕް ލޮގިން އަކާ ލިންކް ނުވޭ. ތިރީގައި ޗޮއިސް ކުރައްވާ.","slip(s) are not linked to a staff login. Choose the staff below. They cannot be published until linked.")}</p>`:""}
-   <div class="spact" style="margin:0 0 12px">${pub<rows.length-unm||!pub?`<button type="button" class="btn" data-pspub="1" ${PS.busy?"disabled":""}>${PS.busy==="pub"?"…":LG("ސްޓާފްއަށް ޕަބްލިޝް ކުރޭ","Publish to staff")}</button>`:""}${pub?`<button type="button" class="btn ghost" data-pspub="0" ${PS.busy?"disabled":""}>${LG("ފޮރުވާ","Unpublish")}</button>`:""}</div>
+   <div class="spact" style="margin:0 0 12px"><button type="button" class="btn ghost" data-bcopen>${LG("MG/BC12 މުސާރަ ޝީޓް","Salary sheet (MG/BC12)")}</button>${pub<rows.length-unm||!pub?`<button type="button" class="btn" data-pspub="1" ${PS.busy?"disabled":""}>${PS.busy==="pub"?"…":LG("ސްޓާފްއަށް ޕަބްލިޝް ކުރޭ","Publish to staff")}</button>`:""}${pub?`<button type="button" class="btn ghost" data-pspub="0" ${PS.busy?"disabled":""}>${LG("ފޮރުވާ","Unpublish")}</button>`:""}</div>
    <div class="spl">${rows.map(x=>`<div class="spr"><button type="button" class="spo" data-psopen="${x.id}"><span><b>${esc(x.name_en)}</b><small class="num">ID ${esc(x.pno)} · ${LG("ނެޓް","Net")} ${psF(+x.data.net||0)}</small></span><em class="stkp ${x.status==="published"?"ok":"warn"}">${x.status==="published"?LG("ޕަބްލިޝްކުރެވި","Published"):LG("ޑްރާފްޓް","Draft")}</em></button>${x.email?`<button type="button" class="btn ${x.status==="published"?"ghost ":""}spone" data-pspub1="${x.id}" data-on="${x.status==="published"?0:1}" ${PS.busy?"disabled":""}>${x.status==="published"?LG("ފޮރުވާ","Unpublish"):LG("ޕަބްލިޝް","Publish")}</button>`:`<select data-psfix="${x.id}" class="warn"><option value="">— ${TX("ލިންކް ކުރޭ","Link to staff")} —</option>${PS.staff.map(s=>`<option value="${esc(s.email)}">${esc(s.name_en)}</option>`).join("")}</select>`}</div>`).join("")}</div>`:`<div class="empty">${LG("މި މަހަށް ޕޭސްލިޕް ނެތް","No payslips for this month yet. Upload the sheet above.")}</div>`}</div>`;
   return up+ls;}
+
+/* ===== MG/BC12 staff salary sheet (built from the month's payslips) ===== */
+const BCA=[["ram","Ramazan Allowance","212 005",["Ramazan / Salary Adjustment"]],["spe","Special allowance for the Post","212 009",["Special Duty Allowance (35%)","Special Allowance"]],["food","Food allowance","212 010",["Food Allowance"]],["com","Committee members allowance","212 011",[]],["hard","Hardship Allowance","212 012",[]],["ferry","Ferry Allowance","212 013",["Ferry Allowance"]],["hol","Holiday allowance","212 015",["Holiday Allowance"]],["uni","Uniform allowance","212 018",[]],["vag","Vaguthee hingunmuge allowance","212 019",["Vaguthee Hingun Allowance"]],["shift","Shift duty allowance","212 021",[]],["phone","phone allowance","212 024",["Phone Allowance"]],["risk","Risk allowance","212 025",["Risk Allowance"]],["svc","service allowance","212 027",["Service Allowance"]],["ten","Tenureship allowance","212 028",["Tenureship Allowance"]],["oth","others","212 999",null]];
+function bcCalc(x){const d=x.data||{},E=d.earn||[],D=d.ded||[],sum=a=>r2(a.reduce((t,v)=>t+v,0)),by=names=>sum(E.filter(r=>names.includes(r[0])).map(r=>+r[2]||0));
+  const basic=by(["Basic Salary"]),ot=by(["Over Time"]),pen=sum(D.filter(r=>/^pension/i.test(r[0])).map(r=>+r[1]||0)),cred=sum(D.filter(r=>!/^pension/i.test(r[0])).map(r=>+r[1]||0));
+  const used=new Set(["Basic Salary","Over Time"]),al={};BCA.forEach(([k,,,n])=>{if(n){al[k]=by(n);n.forEach(v=>used.add(v));}});
+  al.oth=sum(E.filter(r=>!used.has(r[0])).map(r=>+r[2]||0));
+  const after=r2(basic-cred-pen),tot=r2(after+ot+sum(Object.values(al)));
+  return {d,basic,ot,pen,cred,al,after,tot,days:d.att||""};}
+function bcRows(){return (PS.list&&PS.list.rows||[]).slice().sort((a,b)=>(+a.pno||0)-(+b.pno||0)||String(a.name_en).localeCompare(String(b.name_en))).map(bcCalc);}
+const bcN=v=>v?psF(v):"-";
+const BCCOL=[
+ ["h","Serial No.",s=>s.i],["p","Code Number",s=>s.d.pno||""],["p","Name",s=>s.d.des||""],["p","Classification",s=>s.d.rank||""],["p","Type of Employment (C/T/P)",s=>""],["p","Basic salary",s=>bcN(s.basic),1],
+ ["e","Record card No.",s=>s.d.rcn||""],["e","Name",s=>s.d.name||"",0,1],["e","Address",s=>""],["e","ID Card/ PP #",s=>s.d.idc||""],["e","Date of Birth",s=>""],["e","Gender",s=>""],["e","Date of Joining Public Sector",s=>""],["e","Service Period: Years",s=>""],["e","Service Period: Month",s=>""],["e","Office",s=>s.d.school||"Kondey School"],
+ ["y","Total number of days payable",s=>s.days],["y","Basic Salary Payable",s=>bcN(s.basic),1,0,"211 001"],
+ ["d","Credit Scheme",s=>bcN(s.cred),1],["d","Late fine (Gadee Laari)",s=>"-",1],["d","Pension Scheme",s=>bcN(s.pen),1],
+ ["a","Salary & Wages after Deductions",s=>bcN(s.after),1],["a","Overtime",s=>bcN(s.ot),1,0,"211 002"]
+].concat(BCA.map(([k,lb,cd])=>["l",lb,s=>bcN(s.al[k]),1,0,cd])).concat([["t","TOTAL",s=>bcN(s.tot),1]]);
+const BCG={h:"",p:"Position's",e:"Employee's",y:"Payable",d:"Deductions",a:"",l:"Allowances",t:""};
+const BCCSS=`.bcs{direction:ltr;text-align:left;font:10px/1.25 Arial,Helvetica,sans-serif;color:#000;background:#fff;width:1560px;padding:10px;box-sizing:border-box}.bcs *{box-sizing:border-box}
+.bcs .bcpg{page-break-after:always;break-after:page;padding-bottom:6px}.bcs .bcpg:last-child{page-break-after:auto;break-after:auto}
+.bcs .bct{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.bcs .bct h1{margin:0;font-size:18px}.bcs .bct .dv{font:400 20px/1.5 Waheed,Faruma,serif;direction:rtl}.bcs .bct .mid{text-align:center;flex:1}.bcs .bct .of{font-size:11px;width:260px}.bcs .bct .sh{font-size:13px;font-weight:700;margin-top:6px}
+.bcs table{border-collapse:collapse;width:100%;table-layout:fixed}.bcs th,.bcs td{border:1px solid #000;padding:2px 3px;overflow:hidden}.bcs td{height:30px;font-size:9px;text-align:center;vertical-align:middle;word-break:break-word}.bcs td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bcs td.l{text-align:left}
+.bcs th.g{font-size:10px;font-weight:700;height:20px;text-align:center}.bcs th.r{height:128px;padding:0;position:relative;font-weight:400}.bcs th.r span{position:absolute;left:100%;bottom:4px;width:124px;text-align:left;transform-origin:0 100%;transform:rotate(-90deg);font-size:9px;line-height:1.1;white-space:normal;padding-left:2px}.bcs th.r small{display:block;font-size:7px;margin-top:1px}
+.bcs tr.tt td{font-weight:700;height:24px}.bcs .sg{display:flex;justify-content:space-between;margin-top:22px;font-size:11px;line-height:1.9;padding:0 40px}.bcs .sg b{display:block}`;
+function bcHtml(period){const R=bcRows(),per=10,pages=Math.max(1,Math.ceil(R.length/per)),W=[26,44,80,50,40,52,52,120,60,70,52,40,56,30,30,64,42,56,52,48,52,58,50,54,50,50,50,50,50,50,50,50,50,50,50,50,50,50,60];
+  const ncol=BCCOL.length,cg=`<colgroup>${BCCOL.map((c,i)=>`<col style="width:${W[i]||48}px">`).join("")}</colgroup>`;
+  const groups=[];BCCOL.forEach(c=>{const g=c[0],l=groups[groups.length-1];if(l&&l.g===g)l.n++;else groups.push({g,n:1});});
+  const head=`<tr>${groups.map(g=>`<th class="g" colspan="${g.n}">${BCG[g.g]||""}</th>`).join("")}</tr><tr>${BCCOL.map(c=>`<th class="r"><span>${esc(c[1])}${c[5]?`<small>${c[5]}</small>`:""}</span></th>`).join("")}</tr>`;
+  const sum=(a,f)=>r2(a.reduce((t,s)=>t+f(s),0)),tot=a=>`<tr class="tt"><td colspan="${BCCOL.findIndex(c=>c[1]==="Total number of days payable")}" style="text-align:right">TOTAL</td>${BCCOL.slice(BCCOL.findIndex(c=>c[1]==="Total number of days payable")).map(c=>{if(!c[3])return `<td></td>`;const v=sum(a,s=>psN(c[2](s)));return `<td class="n">${v?psF(v):"-"}</td>`;}).join("")}</tr>`;
+  let h="";for(let p=0;p<pages;p++){const sl=R.slice(p*per,p*per+per).map((s,j)=>Object.assign(s,{i:p*per+j+1}));
+    h+=`<div class="bcpg"><div class="bct"><div class="of"><b>Office:</b> Kondey School</div><div class="mid"><h1>MG/BC12</h1><div class="dv">މުވައްޒަފުންގެ މުސާރަ ޝީޓް</div><div class="sh">STAFF SALARY SHEET FOR ${esc(psMonthLbl(period).toUpperCase())}</div></div><div class="of" style="text-align:right">Page ${p+1} of ${pages}</div></div>
+    <table>${cg}<thead>${head}</thead><tbody>${sl.map(s=>`<tr>${BCCOL.map(c=>{const v=c[2](s);return `<td class="${c[3]?"n":(c[4]?"l":"")}">${esc(v)}</td>`;}).join("")}</tr>`).join("")}${Array.from({length:per-sl.length},(_,j)=>`<tr>${BCCOL.map((c,k)=>`<td>${k===0?p*per+sl.length+j+1:""}</td>`).join("")}</tr>`).join("")}${tot(sl)}${pages>1&&p===pages-1?tot(R).replace('>TOTAL<','>GRAND TOTAL<'):""}</tbody></table>
+    <div class="sg"><div><b>Prepared By:</b>Sign:<br>Name:<br>Designation:</div><div><b>Checked By:</b>Sign:<br>Name:<br>Designation:</div><div><b>Authorised By:</b>Sign:<br>Name:<br>Designation:</div></div></div>`;}
+  return h;}
+function bcShow(){if(!PS.list||!(PS.list.rows||[]).length)return;stkOpen(1200,`<div class="mdlh"><div><b class="h">MG/BC12 ${LG("މުސާރަ ޝީޓް","Salary sheet")}</b><small>${psMonthLbl(PS.period)} · ${(PS.list.rows||[]).length} ${LG("ސްޓާފް","staff")}</small></div><button type="button" class="mdlx" data-rcecancel>✕</button></div><div class="mdlbd" style="overflow:auto;background:#eef0f3"><style>${BCCSS}</style><div class="bcs" style="margin:0 auto">${bcHtml(PS.period)}</div></div><div class="mdlf"><button type="button" class="btn ghost" data-rcecancel>${LG("ބަންދު","Close")}</button><button type="button" class="btn ghost" data-bcxls>Excel</button><button type="button" class="btn" data-bcpdf>${LG("ޕީޑީއެފް ޑައުންލޯޑް","Download PDF")}</button></div>`);}
+async function bcPdf(btn){const old=btn?btn.innerHTML:"";if(btn){btn.disabled=true;btn.innerHTML="…";}const sx=window.scrollX,sy=window.scrollY,H=document.documentElement,B=document.body,hd=H.getAttribute("dir"),bd=B.getAttribute("dir");
+  try{H.setAttribute("dir","ltr");B.setAttribute("dir","ltr");await h2pLoad();window.scrollTo(0,0);if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const el=document.createElement("div");el.setAttribute("dir","ltr");el.innerHTML=`<style>${BCCSS}</style><div class="bcs">${bcHtml(PS.period)}</div>`;
+    const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);await new Promise(r=>setTimeout(r,200));
+    try{await window.html2pdf().set({margin:[6,6,6,6],filename:`MG-BC12-Salary-Sheet-${PS.period}.pdf`,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:{unit:"mm",format:"a3",orientation:"landscape"},pagebreak:{mode:["css"]}}).from(el.firstElementChild.nextElementSibling).save();}finally{box.remove();}}
+  catch(e){alert(e.message||"Could not make the PDF.");}
+  finally{if(hd===null)H.removeAttribute("dir");else H.setAttribute("dir",hd);if(bd===null)B.removeAttribute("dir");else B.setAttribute("dir",bd);}
+  window.scrollTo(sx,sy);if(btn){btn.disabled=false;btn.innerHTML=old;}}
+async function bcXls(btn){const old=btn?btn.innerHTML:"";if(btn){btn.disabled=true;btn.innerHTML="…";}
+  try{await xlLoad();const R=bcRows().map((s,i)=>Object.assign(s,{i:i+1})),A=[["MG/BC12"],["STAFF SALARY SHEET FOR "+psMonthLbl(PS.period).toUpperCase()],["Office: Kondey School"],[],BCCOL.map(c=>c[1]+(c[5]?" ("+c[5]+")":"")),...R.map(s=>BCCOL.map(c=>{const v=c[2](s);return c[3]?(v==="-"?0:psN(v)):v;}))];
+    A.push(BCCOL.map((c,k)=>k===0?"TOTAL":c[3]?r2(R.reduce((t,s)=>t+psN(c[2](s)),0)):""));
+    const ws=XLSX.utils.aoa_to_sheet(A);ws["!cols"]=BCCOL.map((c,i)=>({wch:i===7?28:i===2?18:12}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"MG-BC12");XLSX.writeFile(wb,`MG-BC12-Salary-Sheet-${PS.period}.xlsx`);}
+  catch(e){alert(e.message||"Could not make the Excel file.");}
+  if(btn){btn.disabled=false;btn.innerHTML=old;}}
 async function psRead(file){PS.busy="read";PS.msg="";render();
   try{await xlLoad();const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:"array",cellDates:true}),P=psParse(wb,PS.staff);PS.draft={period:P.period||PS.period,rows:P.rows,warn:P.warn};PS.msgErr=false;PS.msg="";}
   catch(e){PS.draft=null;PS.msgErr=true;PS.msg=e.message||String(e);}
@@ -2023,6 +2073,9 @@ document.addEventListener("click",async e=>{
   const po_=e.target.closest("[data-psopen]");if(po_){const x=((PS.list&&PS.list.rows)||[]).find(y=>String(y.id)===po_.dataset.psopen);if(x)psShow(x.data,PS.period,x.name_en,x);return;}
   const p1_=e.target.closest("[data-pspub1]");if(p1_){psPublish1(p1_.dataset.pspub1,p1_.dataset.on==="1");return;}
   {const b=e.target.closest("[data-psprint]");if(b){psPdf(b);return;}}
+  {const b=e.target.closest("[data-bcopen]");if(b){bcShow();return;}}
+  {const b=e.target.closest("[data-bcpdf]");if(b){bcPdf(b);return;}}
+  {const b=e.target.closest("[data-bcxls]");if(b){bcXls(b);return;}}
   if(e.target.closest("[data-psgen]")){psGenerate();return;}
   if(e.target.closest("[data-pscancel]")){PS.draft=null;PS.msg="";render();return;}
   const pb_=e.target.closest("[data-pspub]");if(pb_){psPublish(pb_.dataset.pspub==="1");return;}
