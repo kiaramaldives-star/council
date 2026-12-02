@@ -808,6 +808,14 @@ html[lang=dv] .mchip{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}.
 .lvb .lvbv b{font:800 22px/1 "Exo 2",sans-serif;color:var(--c)}.lvb .lvbv small{color:#9CA3AF;font-size:13px;margin-inline-start:4px}.lvb .lvbb{height:8px;border-radius:99px;background:#F1F2F4;overflow:hidden}.lvb .lvbb i{display:block;height:100%;border-radius:99px;background:var(--c)}.lvb .lvbu{color:#6B7280;font-size:12.5px}
 .dhml{display:none}
 @media(min-width:900px){.dhml{display:block}.dhleft .lvbl{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}.dhml>.card{margin:0}.dhml .dring{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px 10px}}
+.dhtod{display:none}
+@media(min-width:900px){.dhtod{display:block;margin-bottom:20px}.dhdesk,.dhdesk{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}.dhdesk>.dhc{grid-column:auto!important}.dhdesk .dhs{align-self:stretch}
+.dhtod .ddtoday{padding:18px 28px!important;background:linear-gradient(180deg,#FFFBEB 0%,#fff 70%)!important;border:1px solid #FDE68A!important;overflow:visible}
+.ddtl{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}.ddtl h3{margin:0;font-size:20px}.ddtd{color:#92400E;font-size:17px}.ddtl em{font-style:normal;font-size:13px;border-radius:999px;padding:3px 12px}.ddtl em.ok{background:#DCFCE7;color:#166534}.ddtl em.late{background:#FEE2E2;color:#B91C1C}
+.ddtg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ddc{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;background:#fff;border:1px solid #F3E4B0;border-radius:16px;padding:14px 8px;box-shadow:0 2px 8px rgba(245,158,11,.12)}
+.ddc small{color:#92400E;font-size:14px;font-family:Waheed,sans-serif}.ddc b{font:800 26px/1.1 "Exo 2",sans-serif;color:#9CA3AF}.ddc.has b{color:#111827}.ddc.in.has{border-color:#86EFAC}.ddc.in.has b{color:#15803D}.ddc.out.has b{color:#B91C1C}}
+@media(max-width:899px){.dhtod{display:none}}
 /* desktop pro polish */
 @media(min-width:900px){
 .dhdesk{gap:20px}
@@ -2309,14 +2317,13 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   const sh0=(tq&&tq.shift)||((CAL.data||[]).find(x=>new Date(x.day+"T00:00:00").getDay()===wd&&x.shift)||{}).shift||{};
   const DWn=["SUN","MON","TUE","WED","THU","FRI","SAT"],eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
   const sRow=(k,ic,l,v)=>`<div class="dsr ${k}"><span class="dsi">${ic}</span><span class="dsl">${l}</span><b class="dsv num">${v}</b><button type="button" class="dse" data-myhist aria-label="View">${eye}</button></div>`;
-  const dtod=`<div class="card dcard ddtoday"><div class="ddth"><b class="h">${LG("މިއަދުގެ ހާޒިރީ","Today's Attendance")}</b><small>${LANG==="en"?new Date(td+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):dvDate(td)}</small></div>
-    <div class="ddtt"><div><small>${LG("ޗެކް އިން","Check In")}</small><b class="num">${tm4(tqq&&tqq.in)}</b>${tq&&tlate>0?`<em class="late">${LG("ލަސްވި","Late")} · ${tlate}</em>`:tq?`<em class="ok">${LG("ވަގުތުގައި","On time")}</em>`:""}</div><div><small>${LG("ޗެކް އައުޓް","Check Out")}</small><b class="num">${tm4(tqq&&tqq.out)}</b></div></div>
-    <div class="ddtc"><span><small>${LG("ބްރޭކް އައުޓް","Break Out")}</small><b class="num">${tm4(tqq&&tqq.bi)}</b></span><span><small>${LG("ބްރޭކް އިން","Break In")}</small><b class="num">${tm4(tqq&&tqq.bo)}</b></span><span><small>${LG("އޯވަޓައިމް އިން","Overtime In")}</small><b class="num">${tm4(to0.i)}</b></span><span><small>${LG("އޯވަޓައިމް އައުޓް","Overtime Out")}</small><b class="num">${tm4(to0.o)}</b></span></div></div>`;
+  const dtod=`<div class="card dcard ddtoday"><div class="ddtl"><h3 class="h">${LG("މިއަދުގެ ހާޒިރީ","Today's Attendance")}</h3><span class="ddtd">${LANG==="en"?new Date(td+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):dvDate(td)}</span>${tq&&tlate>0?`<em class="late">${LG("ލަސްވި","Late")} · ${tlate}</em>`:tq?`<em class="ok">${LG("ވަގުތުގައި","On time")}</em>`:""}</div>
+    <div class="ddtg">${[["in",LG("ޗެކް އިން","Check In"),tqq&&tqq.in],["out",LG("ޗެކް އައުޓް","Check Out"),tqq&&tqq.out],["bo",LG("ބްރޭކް އައުޓް","Break Out"),tqq&&tqq.bi],["bi",LG("ބްރޭކް އިން","Break In"),tqq&&tqq.bo],["oi",LG("އޯވަޓައިމް އިން","Overtime In"),to0.i],["oo",LG("އޯވަޓައިމް އައުޓް","Overtime Out"),to0.o]].map(([k,l,v])=>`<div class="ddc ${k}${v?" has":""}"><small>${l}</small><b class="num">${tm4(v)}</b></div>`).join("")}</div></div>`;
   const dsum=`<div class="card dcard ddsum"><div class="ddsh"><b class="h">${LG("ހާޒިރީގެ ޚުލާސާ","Attendance Summary")}</b><small>${LG(dvDate(dcf)+" – "+dvDate(dct),dcf+" – "+dct)}</small></div>
     ${sRow("abs",IC.out,LG("ނާންނަ","Absent"),sAb+" "+LG("ދުވަސް","day(s)"))}${sRow("late",IC.in,LG("ލަސްވި","Late"),sLt+" "+LG("ދުވަސް","day(s)")+" ("+ddm(sLm)+")")}${sRow("ot",IC.ot,LG("އޯވަޓައިމް","Overtime"),ddm(sOt))}${sRow("lv",IC.brk,LG("ޗުއްޓީ","Leave"),sLvd+" "+LG("ދުވަސް","day(s)"))}</div>`;
   const dduty=`<div class="card dcard dddty"><div class="ddsh"><b class="h">${LG("ޑިއުޓީ","Duty")}</b></div><div class="dddays">${[0,1,2].map(i=>{const d=addDays(td,i),w=new Date(d+"T00:00:00").getDay();return `<span class="${i?"":"on"}"><small>${LG(dvDayShort(w),DWn[w])}</small><b class="num">${d.slice(8)}</b></span>`;}).join("")}</div>
     <div class="dddt"><small>${LG("މިއަދުގެ ޑިއުޓީ","Today's Duty")}</small><b class="num">${sh0.start&&sh0.end?sh0.start+" – "+sh0.end:"—"}</b></div></div>`;
-  return `<div class="pawtop">${dashPerfect()}</div><div class="dhrow"><div class="dgrid1">${my}</div></div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhm">${dtod}${dsum}</div><div class="dhs">${mld}</div></div>`;
+  return `<div class="pawtop">${dashPerfect()}</div><div class="dhrow"><div class="dgrid1">${my}</div></div><div class="dhtod">${dtod}</div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
   const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard" style="margin:0 0 16px"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
