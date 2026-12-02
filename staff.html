@@ -1752,7 +1752,7 @@ function mTabs(){let n=document.getElementById("mtab");const on=document.body.cl
   if(!on){if(n)n.remove();return;}
   if(!n){n=document.createElement("nav");n.id="mtab";document.body.appendChild(n);}
   const I={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',myatt:'<path d="M12 11c0 3.5-1 6.5-3 9M8.5 6.5A6 6 0 0 1 18 11c0 2-.3 4-.9 5.8M6 9.5A6 6 0 0 0 6 11c0 2.2-.6 4.2-1.6 5.8M12 7a4 4 0 0 1 4 4c0 1-.1 2-.3 3M15 21c.5-1 1-2.2 1.3-3.4"/>',stock:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',myleave:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',mypay:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',lvbal:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'};
-  const L=[["myatt",LG("މަގޭ ހާޒިރީ","My attendance")],["myleave",LG("ޗުއްޓީ","Leave")],["mypay",LG("ޕޭސްލިޕް","Payslip")]];if(CAN("leave"))L.push(["lvbal",LG("ހުރިހާ ޗުއްޓީ","All leave")]);if(CAN("stock"))L.push(["stock",LG("ސްޓޮކް","Stock")]);n.style.setProperty("--mtn",L.length);
+  const L=[["myatt",LG("މަގޭ ހާޒިރީ","My attendance")],["myleave",LG("ޗުއްޓީ","Leave")],["mypay",LG("ޕޭސްލިޕް","Payslip")]];if(CAN("stock"))L.push(["stock",LG("ސްޓޮކް","Stock")]);n.style.setProperty("--mtn",L.length);
   n.innerHTML=L.map(x=>`<button type="button" data-tab="${x[0]}" class="${TAB===x[0]?"on":""}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[x[0]]}</svg><span class="h">${x[1]}</span></button>`).join("");
 }
 
