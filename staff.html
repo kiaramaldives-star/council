@@ -835,6 +835,9 @@ html[lang=dv] .mchip{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}.
 .dhdesk .dhs{display:flex!important;flex-direction:column}.dhdesk .dhs>.lvb{flex:1 1 auto;height:auto!important;margin:0!important}
 .dhdesk .lvb .lvbl{align-content:space-evenly!important;padding:16px 26px!important}
 }
+.mtty{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mtty button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px 12px;font-size:18px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04)}.mtty button:hover{border-color:#C8102E;background:#FFF5F6}
+.mtli{display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:#fff}.mtlt{display:flex;flex-direction:column;gap:2px}.mtlt small{color:#6B7280}.mtla{display:flex;gap:8px;flex-wrap:wrap}.mtla .btn{width:auto}.mtd summary{cursor:pointer;color:#8E0B22}.mtd h5{margin:10px 0 4px}.mtd ol{margin:0;padding-inline-start:22px}
+.mtpt{margin-top:18px}.mtpr{display:grid;grid-template-columns:30px 1fr 38px;gap:8px;align-items:start;margin:8px 0}.mtpr textarea{width:100%}
 /* desktop pro polish */
 @media(min-width:900px){
 .dhdesk{gap:20px}
@@ -2140,8 +2143,14 @@ function dTile(n,label,cls,go,sub){return `<button type="button" class="dtile ${
 const GORD=["LKG","UKG","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"];
 /* ===== Meeting attendance sheet (downloads as image) ===== */
 const MT=(()=>{try{const x=JSON.parse(localStorage.getItem("ksMeet")||"null");if(x&&Array.isArray(x.rows))return x;}catch(e){}return {title:"",date:"",rows:[]};})();
+if(!MT.disc)MT.disc=[];if(!MT.dec)MT.dec=[];if(MT.type===undefined)MT.type="";
+const MM={mode:"list",cur:null,list:(()=>{try{const x=JSON.parse(localStorage.getItem("ksMeetList")||"[]");return Array.isArray(x)?x:[];}catch(e){return[];}})()};
+function mmSave(){try{localStorage.setItem("ksMeetList",JSON.stringify(MM.list));}catch(e){}}
+const MTYPES=[["parents","parents","މައިންބަފައިން","Parents"],["students","students","ދަރިވަރުން","Students"],["staff","staff","މުވައްޒަފުން","Staff"],["teachers","staff","ޓީޗަރުން","Teachers"]];
+const mtTypeL=k=>{const t=MTYPES.find(x=>x[0]===k);return t?LG(t[2],t[3]):"";};
+function mtFmtDate(d){if(!d)return"";const[y,m,x]=d.split("-").map(Number);return LANG==="en"?`${x} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${y}`:`${x} ${DVM[m-1]} ${y}`;}
 function mtSave(){try{localStorage.setItem("ksMeet",JSON.stringify(MT));}catch(e){}}
-function meetView(){if(!MT.date)MT.date=todayMV();if(!MTL.data.loaded){MTL.data.loaded=1;setTimeout(mtPickLoad,0);}
+function meetEdit(){if(!MT.date)MT.date=todayMV();if(!MTL.data.loaded){MTL.data.loaded=1;setTimeout(mtPickLoad,0);}
   const rows=MT.rows.map((r,i)=>`<div class="mtr"><span class="mtn num">${i+1}</span><input data-mtn="${i}" value="${esc(r.name)}" placeholder="${LG("ނަން","Name")}"><input data-mtt="${i}" value="${esc(r.title)}" placeholder="${LG("މަޤާމު","Title")}"><button type="button" class="mtx" data-mtdel="${i}" aria-label="Remove">×</button></div>`).join("");
   return `<div class="card mtc"><h3 class="h" style="margin:0 0 4px">${LG("ބައްދަލުވުން","Meeting attendance")}</h3><p class="pct" style="margin:0 0 14px">${LG("ބައްދަލުވުމުގެ ސުރުޚީ އަދި ހާޒިރުވި މީހުން ލިޔުއްވާ، ދެން އިމޭޖެއްގެ ގޮތުގައި ޑައުންލޯޑް ކުރައްވާ.","Add the meeting title and who attended, then download it as an image.")}</p>
    <div class="mtg"><label><span>${LG("ސުރުޚީ","Title")}</span><input id="mtTitle" value="${esc(MT.title)}"></label><label><span>${LG("ތާރީޚު","Date")}</span><input id="mtDate" type="date" value="${esc(MT.date)}"></label></div>
@@ -2154,7 +2163,16 @@ function meetView(){if(!MT.date)MT.date=todayMV();if(!MTL.data.loaded){MTL.data.
     <div class="mta"><button type="button" class="btn sm ghost" data-mtpall>${LG("ފެންނަ އެންމެންނަށް ޗެކްކުރޭ","Select all shown")}</button><button type="button" class="btn sm" data-mtpadd id="mtPadd">${LG("އިތުރުކުރޭ","Add selected")} (${MTL.sel.size})</button></div></div>
    <div class="mta"><button type="button" class="btn sm ghost" data-mtadd>+ ${LG("މީހަކު އިތުރުކުރޭ","Add person")}</button><button type="button" class="btn sm ghost" data-mtclear>${LG("ހުސްކުރޭ","Clear")}</button></div>
    <label class="mtbulk"><span>${LG("ގިނަ ނަމުގައި ލިޔުއްވާ (ކޮންމެ ނަމެއް ވަކި ސަތަރެއްގައި: ނަން، މަޤާމު)","Paste several (one per line: name, title)")}</span><textarea id="mtBulk" rows="3"></textarea><button type="button" class="btn sm ghost" data-mtbulk>${LG("އިތުރުކުރޭ","Add")}</button></label>
-   <button type="button" class="btn" data-mtdl style="margin-top:14px">⬇ ${LG("އިމޭޖެއްގެ ގޮތުގައި ޑައުންލޯޑް","Download as image")}</button><div class="msg" id="mtMsg"></div></div>`;}
+   ${mtPts("disc",LG("ބައްދަލުވުމުގައި ބަހުސް ކުރެވުނު ކަންތައްތައް","Meeting discussion"))}${mtPts("dec",LG("ބައްދަލުވުމުގައި ނިންމި ނިންމުންތައް","Decisions made"))}
+   <div class="mta" style="margin-top:16px"><button type="button" class="btn" data-mtsave>${LG("ސޭވް ކުރޭ","Save")}</button><button type="button" class="btn ghost" data-mtcancel>${LG("ކެންސަލް","Cancel")}</button></div><div class="msg" id="mtMsg"></div></div>`;}
+function mtPts(k,title){const A=MT[k]||[];return `<div class="mtpt"><div class="mth"><b class="h">${title}</b><span class="mcnt num">${A.filter(x=>(x||"").trim()).length}</span></div>${A.map((x,i)=>`<div class="mtpr"><span class="mtn num">${i+1}</span><textarea rows="2" dir="auto" data-mtp="${k}:${i}">${esc(x)}</textarea><button type="button" class="mtx" data-mtpx="${k}:${i}" aria-label="Remove">×</button></div>`).join("")}<button type="button" class="btn sm ghost" data-mtpa="${k}">+ ${LG("ނުކުތާއެއް އިތުރުކުރޭ","Add point")}</button></div>`;}
+function meetView(){
+  if(MM.mode==="type")return `<div class="card mtc"><h3 class="h" style="margin:0 0 4px">${LG("ބައްދަލުވުން އިތުރުކުރޭ","Add meeting")}</h3><p class="pct" style="margin:0 0 14px">${LG("ބައްދަލުވުމަކީ ކޮންމެ ބައްދަލުވުމެއްތޯ ހިޔާރުކުރައްވާ","Who is this meeting with?")}</p><div class="mtty">${MTYPES.map(t=>`<button type="button" data-mtty="${t[0]}"><b>${LG(t[2],t[3])}</b></button>`).join("")}</div><div class="mta" style="margin-top:14px"><button type="button" class="btn ghost" data-mtcancel>${LG("ފަހަތަށް","Back")}</button></div></div>`;
+  if(MM.mode==="edit")return meetEdit();
+  if(MM.mode==="done"){const m=MM.list.find(x=>x.id===MM.cur);if(m)return `<div class="card mtc"><h3 class="h" style="margin:0 0 4px">✓ ${LG("ބައްދަލުވުން ސޭވް ކުރެވުނު","Meeting saved")}</h3><p class="pct" style="margin:0 0 14px"><b>${esc(m.title)}</b> · ${esc(mtTypeL(m.type))} · ${esc(mtFmtDate(m.date))}</p><div class="mta"><button type="button" class="btn" data-mtdl data-mtid="${m.id}">⬇ ${LG("އިމޭޖެއްގެ ގޮތުގައި ޑައުންލޯޑް (ހާޒިރީ)","Download attendance as image")}</button><button type="button" class="btn ghost" data-mtlist>${LG("ބައްދަލުވުންތައް","All meetings")}</button></div><div class="msg" id="mtMsg"></div></div>`;}
+  const L=MM.list.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  return `<div class="card mtc"><div class="mth"><h3 class="h" style="margin:0">${LG("ބައްދަލުވުންތައް","Meetings")}</h3><button type="button" class="btn sm" data-mtnew>+ ${LG("ބައްދަލުވުމެއް އިތުރުކުރޭ","Add meeting")}</button></div>
+   ${L.length?L.map(m=>`<div class="mtli"><div class="mtlt"><b>${esc(m.title)}</b><small>${esc(mtTypeL(m.type))} · ${esc(mtFmtDate(m.date))} · ${(m.rows||[]).filter(r=>(r.name||"").trim()).length} ${LG("ހާޒިރު","attended")}</small></div><div class="mtla"><button type="button" class="btn sm" data-mtdl data-mtid="${m.id}">⬇ ${LG("އިމޭޖް","Image")}</button><button type="button" class="btn sm ghost" data-mtedit="${m.id}">${LG("އެޑިޓް","Edit")}</button><button type="button" class="btn sm ghost" data-mtrm="${m.id}">${LG("ފޮހެލާ","Delete")}</button></div>${((m.disc||[]).filter(x=>x.trim()).length||(m.dec||[]).filter(x=>x.trim()).length)?`<details class="mtd"><summary>${LG("ބަހުސާއި ނިންމުންތައް","Discussion & decisions")}</summary>${[["disc",LG("ބަހުސް","Discussion")],["dec",LG("ނިންމުންތައް","Decisions")]].map(([k,l])=>(m[k]||[]).filter(x=>x.trim()).length?`<h5>${l}</h5><ol>${m[k].filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:"").join("")}</details>`:""}</div>`).join(""):`<div class="dbig muted" style="margin-top:12px">${LG("އެއްވެސް ބައްދަލުވުމެއް ނެތް","No meetings yet")}</div>`}</div>`;}
 const MTL={src:"staff",q:"",sel:new Set(),data:{},busy:0,err:""};
 function mtItems(){const D=MTL.data,en=LANG==="en",pk=(a,b)=>en?(a||b||""):(b||a||"");
   if(MTL.src==="staff")return(D.staff||[]).filter(x=>x.published!==false&&x.data).map(x=>({k:"s"+x.id,name:pk(x.data.name_en,x.data.name_dv),title:pk(x.data.title_en,x.data.title_dv)})).filter(x=>x.name);
@@ -2178,7 +2196,7 @@ async function mtImage(){
   const title=(MT.title||"").trim()||(en?"Meeting":"ބައްދަލުވުން"),R=MT.rows.filter(r=>(r.name||"").trim());
   const cv=document.createElement("canvas"),ctx=cv.getContext("2d"),TF=en?`800 50px ${LF}`:`56px ${HF}`;
   const wrap=(t,w)=>{const o=[];let l="";String(t).split(/\s+/).filter(Boolean).forEach(x=>{const q=l?l+" "+x:x;if(ctx.measureText(q).width>w&&l){o.push(l);l=x;}else l=q;});if(l)o.push(l);return o;};
-  ctx.font=TF;const TL=wrap(title,IW),RH=108,HH=250,titleH=TL.length*(en?70:92),boxes=[[en?"Date":"ތާރީޚު",(()=>{const[y,m,d]=(MT.date||todayMV()).split("-").map(Number);return en?`${d} ${["January","February","March","April","May","June","July","August","September","October","November","December"][m-1]} ${y}`:`${d} ${DVM[m-1]} ${y}`;})(),0],[en?"Attendees":"ހާޒިރުވި ޢަދަދު",String(R.length),1]];
+  ctx.font=TF;const TL=wrap(title,IW),RH=108,HH=250,titleH=TL.length*(en?70:92),boxes=[[en?"Date":"ތާރީޚު",(()=>{const[y,m,d]=(MT.date||todayMV()).split("-").map(Number);return en?`${d} ${["January","February","March","April","May","June","July","August","September","October","November","December"][m-1]} ${y}`:`${d} ${DVM[m-1]} ${y}`;})(),0],[en?"Attendees":"ހާޒިރުވި ޢަދަދު",String(R.length),1]].concat(MT.type?[[en?"Meeting with":"ބައްދަލުވި ފަރާތް",mtTypeL(MT.type),0]]:[]);
   const listH=R.length?R.length*RH+48:0,H=HH+60+70+titleH+30+boxes.length*(118+16)+20+(listH?24+listH:0)+60+150,S=2;cv.width=W*S;cv.height=H*S;ctx.scale(S,S);
   const T=(t,x,y,f,c,a,dir)=>{ctx.font=f;ctx.fillStyle=c;ctx.textAlign=a;ctx.direction=dir||(rtl?"rtl":"ltr");ctx.fillText(t,x,y);};
   const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();};
@@ -2209,12 +2227,24 @@ document.addEventListener("click",e=>{const t=e.target,b=t.closest&&t.closest("[
   else if(b.dataset.mtpadd!=null){const have=new Set(MT.rows.map(x=>x.name.trim().toLowerCase()));mtItems().filter(x=>MTL.sel.has(x.k)).forEach(x=>{if(!have.has(x.name.trim().toLowerCase()))MT.rows.push({name:x.name,title:x.title});});MTL.sel=new Set();mtSave();render();}});
 document.addEventListener("change",e=>{const c=e.target;if(c.dataset&&c.dataset.mtpick!=null){c.checked?MTL.sel.add(c.dataset.mtpick):MTL.sel.delete(c.dataset.mtpick);mtPickRefresh();}});
 document.addEventListener("input",e=>{if(e.target.id==="mtQ"){MTL.q=e.target.value;mtPickRefresh();}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.mtp){const[k,i]=t.dataset.mtp.split(":");MT[k][+i]=t.value;mtSave();}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mtnew],[data-mtty],[data-mtcancel],[data-mtlist],[data-mtedit],[data-mtrm],[data-mtsave],[data-mtpa],[data-mtpx]");if(!b)return;const D=b.dataset;
+  if(D.mtnew!=null){Object.assign(MT,{title:"",date:todayMV(),rows:[],type:"",disc:[""],dec:[""],id:null});MM.mode="type";mtSave();render();}
+  else if(D.mtty){const t=MTYPES.find(x=>x[0]===D.mtty);MT.type=t[0];MTL.src=t[1];MTL.sel=new Set();MTL.q="";MTL.err="";MM.mode="edit";mtSave();render();mtPickLoad();}
+  else if(D.mtcancel!=null||D.mtlist!=null){MM.mode="list";render();}
+  else if(D.mtedit){const m=MM.list.find(x=>x.id===D.mtedit);if(!m)return;Object.assign(MT,JSON.parse(JSON.stringify(m)));if(!MT.disc.length)MT.disc=[""];if(!MT.dec.length)MT.dec=[""];const t=MTYPES.find(x=>x[0]===MT.type);MTL.src=t?t[1]:"staff";MTL.sel=new Set();MM.mode="edit";render();mtPickLoad();}
+  else if(D.mtrm){if(!confirm(LG("މި ބައްދަލުވުން ފޮހެލަންތޯ؟","Delete this meeting?")))return;MM.list=MM.list.filter(x=>x.id!==D.mtrm);mmSave();render();}
+  else if(D.mtpa){MT[D.mtpa].push("");mtSave();render();setTimeout(()=>{const l=document.querySelectorAll(`[data-mtp^="${D.mtpa}:"]`);if(l.length)l[l.length-1].focus();},30);}
+  else if(D.mtpx){const[k,i]=D.mtpx.split(":");MT[k].splice(+i,1);if(!MT[k].length)MT[k].push("");mtSave();render();}
+  else if(D.mtsave!=null){const m=document.getElementById("mtMsg");if(!(MT.title||"").trim()){if(m){m.className="msg err";m.textContent=LG("ބައްދަލުވުމުގެ ސުރުޚީ ލިޔުއްވާ","Enter the meeting title");}return;}
+    const rec={id:MT.id||("m"+Date.now()),type:MT.type,title:MT.title.trim(),date:MT.date||todayMV(),rows:MT.rows.filter(r=>(r.name||"").trim()),disc:(MT.disc||[]).map(x=>x.trim()).filter(Boolean),dec:(MT.dec||[]).map(x=>x.trim()).filter(Boolean)};
+    const i=MM.list.findIndex(x=>x.id===rec.id);if(i>=0)MM.list[i]=rec;else MM.list.push(rec);mmSave();MT.id=rec.id;MM.cur=rec.id;MM.mode="done";render();}});
 document.addEventListener("click",async e=>{const t=e.target,b=t.closest&&t.closest("[data-mtadd],[data-mtdel],[data-mtclear],[data-mtbulk],[data-mtdl]");if(!b)return;
   if(b.dataset.mtadd!=null){MT.rows.push({name:"",title:""});mtSave();render();setTimeout(()=>{const l=document.querySelectorAll("[data-mtn]");if(l.length)l[l.length-1].focus();},30);}
   else if(b.dataset.mtdel!=null){MT.rows.splice(+b.dataset.mtdel,1);mtSave();render();}
   else if(b.dataset.mtclear!=null){if(MT.rows.length&&!confirm(LG("ހުރިހާ ނަމެއް ފޮހެލަންތޯ؟","Clear all names?")))return;MT.rows=[];MT.title="";mtSave();render();}
   else if(b.dataset.mtbulk!=null){const ta=document.getElementById("mtBulk");(ta.value||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(l=>{const m=l.split(/\s*[|,،]\s*/);MT.rows.push({name:m[0]||"",title:m.slice(1).join(", ")});});mtSave();render();}
-  else if(b.dataset.mtdl!=null){const m=document.getElementById("mtMsg");if(!MT.rows.some(x=>(x.name||"").trim())){if(m){m.className="msg err";m.textContent=LG("ކުޑަމިނުން ނަމެއް ލިޔުއްވާ","Add at least one name");}return;}b.disabled=true;try{await mtImage();if(m){m.className="msg ok";m.textContent=LG("ޑައުންލޯޑް ކުރެވުނު","Downloaded");}}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}b.disabled=false;}});
+  else if(b.dataset.mtdl!=null){if(b.dataset.mtid){const sv=MM.list.find(x=>x.id===b.dataset.mtid);if(sv)Object.assign(MT,JSON.parse(JSON.stringify(sv)));}const m=document.getElementById("mtMsg");if(!MT.rows.some(x=>(x.name||"").trim())){if(m){m.className="msg err";m.textContent=LG("ކުޑަމިނުން ނަމެއް ލިޔުއްވާ","Add at least one name");}return;}b.disabled=true;try{await mtImage();if(m){m.className="msg ok";m.textContent=LG("ޑައުންލޯޑް ކުރެވުނު","Downloaded");}}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}b.disabled=false;}});
 /* ===== Perfect attendance (previous calendar month) ===== */
 const paPrev=()=>{const t=todayMV(),d=new Date(+t.slice(0,4),+t.slice(5,7)-2,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");};
 async function paLoad(){if(DB.paBusy||!ME||!ME.staff&&!ME.admin)return;DB.paBusy=1;const pm=paPrev();
