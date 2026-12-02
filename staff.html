@@ -1848,11 +1848,18 @@ async function psPdf(btn){const c=PS.cur;if(!c)return;const old=btn?btn.innerHTM
   if(btn){btn.disabled=false;btn.innerHTML=old;}}
 /* staff side: My payslip */
 async function mpLoad(){if(MP.loading)return;MP.loading=true;try{MP.list=await rpc("payslip_mine");MP.err="";if(!MP.sel&&MP.list.length)MP.sel=MP.list[0].period;}catch(e){MP.err=e.message;}MP.loading=false;render();}
+const MPCSS=`.mplist{display:flex;flex-direction:column;gap:10px}.mpm{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}.mph{all:unset;box-sizing:border-box;width:100%;min-height:72px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;direction:ltr;text-align:left}.mph:focus-visible{outline:3px solid var(--text);outline-offset:-3px}
+.mpt{width:46px;height:46px;border-radius:13px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;font-family:Arial,Helvetica,sans-serif}.mpt i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:1px}.mpt b{font-size:13px;font-weight:800}.mpm.open .mpt{background:var(--p);color:#fff}
+.mpn{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;font-family:Arial,Helvetica,sans-serif}.mpn b{font-size:15px}.mpn small{font-size:12px;color:var(--muted)}.mpv{display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-family:Arial,Helvetica,sans-serif}.mpv small{font-size:9.5px;letter-spacing:.8px;color:var(--muted)}.mpv b{font-size:15px;font-variant-numeric:tabular-nums}
+.mpc{flex:none;transition:transform .2s}.mpm.open .mpc{transform:rotate(180deg)}.mpb{border-top:1px solid var(--line);padding:16px 12px 14px}.mpdl{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:14px auto 0;max-width:540px}`;
 function mpView(){if(!MP.list&&!MP.loading&&!MP.err)mpLoad();
   if(MP.err)return `<div class="card"><div class="msg err">${esc(MP.err)}</div></div>`;if(!MP.list)return `<div class="card sk" aria-busy="true"><i class="skl" style="width:45%;height:16px"></i><i class="skb"></i><i class="skb"></i></div>`;
   if(!MP.list.length)return `<div class="card"><div class="empty">${LG("ޕޭސްލިޕެއް ޕަބްލިޝް ކުރެވިފައެއް ނެތް","No payslip has been published for you yet.")}</div></div>`;
-  const x=MP.list.find(y=>y.period===MP.sel)||MP.list[0];MP.cur=x;
-  return `<div class="card"><div class="spmeta"><label><span>${LG("މަސް","Month")}</span><select id="mpPer">${MP.list.map(y=>`<option value="${y.period}" ${y.period===x.period?"selected":""}>${psMonthLbl(y.period)}</option>`).join("")}</select></label><button type="button" class="btn" data-mpprint><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-inline-end:6px"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>${LG("ޕީޑީއެފް ޑައުންލޯޑް","Download PDF")}</button></div><style>${PSCSS}</style>${psDoc(x.data,x.period)}</div>`;}
+  MP.cur=MP.list.find(y=>y.period===MP.sel)||null;
+  const MO=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const dl=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-inline-end:6px"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>`;
+  return `<style>${MPCSS}</style><div class="mplist">${MP.list.map(y=>{const o=MP.cur===y,[yy,mm]=y.period.split("-").map(Number);
+    return `<div class="mpm${o?" open":""}"><button type="button" class="mph" data-mprow="${y.period}" aria-expanded="${o}"><span class="mpt"><i>${MO[mm-1]}</i><b>${String(yy).slice(2)}</b></span><span class="mpn"><b>${psMonthLbl(y.period)}</b><small>${psPeriod(y.period)}</small></span><span class="mpv"><small>${LG("ލިބޭ ޢަދަދު","NET PAY")}</small><b>${psF(y.data.net)}</b></span><svg class="mpc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${o?`<div class="mpb"><style>${PSCSS}</style>${psDoc(y.data,y.period)}<button type="button" class="btn mpdl" data-mpprint>${dl}${LG("ޕީޑީއެފް ޑައުންލޯޑް","Download PDF")}</button></div>`:""}</div>`;}).join("")}</div>`;}
 
 const VAPID_PUB="BKrHy1566547jq6CZTOFxHpGutbBXU4Y1dN-YMHL8SkECFzkwdEwTf0u-_1JxK4Jl81IXxxmG52v2lvQXD_9z7Q";
 function pushOK(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;}
@@ -2008,6 +2015,7 @@ document.addEventListener("click",async e=>{
   if(e.target.closest("[data-psgen]")){psGenerate();return;}
   if(e.target.closest("[data-pscancel]")){PS.draft=null;PS.msg="";render();return;}
   const pb_=e.target.closest("[data-pspub]");if(pb_){psPublish(pb_.dataset.pspub==="1");return;}
+  {const r=e.target.closest("[data-mprow]");if(r){MP.sel=MP.sel===r.dataset.mprow?"":r.dataset.mprow;render();return;}}
   {const b=e.target.closest("[data-mpprint]");if(b){if(MP.cur){PS.cur={d:MP.cur.data,period:MP.cur.period};psPdf(b);}return;}}
   const pe=e.target.closest("[data-pushen]");if(pe){pe.disabled=true;pushOn().then(ok=>{bellClose();if(!ok)alert(LANG==="en"?"Notifications were not allowed.":"ނޯޓިފިކޭޝަން ހުއްދަ ނުކުރެވުނު.");else alert(LANG==="en"?"Phone notifications are on.":"ފޯނުގެ ނޯޓިފިކޭޝަން ހުޅުވިއްޖެ.");}).catch(x=>{bellClose();alert((LANG==="en"?"Could not turn on notifications: ":"ނޯޓިފިކޭޝަން ހުޅުވޭނެ ނުވި: ")+(x&&x.message||x));});return;}
   if(e.target.closest("[data-pushoff]")){pushOff().then(bellClose);return;}
