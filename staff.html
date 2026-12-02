@@ -1776,6 +1776,8 @@ function psParse(wb,staff){const ws=wb.Sheets["Salary"]||wb.Sheets[wb.SheetNames
   if(hr<0)throw new Error("This does not look like the salary sheet (no \"Personal No.\" heading found).");
   const col={};(A[hr]||[]).forEach((c,i)=>{const k=psKey(c);if(k&&!(k in col))col[k]=i;});
   let period="";const c4=ws["C4"];if(c4&&c4.v){let d=c4.v;if(!(d instanceof Date)&&typeof d==="number")d=new Date(Math.round((d-25569)*86400000));if(d instanceof Date&&!isNaN(d)){const u=new Date(d.getTime()+12*3600000);period=u.getUTCFullYear()+"-"+String(u.getUTCMonth()+1).padStart(2,"0");}}
+  const BK={};const wd=wb.Sheets["STAFF DETAILS"];if(wd){const D=XLSX.utils.sheet_to_json(wd,{header:1,raw:true,defval:null,blankrows:false});let h2=-1;for(let i=0;i<Math.min(D.length,10);i++){if((D[i]||[]).some(c=>psKey(c)==="bank name")){h2=i;break;}}
+    if(h2>=0){const H=D[h2].map(psKey),jb=H.indexOf("bank name"),ja=H.indexOf("bank account no"),jp=H.findIndex(x=>x.startsWith("sap personal"));for(let i=h2+1;i<D.length;i++){const r=D[i]||[],nm=r[jb]==null?"":String(r[jb]).trim();if(!nm)continue;if(jp>=0&&r[jp]!=null)BK["p"+String(r[jp]).trim()]=nm;if(ja>=0&&r[ja]!=null)BK["a"+String(r[ja]).trim()]=nm;}}}
   const rows=[],warn=[];
   for(let i=hr+1;i<A.length;i++){const R=A[i]||[],g=k=>{const j=col[psKey(k)];return j==null?null:R[j];},n=k=>r2(psN(g(k))),s=k=>{const v=g(k);return v==null?"":String(v).trim();};
     const pno=s("Personal No."),name=s("Name");if(!/^\d{3,}$/.test(pno)||!name)continue;
@@ -1785,7 +1787,7 @@ function psParse(wb,staff){const ws=wb.Sheets["Salary"]||wb.Sheets[wb.SheetNames
     if(Math.abs(sum-total)>0.011)warn.push(name+": earnings add up to "+psF(sum)+" but Total Income is "+psF(total));
     if(Math.abs(r2(total-td)-net)>0.011)warn.push(name+": total income minus deductions is not equal to Net Pay");
     const email=s("Email");
-    rows.push({pno,name,email:psMatch(name,email,staff),data:{v:1,name,des:s("Designation"),rank:s("Rank"),school:s("School"),idc:s("ID Card/ PP #"),rcn:s("RCN"),pno,bank:s("Bank Account numbers"),days:n("No. of Days"),att:n("No.of Days Attended"),abs:n("Haazirunuva ( days)"),late:n("Late Fine (Mints)")+n("Late Fine (Mints) Ramazan"),food:(earn.some(x=>x[0]==="Food Allowance"&&x[2]>0)?n("No. of Days"):0),earn,total,ded,td,net}});}
+    rows.push({pno,name,email:psMatch(name,email,staff),data:{v:1,name,des:s("Designation"),rank:s("Rank"),school:s("School"),idc:s("ID Card/ PP #"),rcn:s("RCN"),pno,bank:s("Bank Account numbers"),bankn:BK["p"+pno]||BK["a"+s("Bank Account numbers")]||"",days:n("No. of Days"),att:n("No.of Days Attended"),abs:n("Haazirunuva ( days)"),late:n("Late Fine (Mints)")+n("Late Fine (Mints) Ramazan"),food:(earn.some(x=>x[0]==="Food Allowance"&&x[2]>0)?n("No. of Days"):0),earn,total,ded,td,net}});}
   if(!rows.length)throw new Error("No staff rows were found in this sheet.");
   if(rows.every(r=>!r.data.net))throw new Error("The Net Pay column is empty. Open the file in Excel, let it calculate, save it and upload it again.");
   return {period,rows,warn};}
@@ -1821,7 +1823,7 @@ function psDoc(d,period){const e=esc,earn=(d.earn||[]).filter(r=>r[2]),ded=(d.de
   const kv=(a,b)=>(b===""||b==null)?"":`<div><small>${a}</small><b>${e(b)}</b></div>`;
   return `<div class="psdoc"><div class="phd"><img src="/logo-black.png" alt=""><div class="nm">Kondey School</div><div class="mn">Ministry of Education, Higher Education and Skills Development</div><div class="ps">PAY SLIP</div><div class="pmo"><b>${psMonthLbl(period)}</b> · ${psPeriod(period)}</div></div>
   <div class="tiles"><div class="tile"><small>Earnings</small><b>${psA(d.total)}</b></div><div class="tile"><small>Deductions</small><b>${psA(d.td)}</b></div><div class="tile n"><small>Net pay (MVR)</small><b>${psA(d.net)}</b></div></div>
-  <div class="card"><div class="g2">${kv("Name",d.name)}${kv("Designation",d.des)}${kv("ID card",d.idc)}${kv("Record card",d.rcn)}${kv("Days attended",d.att?d.att+" of "+d.days:"")}${kv("Days eligible for food allowance",d.food||"")}${kv("Bank account",d.bank)}${d.abs?kv("Days absent",d.abs):""}${d.late?kv("Minutes late",d.late):""}</div></div>
+  <div class="card"><div class="g2">${kv("Name",d.name)}${kv("Designation",d.des)}${kv("ID card",d.idc)}${kv("Record card",d.rcn)}${kv("Days attended",d.att?d.att+" of "+d.days:"")}${kv("Days eligible for food allowance",d.food||"")}${kv("Bank name",d.bankn)}${kv("Bank account",d.bank)}${d.abs?kv("Days absent",d.abs):""}${d.late?kv("Minutes late",d.late):""}</div></div>
   <div class="card"><h5>Earnings</h5>${earn.map(r=>`<div class="r2"><span>${e(r[0])}</span><span>${psA(r[2])}</span></div>`).join("")}<div class="r2 t"><span>Total</span><span>${psA(d.total)}</span></div></div>
   ${ded.length?`<div class="card"><h5>Deductions</h5>${ded.map(r=>`<div class="r2"><span>${e(r[0])}</span><span>${psA(r[1])}</span></div>`).join("")}<div class="r2 t"><span>Total</span><span>${psA(d.td)}</span></div></div>`:""}
   <div class="pf">This is a computer-generated payslip and does not require a signature.<br>For any questions, contact Thariga Abdulla · 9885876</div></div>`;}
