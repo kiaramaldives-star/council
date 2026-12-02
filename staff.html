@@ -2296,7 +2296,7 @@ function permitView(){if(PM.busy&&!PM.staff.length)return `<div class="card mtc"
     return `<tr class="${ed?"pmed":""}"><td class="pmn"><b>${esc(LANG==="en"?(x.en||x.dv):(x.dv||x.en))}</b><small class="num">ID ${esc(x.code)}</small></td>
     <td dir="ltr">${ed?f("permit_no","text","WP00000000")+f("passport_no","text","Passport"):`<b class="num">${esc(r.permit_no||"—")}</b><small class="num">${esc(r.passport_no||"—")}</small>`}</td>
     <td dir="ltr">${ed?f("permit_name"):`<span class="num">${esc(r.permit_name||"—")}</span>`}</td>
-    <td dir="ltr">${ed?f("issue_date","date")+f("expiry_date","date"):`<span class="num pmrg">${esc(r.issue_date||"—")} → ${esc(r.expiry_date||"—")}</span>`}</td>
+    <td dir="${LANG==='en'?'ltr':'rtl'}">${ed?f("issue_date","date")+f("expiry_date","date"):`<span class="num pmrg">${esc(r.issue_date||"—")} ${LANG==="en"?"→":"←"} ${esc(r.expiry_date||"—")}</span>`}</td>
     <td><div class="pmrem ${cls}">${pmBadge(r)}<i><u style="width:${pc}%"></u></i></div></td>
     <td dir="ltr"><span class="pms">${esc(r.status||"—")}</span><small class="num">${pmAt(r.checked_at)}</small>${r.check_msg&&r.check_msg!=="ok"?`<small class="pmck">${esc(r.check_msg)}</small>`:""}</td>
     <td class="pmact">${ed?`<button type="button" class="btn sm" data-pmsave="${esc(x.code)}">${LG("ސޭވް","Save")}</button><button type="button" class="btn sm ghost" data-pmcancel="${esc(x.code)}">${LG("ކެންސަލް","Cancel")}</button>`:`<button type="button" class="btn sm ghost" data-pmedit="${esc(x.code)}">${LG("އެޑިޓް","Edit")}</button>`}</td></tr>`;};
