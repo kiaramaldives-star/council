@@ -1267,7 +1267,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-unslip]")){unSlip(b.dataset.unslip);return;}
   if(b=t.closest("[data-unst]")){const [id,st]=b.dataset.unst.split("|");let note=null;
     if(st==="rejected"){note=prompt(TX("ސްލިޕް ނުގަބޫލުކުރި ސަބަބު ލިޔުއްވާ","Why is the slip rejected? (the parent will see this)"));if(!note||!note.trim())return;}
-    else if(st==="cancelled"){note=prompt(TX("ކެންސަލް ކުރާ ސަބަބު (ބޭނުންނަމަ)","Reason for cancelling (optional)"));if(note===null)return;}
+    else if(st==="cancelled"){note=prompt(TX("ކެންސަލް ކުރާ ސަބަބު ލިޔުއްވާ (ބެލެނިވެރިޔާއަށް ފެންނާނެ)","Why is the order cancelled? (the parent will see this)"));if(!note||!note.trim())return;}
     else if(st==="paid"&&!confirm(TX("ފައިސާ ލިބުނު ކަމަށް ބަލާ؟","Mark this order as paid?")))return;
     b.disabled=true;try{await rpc("uniform_admin_status",{p_id:+id,p_status:st,p_note:note});await unLoad();rgClose();}catch(er){alert(er.message);b.disabled=false;}return;}
   if(b=t.closest("[data-unsave]")){const v=k=>($("#"+k)||{}).value||"",it=(UN.items||[])[0]||{};
