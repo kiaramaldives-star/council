@@ -1242,6 +1242,7 @@ function unDetail(id){
   document.body.appendChild(m);document.body.classList.add("mdl-open");
 }
 async function unSlip(path){const w=window.open("","_blank");try{const r=await fetch(`${SB_URL}/storage/v1/object/sign/uniform-slips/${path}`,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+await token(),"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300})});const j=await r.json();if(!r.ok||!j.signedURL)throw new Error(j.message||"not found");const u=`${SB_URL}/storage/v1${j.signedURL}`;if(w)w.location=u;else location.href=u;}catch(e){if(w)w.close();alert(e.message);}}
+const UN_SMS=[["received","އޯޑަރު ލިބުނުއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް އޯޑަރު {ref} ލިބިއްޖެ. ފައިސާގެ ސްލިޕް ބެލުމަށްފަހު އަޕްޑޭޓެއް ފޮނުވާނަމެވެ."],["paid","ފައިސާ ލިބުނުއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް އޯޑަރު {ref} ގެ ފައިސާ ލިބިއްޖެ. ޔުނިފޯމް ތައްޔާރުވުމުން އަންގާނަމެވެ."],["rejected","ސްލިޕް ނުގަބޫލުކުރިއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް އޯޑަރު {ref} ގެ ސްލިޕް ގަބޫލެއް ނުކުރެވުނެވެ. ސަބަބު: {note}. ގުޅުއްވުމަށް: {contact}"],["ready","ޔުނިފޯމް ތައްޔާރުވީއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް {ref} ތައްޔާރުވެއްޖެ. ސްކޫލުން ނަގާލެއްވުމަށް އެދެމެވެ."],["cancelled","އޯޑަރު ކެންސަލް ކުރިއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް އޯޑަރު {ref} ކެންސަލް ކުރެވިއްޖެއެވެ. ސަބަބު: {note}"]];
 function unSetOpen(){
   const s=UN.set||{},it=(UN.items||[])[0]||{variants:[]};
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
@@ -1250,6 +1251,10 @@ function unSetOpen(){
   <div class="mdlbd"><label class="rlo"><input type="checkbox" id="un_open" ${s.open?"checked":""}><span>${LG("އޯޑަރު ބަލައިގަންނަ (ހުޅުވާ)","Accept orders (open)")}</span></label>
   <div class="vdh">${LG("ބޭންކް މަޢުލޫމާތު","Bank details")}</div><div class="shf2"><label><span>${LG("ބޭންކް","Bank")}</span><input id="un_bank" value="${esc(s.bank_name||"")}"></label><label><span>${LG("އެކައުންޓް ނަން","Account name")}</span><input id="un_an" value="${esc(s.account_name||"")}"></label><label><span>${LG("އެކައުންޓް ނަންބަރު","Account number")}</span><input id="un_ac" value="${esc(s.account_no||"")}" dir="ltr"></label><label><span>${LG("ގުޅޭނެ ނަންބަރު","Contact number")}</span><input id="un_ct" value="${esc(s.contact||"")}" dir="ltr"></label>
   <label class="full"><span>${LG("ނޯޓް (ދިވެހި)","Note (Dhivehi)")}</span><input id="un_ndv" value="${esc(s.note_dv||"")}"></label><label class="full"><span>${LG("ނޯޓް (English)","Note (English)")}</span><input id="un_nen" value="${esc(s.note_en||"")}"></label></div>
+  <div class="vdh">${LG("ބެލެނިވެރިންނަށް ފޮނުވާ މެސެޖު (SMS)","Messages to parents (SMS)")}</div>
+  <label class="rlo"><input type="checkbox" id="un_smson" ${s.sms_off?"":"checked"}><span>${LG("މެސެޖު ފޮނުވާ","Send SMS to parents")}</span></label>
+  <p class="pct">${LG("ބޭނުންވާ ބަދަލު ގެނެސްލައްވާ. ބޭނުންކުރެވޭ ބަސްތައް: {student} ދަރިވަރުގެ ނަން، {ref} އޯޑަރު ނަންބަރު، {note} ސަބަބު، {contact} ގުޅޭނެ ނަންބަރު، {total} ޖުމްލަ.","Edit the texts as needed. You can use {student}, {ref}, {note}, {contact} and {total}.")}</p>
+  ${UN_SMS.map(([k,l,d])=>`<label class="full"><span>${esc(l)}</span><textarea id="un_t_${k}" rows="3" dir="rtl" style="width:100%;font-family:inherit">${esc(s["tpl_"+k+"_dv"]||d)}</textarea></label>`).join("")}
   <div class="vdh">${LG("އައިޓަމް އަދި އަގު","Item and prices")}</div><div class="shf2"><label><span>${LG("ނަން (English)","Name (English)")}</span><input id="un_in" value="${esc(it.name_en||"")}"></label><label><span>${LG("ނަން (ދިވެހި)","Name (Dhivehi)")}</span><input id="un_idv" value="${esc(it.name_dv||"")}"></label>
   <label class="full"><span>${LG("ތަފްސީލް (English)","Description (English)")}</span><input id="un_de" value="${esc(it.desc_en||"")}"></label><label class="full"><span>${LG("ތަފްސީލް (ދިވެހި)","Description (Dhivehi)")}</span><input id="un_dd" value="${esc(it.desc_dv||"")}"></label>
   <label class="full"><span>${LG("ފޮޓޯ ލިންކް","Picture path")}</span><input id="un_im" value="${esc(it.image||"")}" dir="ltr"></label></div>
@@ -1272,7 +1277,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
     b.disabled=true;try{await rpc("uniform_admin_status",{p_id:+id,p_status:st,p_note:note});await unLoad();rgClose();}catch(er){alert(er.message);b.disabled=false;}return;}
   if(b=t.closest("[data-unsave]")){const v=k=>($("#"+k)||{}).value||"",it=(UN.items||[])[0]||{};
     stkDo(b,async()=>{
-      await rpc("uniform_settings_set",{p:{open:$("#un_open").checked,bank_name:v("un_bank"),account_name:v("un_an"),account_no:v("un_ac"),contact:v("un_ct"),note_dv:v("un_ndv"),note_en:v("un_nen")}});
+      await rpc("uniform_settings_set",{p:{open:$("#un_open").checked,bank_name:v("un_bank"),account_name:v("un_an"),account_no:v("un_ac"),contact:v("un_ct"),note_dv:v("un_ndv"),note_en:v("un_nen"),sms_off:!$("#un_smson").checked,...Object.fromEntries(UN_SMS.map(([k,,d])=>{const t=v("un_t_"+k).trim();return ["tpl_"+k+"_dv",t===d?"":t];}))}});
       const vars=[...document.querySelectorAll("#rgModal [data-unv]")].map(r=>{const o=(it.variants||[]).find(x=>String(x.id)===r.dataset.unv)||{};return {...o,price:r.querySelector(".un_pr").value,active:r.querySelector(".un_ac").checked};});
       await rpc("uniform_item_save",{p:{id:it.id||"",name_en:v("un_in"),name_dv:v("un_idv"),desc_en:v("un_de"),desc_dv:v("un_dd"),image:v("un_im"),active:$("#un_ia").checked,variants:vars}});
       rgClose();await unLoad();});return;}
