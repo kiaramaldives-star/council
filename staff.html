@@ -1204,7 +1204,7 @@ function unView(){
   const F=L.filter(o=>(UN.f==="all"||o.status===UN.f)&&(!q||[o.ref,o.student_name,o.guardian_name,o.phone].some(x=>String(x||"").toLowerCase().includes(q))));
   const chips=[["all",LG("ހުރިހާ","All")],["slip",LG("ސްލިޕް ބަލަން","Check slip")+(cnt("slip")?` (${cnt("slip")})`:"")],["pending",LG("ސްލިޕް މަޑުކުރަނީ","Awaiting slip")],["paid",LG("ފައިސާ ލިބިފައި","Paid")],["ordered",LG("އޯޑަރު ޖަހާފައި","Order placed")],["ready",LG("ތައްޔާރު","Ready")],["delivered",LG("ދެވިފައި","Delivered")],["cancelled",LG("ކެންސަލް","Cancelled")]];
   const money=n=>poMoney(n);
-  return `<div class="card"><div class="vdh" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b class="h">${LG("ޔުނީފޯމް އޯޑަރުތައް","Uniform orders")}</b>${CAN("uniform","manage")?`<button class="btn sm" data-unset>${LG("ސެޓިންގސް / އައިޓަމް","Settings & items")}</button>`:""}</div>
+  return `<div class="card"><div class="vdh" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b class="h">${LG("ޔުނީފޯމް އޯޑަރުތައް","Uniform orders")}</b><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-unvend>📋 ${LG("ވެންޑަރ ލިސްޓް","Vendor list")}</button>${CAN("uniform","manage")?`<button class="btn sm" data-unset>${LG("ސެޓިންގސް / އައިޓަމް","Settings & items")}</button>`:""}</span></div>
   <small>${CAN("uniform","manage")&&UN.set?(UN.set.open?`<span class="pyt paid">${LG("އޯޑަރު ހުޅުވިފައި","Ordering open")}</span>`:`<span class="pyt late">${LG("އޯޑަރު ބަންދު","Ordering closed")}</span>`):""} <bdi dir="ltr">order.kondeyschool.edu.mv</bdi></small>
   <div class="chips unchips" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${chips.map(c=>`<button type="button" class="btn sm ${UN.f===c[0]?"":"ghost"}" data-unf="${c[0]}">${c[1]}</button>`).join("")}</div>
   <input id="unq" placeholder="${TX("ހޯދާ: ނަންބަރު، ދަރިވަރު، ފޯނު","Search: number, student, phone")}" value="${esc(UN.q||"")}" style="width:100%"></div>
@@ -1253,6 +1253,29 @@ function uiDlg(o){return new Promise(res=>{const m=document.createElement("div")
   m.querySelector(".mdlb").onclick=()=>done(null);
   m.querySelector('[data-x="0"]').onclick=()=>done(null);
   m.querySelector('[data-x="1"]').onclick=go;});}
+const UN_SZ=["XS","S","M","L","XL","2XL","3XL"];
+function unVendData(){const P=(UN.list||[]).filter(o=>o.status==="paid"),M={};
+  P.forEach(o=>(o.lines||[]).forEach(l=>{const k=[l.item||"",l.grp,l.sleeve,l.size].join("|");M[k]=(M[k]||0)+(+l.qty||0);}));
+  const rows=Object.entries(M).map(([k,q])=>{const [item,grp,sl,size]=k.split("|");return {item,grp,sl,size,q};}).sort((a,b)=>(a.item.localeCompare(b.item))||(a.grp===b.grp?0:a.grp==="adult"?-1:1)||(a.sl===b.sl?0:a.sl==="short"?-1:1)||(UN_SZ.indexOf(a.size)-UN_SZ.indexOf(b.size)));
+  return {P,rows,tot:rows.reduce((n,r)=>n+r.q,0)};}
+const unVL=r=>`${r.grp==="kids"?"Kids":"Adult"} · ${r.sl==="long"?"Long sleeve":"Short sleeve"}`;
+function unVendHtml(D){const day=new Date().toLocaleDateString("en-GB",{timeZone:"Indian/Maldives"});
+  const th='style="border:1px solid #999;padding:5px 8px;background:#F3F4F6;text-align:left"',td='style="border:1px solid #999;padding:5px 8px"';
+  return `<div dir="ltr" style="font-family:Arial,sans-serif;color:#111;font-size:13px;background:#fff;padding:6px"><h2 style="margin:0 0 2px">Kondey School · Uniform order list</h2><div style="margin-bottom:10px;color:#555">${day} · ${D.P.length} orders · ${D.tot} pieces</div>
+  <h3 style="margin:10px 0 4px">Summary by size</h3><table style="border-collapse:collapse;width:100%"><tr><th ${th}>Item</th><th ${th}>Type</th><th ${th}>Size</th><th ${th} align="right">Qty</th></tr>${D.rows.map(r=>`<tr><td ${td}>${esc(r.item)}</td><td ${td}>${unVL(r)}</td><td ${td}><b>${esc(r.size)}</b></td><td ${td} align="right"><b>${r.q}</b></td></tr>`).join("")}<tr><td ${td} colspan="3"><b>Total</b></td><td ${td} align="right"><b>${D.tot}</b></td></tr></table>
+  <h3 style="margin:14px 0 4px">By student</h3><table style="border-collapse:collapse;width:100%"><tr><th ${th}>#</th><th ${th}>Order</th><th ${th}>Student</th><th ${th}>Class</th><th ${th}>Items</th></tr>${D.P.map((o,i)=>`<tr><td ${td}>${i+1}</td><td ${td}>${esc(o.ref)}</td><td ${td}>${esc(o.student_name)}</td><td ${td}>${esc(o.grade||"")} ${esc(o.section||"")}</td><td ${td}>${(o.lines||[]).map(l=>`${l.qty}× ${esc(l.grp==="kids"?"Kids":"Adult")} ${esc(l.sleeve==="long"?"Long":"Short")} ${esc(l.size)}`).join("<br>")}</td></tr>`).join("")}</table></div>`;}
+function unVendor(){const D=unVendData();rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  m.innerHTML=`<div class="mdlb" data-rgx></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(720px,100%)"><div class="mdlh"><div><b class="h">${LG("ވެންޑަރ ލިސްޓް (ފައިސާ ލިބިފައިވާ)","Vendor list (paid orders)")}</b></div><button type="button" class="mdlx" data-rgx>✕</button></div><div class="mdlbd">${D.P.length?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button class="btn sm" id="unvPdf">PDF</button><button class="btn sm ghost" id="unvXls">Excel</button><button class="btn sm ghost" id="unvCp">${LG("ކޮޕީ","Copy")}</button></div><div id="unvBox" style="overflow:auto">${unVendHtml(D)}</div>`:`<div class="empty">${LG("ފައިސާ ލިބިފައިވާ އޯޑަރެއް ނެތް. އޯޑަރު 'ފައިސާ ލިބުނު' ކުރުމުން މި ލިސްޓްގައި ހިމެނޭ.","No paid orders yet. Orders appear here once marked paid.")}</div>`}</div></div>`;
+  document.body.appendChild(m);
+  m.querySelectorAll("[data-rgx]").forEach(x=>x.onclick=rgClose);
+  if(!D.P.length)return;
+  $("#unvPdf").onclick=async e=>{const b=e.currentTarget,old=b.innerHTML;b.disabled=true;b.innerHTML="…";pdfCover(1);
+    try{await h2pLoad();const el=document.createElement("div");el.style.cssText="width:190mm;background:#fff";el.innerHTML=unVendHtml(D);const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);await new Promise(r=>setTimeout(r,100));
+      await window.html2pdf().set({margin:[8,8,8,8],filename:"Uniform-Order-List.pdf",image:{type:"jpeg",quality:.96},html2canvas:{scale:2,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["tr"]}}).from(el).save();box.remove();}
+    catch(er){alert(er.message||er);}finally{pdfCover(0);b.disabled=false;b.innerHTML=old;}};
+  $("#unvXls").onclick=()=>{const html=`<html><head><meta charset="utf-8"></head><body>${unVendHtml(D)}</body></html>`,a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+html],{type:"application/vnd.ms-excel"}));a.download="Uniform-Order-List.xls";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
+  $("#unvCp").onclick=async e=>{const t=["Kondey School - Uniform order list",D.P.length+" orders, "+D.tot+" pieces","",...D.rows.map(r=>`${r.item} | ${unVL(r)} | ${r.size} | ${r.q}`),"","By student:",...D.P.map((o,i)=>`${i+1}. ${o.ref} ${o.student_name} (${o.grade||""} ${o.section||""}): ${(o.lines||[]).map(l=>`${l.qty}x ${l.grp==="kids"?"Kids":"Adult"} ${l.sleeve==="long"?"Long":"Short"} ${l.size}`).join(", ")}`)].join("\n");
+    try{await navigator.clipboard.writeText(t);e.currentTarget.textContent="✓";}catch(er){alert(t);}};}
 function unSetOpen(){
   const s=UN.set||{},it=(UN.items||[])[0]||{variants:[]};
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
@@ -1279,6 +1302,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-unf]")){UN.f=b.dataset.unf;render();return;}
   if((b=t.closest("[data-undet]"))&&!t.closest("button,a,input")){unDetail(b.dataset.undet);return;}
   if(t.closest("[data-unset]")){unSetOpen();return;}
+  if(t.closest("[data-unvend]")){unVendor();return;}
   if(b=t.closest("[data-unslip]")){unSlip(b.dataset.unslip);return;}
   if(b=t.closest("[data-unst]")){const [id,st]=b.dataset.unst.split("|");let note=null;
     if(st==="rejected"){note=await uiDlg({tone:"bad",title:TX("ސްލިޕް ޤަބޫލުނުކުރެވޭ؟","Reject this slip?"),msg:TX("ސަބަބު ލިޔުއްވާ. ބެލެނިވެރިޔާއަށް ފެންނާނެ.","Write the reason. The parent will see it."),input:1,ph:TX("ސަބަބު","Reason"),ok:TX("ޤަބޫލުނުކުރެވޭ","Reject")});if(!note)return;}
