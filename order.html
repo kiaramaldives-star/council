@@ -236,7 +236,7 @@ async function search(q){
     const rows=await rpc("uniform_student_search",{p_q:q});
     if(!$("sr"))return;
     $("sr").innerHTML=rows.length?`<div class="pick">${rows.map((s,i)=>`<div data-i="${i}"><b>${E(s.name_en)}</b> <small>${E(gdv(s.grade))} ${E(s.section||"")}</small></div>`).join("")}</div>`:`<div class="msg">${t("nores")}</div>`;
-    $("sr").querySelectorAll("[data-i]").forEach(d=>d.onclick=async()=>{stu=rows[+d.dataset.i];try{const g=await rpc("uniform_student_guardian",{p_id:stu.id});window.__g=window.__g||{};window.__g.gn=(g&&g.name)||"";window.__g.gp=(g&&g.phone)||""}catch(e){}render()});
+    $("sr").querySelectorAll("[data-i]").forEach(d=>d.onclick=async()=>{stu=rows[+d.dataset.i];try{const g=await rpc("uniform_student_guardian",{p_id:stu.id});window.__g=window.__g||{};window.__g.gn=(g&&g.name)||""}catch(e){}render()});
   }catch(e){$("sr").innerHTML=`<div class="msg err">${E(e.message)}</div>`}
 }
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
@@ -265,7 +265,7 @@ function drawCart(){
 }
 function err(m){$("er").innerHTML=m?`<div class="msg err">${E(m)}</div>`:""}
 async function place(){
-  const gn=$("gn").value.trim(),gp=String((window.__g&&window.__g.gp)||"").replace(/\D/g,"").replace(/^960/,"").slice(-7);
+  const gn=$("gn").value.trim();
   if(!stu)return err(t("e_stu"));if(!cart.length)return err(t("e_cart"));if(gn.length<2)return err(t("e_nm"));
   const f=$("sf").files[0];
   if(!f)return err(t("e_slip"));
@@ -277,7 +277,7 @@ async function place(){
     const path=token+"/"+Date.now()+"."+ext;
     const u=await fetch(SB_URL+"/storage/v1/object/uniform-slips/"+path,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":f.type,"x-upsert":"false"},body:f});
     if(!u.ok)throw new Error("Upload failed ("+u.status+")");
-    const r=await rpc("uniform_order_create",{p:{student_id:stu.id,guardian_name:gn,phone:gp,token,slip_path:path,lines:cart.map(c=>({variant_id:c.id,qty:c.qty}))}});
+    const r=await rpc("uniform_order_create",{p:{student_id:stu.id,guardian_name:gn,token,slip_path:path,lines:cart.map(c=>({variant_id:c.id,qty:c.qty}))}});
     last={ref:r.ref,total:r.total};cart=[];stu=null;window.__g=null;render();
   }catch(e){err(e.message);b.disabled=false;b.textContent=t("place")}
 }
