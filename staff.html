@@ -1217,7 +1217,7 @@ function unView(){
    ${unActs(o)}</div></div>`).join(""):`<div class="card empty">${LG("އޯޑަރެއް ނެތް","No orders")}</div>`}`;
 }
 function unActs(o){return `${CAN("uniform","approve")&&["slip","pending","rejected"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|paid">${LG("ފައިސާ ލިބުނު","Mark paid")}</button>`:""}
-   ${CAN("uniform","approve")&&o.status==="slip"?`<button class="btn sm ghost" data-unst="${o.id}|rejected">${LG("ސްލިޕް ނުގަބޫލު","Reject slip")}</button>`:""}
+   ${CAN("uniform","approve")&&o.status==="slip"?`<button class="btn sm ghost" data-unst="${o.id}|rejected">${LG("ސްލިޕް ޤަބޫލުނުކުރެވޭ","Reject slip")}</button>`:""}
    ${CAN("uniform","issue")&&o.status==="paid"?`<button class="btn sm" data-unst="${o.id}|ordered">${LG("އޯޑަރު ޖަހާފައި","Order placed")}</button>`:""}
    ${CAN("uniform","issue")&&["paid","ordered"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|ready">${LG("ތައްޔާރު","Ready")}</button>`:""}
    ${CAN("uniform","issue")&&["paid","ordered","ready"].includes(o.status)?`<button class="btn sm" data-unst="${o.id}|delivered">${LG("ދޫކުރެވުނު","Delivered")}</button>`:""}
@@ -1282,7 +1282,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(t.closest("[data-unset]")){unSetOpen();return;}
   if(b=t.closest("[data-unslip]")){unSlip(b.dataset.unslip);return;}
   if(b=t.closest("[data-unst]")){const [id,st]=b.dataset.unst.split("|");let note=null;
-    if(st==="rejected"){note=await uiDlg({tone:"bad",title:TX("ސްލިޕް ނުގަބޫލުކުރާ؟","Reject this slip?"),msg:TX("ސަބަބު ލިޔުއްވާ. ބެލެނިވެރިޔާއަށް ފެންނާނެ.","Write the reason. The parent will see it."),input:1,ph:TX("ސަބަބު","Reason"),ok:TX("ނުގަބޫލުކުރޭ","Reject")});if(!note)return;}
+    if(st==="rejected"){note=await uiDlg({tone:"bad",title:TX("ސްލިޕް ޤަބޫލުނުކުރެވޭ؟","Reject this slip?"),msg:TX("ސަބަބު ލިޔުއްވާ. ބެލެނިވެރިޔާއަށް ފެންނާނެ.","Write the reason. The parent will see it."),input:1,ph:TX("ސަބަބު","Reason"),ok:TX("ޤަބޫލުނުކުރެވޭ","Reject")});if(!note)return;}
     else if(st==="cancelled"){note=await uiDlg({tone:"bad",title:TX("އޯޑަރު ކެންސަލް ކުރާ؟","Cancel this order?"),msg:TX("ސަބަބު ލިޔުއްވާ. ބެލެނިވެރިޔާއަށް ފެންނާނެ.","Write the reason. The parent will see it."),input:1,ph:TX("ސަބަބު","Reason"),ok:TX("ކެންސަލް ކުރޭ","Cancel order"),cancel:TX("ނޫން","Back")});if(!note)return;}
     else if(st==="paid"){if(!await uiDlg({title:TX("ފައިސާ ލިބުނު ކަމަށް ބަލާ؟","Mark this order as paid?"),msg:TX("ބެލެނިވެރިޔާއަށް SMS ފޮނުވޭނެ.","The parent will get an SMS."),ok:TX("ލިބުނު","Yes, paid")}))return;}
     b.disabled=true;try{await rpc("uniform_admin_status",{p_id:+id,p_status:st,p_note:note});await unLoad();rgClose();}catch(er){alert(er.message);b.disabled=false;}return;}
