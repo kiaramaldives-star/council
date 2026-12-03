@@ -88,6 +88,7 @@ body.hasbar main{padding-bottom:90px}
 #zoom{position:fixed;inset:0;background:#000d;z-index:70;display:none;align-items:center;justify-content:center;padding:10px}
 #zoom.show{display:flex;animation:up .2s}#zoom img{max-width:100%;max-height:100%;border-radius:12px}
 .item img{cursor:zoom-in}
+#pimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#d9d9dd}
 .zh{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
 .chartbox{margin-top:12px;overflow-x:auto}
 .finder{background:var(--ps);border-radius:12px;padding:10px;margin-top:10px}
@@ -352,6 +353,7 @@ $("t2").onclick=()=>{$("bar").classList.remove("show");$("t2").classList.add("on
 (async()=>{
   render();
   try{CAT=await rpc("uniform_catalog");}catch(e){CAT={settings:{open:false},items:[]}}
+  try{(CAT.items||[]).forEach(i=>{if(i.image){[i.image,i.image.replace(/(\.\w+)$/,"-long$1")].forEach(u=>{const p=new Image();p.decoding="sync";p.src=u})}})}catch(e){}
   render();
 })();
 </script>
