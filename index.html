@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>ކޮނޑޭ ސްކޫލް · Kondey School</title>
+<title>Kondey School Website</title>
 <meta name="description" content="ގއ.ކޮނޑޭ ސްކޫލްގެ ރަސްމީ ވެބްސައިޓް · Official website of Kondey School, GA. Kondey">
 <meta property="og:title" content="ކޮނޑޭ ސްކޫލް · Kondey School">
 <meta property="og:description" content="ހިތްވަރާއެކު މަސައްކަތްކުރުމުން ކާމިޔާބު ލިބޭނެއެވެ. · Determination leads to success.">
@@ -1712,7 +1712,7 @@ let IO; function reveal(){if(!("IntersectionObserver"in window)){document.queryS
   IO=IO||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll&&e.target.querySelectorAll(".st b.num").forEach(countUp);IO.unobserve(e.target);}}),{rootMargin:"0px 0px -40px"});
   document.querySelectorAll(".reveal:not(.in)").forEach(e=>IO.observe(e));}
 function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";document.getElementById("langBtn").textContent=l==="en"?"ދިވެހި":"EN";{const h=document.getElementById("hLang");if(h){h.querySelector(".hl-a").textContent=l==="en"?"EN":"ދިވ";h.querySelector(".hl-b").textContent=l==="en"?"ދިވ":"EN";}}try{localStorage.setItem("ks_lang",l)}catch(_){}
-  document.title=l==="en"?`${INFO.name_en} · GA. Kondey`:`${INFO.name_dv} · ގއ.ކޮނޑޭ`;}
+  document.title="Kondey School Website";}
 document.getElementById("langBtn").onclick=()=>setLang(document.documentElement.lang==="en"?"dv":"en");document.getElementById("hLang").onclick=()=>setLang(document.documentElement.lang==="en"?"dv":"en");
 document.getElementById("burger").onclick=()=>document.getElementById("mnav").classList.add("open");
 document.getElementById("mnav").addEventListener("click",e=>{const tg=e.target.closest("[data-mtog]");if(tg){tg.parentNode.classList.toggle("open");return;}if(e.target.id==="mnav"||e.target.closest("[data-close]"))e.currentTarget.classList.remove("open");});
