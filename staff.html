@@ -1243,6 +1243,17 @@ function unDetail(id){
 }
 async function unSlip(path){const w=window.open("","_blank");try{const r=await fetch(`${SB_URL}/storage/v1/object/sign/uniform-slips/${path}`,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+await token(),"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300})});const j=await r.json();if(!r.ok||!j.signedURL)throw new Error(j.message||"not found");const u=`${SB_URL}/storage/v1${j.signedURL}`;if(w)w.location=u;else location.href=u;}catch(e){if(w)w.close();alert(e.message);}}
 const UN_SMS=[["received","އޯޑަރު ލިބުނުއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް އޯޑަރު {ref} ލިބިއްޖެ. ފައިސާގެ ސްލިޕް ބެލުމަށްފަހު އަޕްޑޭޓެއް ފޮނުވާނަމެވެ."],["paid","ފައިސާ ލިބުނުއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް އޯޑަރު {ref} ގެ ފައިސާ ލިބިއްޖެ. ޔުނިފޯމް ތައްޔާރުވުމުން އަންގާނަމެވެ."],["rejected","ސްލިޕް ނުގަބޫލުކުރިއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް އޯޑަރު {ref} ގެ ސްލިޕް ގަބޫލެއް ނުކުރެވުނެވެ. ސަބަބު: {note}. ގުޅުއްވުމަށް: {contact}"],["ready","ޔުނިފޯމް ތައްޔާރުވީއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް {ref} ތައްޔާރުވެއްޖެ. ސްކޫލުން ނަގާލެއްވުމަށް އެދެމެވެ."],["cancelled","އޯޑަރު ކެންސަލް ކުރިއިރު","ކޮނޑޭ ސްކޫލް: {student} ގެ ޔުނިފޯމް އޯޑަރު {ref} ކެންސަލް ކުރެވިއްޖެއެވެ. ސަބަބު: {note}"]];
+function uiDlg(o){return new Promise(res=>{const m=document.createElement("div");m.className="mdl";m.style.zIndex=300;const tone=o.tone||"ok",ic={ok:["✓","#16A34A","#DCFCE7"],bad:["!","#DC2626","#FEE2E2"]}[tone==="bad"?"bad":"ok"];
+  m.innerHTML=`<div class="mdlb"></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(440px,100%)"><div class="mdlbd" style="padding:26px 22px 8px;text-align:center"><div style="width:58px;height:58px;border-radius:50%;background:${ic[2]};color:${ic[1]};font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">${ic[0]}</div><b class="h" style="display:block;font-size:20px;color:#111827;line-height:1.5">${esc(o.title||"")}</b>${o.msg?`<p style="margin:8px 0 0;color:#6B7280;font-size:15px;line-height:1.6">${esc(o.msg)}</p>`:""}${o.input?`<textarea id="uiDlgIn" rows="3" placeholder="${esc(o.ph||"")}" style="width:100%;margin-top:14px;padding:10px 12px;font-size:15px;border:1px solid #D1D5DB;border-radius:10px;font-family:inherit;resize:vertical"></textarea><div class="msg err" id="uiDlgEr" style="display:none;margin-top:6px"></div>`:""}</div>
+  <div class="mdlf" style="border-top:0;padding:14px 22px 22px;gap:10px"><button type="button" class="btn ghost" data-x="0" style="flex:1">${esc(o.cancel||TX("ކެންސަލް","Cancel"))}</button><button type="button" class="btn" data-x="1" style="flex:1;${tone==="bad"?"background:#DC2626;border-color:#DC2626":""}">${esc(o.ok||TX("ރަނގަޅު","OK"))}</button></div></div>`;
+  document.body.appendChild(m);const ta=m.querySelector("#uiDlgIn");if(ta)setTimeout(()=>ta.focus(),50);
+  const done=v=>{document.removeEventListener("keydown",kd,true);m.remove();res(v);};
+  const go=()=>{if(ta){const v=ta.value.trim();if(!v){const er=m.querySelector("#uiDlgEr");er.textContent=TX("ސަބަބު ލިޔުއްވާ","Please write a reason");er.style.display="block";ta.focus();return;}done(v);}else done(true);};
+  const kd=e=>{if(e.key==="Escape"){e.stopPropagation();done(null);}else if(e.key==="Enter"&&!ta){e.preventDefault();go();}};
+  document.addEventListener("keydown",kd,true);
+  m.querySelector(".mdlb").onclick=()=>done(null);
+  m.querySelector('[data-x="0"]').onclick=()=>done(null);
+  m.querySelector('[data-x="1"]').onclick=go;});}
 function unSetOpen(){
   const s=UN.set||{},it=(UN.items||[])[0]||{variants:[]};
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
@@ -1271,9 +1282,9 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(t.closest("[data-unset]")){unSetOpen();return;}
   if(b=t.closest("[data-unslip]")){unSlip(b.dataset.unslip);return;}
   if(b=t.closest("[data-unst]")){const [id,st]=b.dataset.unst.split("|");let note=null;
-    if(st==="rejected"){note=prompt(TX("ސްލިޕް ނުގަބޫލުކުރި ސަބަބު ލިޔުއްވާ","Why is the slip rejected? (the parent will see this)"));if(!note||!note.trim())return;}
-    else if(st==="cancelled"){note=prompt(TX("ކެންސަލް ކުރާ ސަބަބު ލިޔުއްވާ (ބެލެނިވެރިޔާއަށް ފެންނާނެ)","Why is the order cancelled? (the parent will see this)"));if(!note||!note.trim())return;}
-    else if(st==="paid"&&!confirm(TX("ފައިސާ ލިބުނު ކަމަށް ބަލާ؟","Mark this order as paid?")))return;
+    if(st==="rejected"){note=await uiDlg({tone:"bad",title:TX("ސްލިޕް ނުގަބޫލުކުރާ؟","Reject this slip?"),msg:TX("ސަބަބު ލިޔުއްވާ. ބެލެނިވެރިޔާއަށް ފެންނާނެ.","Write the reason. The parent will see it."),input:1,ph:TX("ސަބަބު","Reason"),ok:TX("ނުގަބޫލުކުރޭ","Reject")});if(!note)return;}
+    else if(st==="cancelled"){note=await uiDlg({tone:"bad",title:TX("އޯޑަރު ކެންސަލް ކުރާ؟","Cancel this order?"),msg:TX("ސަބަބު ލިޔުއްވާ. ބެލެނިވެރިޔާއަށް ފެންނާނެ.","Write the reason. The parent will see it."),input:1,ph:TX("ސަބަބު","Reason"),ok:TX("ކެންސަލް ކުރޭ","Cancel order"),cancel:TX("ނޫން","Back")});if(!note)return;}
+    else if(st==="paid"){if(!await uiDlg({title:TX("ފައިސާ ލިބުނު ކަމަށް ބަލާ؟","Mark this order as paid?"),msg:TX("ބެލެނިވެރިޔާއަށް SMS ފޮނުވޭނެ.","The parent will get an SMS."),ok:TX("ލިބުނު","Yes, paid")}))return;}
     b.disabled=true;try{await rpc("uniform_admin_status",{p_id:+id,p_status:st,p_note:note});await unLoad();rgClose();}catch(er){alert(er.message);b.disabled=false;}return;}
   if(b=t.closest("[data-unsave]")){const v=k=>($("#"+k)||{}).value||"",it=(UN.items||[])[0]||{};
     stkDo(b,async()=>{
