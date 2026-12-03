@@ -359,8 +359,8 @@ html[lang=en] .rct .nm,html[lang=en] .stu .nm,html[lang=en] .rcsn b,html[lang=en
 .chp:not(.on):hover{border-color:#9CA3AF}
 .pm{font-style:normal;font-weight:800;font-size:16px;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px}
 .pm.x{color:#DC2626;background:#FEF2F2}.pm.o{color:#D97706;background:#FFFBEB}.pm.r{color:#DC2626;background:#FEE2E2}.pm.g{color:#15803D;background:#DCFCE7}
-.pmk{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px;color:var(--muted);font-family:ExoL,"KondeyHeading","Faruma",sans-serif}.pmk span{display:flex;align-items:center;gap:6px}.pmk .pm{width:20px;height:20px;font-size:13px}
-html[lang=en] .pmk{font-family:"Exo 2",sans-serif}
+.pmkl{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 18px;margin-top:12px;padding:0;border:0;background:none;box-shadow:none;font-size:13px;color:var(--muted);font-family:ExoL,"KondeyHeading","Faruma",sans-serif}.pmkl span{display:flex;align-items:center;gap:6px}.pmkl .pm{width:20px;height:20px;font-size:13px}
+html[lang=en] .pmkl{font-family:"Exo 2",sans-serif}
 .auf{display:flex;gap:8px}.auf input{flex:1;direction:rtl;text-align:start;font-family:ExoL,"Faruma",sans-serif}html[lang=en] .auf input{direction:ltr}
 .aul{display:grid;gap:8px;margin-top:12px}.aui{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
 .auh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.aua{font-size:12.5px;border-radius:6px;padding:1px 8px;background:#F3F4F6;color:#374151}.aua.ed{background:#EFF6FF;color:#1D4ED8}.aua.ok{background:#DCFCE7;color:#166534}.aua.bk{background:#FEE2E2;color:#B91C1C}
@@ -2836,7 +2836,7 @@ function rcProgress(L,subs,c){const M=RC.me,canPrint=M.lead||c.teacher,all=RSUB.
   const shown=all.filter(s=>L.some(r=>r.data[s+"_comment"]||r.data[s+"_fa"])||subs.includes(s));
   return `<div class="card"><h3 class="h" style="margin:0 0 10px">${LG("ފުރިފައިވާ މިންވަރު","What's been filled in")}</h3><div class="rctw"><table class="rct"><thead><tr><th>${LG("ދަރިވަރު","Student")}</th><th>${LG("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key competencies comment")}</th><th>${LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class teacher comment")}</th>${shown.map(s=>`<th>${subName(s)}</th>`).join("")}${canPrint?"<th></th>":""}</tr></thead><tbody>
     ${L.map(r=>{const d=r.data,cf=["att_days","general_comment","cd_rules"].every(k=>d[k]);return `<tr><td class="nm">${esc(NM(r.name_dv,r.name_en))}</td><td>${pmark(r,["key_comment"],!!d.key_comment)}</td><td>${pmark(r,["general_comment"],!!d.general_comment)}</td>${shown.map(s=>`<td>${pmark(r,[s+"_comment"],!!d[s+"_comment"])}</td>`).join("")}${canPrint?`<td><button class="btn sm ghost" data-rcprint="${r.id}">${LG("ބައްލަވާ","View")}</button></td>`:""}</tr>`;}).join("")}</tbody></table></div>
-    <div class="pmk"><span><i class="pm x">✗</i>${LG("ނުފުރާ","Not filled")}</span><span><i class="pm o">✓</i>${LG("އެޕްރޫވަލަށް ފޮނުވިފައި","Waiting for approval")}</span><span><i class="pm r">✓</i>${LG("އިސްލާހަށް ފޮނުވާލެވިފައި","Sent back")}</span><span><i class="pm g">✓</i>${LG("އެޕްރޫވްކުރެވިފައި","Approved")}</span></div>
+    <div class="pmkl"><span><i class="pm x">✗</i>${LG("ނުފުރާ","Not filled")}</span><span><i class="pm o">✓</i>${LG("އެޕްރޫވަލަށް ފޮނުވިފައި","Waiting for approval")}</span><span><i class="pm r">✓</i>${LG("އިސްލާހަށް ފޮނުވާލެވިފައި","Sent back")}</span><span><i class="pm g">✓</i>${LG("އެޕްރޫވްކުރެވިފައި","Approved")}</span></div>
     ${canPrint?`<button class="btn" style="margin-top:12px" data-rcprint="">${LG("މުޅި ކްލާހުގެ ރިޕޯޓް ކާޑު ޕްރިންޓް","Print all report cards")}</button>`:""}</div>`;}
 const CSUB={english:"comp_en",dhivehi:"comp_dv",maths:"comp_ma"};
 function rcSubject(s,L){const mk=hasMarks(RC.cls,s);
