@@ -195,7 +195,7 @@ function renderForm(open){
    :`<input id="sq" placeholder="${E(t("sq"))}" autocomplete="off"><div id="sr"></div>`}
   </div>
   <div class="card item"><h2>${t("itm")}</h2>
-   ${item.image?`<img src="${E(item.image)}" alt="" id="pimg"><div class="zh">${t("zm")}</div>`:""}
+   ${item.image?`<img src="${E(slv==="long"?item.image.replace(/(\.\w+)$/,"-long$1"):item.image)}" alt="" id="pimg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${E(item.image)}'}"><div class="zh">${t("zm")}</div>`:""}
    ${(()=>{const d=L==="dv"&&item.desc_dv?item.desc_dv:item.desc_en||"";return d&&d.trim()!==iname(item).trim()?`<p><small>${E(d)}</small></p>`:""})()}
    <label class="l19" style="margin-top:0">${t("gtype")}</label><div class="dd" id="grdd"><button type="button" class="ddb" id="grbtn"><span>${t(grp)}</span><i></i></button><div class="ddl">${[hasKids?"kids":"",hasAd?"adult":""].filter(Boolean).map(k=>`<button type="button" class="ddo ${grp===k?"on":""}" data-gv="${k}">${t(k)}</button>`).join("")}</div></div><div style="height:10px"></div>
    <label class="l19" style="margin-top:0">${t("sleeve")}</label><div class="dd" id="sldd"><button type="button" class="ddb" id="slbtn"><span>${t(slv)}</span><i></i></button><div class="ddl" id="sllist">${["short","long"].filter(k=>item.variants.some(x=>(x.sleeve||"short")===k)).map(k=>`<button type="button" class="ddo ${slv===k?"on":""}" data-sv="${k}">${t(k)}</button>`).join("")}</div></div><div style="height:10px"></div>
@@ -219,7 +219,7 @@ function renderForm(open){
   $("slbtn").onclick=e=>{e.stopPropagation();$("grdd").classList.remove("open");$("sldd").classList.toggle("open")};
   v.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{slv=b.dataset.sv;render()});
   v.querySelectorAll("[data-v]").forEach(b=>b.onclick=e=>{if(e.target.closest(".mn"))dec(+b.dataset.v);else add(+b.dataset.v)});
-  if($("pimg"))$("pimg").onclick=()=>{const z=$("zoom");z.querySelector("img").src=item.image;z.classList.add("show")};
+  if($("pimg"))$("pimg").onclick=()=>{const z=$("zoom");z.querySelector("img").src=$("pimg").src;z.classList.add("show")};
   $("sf").onchange=()=>{const f=$("sf").files[0],z=$("upz");if(!f){z.classList.remove("has");return}
     z.classList.add("has");const img=/^image\//.test(f.type);
     $("upi").innerHTML=(img?`<img src="${URL.createObjectURL(f)}" alt="">`:"")+`<b dir="ltr">${E(f.name)}</b><span>${t("upc")}</span>`};
