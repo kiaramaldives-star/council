@@ -525,11 +525,21 @@ function rcView(){
   return h+rcProgress(L,subs,c);}
 function pmark(r,fs,filled){if(!filled)return `<i class="pm x" title="${LANG==="en"?"Not filled":"ނުފުރާ"}">✗</i>`;const st=fs.map(f=>((r.rev||{})[f]||{}).status);
   if(st.includes("returned"))return `<i class="pm r" title="${LANG==="en"?"Sent back":"އިސްލާހަށް"}">✓</i>`;if(st.every(x=>x==="approved"))return `<i class="pm g" title="${LANG==="en"?"Approved":"އެޕްރޫވްކުރި"}">✓</i>`;return `<i class="pm o" title="${LANG==="en"?"Waiting for approval":"އެޕްރޫވަލަށް"}">✓</i>`;}
+function pstat(r,fs,filled){if(!filled)return "x";const st=fs.map(f=>((r.rev||{})[f]||{}).status);if(st.includes("returned"))return "r";if(st.every(x=>x==="approved"))return "g";return "o";}
+const PST={x:["ނުފުރާ","Not filled","○"],o:["އެޕްރޫވަލަށް ފޮނުވިފައި","Waiting for approval","✓"],r:["އިސްލާހަށް ފޮނުވާލެވިފައި","Sent back","↩"],g:["އެޕްރޫވްކުރެވިފައި","Approved","✓"]};
 function rcProgress(L,subs,c){const M=RC.me,canPrint=M.lead||c.teacher,all=RSUB.filter(s=>subs.includes(s[0])||M.lead||c.teacher).map(s=>s[0]);
   const shown=all.filter(s=>L.some(r=>r.data[s+"_comment"]||r.data[s+"_fa"])||subs.includes(s));
-  return `<div class="card"><h3 class="h u3">${LG("ފުރިފައިވާ މިންވަރު","What's been filled in")}</h3><div class="rctw"><table class="rct"><thead><tr><th>${LG("ދަރިވަރު","Student")}</th><th>${LG("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key competencies comment")}</th><th>${LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class teacher comment")}</th>${shown.map(s=>`<th>${subName(s)}</th>`).join("")}${canPrint?"<th></th>":""}</tr></thead><tbody>
-    ${L.map(r=>{const d=r.data,cf=["att_days","general_comment","cd_rules"].every(k=>d[k]);return `<tr><td class="nm">${esc(NM(r.name_dv,r.name_en))}</td><td>${pmark(r,["key_comment"],!!d.key_comment)}</td><td>${pmark(r,["general_comment"],!!d.general_comment)}</td>${shown.map(s=>`<td>${pmark(r,[s+"_comment"],!!d[s+"_comment"])}</td>`).join("")}${canPrint?`<td><button class="btn sm ghost" data-rcprint="${r.id}">${LG("ބައްލަވާ","View")}</button></td>`:""}</tr>`;}).join("")}</tbody></table></div>
-    <div class="pmkl"><span><i class="pm x">✗</i>${LG("ނުފުރާ","Not filled")}</span><span><i class="pm o">✓</i>${LG("އެޕްރޫވަލަށް ފޮނުވިފައި","Waiting for approval")}</span><span><i class="pm r">✓</i>${LG("އިސްލާހަށް ފޮނުވާލެވިފައި","Sent back")}</span><span><i class="pm g">✓</i>${LG("އެޕްރޫވްކުރެވިފައި","Approved")}</span></div>
+  const items=[["key_comment",LG("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key competencies comment")],["general_comment",LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class teacher comment")],...shown.map(s=>[s+"_comment",subName(s)])];
+  const tot={x:0,o:0,r:0,g:0};
+  const cards=L.map(r=>{const d=r.data,ps=items.map(([f,n])=>{const k=pstat(r,[f],!!d[f]);tot[k]++;return {k,n};}),done=ps.filter(x=>x.k!=="x").length,pct=Math.round(done/ps.length*100),full=done===ps.length;
+    return `<div class="rp${full?" full":""}"><div class="rph"><b class="nm">${esc(NM(r.name_dv,r.name_en))}</b><span class="rpn num">${done}/${ps.length}</span>${canPrint?`<button class="btn sm ghost" data-rcprint="${r.id}">${LG("ބައްލަވާ","View")}</button>`:""}</div>
+      <div class="rpb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+      <div class="rpg">${ps.map(x=>`<span class="rpp s-${x.k}" title="${LANG==="en"?PST[x.k][1]:PST[x.k][0]}"><em>${PST[x.k][2]}</em>${x.n}</span>`).join("")}</div></div>`;}).join("");
+  const all_=tot.x+tot.o+tot.r+tot.g,filled=all_-tot.x,gp=all_?Math.round(filled/all_*100):0;
+  return `<div class="card"><h3 class="h u3">${LG("ފުރިފައިވާ މިންވަރު","What's been filled in")}</h3>
+    <div class="rpsum"><div class="rpsn"><b class="num">${gp}%</b><small>${LG("ފުރިފައި","filled")} · <span class="num">${filled}/${all_}</span></small></div><div class="rpb big"><i style="width:${gp}%"></i></div></div>
+    <div class="rpl">${["x","o","r","g"].map(k=>`<span class="s-${k}"><em>${PST[k][2]}</em>${LG(PST[k][0],PST[k][1])}<b class="num">${tot[k]}</b></span>`).join("")}</div>
+    <div class="rpl-list">${cards}</div>
     ${canPrint?`<button class="btn uq" data-rcprint="">${LG("މުޅި ކްލާހުގެ ރިޕޯޓް ކާޑު ޕްރިންޓް","Print all report cards")}</button>`:""}</div>`;}
 const CSUB={english:"comp_en",dhivehi:"comp_dv",maths:"comp_ma"};
 function rcSubject(s,L){const mk=hasMarks(RC.cls,s);

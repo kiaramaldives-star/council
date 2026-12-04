@@ -1300,3 +1300,17 @@ html[lang=dv] .rgcn small{font-weight:700;color:#374151}
   .mtcd .mtd{margin:0}.mtcd .mtd summary{cursor:pointer;color:#8E0B22;font-size:15px;padding:6px 0}
   .mtcb{display:flex;flex-wrap:wrap;gap:8px}.mtcb .btn{width:auto;flex:1 1 calc(50% - 8px);min-width:0}.mtcb .mtcx{color:#B91C1C}
 }
+
+/* Progress view: card per student */
+.rpsum{display:flex;align-items:center;gap:14px;margin:6px 0 10px}.rpsn{display:flex;flex-direction:column;line-height:1.2;flex:none}.rpsn b{font-size:28px;font-weight:800;color:var(--text)}.rpsn small{color:var(--muted);font-size:13px}
+.rpb{height:8px;border-radius:99px;background:#EEF0F3;overflow:hidden;flex:1}.rpb i{display:block;height:100%;border-radius:99px;background:#F59E0B;transition:width .3s}.rp.full .rpb i,.rpb.big i{background:#16A34A}.rpb.big{height:10px}
+.rpl{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;font-size:13px;font-family:ExoL,"KondeyHeading","Faruma",sans-serif}.rpl span{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 5px;border-radius:99px}.rpl span b{font-weight:800;margin-inline-start:2px}
+.rpl-list{display:grid;gap:10px;margin-bottom:14px}
+.rp{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff}.rp.full{border-color:#BBF7D0;background:#FCFFFD}
+.rph{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rph .nm{flex:1;min-width:0;font-size:16px;font-family:ExoL,"KondeyHeading","Faruma",sans-serif!important;font-weight:500}.rpn{flex:none;font-size:13px;font-weight:700;color:var(--muted)}.rph .btn{flex:none;padding:6px 12px;font-size:13px}
+.rpg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rpp{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 5px;border-radius:99px;font-size:13px;line-height:1.5;font-family:ExoL,"KondeyHeading","Faruma",sans-serif}
+.rpp em,.rpl em{font-style:normal;font-weight:800;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;background:rgba(255,255,255,.75)}
+.s-x{background:#F3F4F6;color:#6B7280}.s-o{background:#FFFBEB;color:#B45309}.s-r{background:#FEE2E2;color:#B91C1C}.s-g{background:#ECFDF3;color:#15803D}
+html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2",sans-serif!important}
+@media(min-width:900px){.rpl-list{grid-template-columns:repeat(2,1fr)}}
