@@ -1255,3 +1255,24 @@ html[lang=dv] .ksel *:not(svg):not(path){font-family:Waheed,ExoL,sans-serif!impo
 .kso{display:block;width:100%;text-align:start;border:0;background:none;padding:11px 14px;border-radius:10px;font:16px ExoL,Waheed,sans-serif;color:#111827;cursor:pointer;white-space:nowrap}
 .kso:hover{background:#F9FAFB}.kso.on{background:var(--ps);color:#8E0B22}
 html[lang=dv] .rgcn small{font-weight:700;color:#374151}
+
+/* ---- Leave balance cards (phones) ---- */
+.lbcds{display:none}
+@media(max-width:600px){
+  .lbtw{display:none}
+  .lbcds{display:grid;gap:14px;margin-top:12px}
+  .lbcd{background:#fff;border:1px solid #ECEDF1;border-radius:20px;padding:14px;box-shadow:0 1px 3px rgba(16,24,40,.06),0 8px 20px -12px rgba(16,24,40,.12)}
+  .lbch{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #F1F2F4}
+  .lbcnm b{display:block;font-size:18px;line-height:1.4;color:#111827}.lbcnm small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .lbcg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .lbct{border:1px solid #ECEDF1;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:#fff;min-width:0}
+  .lbcn{font-size:13px;line-height:1.5;color:#374151;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .lbcv{display:flex;align-items:baseline;gap:4px;direction:ltr;justify-content:flex-end}.lbcv b{font:800 28px/1 "Exo 2",sans-serif}.lbcv small{color:var(--muted);font-size:14px}
+  .lbct.lbok{background:#F0FDF4;border-color:#BBF7D0}.lbct.lbok .lbcv b{color:#15803D}
+  .lbct.lblow{background:#FFFBEB;border-color:#FDE68A}.lbct.lblow .lbcv b{color:#B45309}
+  .lbct.lb0{background:#FEF2F2;border-color:#FECACA}.lbct.lb0 .lbcv b{color:#B91C1C}
+  .lbct.nl{background:#F9FAFB}.lbct.nl .lbcv b{color:#374151}
+  .lbcb{display:block;height:6px;border-radius:99px;background:rgba(0,0,0,.07);overflow:hidden}.lbcb u{display:block;height:100%;border-radius:99px;background:#16A34A}
+  .lblow .lbcb u{background:#F59E0B}.lb0 .lbcb u{background:#DC2626}
+  .lbcf{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.lbcf b{color:#111827}.lbcp{font-style:normal;color:#92400E;font-size:12px}
+}
