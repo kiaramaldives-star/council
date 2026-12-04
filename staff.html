@@ -3071,7 +3071,7 @@ async function hgPdf(btn){const t=$("#hgTable");if(!t||!SA.hdata)return;const ol
      c.querySelectorAll("tbody tr").forEach((tr,i)=>{const td=document.createElement("td");td.className="hgn num";td.textContent=i+1;tr.insertBefore(td,tr.firstChild);});}
     const [a,e]=shRange(),key=t.closest(".card").querySelector("p.pct");let el=document.createElement("div");el.className="hrpdf hgpdf";el.dir=dv?"rtl":"ltr";el.lang=dv?"dv":"en";
     const now=new Date().toLocaleDateString("en-CA",{timeZone:"Indian/Maldives"});
-    el.innerHTML=`<div class="hpH"><img src="/logo.png" alt=""><div class="hpS"><b>ކޮނޑޭ ސްކޫލް</b><div class="hpEn" dir="ltr">Kondey School</div><small dir="${dv?"rtl":"ltr"}">${TX("ގއ.ކޮނޑޭ، ދިވެހިރާއްޖެ.","Ga. Kondey, Republic of Maldives")}</small></div>
+    el.innerHTML=`<div class="hpH"><img src="/logo.png" alt=""><div class="hpS"><b>ކޮނޑޭ ސްކޫލް</b><div class="hpEn" dir="ltr">Kondey School</div><small dir="${dv?"rtl":"ltr"}">${TX("\u200Fގއ.ކޮނޑޭ،\u200F \u200Fދިވެހިރާއްޖެ.\u200F","Ga. Kondey, Republic of Maldives")}</small></div>
       <div class="hpT"><b>${TX("މުވައްޒަފުންގެ ހާޒިރީ","Staff Attendance")}</b><div class="hpDt" dir="ltr">${hpD(a)}  –  ${hpD(SA.hdata&&e>todayMV()?todayMV():e)}</div><small>${TX("ތައްޔާރުކުރި ތާރީޚު","Generated on")}</small><small class="hpDs" dir="ltr">${hpD(now)}</small></div></div><div class="hpBar"></div>`;
     if(key){const k=document.createElement("div");k.className="hgk";k.innerHTML=key.innerHTML.replace(/ނަމަށް ފިތާލުމުން[^.]*\./,"").replace(/Click a name for details\.\s*/,"");el.appendChild(k);}
     el.appendChild(c);
