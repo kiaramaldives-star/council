@@ -1,12 +1,12 @@
 /* KS Portal service worker: push notifications + offline app shell */
-const CV="ksp-v3";
-const SHELL=["/staff.html","/staff.css","/staff.js","/js/uniform.js","/js/holidays.js","/js/payslips.js","/js/people.js","/js/meetings.js","/js/admin.js","/js/reports.js","/js/attendance.js","/js/events.js","/js/a11y.js","/logo-white.png","/logo-black.png","/favicon.png","/icon-192.png","/Exo2-VariableFont_wght.woff2","/MV_A_Waheed_Bold.woff2"];
+const CV="ksp-v4";
+const SHELL=["/staff.html","/staff.css","/staff-utils.css","/staff.js","/js/uniform.js","/js/holidays.js","/js/payslips.js","/js/people.js","/js/meetings.js","/js/admin.js","/js/reports.js","/js/attendance.js","/js/events.js","/js/a11y.js","/logo-white.png","/logo-black.png","/favicon.png","/icon-192.png","/Exo2-VariableFont_wght.woff2","/MV_A_Waheed_Bold.woff2"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CV).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))));});
 self.addEventListener("activate",e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(k=>Promise.all(k.filter(x=>x!==CV&&x.indexOf("ksp-")===0).map(x=>caches.delete(x))))])));
 self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=="GET"||u.origin!==location.origin||u.pathname==="/sw.js")return;
-  const code=/^\/(staff\.(html|css|js)|js\/[a-z0-9-]+\.js)$/.test(u.pathname);
+  const code=/^\/(staff(-utils)?\.(html|css|js)|js\/[a-z0-9-]+\.js)$/.test(u.pathname);
   const asset=/\.(woff2|ttf|otf|png|svg|webmanifest)$/.test(u.pathname);
   if(code||(r.mode==="navigate"&&u.pathname==="/staff.html")){
     e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(CV).then(c=>c.put(r,y));}return x;}).catch(()=>caches.match(r,{ignoreSearch:true})));
