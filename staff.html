@@ -3072,7 +3072,7 @@ async function hgPdf(btn){const t=$("#hgTable");if(!t||!SA.hdata)return;const ol
     const [a,e]=shRange(),key=t.closest(".card").querySelector("p.pct");let el=document.createElement("div");el.className="hrpdf hgpdf";el.dir=dv?"rtl":"ltr";el.lang=dv?"dv":"en";
     const now=new Date().toLocaleDateString("en-CA",{timeZone:"Indian/Maldives"});
     el.innerHTML=`<div class="hpH"><img src="/logo.png" alt=""><div class="hpS"><b>ކޮނޑޭ ސްކޫލް</b><div class="hpEn" dir="ltr">Kondey School</div><small>ގއ. ކޮނޑޭ، ދިވެހިރާއްޖެ · <span class="hpk" dir="ltr">Ga. Kondey, Republic of Maldives</span></small></div>
-      <div class="hpT"><b>${TX("މުވައްޒަފުންގެ ހާޒިރީ (ފިންގަރޕްރިންޓް)","Staff Attendance (Fingerprint)")}</b><div class="hpDt" dir="ltr">${hpD(a)}  –  ${hpD(SA.hdata&&e>todayMV()?todayMV():e)}</div><small>${TX("ތައްޔާރުކުރި ތާރީޚު","Generated on")}</small><small class="hpDs" dir="ltr">${hpD(now)}</small></div></div><div class="hpBar"></div>`;
+      <div class="hpT"><b>${TX("މުވައްޒަފުންގެ ހާޒިރީ","Staff Attendance")}</b><div class="hpDt" dir="ltr">${hpD(a)}  –  ${hpD(SA.hdata&&e>todayMV()?todayMV():e)}</div><small>${TX("ތައްޔާރުކުރި ތާރީޚު","Generated on")}</small><small class="hpDs" dir="ltr">${hpD(now)}</small></div></div><div class="hpBar"></div>`;
     if(key){const k=document.createElement("div");k.className="hgk";k.innerHTML=key.innerHTML.replace(/ނަމަށް ފިތާލުމުން[^.]*\./,"").replace(/Click a name for details\.\s*/,"");el.appendChild(k);}
     el.appendChild(c);
     {const LC={};(SA.hdata||[]).forEach(p=>Object.values(p.leaves||{}).forEach(v=>{const k=(v.short||(LANG==="en"?"L":"ޗު"));if(!LC[k])LC[k]=LANG==="en"?(v.name_en||v.name_dv||""):(v.name_dv||v.name_en||"");}));
