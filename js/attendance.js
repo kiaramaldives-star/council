@@ -1,0 +1,196 @@
+function p4(ts,sh){if(!ts||!ts.length)return null;const T=[...ts].sort(),mm=t=>hm2m(tmMV(t)),end=sh&&sh.end?hm2m(sh.end):null;let reg=T,ex=[];
+  if(end!=null){const bf=T.filter(t=>mm(t)<=end),af=T.filter(t=>mm(t)>end);
+    if(bf.length&&af.length){if(bf.length>=4){reg=bf;ex=af;}else{const rb=bf.length>=2?p4core(bf,sh):null;if(rb&&rb.out){reg=bf;ex=af;}else{reg=bf.concat(af.slice(0,1));ex=af.slice(1);}}}}
+  else if(T.length>4){reg=T.slice(0,4);ex=T.slice(4);}
+  if(!ex.length&&!hasBrk(sh)&&reg.length<3)return null;
+  const r=p4core(reg,sh);r.ex=ex;r.ot=0;r.otp=[];for(let i=0;i<ex.length;i+=2){const a=ex[i],b=ex[i+1]||null,m=b?Math.max(0,mm(b)-mm(a)):0;r.otp.push({i:a,o:b,m});r.ot+=m;}
+  r.oi=ex[0]||null;r.oo=ex[1]||null;return r;}
+const otPairTag=q=>q&&q.otp&&q.otp.length?`<div class="otpw">${q.otp.map(x=>`<span class="otp"><small>${LG("އޯޓީ އިން","OT In")}</small> <b class="num">${tmMV(x.i)}</b> → <small>${LG("އޯޓީ އައުޓް","OT Out")}</small> <b class="num">${x.o?tmMV(x.o):"—"}</b>${x.o?` <span class="num">(${minTxt(x.m)})</span>`:""}</span>`).join("")}</div>`:"";
+const isSat=d=>new Date(d+"T00:00:00").getDay()===6;
+const otNeed=t=>t==="contract"?360:t==="permanent"?480:null;
+const etLbl=t=>t==="contract"?LG("ކޮންޓްރެކްޓް","Contract"):t==="permanent"?LG("ދާއިމީ","Permanent"):LG("ބާވަތް ނެތް","Type not set");
+/* minutes worked: check in → check out, break time included */
+function workMin(ts,sh){if(!ts||ts.length<2)return null;const mm=t=>hm2m(tmMV(t)),q=p4(ts,sh);
+  if(q){if(!q.in||!q.out)return null;const w=mm(q.out)-mm(q.in)+(q.ot||0);return Number.isFinite(w)?Math.max(0,w):null;}
+  const w=mm(ts[ts.length-1])-mm(ts[0]);return Number.isFinite(w)?Math.max(0,w):null;}
+function otTag(w,et,d){if(w==null)return "";const n=otNeed(et),h=`<span class="wkt">${LG("މަސައްކަތްކުރި","Worked")} <span class="num">${hhmm(w)}</span></span>`;
+  if(d&&isSat(d)&&et==="contract")return h+`<span class="otx ok">${LG("ބަންދު ދުވަސް · އޯޓީއަށް","Holiday · OT")} <span class="num">${hhmm(w)}</span></span>`;
+  if(n==null)return h;return h+(w>=n?`<span class="otx ok">${LG("އޯޓީއަށް","OT")} <span class="num">${hhmm(w-n)}</span></span>`:`<span class="otx no">${LG(`${n/60} ގަޑިއިރު ފުރިހަމަ ނުވޭ`,`Under ${n/60}h`)} <span class="num">(−${hhmm(n-w)})</span></span>`);}
+const P4L=()=>[LG("ޗެކް އިން","Check In"),LG("ބްރޭކް އައުޓް","Break Out"),LG("ބްރޭކް އިން","Break In"),LG("ޗެކް އައުޓް","Check Out")];
+const longTag=q=>q&&q.long>0?`<span class="lt">${LG("ބްރޭކް ދިގުވި","Long break")} +${minTxt(q.long)}</span>`:"";
+function earlyBy(tout,n,sh){if(!tout||!sh||!(n>1))return 0;const d=hm2m(sh.end)-t2m(tout);return d>0?d:0;}
+const minTxt=m=>m>=60?`${Math.floor(m/60)}${LANG==="en"?"h ":" ގަ. "}${m%60}${LANG==="en"?"m":" މި."}`:`${m} ${LANG==="en"?"min":"މިނެޓް"}`;
+const shTag=sh=>sh?`<span class="shtag num" dir="ltr">${esc(sh.start)}–${esc(sh.end)}${hasBrk(sh)?` <svg class='ei' viewBox='0 0 24 24' aria-hidden='true'><path d='M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3'/></svg>${esc(sh.brk)}m`:""}</span>`:"";
+function shListModal(){const SH=(SA.sc&&SA.sc.shifts)||[];rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(640px,100%)"><div class="mdlh"><div><b class="h">${LG("ޝިފްޓްތައް","Shifts")}</b><small>${LG("ފެށޭ ގަޑި، ނިމޭ ގަޑި، އަދި ލަސްވުމަށް ހުއްދަ މިނެޓް","Start, end and minutes allowed late")}</small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+   <div class="mdlbd"><div class="shl">${SH.map(x=>`<div class="shi"><b>${esc(x.name)}</b><span class="num" dir="ltr">${x.start}–${x.end}</span>${hasBrk(x)?`<small class="shbk"><svg class='ei' viewBox='0 0 24 24' aria-hidden='true'><path d='M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3'/></svg> <span class="num">${x.brk}</span> ${LG("މިނެޓް ބްރޭކް","min break")} · 4 ${LG("ފިންގަރ","punches")}</small>`:""}<small>${LG("ހުއްދަ","Late after")} <span class="num">${x.grace}</span> ${LG("މިނެޓް","min")}</small><button class="btn sm ghost" data-shedit="${x.id}">${LG("ބަދަލު","Edit")}</button><button class="btn sm ghost backb" data-shdel="${x.id}">✕</button></div>`).join("")||`<div class="empty">${LG("އަދި ޝިފްޓެއް ނެތް","No shifts yet")}</div>`}</div></div>
+   <div class="mdlf"><button class="btn ghost" data-rcecancel>${LG("ނިންމާ","Close")}</button><button class="btn" data-shnew>+ ${LG("ޝިފްޓެއް އިތުރުކުރައްވާ","Add shift")}</button></div></div>`;
+  document.body.appendChild(m);document.body.classList.add("mdl-open");}
+function shModal(ed){ed=ed||{};rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(520px,100%)"><div class="mdlh"><div><b class="h">${ed.id?LG("ޝިފްޓް ބަދަލުކުރުން","Edit shift"):LG("އާ ޝިފްޓެއް","New shift")}</b></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+   <div class="mdlbd"><div class="shf2"><label class="full"><span>${LG("ނަން","Name")}</span><input id="shN" dir="auto" value="${esc(ed.name||"")}" placeholder="${LANG==="en"?"e.g. Morning":"މިސާލު: ހެނދުނު"}"></label>
+     <label><span>${LG("ފެށޭ","Start")}</span>${tSel("shS",ed.start||"07:00",5)}</label><label><span>${LG("ނިމޭ","End")}</span>${tSel("shE",ed.end||"13:30",5)}</label>
+     <label class="chk full"><input type="checkbox" id="shBk" ${hasBrk(ed)?"checked":""}> ${LG("4 ފިންގަރޕްރިންޓް (ބްރޭކް އާއެކު)","4 fingerprints (with a break)")}</label>
+     <div class="full shbkf" id="shBkF" ${hasBrk(ed)?"":"hidden"}><label><span>${LG("ބްރޭކްގެ މުއްދަތު (މިނެޓް)","Break length (minutes)")}</span><input type="number" id="shBM" min="5" max="240" value="${esc(ed.brk||30)}"></label><small class="pct">${LG("މުވައްޒަފުންނަށް ބްރޭކަށް ދެވޭނީ ކޮންމެ ވަގުތަކުވެސް. ބްރޭކް އައުޓް ޖެހުމަށް ފަހު މި މިނެޓްތަކުގެ ތެރޭގައި ބްރޭކް އިން ޖަހަންވާނެ. ވުރެ ލަސްވެއްޖެނަމަ ބްރޭކް ދިގުވި ކަމަށް ދައްކާނެ.","Staff can take the break at any time. They must press Break In within these minutes after Break Out, or it shows as a long break.")}</small></div>
+     <label class="full"><span>${LG("ލަސްވުމަށް ހުއްދަ މިނެޓް","Minutes allowed late")}</span><input type="number" id="shG" min="0" max="120" value="${esc(ed.grace??5)}"><small class="pct">${LG("މިސާލު: 07:00 ގައި ފެށޭ ޝިފްޓަކަށް 5 މިނެޓް ދީފިނަމަ 07:05 ގެ ފަހުން އަންނަ މީހުން ލަސްވީ ކަމަށް ބަލާނެ.","Example: with a 07:00 start and 5 minutes, arriving after 07:05 counts as late.")}</small></label></div>
+   <div class="msg" role="status" aria-live="polite" id="shMsg"></div></div>
+   <div class="mdlf"><button class="btn ghost" data-shlist>${LG("ފަހަތަށް","Back")}</button><button class="btn" data-shsave="${ed.id||""}">${LG("ރައްކާކުރައްވާ","Save")}</button></div></div>`;
+  document.body.appendChild(m);document.body.classList.add("mdl-open");setTimeout(()=>{const n=$("#shN");if(n)n.focus();},50);}
+async function scLoad(){SA.scl=true;render();try{SA.sc=await rpc("sched_get");}catch(e){SA.sc={err:e.message};}SA.scl=false;render();}
+function scView(){if(!SA.sc&&!SA.scl)scLoad();const C=SA.sc;if(!C||SA.scl)return stSeg()+`<div class="card sk" aria-busy="true"><i class="skl" style="width:45%;height:16px"></i><i class="skl" style="width:70%;height:11px"></i><i class="skb"></i><i class="skb"></i><i class="skb"></i></div>`;if(C.err)return stSeg()+`<div class="card"><div class="msg err">${esc(C.err)}</div></div>`;
+  const SH=C.shifts||[],opt=v=>`<option value="">—</option>${SH.map(x=>`<option value="${x.id}"${String(v)===String(x.id)?" selected":""}>${esc(x.name)} (${x.start}–${x.end})</option>`).join("")}`;
+  
+  return stSeg()+`<div class="card shbar"><div><b class="h">${LG("ޝިފްޓްތައް","Shifts")}</b><span class="shchips">${SH.map(x=>`<span class="shtag">${esc(x.name)} <span class="num" dir="ltr">${x.start}–${x.end}</span></span>`).join("")||`<span class="pct">${LG("އަދި ޝިފްޓެއް ނެތް","No shifts yet")}</span>`}</span></div><button class="btn" data-shlist>${LG("ޝިފްޓްތައް ބެލުން","Manage shifts")}</button></div>
+   ${SH.length?`<div class="card"><h3 class="h" style="margin:0 0 6px">${LG("މުވައްޒަފުންގެ ޝެޑިއުލް","Staff schedules")}</h3>
+    <div class="shb"><span>${LG("ހުރިހާ މުވައްޒަފުންނަށް (އާދިއްތަ–ބުރާސްފަތި)","Set for everyone (Sun–Thu)")}:</span><select id="scAll">${opt("")}</select><button class="btn sm" data-scall>${LG("ހުރިހާ މީހުންނަށް ލާ","Apply to all")}</button></div>
+    <p class="pct" style="margin:6px 0 10px">${LG("ބަދަލުކުރުމުން އަމިއްލައަށް ރައްކާވާނެ. '—' = ބަންދު ދުވަސް.","Changes save automatically. '—' means a day off.")}</p>
+    <div class="hgw"><table class="hg scg"><thead><tr><th class="nmc">${LG("މުވައްޒަފު","Staff")}</th><th>${LG("ހުރިހާ ދުވަސް","All days")}</th>${WD.map(w=>`<th>${LANG==="en"?w[1]:w[0]}</th>`).join("")}</tr></thead><tbody>
+    ${(C.staff||[]).map(p=>{const D=p.days||{};return `<tr class="${p.onlist?"":"off"}"><th class="nmc"><b>${esc(p.onlist?NM(p.name_dv,p.name_en):p.name_en)}</b></th><td><select data-scrow="${esc(p.emp_code)}">${opt("")}</select></td>${WD.map((w,i)=>`<td><select data-scday="${esc(p.emp_code)}|${i}" class="${D[i]?"has":""}">${opt(D[i]||"")}</select></td>`).join("")}</tr>`;}).join("")}</tbody></table></div><div class="msg" role="status" aria-live="polite" id="scMsg"></div></div>`:""}`;}
+async function scSet(emp,days){const m=$("#scMsg");try{await rpc("sched_set",{p_emp:emp,p_days:days});const p=(SA.sc.staff||[]).find(x=>x.emp_code===emp);if(p){p.days=p.days||{};for(const k in days){if(days[k])p.days[k]=+days[k];else delete p.days[k];}}SA.data=null;SA.hdata=null;if(m){m.className="msg ok";m.textContent=LANG==="en"?"Saved ✓":"ރައްކާވެއްޖެ ✓";}render();}catch(e){if(m){m.className="msg err";m.textContent=e.message;}}}
+const REGF=[["index_no","Index no"],["id_no","ID card no"],["name_en","Name (English)"],["name_dv","ނަން (ދިވެހި)"],["grade","Grade (e.g. Grade 2)"],["section","Class (A, B…)"],["sex_en","Sex (Boy/Girl)"],["sex_dv","ޖިންސު"],["dob","Date of birth","date"],["address_en","Address (English)"],["address_dv","އެޑްރެސް (ދިވެހި)"],["island_en","Island (English)"],["island_dv","ރަށް (ދިވެހި)"],["guardian_en","Guardian (English)"],["guardian_dv","ބެލެނިވެރިޔާ (ދިވެހި)"],["guardian_phone","Guardian phone"],["phone","Phone"],["email","Student email"]];
+const REGG=[["ދަރިވަރު","Student",[["name_dv","ނަން (ދިވެހިން)","Name (Dhivehi)"],["name_en","ނަން (އިނގިރޭސިން)","Name (English)",0,1],["index_no","އިންޑެކްސް ނަންބަރު","Index no"],["id_no","އައިޑީ ކާޑު ނަންބަރު","ID card no"],["dob","އުފަން ތާރީޚު","Date of birth","date"],["sex_en","ޖިންސު","Sex","sex"]]],
+ ["ކްލާސް","Class",[["grade","ގްރޭޑް","Grade","grade",1],["section","ކްލާސް (A، B…)","Section (A, B…)"]]],
+ ["އެޑްރެސް","Address",[["address_dv","އެޑްރެސް (ދިވެހިން)","Address (Dhivehi)"],["address_en","އެޑްރެސް (އިނގިރޭސިން)","Address (English)"],["island_dv","ރަށް (ދިވެހިން)","Island (Dhivehi)"],["island_en","ރަށް (އިނގިރޭސިން)","Island (English)"]]],
+ ["ބެލެނިވެރިޔާ","Parent / guardian",[["guardian_dv","ބެލެނިވެރިޔާގެ ނަން (ދިވެހިން)","Guardian (Dhivehi)"],["guardian_en","ބެލެނިވެރިޔާގެ ނަން (އިނގިރޭސިން)","Guardian (English)"],["guardian_phone","ބެލެނިވެރިޔާގެ ފޯނު","Guardian phone","tel"],["phone","ފޯނު","Phone","tel"],["email","ދަރިވަރުގެ އީމެއިލް","Student email","email"]]]];
+function rgField([k,dv,en,t,req],s){const lab=`<span>${LG(dv,en)}${req?' <b class="req">*</b>':""}</span>`,CL=(RC.me&&RC.me.classes)||[];
+  if(t==="grade")return `<label>${lab}<select data-r="grade"><option value=""></option>${CL.map(c=>`<option value="${esc(c.class_en)}"${c.class_en===s.grade?" selected":""}>${esc(NM(c.class_dv,c.class_en))}</option>`).join("")}${s.grade&&!CL.some(c=>c.class_en===s.grade)?`<option selected>${esc(s.grade)}</option>`:""}</select></label>`;
+  if(t==="sex")return `<label>${lab}<select data-r="sex_en"><option value=""></option>${[["Boy","ފިރިހެން"],["Girl","އަންހެން"]].map(([o,d])=>`<option value="${o}"${o===s.sex_en?" selected":""}>${LANG==="en"?o:d}</option>`).join("")}</select></label>`;
+  const ltr=/_en$|index_no|id_no|phone|email|dob/.test(k);return `<label>${lab}<input type="${t||"text"}" ${ltr?'dir="ltr"':'dir="rtl"'} data-r="${k}" value="${esc(s[k]??"")}"></label>`;}
+function rcEditForm(id){const s=(RC.reg||[]).find(x=>x.id===id)||{active:true,grade:RC.rg||""};rgClose();
+  const m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${id?LG("ދަރިވަރުގެ މަޢުލޫމާތު ބަދަލުކުރުން","Edit student"):LG("އާ ދަރިވަރެއް","New student")}</b>${id?`<small>${esc(NM(s.name_dv,s.name_en))}</small>`:""}</div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+   <div class="mdlbd">${REGG.map(([dv,en,F])=>`<fieldset><legend>${LG(dv,en)}</legend><div class="rgg">${F.map(x=>rgField(x,s)).join("")}</div></fieldset>`).join("")}
+   <label class="chk act"><input type="checkbox" data-r="active" ${s.active?"checked":""}> ${LG("ސްކޫލުގައި ކިޔަވަމުން","Currently at school")}</label></div>
+   <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="rcEMsg"></div><button class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button class="btn" data-rcssave="${id||""}">${LG("ރައްކާކުރައްވާ","Save")}</button></div></div>`;
+  document.body.appendChild(m);document.body.classList.add("mdl-open");setTimeout(()=>{const f=m.querySelector("input,select");if(f)f.focus();},50);}
+function rgClose(){const m=$("#rgModal");if(m)m.remove();document.body.classList.remove("mdl-open");}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#rgModal"))rgClose();});
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";s.onload=ok;s.onerror=()=>no(new Error("Could not load the Excel reader"));document.head.appendChild(s);});}
+function rcParse(wb){const X=window.XLSX,v=x=>{if(x==null)return null;if(x instanceof Date)return x;const s=String(x).trim();return s===""||s==="-"?null:s;};
+  const iso=d=>d instanceof Date?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:null;
+  const reg=wb.Sheets["Student (Main Registry)"];if(!reg)throw new Error("Sheet 'Student (Main Registry)' not found");
+  const R=X.utils.sheet_to_json(reg,{header:1,raw:true,defval:null}),S=[];
+  R.forEach(r=>{const g=v(r[11]),nm=v(r[2]);if(!g||!nm)return;const d=r[6] instanceof Date?r[6]:(typeof r[6]==="number"?new Date(Math.round((r[6]-25569)*864e5)):null);
+    S.push({id_no:v(r[0]),index_no:v(r[1])&&String(v(r[1])),name_en:nm,name_dv:v(r[3]),phone:v(r[4])&&String(v(r[4])),email:v(r[5]),dob:iso(d),sex_en:v(r[7]),sex_dv:v(r[8]),address_en:v(r[9]),address_dv:v(r[10]),grade:g,island_en:v(r[17]),island_dv:v(r[18]),guardian_dv:v(r[19]),guardian_en:v(r[20]),guardian_phone:v(r[21])&&String(v(r[21]))});});
+  const E=[],rc=wb.Sheets["Report Card"];
+  if(rc){const cols={10:"att_days",11:"late_days",12:"absent_days",13:"excused_days",14:"teaching_days",16:"height",17:"weight",64:"key_comment",65:"general_comment",70:"comp_en_r",71:"comp_en_w",72:"comp_en_s",73:"comp_dv_r",74:"comp_dv_w",75:"comp_dv_s",76:"comp_ma_ar",77:"comp_ma_re",81:"cd_rules",82:"cd_pers",83:"cd_punct",84:"cd_clean",85:"cd_polite",86:"cd_lead",87:"cd_coop"};
+    [["quran",18,0],["islam",22,1],["dhivehi",27,1],["english",32,1],["maths",37,1],["science",42,1],["social",47,0],["hpe",51,0],["arts",55,0],["business",59,1]].forEach(([s,st,m])=>{["comment",...(m?["marks"]:[]),"fa","ma","a"].forEach((k,i)=>cols[st+i]=s+"_"+k);});
+    X.utils.sheet_to_json(rc,{header:1,raw:true,defval:null}).slice(5).forEach(r=>{const nm=v(r[0]);if(!nm)return;const d={};for(const [ci,k] of Object.entries(cols)){const x=v(r[ci-1]);if(x!=null&&!(x instanceof Date))d[k]=String(x);}if(Object.keys(d).length)E.push({name_en:nm,data:d});});}
+  return {S,E};}
+/* ---- printable report ---- */
+const enDate=s=>{if(!s)return"";const d=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(d)?esc(s):`${d.getDate()} ${["January","February","March","April","May","June","July","August","September","October","November","December"][d.getMonth()]} ${d.getFullYear()}`;};
+const num=x=>{const n=parseFloat(x);return isNaN(n)?null:n;};
+const pct=(a,t)=>t?(Math.round(a/t*1000)/10).toFixed(a/t*100%1?1:0):"-";
+function gradeOf(p){if(p==null)return "MC";return p>=85?"A+":p>=75?"A":p>=64?"B":p>=50?"C":p>=40?"D":p>=35?"E":p>=1?"F":"MC";}
+function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(T.report_date||T.end_date);
+  const L2=(en,dv)=>`<span class="en">${en}</span><span class="tn">${dv}</span>`;
+  const head=(s)=>`<header class="hd"><img src="${O}/logo-white.png" alt=""><div class="ht"><div class="sn">KONDEY SCHOOL</div><div class="sd">ކޮނޑޭ ސްކޫލް · ގއ. ކޮނޑޭ</div></div><div class="hr"><div class="rt">Student Progress Report</div><div class="rtd">ދަރިވަރުގެ ރިޕޯޓް ކާޑު</div><div class="tm">${esc(T.name_en||"")}</div></div></header>`;
+  const strip=(s,cls)=>`<div class="strip"><div><small>Student · ދަރިވަރު</small><b>${esc(s.name_en)}</b>${s.name_dv?`<i class="tn">${esc(s.name_dv)}</i>`:""}</div><div><small>Class · ކުލާސް</small><b>${esc(cls)}</b></div><div><small>Index No.</small><b>${esc(s.index_no||"—")}</b></div><div><small>ID Card</small><b>${esc(s.id_no||"—")}</b></div></div>`;
+  const out=R.students.map(({s,data:d})=>{const ct=(T.class_teachers||{})[s.grade]||C.teacher_en||"",ld=(T.leads||{})[s.grade]||"",cls=[s.grade,s.section].filter(Boolean).join(" ");
+    const foot=(n,tot)=>`<footer class="ft"><span>${esc(s.name_en)} · ${esc(cls)}</span><span>${esc(T.name_en||"")}</span><span>Page ${n} of ${tot}</span></footer>`;
+    const sec=(en,dv)=>`<h3 class="sec"><span>${en}</span><span class="tn">${dv}</span></h3>`;
+    const fld=(en,dv,v,wide)=>`<div class="fld${wide?" w":""}"><label>${en}<span class="tn">${dv}</span></label><div class="v">${v||"—"}</div></div>`;
+    const TD=num(T.teaching_days||d.teaching_days),AT=num(d.att_days),AP=TD&&AT!=null?Math.round(AT/TD*1000)/10:null;
+    const tile=(en,dv,v,cl)=>`<div class="tile ${cl||""}"><b>${v??"—"}</b><span>${en}</span><span class="tn">${dv}</span></div>`;
+    const p1=`${fld("Full Name","ފުރިހަމަ ނަން",esc(s.name_en)+(s.name_dv?`<div class="tn sub">${esc(s.name_dv)}</div>`:""),1)}${fld("Identity Number","އައިޑީ ކާޑު ނަންބަރު",esc(s.id_no||""))}${fld("Date of Birth","އުފަން ތާރީޚު",enDate(s.dob))}
+      ${fld("Grade","ގްރޭޑް",esc(s.grade||""))}${fld("Class","ކުލާސް",esc(cls))}${fld("Permanent Address","ދާއިމީ އެޑްރެސް",esc(s.address_en||""))}${fld("Atoll / Island","އަތޮޅު / ރަށް",esc(s.island_en||""))}
+      ${fld("Parent / Guardian","ބެލެނިވެރިޔާ",esc(s.guardian_en||"")+(s.guardian_dv?`<div class="tn sub">${esc(s.guardian_dv)}</div>`:""),1)}`;
+    const page1=`${sec("Student Particulars","ދަރިވަރުގެ މަޢުލޫމާތު")}<div class="grid">${p1}</div>
+      ${sec("Term Dates","ޓާމުގެ ތާރީޚުތައް")}<div class="dates"><div><small><span>Term started</span><span class="tn">ފެށުނު</span></small><b>${enDate(T.start_date)||"—"}</b></div><div><small><span>Term ended</span><span class="tn">ނިމުނު</span></small><b>${enDate(T.end_date)||"—"}</b></div><div><small><span>School re-opens</span><span class="tn">ހުޅުވޭނީ</span></small><b>${enDate(T.reopen_date)||"—"}</b></div></div>
+      ${sec("Attendance","ޙާޒިރީ")}<div class="tiles">${tile("Days to attend","ޙާޒިރުވާން ޖެހޭ",TD)}${tile("Days attended","ޙާޒިރުވި",AT,"g")}${tile("Days absent","ހާޟިރުނުވި",num(d.absent_days),num(d.absent_days)?"r":"")}${tile("Excused","ބަލިވެގެން",num(d.excused_days))}${tile("Days late","ގަޑިޖެހުނު",num(d.late_days),num(d.late_days)?"a":"")}</div>
+      ${AP!=null?`<div class="meter"><div class="ml"><span>Attendance rate · ޙާޒިރީގެ މިންވަރު</span><b>${AP}%</b></div><div class="mb"><i style="width:${Math.min(100,AP)}%"></i></div></div>`:""}
+      ${sec("Physical Development","ހެދި ބޮޑުވުން")}<div class="tiles two">${tile("Height (cm)","އިސްކޮޅު (ސ.މ)",d.height?esc(d.height):null)}${tile("Weight (kg)","ބަރުދަން (ކ.ގ)",d.weight?esc(d.weight):null)}</div>`;
+    const filled=k=>d[k+"_comment"]||d[k+"_fa"]||d[k+"_ma"]||d[k+"_a"];
+    const CMAP={english:[["comp_en_r","Reading"],["comp_en_w","Writing"],["comp_en_s","Speaking"]],dhivehi:[["comp_dv_r","Reading"],["comp_dv_w","Writing"],["comp_dv_s","Speaking"]],maths:[["comp_ma_ar","Arithmetics"],["comp_ma_re","Reasoning"]]};
+    const lvc=v=>({Exceeding:"l4",Proficient:"l3",Developing:"l2","Need Support":"l1"}[v]||"");
+    const subj=k=>{const s0=RSUB.find(x=>x[0]===k),fa=num(d[k+"_fa"]),ma=num(d[k+"_ma"]),a=num(d[k+"_a"]),t=(fa||0)+(ma||0)+(a||0),w=x=>t?(x||0)/t*100:0;
+      const cm=CMAP[k]?`<div class="lv">${CMAP[k].map(([ck,n])=>`<span class="${lvc(d[ck])}"><small>${n}</small>${esc(d[ck]||"—")}</span>`).join("")}</div>`:"";
+      return `<div class="sj"><div class="sjh"><div><b>${s0[2]}</b></div>
+        <div class="oc">${t?`<div class="bar3"><i class="fa" style="width:${w(fa)}%"></i><i class="ma" style="width:${w(ma)}%"></i><i class="a" style="width:${w(a)}%"></i></div>`:""}
+        <div class="ocn"><span class="fa"><i></i><b>${fa??"–"}</b><small>FA${fa==null?"":" · "+pct(fa,t)+"%"}</small></span><span class="ma"><i></i><b>${ma??"–"}</b><small>MA${ma==null?"":" · "+pct(ma,t)+"%"}</small></span><span class="a"><i></i><b>${a??"–"}</b><small>A${a==null?"":" · "+pct(a,t)+"%"}</small></span><span class="tt"><b>${t||"–"}</b><small>Total</small></span></div></div><span class="tn sjd">${s0[1]}</span></div>
+        <div class="cmt" dir="auto">${esc(d[k+"_comment"]||"")||'<span class="none">No comment</span>'}</div>${cm}</div>`;};
+    const ks=["quran","islam","dhivehi","english","maths","science","social","hpe","arts","business"].filter(k=>filled(k)||(k!=="quran"&&k!=="business"));
+    const est=k=>{const c=String(d[k+"_comment"]||""),lines=Math.max(1,c.split("\n").reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/(/[\u0780-\u07BF]/.test(l)?105:125))),0));return 16+lines*6.3+(CMAP[k]?8:0);};
+    const packs=[];let cur=[],h=0;ks.forEach(k=>{const e=est(k);if(cur.length&&h+e>(packs.length?228:218)){packs.push(cur);cur=[];h=0;}cur.push(k);h+=e;});if(cur.length)packs.push(cur);
+    const legend=`<div class="legend"><span><i class="fa"></i>FA · Fully achieved · ފުރިހަމައަށް ހާސިލްވި</span><span><i class="ma"></i>MA · Mostly achieved · ގިނަބައެއް ހާސިލްވި</span><span><i class="a"></i>A · Achieving · ހާސިލްވަމުން އަންނަ</span></div>`;
+    const lkey=`<div class="lkey"><b>Competency levels:</b> <span class="l4">Exceeding</span><span class="l3">Proficient</span><span class="l2">Developing</span><span class="l1">Need Support</span></div>`;
+    const subPages=packs.map((pk,i)=>`${sec(i?"Subject Teachers' Feedback (continued)":"Subject Teachers' Feedback","މާއްދާ ޓީޗަރުންގެ ބަޔާން")}${i?"":legend}${pk.map(subj).join("")}${i===packs.length-1?lkey:""}`);
+    const ex=EXTRA.filter(([k])=>d[k]);
+    const cdc=v=>({Excellent:0,Good:1,"Needs Improvement":2}[v]);
+    const page4=`${sec("Student Conduct","އަޚްލާޤާއި ސުލޫކު")}<table class="cd"><thead><tr><th></th><th>Excellent</th><th>Good</th><th>Needs Improvement</th></tr></thead><tbody>${COND.map(([k,en,dv])=>{const c=cdc(d[k]);return `<tr><td><b>${en}</b><span class="tn">${dv}</span></td>${[0,1,2].map(i=>`<td class="ck">${c===i?`<i class="c${i}">✓</i>`:""}</td>`).join("")}</tr>`;}).join("")}</tbody></table>
+      ${ex.length?`${sec("Extra Activities","އިތުރު ހަރަކާތްތައް")}<div class="grid">${ex.map(([k,en,dv])=>fld(en,dv,`<span dir="auto">${esc(d[k])}</span>`)).join("")}</div>`:""}
+      ${sec("Key Competencies","މައިގަނޑު ޤާބިލިއްޔަތުތައް")}<div class="note" dir="auto">${esc(d.key_comment||"")||'<span class="none">—</span>'}</div>
+      ${sec("Class Teacher's Comment","ކުލާސް ޓީޗަރުގެ ބަޔާން")}<div class="note" dir="auto">${esc(d.general_comment||"")||'<span class="none">—</span>'}</div>
+      <div class="sigs">${[["Class Teacher","ކުލާސް ޓީޗަރ",ct],["Leading Teacher","ލީޑިންގް ޓީޗަރ",ld],["Head of School","ސްކޫލުގެ ވެރިޔާ",T.head_of_school||""]].map(([en,dv,n])=>`<div><div class="sl"></div><b>${esc(n)||"&nbsp;"}</b><span>${en} · <span class="tn">${dv}</span></span><small>Date: ${rd||"—"}</small></div>`).join("")}</div>`;
+    const out60=T.marks_out_of||60,gcl=g=>({"A+":"g1",A:"g1",B:"g2",C:"g3",D:"g4",E:"g4",F:"g5",MC:"g6"}[g]);
+    const mrows=MARKSUB.map(k=>{const s0=RSUB.find(x=>x[0]===k),m=num(d[k+"_marks"]),p=m==null?null:m/out60*100,g=gradeOf(p);return {s0,m,p,g};});
+    const tot=mrows.reduce((a,x)=>a+(x.m||0),0),cnt=mrows.filter(x=>x.m!=null).length,avg=cnt?tot/(cnt*out60)*100:null;
+    const page5=MARKG.includes(s.grade)?`${sec("Term Test Marks","ޓާމް ޓެސްޓުގެ މާކްސް")}<table class="mk"><thead><tr><th>Subject · <span class="tn">މާއްދާ</span></th><th>Marks<small> / ${out60}</small></th><th>Percentage</th><th>Grade</th></tr></thead><tbody>${mrows.map(({s0,m,p,g})=>`<tr><td><b>${s0[2]}</b><span class="tn">${s0[1]}</span></td><td class="c">${m??"—"}</td><td><div class="pb"><i style="width:${p==null?0:Math.min(100,p)}%"></i></div><span class="pv">${p==null?"—":(Math.round(p*10)/10)+"%"}</span></td><td class="c"><span class="gd ${gcl(g)}">${g}</span></td></tr>`).join("")}</tbody>
+      <tfoot><tr><td><b>Total</b></td><td class="c" style="white-space:nowrap"><b style="display:inline">${cnt?tot:"—"}</b><small> / ${cnt*out60||"—"}</small></td><td><span class="pv"><b>${avg==null?"—":(Math.round(avg*10)/10)+"%"}</b></span></td><td class="c">${avg==null?"":`<span class="gd ${gcl(gradeOf(avg))}">${gradeOf(avg)}</span>`}</td></tr></tfoot></table>
+      <div class="gkey">${[["A+","85–100","g1"],["A","75–84","g1"],["B","64–74","g2"],["C","50–63","g3"],["D","40–49","g4"],["E","35–39","g4"],["F","1–34","g5"],["MC","Missed","g6"]].map(([g,r,c])=>`<span><i class="gd ${c}">${g}</i>${r}</span>`).join("")}</div>`:"";
+    const pages=[page1,...subPages,page4,page5].filter(Boolean),n=pages.length;
+    return pages.map((p,i)=>`<section class="pg">${i===0?head(s):`<div class="mini"><img src="${O}/logo.png" alt=""><span>KONDEY SCHOOL · Student Progress Report · ${esc(T.name_en||"")}</span></div>`}${strip(s,cls)}<div class="body">${p}</div>${foot(i+1,n)}</section>`).join("");}).join("");
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Report cards · ${esc(C.class_en||"")} · ${esc(T.name_en||"")}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><style>
+  @font-face{font-family:Faruma;src:url("${O}/Faruma%20V2.0%20(official%20release).ttf")}@font-face{font-family:Waheed;src:url(${O}/MV_A_Waheed_Bold.ttf) format("truetype")}
+  @page{size:A4;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root{--r:#C8102E;--rd:#8E0B22;--ink:#111827;--mu:#6B7280;--ln:#E5E7EB;--bg:#F9FAFB}
+  body{margin:0;font:10.5pt/1.45 "Exo 2",Arial,sans-serif;color:var(--ink);background:#E5E7EB}
+  .tn{font-family:ExoL,Faruma,"MV Faseyha",sans-serif;direction:rtl;unicode-bidi:isolate}
+  .bar{position:sticky;top:0;z-index:5;background:var(--rd);color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;font-weight:600}.bar button{background:#fff;color:var(--r);border:0;border-radius:8px;padding:8px 18px;font:700 13px "Exo 2",Arial;cursor:pointer}
+  .pg{background:#fff;width:210mm;min-height:297mm;margin:14px auto;position:relative;display:flex;flex-direction:column;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+  .hd{display:flex;align-items:center;gap:14px;padding:11mm 14mm 8mm;background:linear-gradient(120deg,var(--rd),var(--r) 65%,#DC2F48);color:#fff}
+  .hd img{width:58px;height:58px}.ht{flex:1}.sn{font-weight:800;font-size:19pt;letter-spacing:.06em;line-height:1.1}.sd{font-family:ExoL,Waheed,Faruma,sans-serif;font-size:13pt;opacity:.9;direction:rtl;text-align:left}
+  .hr{text-align:right}.rt{font-weight:700;font-size:12.5pt;text-transform:uppercase;letter-spacing:.08em}.rtd{font-family:ExoL,Waheed,Faruma,sans-serif;font-size:12pt;opacity:.9}.tm{display:inline-block;margin-top:4px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:2px 12px;font-weight:700;font-size:9.5pt}
+  .mini{display:flex;align-items:center;gap:8px;padding:7mm 14mm 0;color:var(--mu);font-size:8.5pt;font-weight:600;letter-spacing:.04em;text-transform:uppercase}.mini img{width:22px;height:22px}
+  .strip{display:grid;grid-template-columns:2.4fr 1fr 1fr 1.1fr;margin:5mm 14mm 0;border:1px solid var(--ln);border-radius:8px;background:var(--bg);overflow:hidden}
+  .strip>div{padding:6px 10px;border-inline-start:1px solid var(--ln)}.strip>div:first-child{border:0}.strip small{display:block;font-size:7.5pt;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:600}.strip b{font-size:10.5pt}.strip i{font-style:normal;display:block;font-size:10pt;color:#374151;text-align:left}
+  .body{flex:1;padding:2mm 14mm 0}
+  .sec{display:flex;justify-content:space-between;align-items:baseline;margin:6mm 0 3mm;padding-bottom:4px;border-bottom:2px solid var(--r);font-size:11pt;font-weight:800;color:var(--rd);text-transform:uppercase;letter-spacing:.05em}.sec .tn{font-family:ExoL,Waheed,Faruma,sans-serif;font-size:12.5pt;font-weight:400;text-transform:none;letter-spacing:0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+  .fld{padding:7px 10px;border-bottom:1px solid var(--ln);border-inline-end:1px solid var(--ln)}.fld.w{grid-column:span 2}
+  .fld label{display:flex;justify-content:space-between;gap:6px;font-size:7.5pt;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;font-weight:600}.fld label .tn{text-transform:none;letter-spacing:0;font-size:9pt}
+  .fld .v{font-weight:600;font-size:10.5pt;margin-top:2px}.fld .sub{font-weight:400;font-size:10.5pt;color:#374151;text-align:left}
+  .dates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dates>div{border:1px solid var(--ln);border-radius:8px;padding:8px 12px;border-top:3px solid var(--r)}.dates small{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:8pt;color:var(--mu);font-weight:600}.dates small .tn{font-family:Waheed,Faruma,sans-serif;font-size:11pt;font-weight:400;color:var(--rd);direction:rtl}.dates b{font-size:11pt}
+  .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tiles.two{grid-template-columns:repeat(2,1fr);max-width:60%}
+  .tile{border:1px solid var(--ln);border-radius:8px;padding:9px 8px;text-align:center;background:var(--bg)}.tile b{display:block;font-size:19pt;font-weight:800;line-height:1.1}.tile span{display:block;font-size:8pt;color:var(--mu);font-weight:600}.tile .tn{font-size:8.5pt;font-weight:400}
+  .tile.g b{color:#15803D}.tile.r b{color:#DC2626}.tile.a b{color:#D97706}
+  .meter{margin-top:8px}.ml{display:flex;justify-content:space-between;font-size:9pt;color:var(--mu);font-weight:600}.ml b{color:#15803D;font-size:11pt}.mb{height:8px;border-radius:99px;background:#F3F4F6;overflow:hidden;margin-top:4px}.mb i{display:block;height:100%;background:linear-gradient(90deg,#16A34A,#22C55E)}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:8pt;color:var(--mu);margin:-1mm 0 3mm}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+  i.fa,.bar3 .fa{background:#16A34A}i.ma,.bar3 .ma{background:#F59E0B}i.a,.bar3 .a{background:#94A3B8}
+  .sj{border:1px solid var(--ln);border-radius:8px;margin-bottom:3mm;overflow:hidden;break-inside:avoid}
+  .sjh{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:6px 10px;border-bottom:1px solid var(--ln)}
+  .sjh>div:first-child b{font-size:11pt;font-weight:800;margin-inline-end:8px}.sjh .sjd{font-family:ExoL,Waheed,Faruma,sans-serif;font-size:11pt;color:var(--rd);flex:none}
+  .oc{min-width:58%;margin-inline-start:auto}.bar3{display:flex;height:6px;border-radius:99px;overflow:hidden;background:#EEF0F3;margin-bottom:4px}.bar3 i{display:block;height:100%}
+  .oc{min-width:58%}.bar3{gap:2px;height:8px;background:none;margin-bottom:6px}.bar3 i{border-radius:99px;min-width:3px}
+  .ocn{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:6px;font-size:8pt;color:var(--mu);font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ocn>span{display:flex;align-items:baseline;gap:5px;background:#fff;border:1px solid var(--ln);border-radius:7px;padding:3px 8px;position:relative;padding-inline-start:16px;white-space:nowrap}
+  .ocn>span i{position:absolute;inset-inline-start:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%}
+  .ocn b{color:var(--ink);font-size:12pt;font-weight:800;line-height:1}.ocn small{font-size:7.5pt;font-weight:600}
+  .ocn .fa i{background:#16A34A}.ocn .ma i{background:#F59E0B}.ocn .a i{background:#94A3B8}
+  .ocn .fa b{color:#15803D}.ocn .ma b{color:#B45309}.ocn .a b{color:#475569}
+  .ocn .tt{background:#111827;border-color:#111827;padding-inline-start:10px}.ocn .tt b{color:#fff}.ocn .tt small{color:#D1D5DB}
+  .cmt{padding:7px 11px;font-family:"Exo 2",Arial,Faruma,"MV Faseyha",sans-serif;font-size:10pt;line-height:1.85;unicode-bidi:plaintext;text-align:start;white-space:pre-line}
+  .none{color:#9CA3AF;font-style:italic}
+  .lv{display:flex;gap:6px;padding:0 10px 8px;flex-wrap:wrap}.lv span{border-radius:6px;padding:2px 9px;font-size:8.5pt;font-weight:700;background:#F3F4F6;color:#374151}.lv small{font-weight:500;margin-inline-end:5px;opacity:.85}
+  .l4{background:#166534!important;color:#fff!important}.l3{background:#DCFCE7!important;color:#166534!important}.l2{background:#FEF3C7!important;color:#92400E!important}.l1{background:#FEE2E2!important;color:#991B1B!important}
+  .lkey{font-size:8pt;color:var(--mu);margin-top:2mm;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.lkey span{border-radius:5px;padding:1px 8px;font-weight:700}
+  table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+  th{background:var(--bg);font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);font-weight:700;padding:7px 10px;border-bottom:1px solid var(--ln);text-align:left}
+  td{padding:6px 10px;border-bottom:1px solid var(--ln);font-size:10pt}tbody tr:last-child td{border-bottom:0}
+  td b{display:block}td .tn{display:block;font-family:Waheed,Faruma,sans-serif;font-size:11pt;color:var(--mu);text-align:left}
+  .cd th:not(:first-child){text-align:center;width:16%}.ck{text-align:center}.ck i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-style:normal;font-weight:800;font-size:10pt}.c0{background:#166534}.c1{background:#22C55E}.c2{background:#DC2626}
+  .note{border:1px solid var(--ln);border-inline-start:4px solid var(--r);border-radius:8px;padding:9px 12px;font-family:"Exo 2",Arial,Faruma,"MV Faseyha",sans-serif;font-size:10pt;line-height:1.9;min-height:20mm;unicode-bidi:plaintext;text-align:start;white-space:pre-line;background:#fff}
+  .sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:10mm;margin-top:12mm}.sigs>div{display:flex;flex-direction:column;gap:2px;font-size:9pt}.sl{height:12mm;border-bottom:1.5px solid #374151;margin-bottom:4px}.sigs b{font-size:10pt}.sigs span{color:var(--mu);font-weight:600;font-size:8.5pt}.sigs span .tn{font-family:ExoL,Waheed,Faruma,sans-serif;font-size:10pt}.sigs small{color:var(--mu)}
+  .mk td.c{text-align:center}.mk th:not(:first-child){text-align:center}.mk tfoot td{background:var(--bg);border-top:2px solid var(--ln);border-bottom:0}
+  .pb{display:inline-block;width:60%;height:7px;border-radius:99px;background:#EEF0F3;overflow:hidden;vertical-align:middle}.pb i{display:block;height:100%;background:var(--r)}.pv{display:inline-block;width:36%;text-align:right;font-weight:600}
+  .gd{display:inline-grid;place-items:center;min-width:30px;height:22px;border-radius:6px;font-weight:800;font-size:9.5pt;font-style:normal;padding:0 6px}
+  .g1{background:#166534;color:#fff}.g2{background:#22C55E;color:#fff}.g3{background:#FEF3C7;color:#92400E}.g4{background:#FED7AA;color:#9A3412}.g5{background:#FEE2E2;color:#991B1B}.g6{background:#E5E7EB;color:#374151}
+  .gkey{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4mm;font-size:8.5pt;color:var(--mu)}.gkey span{display:flex;align-items:center;gap:5px}.gkey .gd{height:18px;min-width:26px;font-size:8pt}
+  .ft{display:flex;justify-content:space-between;margin:0 14mm;padding:4mm 0 7mm;border-top:1px solid var(--ln);font-size:8pt;color:var(--mu);font-weight:600}
+  @media print{body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none;break-after:page}}
+  </style></head><body><div class="bar"><span>${esc(C.class_en||"")} · ${R.students.length} report card${R.students.length===1?"":"s"}</span><button onclick="print()">Print / Save as PDF</button></div>${out||'<p style="padding:20px">No students.</p>'}</body></html>`;}
+async function rcPrint(sid){const w=window.open("","_blank");if(w)w.document.write('<p style="font:16px Arial;padding:20px">Loading…</p>');
+  try{const R=await rpc("rc_report",{p_term:RC.term,p_class:RC.cls,p_student:sid||null});const html=rcHTML(R);if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
+  catch(e){if(w)w.close();alert(e.message);}}
+/* ---- events ---- */
