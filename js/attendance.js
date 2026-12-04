@@ -65,7 +65,7 @@ function rcEditForm(id){const s=(RC.reg||[]).find(x=>x.id===id)||{active:true,gr
   document.body.appendChild(m);document.body.classList.add("mdl-open");setTimeout(()=>{const f=m.querySelector("input,select");if(f)f.focus();},50);}
 function rgClose(){const m=$("#rgModal");if(m)m.remove();document.body.classList.remove("mdl-open");}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#rgModal"))rgClose();});
-function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";s.onload=ok;s.onerror=()=>no(new Error("Could not load the Excel reader"));document.head.appendChild(s);});}
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="/vendor/xlsx.full.min.js";s.onload=ok;s.onerror=()=>no(new Error("Could not load the Excel reader"));document.head.appendChild(s);});}
 function rcParse(wb){const X=window.XLSX,v=x=>{if(x==null)return null;if(x instanceof Date)return x;const s=String(x).trim();return s===""||s==="-"?null:s;};
   const iso=d=>d instanceof Date?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:null;
   const reg=wb.Sheets["Student (Main Registry)"];if(!reg)throw new Error("Sheet 'Student (Main Registry)' not found");
