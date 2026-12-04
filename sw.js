@@ -1,6 +1,19 @@
-/* KS Portal service worker: phone push notifications */
-self.addEventListener("install",()=>self.skipWaiting());
-self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+/* KS Portal service worker: push notifications + offline app shell */
+const CV="ksp-v2";
+const SHELL=["/staff.html","/staff.css","/staff.js","/logo-white.png","/logo-black.png","/favicon.png","/icon-192.png","/Exo2-VariableFont_wght.woff2","/MV_A_Waheed_Bold.woff2"];
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CV).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))));});
+self.addEventListener("activate",e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(k=>Promise.all(k.filter(x=>x!==CV&&x.indexOf("ksp-")===0).map(x=>caches.delete(x))))])));
+self.addEventListener("fetch",e=>{
+  const r=e.request,u=new URL(r.url);
+  if(r.method!=="GET"||u.origin!==location.origin||u.pathname==="/sw.js")return;
+  const code=/^\/(staff\.(html|css|js)|)$/.test(u.pathname)&&u.pathname!=="/";
+  const asset=/\.(woff2|ttf|otf|png|svg|webmanifest)$/.test(u.pathname);
+  if(code||(r.mode==="navigate"&&u.pathname==="/staff.html")){
+    e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(CV).then(c=>c.put(r,y));}return x;}).catch(()=>caches.match(r,{ignoreSearch:true})));
+  }else if(asset){
+    e.respondWith(caches.match(r).then(h=>{const n=fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(CV).then(c=>c.put(r,y));}return x;});return h||n;}));
+  }
+});
 self.addEventListener("push",e=>{
   let d={};try{d=e.data?e.data.json():{};}catch(x){d={body:e.data?e.data.text():""};}
   const t=d.title||"KS Portal";
