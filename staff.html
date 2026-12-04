@@ -1079,6 +1079,7 @@ html[lang=dv] .hrsum span,html[lang=dv] .hrhd small,html[lang=dv] .hrt th,html[l
 .hrpdf.hgpdf{width:1500px}.hgpdf .hg{min-width:0;width:100%;border-collapse:collapse;font-size:10px;border:1px solid #E5E7EB}.hgpdf .hg th,.hgpdf .hg td{position:static!important;border:1px solid #EEF0F3;padding:3px 2px}.hgpdf .hg thead th{background:#FFF1F2;border-color:#F3D1D6;font-size:10px}.hgpdf .hg .nmc{min-width:130px;max-width:160px;background:#fff;cursor:default;white-space:normal}.hgpdf .hg thead .nmc{background:#FFF1F2}.hgpdf .hg .nmc b{font-size:12px}.hgpdf .hg tr{page-break-inside:avoid}.hgpdf .hg td.ok span{font-size:9.5px;padding:1px 2px}.hgpdf .hg .we{background:repeating-linear-gradient(45deg,#F9FAFB,#F9FAFB 4px,#F3F4F6 4px,#F3F4F6 8px)}.hgpdf .hgk{margin:0 0 8px;font-size:11px;color:#374151}.hgpdf .hgk .hkey span{font-size:10.5px}
 .hgpdf .hgl{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:12px;padding:8px 10px;border:1px solid #E5E7EB;border-radius:6px;font-size:11px}.hgpdf .hgl>b{font-weight:700;margin-inline-end:6px}.hgpdf .hgli{display:inline-flex;align-items:center;gap:5px}.hgpdf .hgl .lvk2{font-style:normal}
 .hgpdf .hg .hgn{width:26px;min-width:26px;font-weight:600;color:#374151;background:#fff}.hgpdf .hg thead .hgn{background:#FFF1F2}
+.hrpdf.hgpdf{padding:0!important}.hgpage{padding:18px 26px}
 .hpBar{height:4px;border-radius:4px;background:linear-gradient(90deg,#E0304B,#A50E28);margin:12px 0 14px}
 .hrpdf .hrt{min-width:0;width:100%;font-size:10.5px;border:1px solid #E5E7EB}.hrpdf .hrt th{position:static;font-size:9.5px;padding:6px 3px;min-width:0;background:#FFF1F2;border:1px solid #F3D1D6}.hrpdf .hrt td{position:static;padding:5px 3px;border:1px solid #EEF0F3;white-space:normal}.hrpdf .hrt td.nm{position:static;background:none}.hrpdf .hrt tfoot td{position:static;background:#F9FAFB}
 .hrpdf[lang=dv] .hrt td.nm,.hrpdf[lang=dv] .hrt td:nth-child(3),.hrpdf[lang=dv] .hpF{font-family:ExoL,Faruma,Waheed,sans-serif;font-weight:400}.hrpdf tr{page-break-inside:avoid}
@@ -3068,7 +3069,7 @@ async function hgPdf(btn){const t=$("#hgTable");if(!t||!SA.hdata)return;const ol
   try{await h2pLoad();if(document.fonts&&document.fonts.ready)await document.fonts.ready;const dv=LANG!=="en",c=t.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[data-sthist]").forEach(x=>x.removeAttribute("data-sthist"));
     {const hr=c.querySelector("thead tr");if(hr){const th=document.createElement("th");th.className="hgn";th.textContent="#";hr.insertBefore(th,hr.firstChild);}
      c.querySelectorAll("tbody tr").forEach((tr,i)=>{const td=document.createElement("td");td.className="hgn num";td.textContent=i+1;tr.insertBefore(td,tr.firstChild);});}
-    const [a,e]=shRange(),key=t.closest(".card").querySelector("p.pct"),el=document.createElement("div");el.className="hrpdf hgpdf";el.dir=dv?"rtl":"ltr";el.lang=dv?"dv":"en";
+    const [a,e]=shRange(),key=t.closest(".card").querySelector("p.pct");let el=document.createElement("div");el.className="hrpdf hgpdf";el.dir=dv?"rtl":"ltr";el.lang=dv?"dv":"en";
     const now=new Date().toLocaleDateString("en-CA",{timeZone:"Indian/Maldives"});
     el.innerHTML=`<div class="hpH"><img src="/logo.png" alt=""><div class="hpS"><b>ކޮނޑޭ ސްކޫލް</b><div class="hpEn" dir="ltr">Kondey School</div><small>ގއ. ކޮނޑޭ، ދިވެހިރާއްޖެ · <span class="hpk" dir="ltr">Ga. Kondey, Republic of Maldives</span></small></div>
       <div class="hpT"><b>${TX("މުވައްޒަފުންގެ ހާޒިރީ (ފިންގަރޕްރިންޓް)","Staff Attendance (Fingerprint)")}</b><div class="hpDt" dir="ltr">${hpD(a)}  –  ${hpD(SA.hdata&&e>todayMV()?todayMV():e)}</div><small>${TX("ތައްޔާރުކުރި ތާރީޚު","Generated on")}</small><small class="hpDs" dir="ltr">${hpD(now)}</small></div></div><div class="hpBar"></div>`;
@@ -3080,7 +3081,17 @@ async function hgPdf(btn){const t=$("#hgTable");if(!t||!SA.hdata)return;const ol
     tn.forEach(n=>{const fr=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))fr.appendChild(document.createTextNode(" "));else{const sp=document.createElement("span");sp.className="hpw";sp.textContent=p;fr.appendChild(sp);}});n.parentNode.replaceChild(fr,n);});
     const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);
     await new Promise(r=>setTimeout(r,150));
-    await window.html2pdf().set({margin:[6,6,8,6],filename:`Staff-Attendance-${SA.month}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:{unit:"mm",format:"a3",orientation:"landscape"},pagebreak:{mode:["css","legacy"],avoid:["tr"]}}).from(el).save();
+    {const tbl=el.querySelector("table"),lg=el.querySelector(".hgl"),top=[...el.children].filter(k=>k!==tbl&&k!==lg),th=tbl.tHead,rows=[...tbl.tBodies[0].rows];
+     const topH=tbl.getBoundingClientRect().top-el.getBoundingClientRect().top,thH=th.getBoundingClientRect().height,lgH=lg?lg.getBoundingClientRect().height+14:0,hs=rows.map(r=>r.getBoundingClientRect().height);
+     const pageH=283/(408/el.offsetWidth)*0.95,budget=pageH-topH-thH-20,pages=[];let cur=[],used=0;
+     hs.forEach((h,i)=>{if(cur.length&&used+h>budget){pages.push(cur);cur=[];used=0;}cur.push(i);used+=h;});if(cur.length)pages.push(cur);
+     if(lg&&pages.length&&hs.slice(...[pages[pages.length-1][0],undefined]).reduce((a,b)=>a+b,0)+lgH>budget)pages.push([]);
+     const wrap=el.cloneNode(false);
+     pages.forEach((pg,pi)=>{const d=document.createElement("div");d.className="hgpage"+(pi<pages.length-1?" hgbrk":"");top.forEach(k=>d.appendChild(k.cloneNode(true)));
+       const t2=tbl.cloneNode(false),tb=document.createElement("tbody");t2.appendChild(th.cloneNode(true));pg.forEach(i=>tb.appendChild(rows[i].cloneNode(true)));t2.appendChild(tb);d.appendChild(t2);
+       if(lg&&pi===pages.length-1)d.appendChild(lg.cloneNode(true));wrap.appendChild(d);});
+     box.replaceChild(wrap,el);el=wrap;await new Promise(r=>setTimeout(r,150));}
+    await window.html2pdf().set({margin:[6,6,8,6],filename:`Staff-Attendance-${SA.month}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:{unit:"mm",format:"a3",orientation:"landscape"},pagebreak:{mode:["css"],after:".hgbrk"}}).from(el).save();
     box.remove();}catch(er){alert(er.message||er);}finally{btn.disabled=false;btn.innerHTML=old;}}
 function shDetail(code){const p=(SA.hdata||[]).find(x=>x.emp_code===code);if(!p)return;const D=p.days||{},ks=Object.keys(D).sort().reverse();rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
   m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(560px,100%)"><div class="mdlh"><div><b class="h">${esc(p.onlist?NM(p.name_dv,p.name_en):p.name_en)}</b><small>${esc(SA.month)} · ${ks.length} ${LG("ދުވަސް","days")}</small></div><button type="button" class="mdlx" data-rcecancel>✕</button></div>
