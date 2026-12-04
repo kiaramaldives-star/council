@@ -1950,13 +1950,17 @@ function bcCalc(x){const d=x.data||{},E=d.earn||[],D=d.ded||[],sum=a=>r2(a.reduc
   return {d,basic,ot,pen,cred,al,after,tot,days:d.att||""};}
 function bcRows(){return (PS.list&&PS.list.rows||[]).slice().sort((a,b)=>(+a.pno||0)-(+b.pno||0)||String(a.name_en).localeCompare(String(b.name_en))).map(bcCalc);}
 const bcN=v=>v?psF(v):"-";
-const BCCOL=[
+const BCALL=[
  ["h","Serial No.",s=>s.i],["p","Code Number",s=>s.d.pno||""],["p","Name",s=>s.d.des||""],["p","Classification",s=>s.d.rank||""],["p","Type of Employment (C/T/P)",s=>""],["p","Basic salary",s=>bcN(s.basic),1],
  ["e","Record card No.",s=>s.d.rcn||""],["e","Name",s=>s.d.name||"",0,1],["e","Address",s=>""],["e","ID Card/ PP #",s=>s.d.idc||""],["e","Date of Birth",s=>""],["e","Gender",s=>""],["e","Date of Joining Public Sector",s=>""],["e","Service Period: Years",s=>""],["e","Service Period: Month",s=>""],["e","Office",s=>s.d.school||"Kondey School"],
  ["y","Total number of days payable",s=>s.days],["y","Basic Salary Payable",s=>bcN(s.basic),1,0,"211 001"],
  ["d","Credit Scheme",s=>bcN(s.cred),1],["d","Late fine (Gadee Laari)",s=>"-",1],["d","Pension Scheme",s=>bcN(s.pen),1,0,"213 006"],
  ["a","Salary & Wages after Deductions",s=>bcN(s.after),1],["a","Overtime",s=>bcN(s.ot),1,0,"211 002"]
 ].concat(BCA.map(([k,lb,cd])=>["l",lb,s=>bcN(s.al[k]),1,0,cd])).concat([["t","TOTAL",s=>bcN(s.tot),1]]);
+let BCCOL=BCALL;
+/* keep only the columns we actually provide: drop any column that is empty for every staff member this month */
+const BCKEEP=["Serial No.","Code Number","Name","Basic salary","Basic Salary Payable","Total number of days payable","Salary & Wages after Deductions","TOTAL"];
+function bcCols(R){BCCOL=BCALL.map((c,i)=>c.concat([])).filter((c,i)=>{c.w=i;return BCKEEP.includes(c[1])||R.some(s=>{const v=c[2](s);return v!==""&&v!=null&&v!=="-";});});return BCCOL;}
 const BCG={h:"",p:"Position's",e:"Employee's",y:"Payable",d:"Deductions",a:"",l:"Allowances",t:""};
 const BCCSS=`.bcs{direction:ltr;text-align:left;font:10px/1.25 Arial,Helvetica,sans-serif;color:#000;background:#fff;width:1560px;padding:10px;box-sizing:border-box}.bcs *{box-sizing:border-box}
 .bcs .bcpg{page-break-after:always;break-after:page;padding-bottom:6px}.bcs .bcpg:last-child{page-break-after:auto;break-after:auto}
@@ -1964,8 +1968,8 @@ const BCCSS=`.bcs{direction:ltr;text-align:left;font:10px/1.25 Arial,Helvetica,s
 .bcs table{border-collapse:collapse;width:100%;table-layout:fixed}.bcs th,.bcs td{border:1px solid #000;padding:2px 3px;overflow:hidden}.bcs td{height:30px;font-size:9px;text-align:center;vertical-align:middle;word-break:break-word}.bcs td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bcs td.l{text-align:left}
 .bcs th.g{font-size:10px;font-weight:700;height:20px;text-align:center}.bcs th.r{height:128px;padding:0;position:relative;font-weight:400}.bcs th.r span{position:absolute;left:100%;bottom:4px;width:124px;text-align:left;transform-origin:0 100%;transform:rotate(-90deg);font-size:9px;line-height:1.1;white-space:normal;padding-left:2px}.bcs th.r small{display:block;font-size:7px;margin-top:1px}
 .bcs tr.tt td{font-weight:700;height:24px}.bcs .sg{display:flex;justify-content:space-between;margin-top:22px;font-size:11px;line-height:1.9;padding:0 40px}.bcs .sg b{display:block}`;
-function bcHtml(period){const R=bcRows(),per=10,pages=Math.max(1,Math.ceil(R.length/per)),W=[26,44,80,50,40,52,52,120,60,70,52,40,56,30,30,64,42,56,52,48,52,58,50,54,50,50,50,50,50,50,50,50,50,50,50,50,50,50,60];
-  const ncol=BCCOL.length,cg=`<colgroup>${BCCOL.map((c,i)=>`<col style="width:${W[i]||48}px">`).join("")}</colgroup>`;
+function bcHtml(period){const R=bcRows();bcCols(R);const per=10,pages=Math.max(1,Math.ceil(R.length/per)),W=[26,44,80,50,40,52,52,120,60,70,52,40,56,30,30,64,42,56,52,48,52,58,50,54,50,50,50,50,50,50,50,50,50,50,50,50,50,50,60];
+  const ncol=BCCOL.length,cg=`<colgroup>${BCCOL.map((c,i)=>`<col style="width:${W[c.w]||48}px">`).join("")}</colgroup>`;
   const groups=[];BCCOL.forEach(c=>{const g=c[0],l=groups[groups.length-1];if(l&&l.g===g)l.n++;else groups.push({g,n:1});});
   const head=`<tr>${groups.map(g=>`<th class="g" colspan="${g.n}">${BCG[g.g]||""}</th>`).join("")}</tr><tr>${BCCOL.map(c=>`<th class="r"><span>${esc(c[1])}${c[5]?`<small>${c[5]}</small>`:""}</span></th>`).join("")}</tr>`;
   const sum=(a,f)=>r2(a.reduce((t,s)=>t+f(s),0)),tot=a=>`<tr class="tt"><td colspan="${BCCOL.findIndex(c=>c[1]==="Total number of days payable")}" style="text-align:right">TOTAL</td>${BCCOL.slice(BCCOL.findIndex(c=>c[1]==="Total number of days payable")).map(c=>{if(!c[3])return `<td></td>`;const v=sum(a,s=>psN(c[2](s)));return `<td class="n">${v?psF(v):"-"}</td>`;}).join("")}</tr>`;
@@ -1984,9 +1988,9 @@ async function bcPdf(btn){const old=btn?btn.innerHTML:"";if(btn){btn.disabled=tr
   finally{if(hd===null)H.removeAttribute("dir");else H.setAttribute("dir",hd);if(bd===null)B.removeAttribute("dir");else B.setAttribute("dir",bd);pdfCover(0);}
   window.scrollTo(sx,sy);if(btn){btn.disabled=false;btn.innerHTML=old;}}
 async function bcXls(btn){const old=btn?btn.innerHTML:"";if(btn){btn.disabled=true;btn.innerHTML="…";}
-  try{await xlLoad();const R=bcRows().map((s,i)=>Object.assign(s,{i:i+1})),A=[["MG/BC12"],["STAFF SALARY SHEET FOR "+psMonthLbl(PS.period).toUpperCase()],["Office: Kondey School"],[],BCCOL.map(c=>c[1]+(c[5]?" ("+c[5]+")":"")),...R.map(s=>BCCOL.map(c=>{const v=c[2](s);return c[3]?(v==="-"?0:psN(v)):v;}))];
+  try{await xlLoad();const R=bcRows().map((s,i)=>Object.assign(s,{i:i+1}));bcCols(R);const A=[["MG/BC12"],["STAFF SALARY SHEET FOR "+psMonthLbl(PS.period).toUpperCase()],["Office: Kondey School"],[],BCCOL.map(c=>c[1]+(c[5]?" ("+c[5]+")":"")),...R.map(s=>BCCOL.map(c=>{const v=c[2](s);return c[3]?(v==="-"?0:psN(v)):v;}))];
     A.push(BCCOL.map((c,k)=>k===0?"TOTAL":c[3]?r2(R.reduce((t,s)=>t+psN(c[2](s)),0)):""));
-    const ws=XLSX.utils.aoa_to_sheet(A);ws["!cols"]=BCCOL.map((c,i)=>({wch:i===7?28:i===2?18:12}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"MG-BC12");XLSX.writeFile(wb,`MG-BC12-Salary-Sheet-${PS.period}.xlsx`);}
+    const ws=XLSX.utils.aoa_to_sheet(A);ws["!cols"]=BCCOL.map(c=>({wch:c[1]==="Name"&&c[4]?28:c[1]==="Name"?18:12}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"MG-BC12");XLSX.writeFile(wb,`MG-BC12-Salary-Sheet-${PS.period}.xlsx`);}
   catch(e){alert(e.message||"Could not make the Excel file.");}
   if(btn){btn.disabled=false;btn.innerHTML=old;}}
 async function psRead(file){PS.busy="read";PS.msg="";render();
