@@ -1277,3 +1277,11 @@ html[lang=dv] .rgcn small{font-weight:700;color:#374151}
   .lbcf{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.lbcf b{color:#111827}.lbcp{font-style:normal;color:#92400E;font-size:12px}
 }
 .lbct .lvsc{color:#fff!important;background:#7E22CE!important}
+
+@media(max-width:600px){
+  .lbch[data-lbt]{cursor:pointer;align-items:center;margin-bottom:0;padding-bottom:0;border-bottom:0;-webkit-tap-highlight-color:transparent}
+  .lbcd.open .lbch{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #F1F2F4}
+  .lbcnm{flex:1;min-width:0}
+  .lbpen{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid #ECEDF1;background:#fff;color:#8E0B22;font-size:16px;line-height:1;cursor:pointer}
+  .lbchv{flex:none;color:var(--muted);transition:transform .2s}.lbcd.open .lbchv{transform:rotate(180deg)}
+}
