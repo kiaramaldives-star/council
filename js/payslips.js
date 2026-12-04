@@ -268,6 +268,18 @@ const VAPID_PUB="BKrHy1566547jq6CZTOFxHpGutbBXU4Y1dN-YMHL8SkECFzkwdEwTf0u-_1JxK4
 function pushOK(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;}
 function pushKey(b){const r=atob((b+"=".repeat((4-b.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0));}
 async function pushState(){if(!pushOK())return /iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":"na";if(Notification.permission==="denied")return "denied";try{const r=await navigator.serviceWorker.getRegistration("/"),s=r&&await r.pushManager.getSubscription();return s&&Notification.permission==="granted"?"on":"off";}catch(e){return "off";}}
+/* Styled notice card (replaces the plain browser alert for notification messages) */
+function ksNote(kind,msg,sub){
+  const IC={ok:"<path d='M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0'/><path d='M9.2 9.4l2 2 3.6-3.8'/>",
+    warn:"<path d='M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0'/><path d='M3.5 3.5l17 17'/>",
+    err:"<path d='M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01'/>"};
+  const k=IC[kind]?kind:"ok",m=document.createElement("div");m.className="mdl ksn";
+  m.innerHTML=`<div class="mdlb" data-ksnx></div><div class="mdlc ksnc" role="alertdialog" aria-modal="true" aria-labelledby="ksnT"><span class="ksni ${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg></span><b class="h ksnt" id="ksnT">${esc(msg)}</b>${sub?`<p class="ksns">${esc(sub)}</p>`:""}<button type="button" class="btn ksnb" data-ksnx>${LG("ރަނގަޅު","OK")}</button>${k==="ok"?`<i class="ksnp"></i>`:""}</div>`;
+  document.body.appendChild(m);
+  let t=null;const close=()=>{clearTimeout(t);m.remove();};
+  m.querySelectorAll("[data-ksnx]").forEach(x=>x.addEventListener("click",close));
+  if(k==="ok")t=setTimeout(close,4200);
+}
 async function pushOn(){const p=await Notification.requestPermission();if(p!=="granted")return false;const reg=await navigator.serviceWorker.register("/sw.js");await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKey(VAPID_PUB)});const j=s.toJSON();await rpc("push_subscribe",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent});return true;}
 async function pushOff(){try{const r=await navigator.serviceWorker.getRegistration("/"),s=r&&await r.pushManager.getSubscription();if(s){try{await rpc("push_unsubscribe",{p_endpoint:s.endpoint});}catch(e){}await s.unsubscribe();}}catch(e){}}
 let PUSHSYNC=0;async function pushSync(){if(PUSHSYNC||!pushOK())return;PUSHSYNC=1;try{if(await pushState()==="on"){const reg=await navigator.serviceWorker.register("/sw.js"),s=await reg.pushManager.getSubscription();if(s){const j=s.toJSON();await rpc("push_subscribe",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent});}}}catch(e){PUSHSYNC=0;}}
@@ -437,7 +449,7 @@ document.addEventListener("click",async e=>{
   {const r=e.target.closest("[data-mprow]");if(r){MP.sel=MP.sel===r.dataset.mprow?"":r.dataset.mprow;render();return;}}
   {const b=e.target.closest("[data-mpdl]");if(b){const y=(MP.list||[]).find(z=>z.period===b.dataset.mpdl);if(y){PS.cur={d:y.data,period:y.period};psPdf(b);}return;}}
   {const b=e.target.closest("[data-mpprint]");if(b){if(MP.cur){PS.cur={d:MP.cur.data,period:MP.cur.period};psPdf(b);}return;}}
-  const pe=e.target.closest("[data-pushen]");if(pe){pe.disabled=true;pushOn().then(ok=>{bellClose();if(!ok)alert(LANG==="en"?"Notifications were not allowed.":"ނޯޓިފިކޭޝަން ހުއްދަ ނުކުރެވުނު.");else alert(LANG==="en"?"Phone notifications are on.":"ފޯނުގެ ނޯޓިފިކޭޝަން ހުޅުވިއްޖެ.");}).catch(x=>{bellClose();alert((LANG==="en"?"Could not turn on notifications: ":"ނޯޓިފިކޭޝަން ހުޅުވޭނެ ނުވި: ")+(x&&x.message||x));});return;}
+  const pe=e.target.closest("[data-pushen]");if(pe){pe.disabled=true;pushOn().then(ok=>{bellClose();if(!ok)ksNote("warn",LANG==="en"?"Notifications were not allowed.":"ނޯޓިފިކޭޝަން ހުއްދަ ނުކުރެވުނު.");else ksNote("ok",LANG==="en"?"Phone notifications are on.":"ފޯނުގެ ނޯޓިފިކޭޝަން ހުޅުވިއްޖެ.",LANG==="en"?"You will get alerts on this phone.":"");}).catch(x=>{bellClose();ksNote("err",LANG==="en"?"Could not turn on notifications.":"ނޯޓިފިކޭޝަން ހުޅުވޭނެ ނުވި.",String(x&&x.message||x));});return;}
   if(e.target.closest("[data-pushoff]")){pushOff().then(bellClose);return;}
   if(e.target.closest("[data-bellclear]")){bellMarkAll();bellClose();bellSync();return;}
   const bg=e.target.closest("[data-bellgo]");if(bg){const k=bg.dataset.bellgo;bellClose();if(k==="stock"){TAB="stock";STK.view="req";STK.rs="pending";}else if(k==="report"){TAB="report";}else if(k==="myleave"||k==="myatt"){bellMark(k==="myleave"?"L":"M");TAB=k;}else{TAB="staff";SA.mode=k;if(k==="leave"){SA.lvf="pending";SA.lv=null;}else{SA.mlf="pending";SA.ml=null;}}render();window.scrollTo(0,0);return;}

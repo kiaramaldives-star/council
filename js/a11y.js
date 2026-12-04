@@ -6,7 +6,7 @@
   function setup(m){
     if(m._a11y)return;m._a11y=1;
     m._ret=document.activeElement;
-    const d=m.querySelector('[role="dialog"]');if(!d)return;
+    const d=m.querySelector('[role="dialog"],[role="alertdialog"]');if(!d)return;
     if(!d.getAttribute("aria-labelledby")&&!d.getAttribute("aria-label")){
       const h=d.querySelector(".mdlh .h,.mdlh b,.mdlh h3,h2,h3,.h");
       if(h){if(!h.id)h.id="mdt"+(++seq);d.setAttribute("aria-labelledby",h.id);}
@@ -22,7 +22,7 @@
     r.removedNodes.forEach(n=>{if(n.nodeType===1&&n.classList&&n.classList.contains("mdl"))teardown(n);});
   }}).observe(document.body,{childList:true});
   document.addEventListener("keydown",e=>{
-    const m=top();if(!m)return;const d=m.querySelector('[role="dialog"]');if(!d)return;
+    const m=top();if(!m)return;const d=m.querySelector('[role="dialog"],[role="alertdialog"]');if(!d)return;
     if(e.key==="Escape"&&!e.defaultPrevented){
       const x=d.querySelector(".mdlx")||m.querySelector(".mdlb");if(x){e.preventDefault();x.click();}return;}
     if(e.key!=="Tab")return;
