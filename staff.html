@@ -1204,7 +1204,7 @@ function unView(){
   const F=L.filter(o=>(UN.f==="all"||o.status===UN.f)&&(!q||[o.ref,o.student_name,o.guardian_name,o.phone].some(x=>String(x||"").toLowerCase().includes(q))));
   const chips=[["all",LG("ހުރިހާ","All")],["slip",LG("ސްލިޕް ބަލަން","Check slip")+(cnt("slip")?` (${cnt("slip")})`:"")],["pending",LG("ސްލިޕް މަޑުކުރަނީ","Awaiting slip")],["paid",LG("ފައިސާ ލިބިފައި","Paid")],["ordered",LG("އޯޑަރު ޖަހާފައި","Order placed")],["ready",LG("ތައްޔާރު","Ready")],["delivered",LG("ދެވިފައި","Delivered")],["cancelled",LG("ކެންސަލް","Cancelled")]];
   const money=n=>poMoney(n);
-  return `<div class="card"><div class="vdh" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b class="h">${LG("ޔުނީފޯމް އޯޑަރުތައް","Uniform orders")}</b><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-unvend>📋 ${LG("ވެންޑަރ ލިސްޓް","Vendor list")}</button><button class="btn sm ghost" data-unmiss>👥 ${LG("އޯޑަރު ނުކުރެވިފައިވާ","Not ordered")}</button>${CAN("uniform","manage")?`<button class="btn sm" data-unset>${LG("ސެޓިންގސް / އައިޓަމް","Settings & items")}</button>`:""}</span></div>
+  return `<div class="card"><div class="vdh" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b class="h">${LG("ޔުނީފޯމް އޯޑަރުތައް","Uniform orders")}</b><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-unvend>📋 ${LG("ވެންޑަރ ލިސްޓް","Vendor list")}</button><button class="btn sm ghost" data-uncash>💰 ${LG("ފައިސާގެ ރިޕޯޓް","Cash report")}</button><button class="btn sm ghost" data-unmiss>👥 ${LG("އޯޑަރު ނުކުރެވިފައިވާ","Not ordered")}</button>${CAN("uniform","manage")?`<button class="btn sm" data-unset>${LG("ސެޓިންގސް / އައިޓަމް","Settings & items")}</button>`:""}</span></div>
   <small>${CAN("uniform","manage")&&UN.set?(UN.set.open?`<span class="pyt paid">${LG("އޯޑަރު ހުޅުވިފައި","Ordering open")}</span>`:`<span class="pyt late">${LG("އޯޑަރު ބަންދު","Ordering closed")}</span>`):""} <bdi dir="ltr">order.kondeyschool.edu.mv</bdi></small>
   <div class="chips unchips" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">${chips.map(c=>`<button type="button" class="btn sm ${UN.f===c[0]?"":"ghost"}" data-unf="${c[0]}">${c[1]}</button>`).join("")}</div>
   <input id="unq" placeholder="${TX("ހޯދާ: ނަންބަރު، ދަރިވަރު، ފޯނު","Search: number, student, phone")}" value="${esc(UN.q||"")}" style="width:100%"></div>
@@ -1292,6 +1292,33 @@ async function unMissing(){rgClose();const m=document.createElement("div");m.id=
   $("#unmXls").onclick=()=>{const html=`<html><head><meta charset="utf-8"></head><body>${unMissHtml(L)}</body></html>`,a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+html],{type:"application/vnd.ms-excel"}));a.download="Students-Without-Uniform-Orders.xls";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
   $("#unmCp").onclick=async e=>{const t=["Students Without Uniform Orders",L.length+" Students","",...L.map((x,i)=>`${i+1}. ${x.name_en||x.name_dv} (${x.grade||""} ${x.section||""}) ${x.guardian||""} ${x.phone||""}`.trim())].join("\n");
     try{await navigator.clipboard.writeText(t);e.currentTarget.textContent="✓";}catch(er){alert(t);}};}
+const UN_PAID=["paid","ordered","ready","delivered"];
+const unPDay=o=>{const t=o.paid_at||o.decided_at||o.created_at;return t?new Date(t).toLocaleDateString("en-CA",{timeZone:"Indian/Maldives"}):"";};
+function unCashData(fr,to){const P=(UN.list||[]).filter(o=>UN_PAID.includes(o.status)).map(o=>({o,d:unPDay(o)})).filter(x=>(!fr||x.d>=fr)&&(!to||x.d<=to)).sort((a,b)=>a.d.localeCompare(b.d)||String(a.o.ref).localeCompare(String(b.o.ref)));
+  const days=[];P.forEach(x=>{let g=days[days.length-1];if(!g||g.d!==x.d){g={d:x.d,L:[],sum:0};days.push(g);}g.L.push(x.o);g.sum+=+x.o.total||0;});
+  return {P,days,orders:P.length,sum:days.reduce((n,g)=>n+g.sum,0)};}
+const unFD=d=>d?d.split("-").reverse().join("/"):"";
+function unCashHtml(D,fr,to){const th='style="border:1px solid #999;padding:5px 8px;background:#F3F4F6;text-align:left"',thr='style="border:1px solid #999;padding:5px 8px;background:#F3F4F6;text-align:right"',td='style="border:1px solid #999;padding:5px 8px"',tdr='style="border:1px solid #999;padding:5px 8px;text-align:right"';
+  const per=fr||to?`${fr?unFD(fr):"…"} – ${to?unFD(to):"…"}`:"All dates";let n=0;
+  return `<div dir="ltr" style="font-family:Arial,sans-serif;color:#111;font-size:13px;background:#fff;padding:6px"><h2 style="margin:0 0 2px">Uniform Orders Cash Report</h2><div style="margin-bottom:10px;color:#555">${per} • ${D.orders} Orders • MVR ${poMoney(D.sum)}</div>
+  <table style="border-collapse:collapse;width:100%"><tr><th ${th}>#</th><th ${th}>Date</th><th ${th}>Order</th><th ${th}>Student</th><th ${th}>Class</th><th ${th}>Guardian</th><th ${thr}>Amount (MVR)</th></tr>
+  ${D.days.map(g=>g.L.map(o=>`<tr><td ${td}>${++n}</td><td ${td}>${unFD(g.d)}</td><td ${td}>${esc(o.ref)}</td><td ${td}>${esc(o.student_name)}</td><td ${td}>${esc(o.grade||"")} ${esc(o.section||"")}</td><td ${td}>${esc(o.guardian_name||"")}</td><td ${tdr}>${poMoney(o.total)}</td></tr>`).join("")+`<tr><td ${td} colspan="6" style="border:1px solid #999;padding:5px 8px;background:#FAFAFA;text-align:right"><b>${unFD(g.d)} total (${g.L.length})</b></td><td style="border:1px solid #999;padding:5px 8px;background:#FAFAFA;text-align:right"><b>${poMoney(g.sum)}</b></td></tr>`).join("")}
+  <tr><td colspan="6" style="border:1px solid #999;padding:6px 8px;text-align:right"><b>Grand total (${D.orders} orders)</b></td><td style="border:1px solid #999;padding:6px 8px;text-align:right"><b>${poMoney(D.sum)}</b></td></tr></table></div>`;}
+function unCash(){rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";let fr="",to="";
+  m.innerHTML=`<div class="mdlb" data-rgx></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(820px,100%)"><div class="mdlh"><div><b class="h">${LG("ފައިސާގެ ރިޕޯޓް (ޔުނިފޯމް)","Cash report (uniform orders)")}</b></div><button type="button" class="mdlx" data-rgx>✕</button></div><div class="mdlbd"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:end"><label><small>${LG("ފެށޭ ތާރީޚު","From")}</small><br><input type="date" id="ucF"></label><label><small>${LG("ނިމޭ ތާރީޚު","To")}</small><br><input type="date" id="ucT"></label><button class="btn sm ghost" id="ucAll">${LG("ހުރިހާ","All dates")}</button></div><div id="ucBd"></div></div></div>`;
+  document.body.appendChild(m);m.querySelectorAll("[data-rgx]").forEach(x=>x.onclick=rgClose);
+  const draw=()=>{const D=unCashData(fr,to),bd=$("#ucBd");
+    if(!D.orders){bd.innerHTML=`<div class="empty">${LG("ފައިސާ ލިބިފައިވާ އޯޑަރެއް ނެތް.","No paid orders in this period.")}</div>`;return;}
+    bd.innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button class="btn sm" id="ucPdf">PDF</button><button class="btn sm ghost" id="ucXls">Excel</button><button class="btn sm ghost" id="ucCp">${LG("ކޮޕީ","Copy")}</button></div><div style="overflow:auto">${unCashHtml(D,fr,to)}</div>`;
+    $("#ucPdf").onclick=async e=>{const b=e.currentTarget,old=b.innerHTML;b.disabled=true;b.innerHTML="…";pdfCover(1);
+      try{await h2pLoad();const el=document.createElement("div");el.style.cssText="width:190mm;background:#fff";el.innerHTML=unCashHtml(D,fr,to);const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);await new Promise(r=>setTimeout(r,100));
+        await window.html2pdf().set({margin:[8,8,8,8],filename:"Uniform-Cash-Report.pdf",image:{type:"jpeg",quality:.96},html2canvas:{scale:2,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["tr"]}}).from(el).save();box.remove();}
+      catch(er){alert(er.message||er);}finally{pdfCover(0);b.disabled=false;b.innerHTML=old;}};
+    $("#ucXls").onclick=()=>{const html=`<html><head><meta charset="utf-8"></head><body>${unCashHtml(D,fr,to)}</body></html>`,a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+html],{type:"application/vnd.ms-excel"}));a.download="Uniform-Cash-Report.xls";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
+    $("#ucCp").onclick=async e=>{const t=["Uniform Orders Cash Report",D.orders+" Orders • MVR "+poMoney(D.sum),"",...D.days.flatMap(g=>[unFD(g.d),...g.L.map(o=>`  ${o.ref} ${o.student_name} (${o.grade||""} ${o.section||""}): ${poMoney(o.total)}`),`  Day total: ${poMoney(g.sum)}`]),"","Grand total: MVR "+poMoney(D.sum)].join("\n");
+      try{await navigator.clipboard.writeText(t);e.currentTarget.textContent="✓";}catch(er){alert(t);}};};
+  $("#ucF").onchange=e=>{fr=e.target.value;draw();};$("#ucT").onchange=e=>{to=e.target.value;draw();};
+  $("#ucAll").onclick=()=>{fr=to="";$("#ucF").value=$("#ucT").value="";draw();};draw();}
 function unSetOpen(){
   const s=UN.set||{},it=(UN.items||[])[0]||{variants:[]};
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
@@ -1319,6 +1346,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if((b=t.closest("[data-undet]"))&&!t.closest("button,a,input")){unDetail(b.dataset.undet);return;}
   if(t.closest("[data-unset]")){unSetOpen();return;}
   if(t.closest("[data-unvend]")){unVendor();return;}
+  if(t.closest("[data-uncash]")){unCash();return;}
   if(t.closest("[data-unmiss]")){unMissing();return;}
   if(b=t.closest("[data-unslip]")){unSlip(b.dataset.unslip);return;}
   if(b=t.closest("[data-unst]")){const [id,st]=b.dataset.unst.split("|");let note=null;
