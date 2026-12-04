@@ -1,0 +1,22 @@
+# Secrets and local config - never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+service-account*.json
+credentials*.json
+
+# Vercel / Supabase local files
+.vercel
+supabase/.temp
+supabase/.branches
+
+# Misc
+node_modules/
+.DS_Store
+Thumbs.db
