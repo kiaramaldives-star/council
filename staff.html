@@ -2128,7 +2128,7 @@ function render0(){
   if(TAB==="stock"){v.innerHTML=h+tabs+stkView();return;}
   if(TAB==="myatt"){v.innerHTML=h+tabs+maView();return;}
   if(TAB==="myleave"){v.innerHTML=h+tabs+mlvView();return;}
-  if(TAB==="meet"){v.innerHTML=h+tabs+meetView();return;}
+  if(TAB==="meet"){if(!MM.loaded&&!MM.loading&&ME)mmLoad();v.innerHTML=h+tabs+meetView();return;}
   if(TAB==="unit"){v.innerHTML=h+tabs+upView();return;}
   if(TAB==="permit"&&ME.admin){v.innerHTML=h+tabs+permitView();if(!PM.loaded){PM.loaded=1;permitLoad();}return;}
   if(TAB==="po"&&CAN("po")){v.innerHTML=h+tabs+poView();return;}
@@ -2443,6 +2443,18 @@ const MT=(()=>{try{const x=JSON.parse(localStorage.getItem("ksMeet")||"null");if
 if(!MT.disc)MT.disc=[];if(!MT.dec)MT.dec=[];if(MT.type===undefined)MT.type="";
 const MM={mode:"list",cur:null,list:(()=>{try{const x=JSON.parse(localStorage.getItem("ksMeetList")||"[]");return Array.isArray(x)?x:[];}catch(e){return[];}})()};
 function mmSave(){try{localStorage.setItem("ksMeetList",JSON.stringify(MM.list));}catch(e){}}
+/* Meetings are stored on the server (table "meetings"); localStorage is only a cache and the source for the one-time upload of older meetings */
+async function mmPush(rec){try{await rpc("meet_save",{p:rec});MM.err="";return true;}catch(e){MM.err=e.message||"error";return false;}}
+async function mmLoad(){if(MM.loading)return;MM.loading=true;
+  try{const srv=await rpc("meet_list"),have=new Set((srv||[]).map(x=>x.id)),out=(srv||[]).slice(),up=[];
+    MM.list.forEach(m=>{if(!m||!m.id||have.has(m.id))return;
+      if(m.no&&out.some(x=>mtYr(x)===mtYr(m)&&x.no===m.no)){const y=mtYr(m);m.no=Math.max(0,...out.filter(x=>mtYr(x)===y).map(x=>x.no||0))+1;}
+      out.push(m);up.push(m);});
+    MM.list=out;mmNumber();mmSave();
+    for(const m of up)await mmPush(m);
+    MM.loaded=true;MM.err="";}
+  catch(e){MM.err=e.message||"error";}
+  MM.loading=false;render();}
 const mtTm=m=>m&&(m.start||m.end)?(m.start||"—")+" – "+(m.end||"—"):"";
 const mtYr=m=>String((m&&m.date)||todayMV()).slice(0,4);
 const mtNo=m=>m&&m.no?"(MTG) 1074/"+mtYr(m)+"/"+m.no:"";
@@ -2566,7 +2578,8 @@ document.addEventListener("click",e=>{const g=s=>e.target.closest(s);let b;
   if(g("[data-uprow-add]")){UP.cur.rows.push({_id:upUid()});render();return;}
   if(b=g("[data-uprow-del]")){UP.cur.rows.splice(+b.dataset["uprowDel"],1);render();return;}
 });
-function meetView(){
+function meetView(){const b=MM.err?`<div class="msg err" style="margin-bottom:10px">${LG("ސާރވަރަށް ސޭވް ނުކުރެވުނު. އިންޓަރނެޓް ބަލާފައި އަލުން މަސައްކަތް ކުރައްވާ.","Could not sync meetings with the server. Check your connection and try again.")} (${esc(String(MM.err))})</div>`:"";return b+meetView0();}
+function meetView0(){
   if(MM.mode==="type")return `<div class="card mtc"><h3 class="h" style="margin:0 0 4px">${LG("ބައްދަލުވުން އިތުރުކުރޭ","Add meeting")}</h3><p class="pct" style="margin:0 0 14px">${LG("ބައްދަލުވުމަކީ ކޮންމެ ބައްދަލުވުމެއްތޯ ހިޔާރުކުރައްވާ","Who is this meeting with?")}</p><div class="mtty">${MTYPES.map(t=>`<button type="button" data-mtty="${t[0]}"><b>${LG(t[2],t[3])}</b></button>`).join("")}</div><div class="mta" style="margin-top:14px"><button type="button" class="btn ghost" data-mtcancel>${LG("ފަހަތަށް","Back")}</button></div></div>`;
   if(MM.mode==="edit")return meetEdit();
   if(MM.mode==="done"){const m=MM.list.find(x=>x.id===MM.cur);if(m)return `<div class="card mtc"><h3 class="h" style="margin:0 0 4px">✓ ${LG("ބައްދަލުވުން ސޭވް ކުރެވުނު","Meeting saved")}</h3><p class="pct" style="margin:0 0 14px"><b class="num">${mtNo(m)}</b> · <b>${esc(m.title)}</b> · ${esc(mtTypeL(m.type))} · ${esc(mtFmtDate(m.date))}</p><div class="mta"><button type="button" class="btn" data-mtdl data-mtid="${m.id}">⬇ ${LG("އިމޭޖެއްގެ ގޮތުގައި ޑައުންލޯޑް (ހާޒިރީ)","Download attendance as image")}</button><button type="button" class="btn" data-mtpdf="${m.id}">⬇ ${LG("ޕީޑީއެފް (ހުރިހާ މައުލޫމާތު)","PDF (full details)")}</button><button type="button" class="btn ghost" data-mtlist>${LG("ބައްދަލުވުންތައް","All meetings")}</button></div><div class="msg" id="mtMsg"></div></div>`;}
@@ -2637,12 +2650,12 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(D.mtty){const t=MTYPES.find(x=>x[0]===D.mtty);MT.type=t[0];MTL.src=t[1];MTL.sel=new Set();MTL.q="";MTL.err="";MM.mode="edit";mtSave();render();mtPickLoad();}
   else if(D.mtcancel!=null||D.mtlist!=null){MM.mode="list";render();}
   else if(D.mtedit){const m=MM.list.find(x=>x.id===D.mtedit);if(!m)return;Object.assign(MT,JSON.parse(JSON.stringify(m)));if(!MT.disc.length)MT.disc=[""];if(!MT.dec.length)MT.dec=[""];const t=MTYPES.find(x=>x[0]===MT.type);MTL.src=t?t[1]:"staff";MTL.sel=new Set();MM.mode="edit";render();mtPickLoad();}
-  else if(D.mtrm){if(!confirm(TX("މި ބައްދަލުވުން ފޮހެލަންތޯ؟","Delete this meeting?")))return;MM.list=MM.list.filter(x=>x.id!==D.mtrm);mmSave();render();}
+  else if(D.mtrm){if(!confirm(TX("މި ބައްދަލުވުން ފޮހެލަންތޯ؟","Delete this meeting?")))return;const did=D.mtrm;MM.list=MM.list.filter(x=>x.id!==did);mmSave();render();rpc("meet_delete",{p_id:did}).catch(e=>{MM.err=e.message||"error";render();});}
   else if(D.mtpa){MT[D.mtpa].push("");mtSave();render();setTimeout(()=>{const l=document.querySelectorAll(`[data-mtp^="${D.mtpa}:"]`);if(l.length)l[l.length-1].focus();},30);}
   else if(D.mtpx){const[k,i]=D.mtpx.split(":");MT[k].splice(+i,1);if(!MT[k].length)MT[k].push("");mtSave();render();}
   else if(D.mtsave!=null){const m=document.getElementById("mtMsg");if(!(MT.title||"").trim()){if(m){m.className="msg err";m.textContent=TX("ބައްދަލުވުމުގެ ސުރުޚީ ލިޔުއްވާ","Enter the meeting title");}return;}
     const old=MM.list.find(x=>x.id===MT.id),rec={no:(old&&old.no&&mtYr(old)===(MT.date||todayMV()).slice(0,4)&&old.no)||mtNext((MT.date||todayMV()).slice(0,4),MT.id),start:MT.start||"",end:MT.end||"",id:MT.id||("m"+Date.now()),type:MT.type,title:MT.title.trim(),date:MT.date||todayMV(),rows:MT.rows.filter(r=>(r.name||"").trim()),disc:(MT.disc||[]).map(x=>x.trim()).filter(Boolean),dec:(MT.dec||[]).map(x=>x.trim()).filter(Boolean)};
-    const i=MM.list.findIndex(x=>x.id===rec.id);if(i>=0)MM.list[i]=rec;else MM.list.push(rec);mmSave();MT.id=rec.id;MM.cur=rec.id;MM.mode="done";render();}});
+    const i=MM.list.findIndex(x=>x.id===rec.id);if(i>=0)MM.list[i]=rec;else MM.list.push(rec);mmSave();MT.id=rec.id;MM.cur=rec.id;MM.mode="done";render();mmPush(rec).then(ok=>{if(!ok)render();});}});
 document.addEventListener("click",async e=>{const t=e.target,b=t.closest&&t.closest("[data-mtadd],[data-mtdel],[data-mtclear],[data-mtbulk],[data-mtdl]");if(!b)return;
   if(b.dataset.mtadd!=null){MT.rows.push({name:"",title:""});mtSave();render();setTimeout(()=>{const l=document.querySelectorAll("[data-mtn]");if(l.length)l[l.length-1].focus();},30);}
   else if(b.dataset.mtdel!=null){MT.rows.splice(+b.dataset.mtdel,1);mtSave();render();}
