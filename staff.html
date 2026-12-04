@@ -1258,7 +1258,7 @@ function unVendData(){const P=(UN.list||[]).filter(o=>o.status==="paid"),M={};
   P.forEach(o=>(o.lines||[]).forEach(l=>{const k=[l.item||"",l.grp,l.sleeve,l.size].join("|");M[k]=(M[k]||0)+(+l.qty||0);}));
   const rows=Object.entries(M).map(([k,q])=>{const [item,grp,sl,size]=k.split("|");return {item,grp,sl,size,q};}).sort((a,b)=>(a.item.localeCompare(b.item))||(a.grp===b.grp?0:a.grp==="adult"?-1:1)||(a.sl===b.sl?0:a.sl==="short"?-1:1)||(UN_SZ.indexOf(a.size)-UN_SZ.indexOf(b.size)));
   return {P,rows,tot:rows.reduce((n,r)=>n+r.q,0)};}
-const unVL=r=>`${r.grp==="kids"?"Kids":"Adult"} · ${r.sl==="long"?"Long sleeve":"Short sleeve"}`;
+const unVL=r=>`${r.grp==="kids"?"Kids":"Adult"} · ${r.sl==="long"?"Long Sleeve":"Short Sleeve"}`;
 function unVendHtml(D){const day=new Date().toLocaleDateString("en-GB",{timeZone:"Indian/Maldives"});
   const th='style="border:1px solid #999;padding:5px 8px;background:#F3F4F6;text-align:left"',td='style="border:1px solid #999;padding:5px 8px"';
   return `<div dir="ltr" style="font-family:Arial,sans-serif;color:#111;font-size:13px;background:#fff;padding:6px"><h2 style="margin:0 0 2px">Kondey School · Uniform order list</h2><div style="margin-bottom:10px;color:#555">${day} · ${D.P.length} orders · ${D.tot} pieces</div>
@@ -1279,7 +1279,7 @@ function unVendor(){const D=unVendData();rgClose();const m=document.createElemen
 function unSetOpen(){
   const s=UN.set||{},it=(UN.items||[])[0]||{variants:[]};
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
-  const vr=(it.variants||[]).map((v,i)=>`<tr data-unv="${v.id}" data-grp="${v.grp}"><td>${v.grp==="kids"?LG("ކުޑަ","Kids"):LG("ބޮޑު","Adult")}</td><td>${v.sleeve==="long"?LG("އަތްދިގު","Long sleeve"):LG("އަތްކުރު","Short sleeve")}</td><td><b>${esc(v.size)}</b></td><td><input type="number" min="0" step="0.5" class="un_pr" value="${v.price||0}" style="width:90px" dir="ltr"></td><td><input type="checkbox" class="un_ac" ${v.active?"checked":""}></td></tr>`).join("");
+  const vr=(it.variants||[]).map((v,i)=>`<tr data-unv="${v.id}" data-grp="${v.grp}"><td>${v.grp==="kids"?LG("ކުޑަ","Kids"):LG("ބޮޑު","Adult")}</td><td>${v.sleeve==="long"?LG("އަތްދިގު","Long Sleeve"):LG("އަތްކުރު","Short Sleeve")}</td><td><b>${esc(v.size)}</b></td><td><input type="number" min="0" step="0.5" class="un_pr" value="${v.price||0}" style="width:90px" dir="ltr"></td><td><input type="checkbox" class="un_ac" ${v.active?"checked":""}></td></tr>`).join("");
   m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true" style="width:min(680px,100%)"><div class="mdlh"><div><b class="h">${LG("ޔުނީފޯމް ސެޓިންގސް","Uniform settings")}</b><small>order.kondeyschool.edu.mv</small></div><button type="button" class="mdlx" data-rcecancel>✕</button></div>
   <div class="mdlbd"><label class="rlo"><input type="checkbox" id="un_open" ${s.open?"checked":""}><span>${LG("އޯޑަރު ބަލައިގަންނަ (ހުޅުވާ)","Accept orders (open)")}</span></label>
   <div class="vdh">${LG("ބޭންކް މަޢުލޫމާތު","Bank details")}</div><div class="shf2"><label><span>${LG("ބޭންކް","Bank")}</span><input id="un_bank" value="${esc(s.bank_name||"")}"></label><label><span>${LG("އެކައުންޓް ނަން","Account name")}</span><input id="un_an" value="${esc(s.account_name||"")}"></label><label><span>${LG("އެކައުންޓް ނަންބަރު","Account number")}</span><input id="un_ac" value="${esc(s.account_no||"")}" dir="ltr"></label><label><span>${LG("ގުޅޭނެ ނަންބަރު","Contact number")}</span><input id="un_ct" value="${esc(s.contact||"")}" dir="ltr"></label>
