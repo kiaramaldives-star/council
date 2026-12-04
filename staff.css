@@ -1235,7 +1235,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   .rgch{display:flex;align-items:center;gap:12px}
   .rgix{flex:none;min-width:48px;height:48px;padding:0 8px;box-sizing:border-box;border-radius:14px;background:#FEF2F2;color:#8E0B22;font:800 16px/48px "Exo 2",sans-serif;text-align:center}
   .rgcd.f .rgix{background:#FDF2F8;color:#BE185D}.rgcd.m .rgix{background:#EFF6FF;color:#1D4ED8}
-  .rgcn{min-width:0;flex:1}.rgcn b{display:block;font-size:18px;line-height:1.4;color:#111827}.rgcn small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+  .rgcn{min-width:0;flex:1;text-align:center}.rgcn b{display:block;font-size:18px;line-height:1.4;color:#111827}.rgcn small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
   .rgtg{display:flex;flex-wrap:wrap;gap:6px}
   .rgtg span{border-radius:999px;padding:3px 12px;font-size:14px;background:#F3F4F6;color:#374151}
   .rgtg .rgc{background:#FEE2E2;color:#8E0B22}.rgtg .rgs.f{background:#FCE7F3;color:#BE185D}.rgtg .rgs.m{background:#DBEAFE;color:#1D4ED8}.rgtg .rgl{background:#FEF3C7;color:#92400E}
