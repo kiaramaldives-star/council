@@ -1224,3 +1224,24 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
   .pmcf .btn{width:auto;flex:none;min-width:84px}
   .pmcd.ed{border-color:#FBD5DA;box-shadow:0 0 0 3px #FEE2E2}
 }
+
+/* ---- Student registry cards (phones) ---- */
+.rgcds{display:none}
+@media(max-width:600px){
+  .rgtw{display:none}
+  .rgcds{display:grid;gap:12px}
+  .rgcd{background:#fff;border:1px solid #ECEDF1;border-radius:20px;padding:14px 16px;box-shadow:0 1px 3px rgba(16,24,40,.06),0 8px 20px -12px rgba(16,24,40,.12);display:flex;flex-direction:column;gap:12px}
+  .rgcd.off{opacity:.6}
+  .rgch{display:flex;align-items:center;gap:12px}
+  .rgix{flex:none;min-width:48px;height:48px;padding:0 8px;box-sizing:border-box;border-radius:14px;background:#FEF2F2;color:#8E0B22;font:800 16px/48px "Exo 2",sans-serif;text-align:center}
+  .rgcd.f .rgix{background:#FDF2F8;color:#BE185D}.rgcd.m .rgix{background:#EFF6FF;color:#1D4ED8}
+  .rgcn{min-width:0;flex:1}.rgcn b{display:block;font-size:18px;line-height:1.4;color:#111827}.rgcn small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+  .rgtg{display:flex;flex-wrap:wrap;gap:6px}
+  .rgtg span{border-radius:999px;padding:3px 12px;font-size:14px;background:#F3F4F6;color:#374151}
+  .rgtg .rgc{background:#FEE2E2;color:#8E0B22}.rgtg .rgs.f{background:#FCE7F3;color:#BE185D}.rgtg .rgs.m{background:#DBEAFE;color:#1D4ED8}.rgtg .rgl{background:#FEF3C7;color:#92400E}
+  .rgdl{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#F9FAFB;border:1px solid #F1F2F4;border-radius:14px;padding:12px 14px}
+  .rgdl .w{grid-column:1/-1;padding-top:10px;border-top:1px dashed #E5E7EB}
+  .rgdl .pml{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+  .rgdl b,.rgdl a{font-size:16px;font-weight:700;color:#111827;text-decoration:none}.rgdl a{color:#8E0B22}
+  .rgcd .btn{width:100%}
+}
