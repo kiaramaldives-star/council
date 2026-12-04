@@ -1195,3 +1195,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
 .ksnp{position:absolute;inset-inline:0;bottom:0;height:4px;background:#047857;transform-origin:left center;animation:ksnbar 4.2s linear forwards;opacity:.85}
 [dir=rtl] .ksnp{transform-origin:right center}
 @keyframes ksnbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ---- Work permit cards (phones) ---- */
+.pmcds{display:none}
+@media(max-width:600px){
+  .pmtw{display:none}
+  .pmcds{display:grid;gap:14px}
+  .pmcd{position:relative;background:#fff;border:1px solid #ECEDF1;border-radius:20px;padding:16px 16px 14px;box-shadow:0 1px 3px rgba(16,24,40,.06),0 8px 20px -12px rgba(16,24,40,.12);overflow:hidden}
+  .pmcd::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:#16A34A}
+  .pmcd.warn::before{background:#F59E0B}.pmcd.bad::before{background:#DC2626}.pmcd.nb::before{background:#D1D5DB}
+  .pmch{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:4px 0 14px}
+  .pmcn b{display:block;font-size:19px;line-height:1.35;color:#111827}.pmcn small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .pmcd .pml{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:3px}
+  .pmcs{background:#F9FAFB;border:1px solid #F1F2F4;border-radius:14px;padding:12px 14px}
+  .pmwp{display:block;font:800 22px/1.2 "Exo 2",sans-serif;letter-spacing:.04em;color:#111827}
+  .pmcg{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}.pmcg .num,.pmcgn .num{font-weight:600;color:#1F2937}
+  .pmcgn{margin-top:10px;padding-top:10px;border-top:1px dashed #E5E7EB}
+  .pmcv{margin-top:14px}.pmcvh .pml{margin-bottom:6px}
+  .pmcd2{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:16px;color:#111827}.pmcd2 i{font-style:normal;color:var(--muted)}
+  .pmcv .pmrem{min-width:0}.pmcv .pmrem i{height:8px;margin-top:10px}
+  .pmct{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .pmct>div{border:1px solid #ECEDF1;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .pmct .num{font-weight:700;font-size:15px;color:#111827}
+  .pmcgd{display:grid;gap:8px}
+  .pmcd input{width:100%;box-sizing:border-box;border:1px solid var(--g200);border-radius:10px;padding:9px 10px;font-size:15px;background:#fff}
+  .pmcf{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #F1F2F4}
+  .pmcst{flex:1;min-width:0}.pmcst small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+  .pmcf .btn{width:auto;flex:none;min-width:84px}
+  .pmcd.ed{border-color:#FBD5DA;box-shadow:0 0 0 3px #FEE2E2}
+}
