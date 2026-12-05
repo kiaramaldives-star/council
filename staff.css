@@ -1321,3 +1321,6 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 
 .rcsm{display:flex;gap:22px;margin-top:12px}.rcsm .rpsn b{font-size:24px}.rcc .rpb.big{margin-top:8px;flex:none}.rcc .rpb.sk{background:linear-gradient(90deg,#EEF0F3,#F8F9FA,#EEF0F3)}
 .rcst{display:inline;font-size:16px;font-weight:600;color:var(--muted)}
+.tsel{position:relative;flex:1;min-width:0}.tsb{width:100%;text-align:start;font:400 18px Waheed,"Faruma",sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);cursor:pointer}.tsb:after{content:"▾";float:inline-end;opacity:.6}
+.tsl{position:absolute;z-index:30;inset-inline:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:6px;max-height:50vh;overflow:auto}.tsl[hidden]{display:none}
+.tso{display:block;width:100%;text-align:start;font:400 18px Waheed,"Faruma",sans-serif;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--text);cursor:pointer}.tso.on{background:var(--ps);color:var(--p)}.tso.on:before{content:"✓ "}

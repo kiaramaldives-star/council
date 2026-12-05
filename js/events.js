@@ -1,4 +1,7 @@
 document.addEventListener("click",async e=>{const t=e.target;let b;
+  if(b=t.closest("[data-tsel]")){const l=b.parentNode.querySelector(".tsl");l.hidden=!l.hidden;return;}
+  if(b=t.closest("[data-tsv]")){RC.term=b.dataset.tsv;RC.ret=null;rcRet().then(render);if(RC.cls)rcOpen(RC.cls,RC.view);else render();return;}
+  document.querySelectorAll(".tsl").forEach(l=>l.hidden=true);
   if(b=t.closest("[data-rccls]")){rcOpen(b.dataset.rccls,"");return;}
   if(b=t.closest("[data-rcv]")){RC.view=b.dataset.rcv;RC.msg="";render();return;}
   if(t.closest("[data-rcback]")){RC.sumT="";RC.cls="";RC.view="";RC.rows=null;render();return;}
