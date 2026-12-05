@@ -361,7 +361,7 @@ function render0(){
   if(TAB==="people"&&CAN("people")){v.innerHTML=h+tabs+pplView();return;}
   if(TAB==="attrep"&&(ME.lead||C.length)){v.innerHTML=h+tabs+arView();return;}
   if(TAB==="report"){v.innerHTML=h+tabs+rcView();if(!RC.me)rcLoad();return;}
-  if(TAB==="afl"&&typeof AFL!=="undefined"&&AFL.me&&AFL.me.length){v.innerHTML=h+tabs+aflView();if(!AFL.data&&!AFL.busy)aflLoad();return;}
+  if(TAB==="afl"&&typeof AFL!=="undefined"&&AFL.me&&AFL.me.length){v.innerHTML=h+tabs+aflView();if(AFL.cur&&!AFL.data&&!AFL.busy)aflLoad();return;}
   if(TAB==="registry"&&CAN("registry")){v.innerHTML=h+tabs+rgView();return;}
   if(TAB==="staff"&&(CAN("staffatt")||CAN("leave")||CAN("schedule"))){v.innerHTML=h+tabs+stView();return;}
   if(TAB==="all"){v.innerHTML=h+tabs+myPunch()+(ME.lead?`<button type="button" class="btn ghost mobonly stfbtn" data-tab="staff">${LG("މުވައްޒަފުންގެ ހާޒިރީ (ފިންގަރޕްރިންޓް)","Staff attendance (fingerprint)")}</button>`:"")+dateCard+overview();return;}
