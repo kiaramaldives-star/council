@@ -1354,3 +1354,6 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 .afrt th:nth-child(1),.afrt td:nth-child(1){width:112px}.afrt th:nth-child(2),.afrt td:nth-child(2){width:30%}.afrt th:nth-child(4),.afrt td:nth-child(4){width:72px}
 @media(max-width:700px){.afrt{table-layout:auto;min-width:640px}}
 .afimp{margin-top:8px}.afimp .btn{width:auto}
+.afuse{margin-bottom:12px}.afuss{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.afus{background:var(--g100,#F3F4F6);border-radius:12px;padding:10px 12px}.afus b{display:block;font-size:24px;line-height:1.1}.afus small{color:var(--muted);font-size:12.5px}.afus.bad b{color:#B45309}
+.afud{margin-top:8px;font-size:14px}.afud summary{cursor:pointer;font-weight:600;color:var(--p)}.afud p{margin:6px 0;line-height:2}.afuc{border:1px solid #FDE68A;background:#FFFBEB;color:#92400E;border-radius:8px;padding:1px 8px;font-size:13px;cursor:pointer}
+@media(max-width:640px){.afuss{grid-template-columns:repeat(2,1fr)}}
