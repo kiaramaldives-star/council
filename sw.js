@@ -1,10 +1,15 @@
 /* KS Portal service worker: push notifications + offline app shell */
-const CV="ksp-v16";
+const CV="ksp-v17",IMG="kspimg-v1";
 const SHELL=["/staff.html","/staff.css","/staff-utils.css","/staff.js","/js/uniform.js","/js/holidays.js","/js/payslips.js","/js/people.js","/js/meetings.js","/js/admin.js","/js/reports.js","/js/attendance.js","/js/events.js","/js/a11y.js","/logo-white.png","/logo-black.png","/favicon.png","/icon-192.png","/Exo2-VariableFont_wght.woff2","/MV_A_Waheed_Bold.woff2"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CV).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))));});
 self.addEventListener("activate",e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(k=>Promise.all(k.filter(x=>x!==CV&&x.indexOf("ksp-")===0).map(x=>caches.delete(x))))])));
 self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
+  if(r.method==="GET"&&r.destination==="image"&&/\.supabase\.co$/.test(u.hostname)&&u.pathname.indexOf("/storage/v1/object/public/media/")===0){
+    /* staff/school photos: cache-first (server sends no-cache, so phones re-download every time); filenames are unique so this is safe */
+    e.respondWith(caches.open(IMG).then(c=>c.match(r.url).then(h=>h||fetch(r.url,{mode:"no-cors"}).then(x=>{if(x.ok||x.type==="opaque")c.put(r.url,x.clone());return x;}).catch(()=>h||Response.error()))));
+    return;
+  }
   if(r.method!=="GET"||u.origin!==location.origin||u.pathname==="/sw.js")return;
   const code=/^\/(staff(-utils)?\.(html|css|js)|js\/[a-z0-9-]+\.js)$/.test(u.pathname);
   const asset=/\.(woff2|ttf|otf|png|svg|webmanifest)$/.test(u.pathname);

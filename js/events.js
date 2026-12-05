@@ -1,7 +1,7 @@
 document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-rccls]")){rcOpen(b.dataset.rccls,"");return;}
   if(b=t.closest("[data-rcv]")){RC.view=b.dataset.rcv;RC.msg="";render();return;}
-  if(t.closest("[data-rcback]")){RC.cls="";RC.view="";RC.rows=null;render();return;}
+  if(t.closest("[data-rcback]")){RC.sumT="";RC.cls="";RC.view="";RC.rows=null;render();return;}
   if(b=t.closest("[data-rcstu]")){RC.stu=Math.max(0,Math.min((RC.rows||[]).length-1,RC.stu+(+b.dataset.rcstu)));RC.msg="";render();return;}
   if(b=t.closest("[data-rcdraft]")){rcDraftSave(b);return;}
   if(b=t.closest("[data-rcsave]")){rcSave(b);return;}
