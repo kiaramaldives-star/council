@@ -32,7 +32,7 @@ function aflView(){const c=AFL.cur,D=AFL.data;if(!c)return aflCards();
   if(!D)body=`<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skl ub"></i><i class="skb"></i><i class="skb"></i></div>`;
   else if(D.err)body=`<div class="card"><p class="msg err">${esc(D.err)}</p></div>`;
   else body=AFL.view==="ind"?aflInd(D):AFL.view==="paper"?aflPaper(D):aflSheet(D);
-  return `<div class="card afhd">${sel}${seg}</div>${body}`;}
+  return `<div class="card afhd">${sel}${D&&!D.err&&D.indicators.length?aflUse(D):""}${seg}</div>${body}`;}
 /* ---------- Score sheet ---------- */
 function aflSheet(D){const I=D.indicators,S=D.students;
   if(!I.length)return `<div class="card"><p class="pct">${LG("އިންޑިކޭޓަރުތައް އިތުރުކުރައްވާ – 'އައުޓްކަމް އަދި އިންޑިކޭޓަރ' ތެރެއިން.","Add the outcomes and indicators first (Outcomes & indicators tab).")}</p></div>`;
@@ -40,7 +40,7 @@ function aflSheet(D){const I=D.indicators,S=D.students;
   const und=I.filter(x=>!x.date&&S.some(s=>AFL.sc[x.id+"|"+s.id])).length;
   const head=I.map(x=>`<th class="afth${x.id===AFL.sel?" sel":""}${x.date?"":" nodate"}" data-afsel="${x.id}"><button type="button" class="afcode" data-afsel="${x.id}">${esc(x.code)}<b>${esc(x.letter)}</b></button><input type="date" data-afdate="${x.id}" value="${esc(x.date||"")}" aria-label="Date"><button type="button" class="afall" data-affill="${x.id}" title="${LANG==="en"?"Mark every empty cell FA":"ހުސް ތަންތަން FA ކުރޭ"}">FA ✓</button></th>`).join("");
   const rows=S.map((s,n)=>`<tr><th class="afst"><span class="num">${n+1}</span> ${esc(NM(s.name_dv,s.name_en))}</th>${I.map(x=>aflCell(x.id,s.id)).join("")}</tr>`).join("");
-  return `<div class="card aftc">${aflUse(D)}<div class="aflg"><span>${LG("ކޮންމެ ގޮށެއްގައި ޓެޕްކުރުމުން ބަދަލުވާނެ:","Tap a cell to change:")}</span>${AFR.map(x=>`<i class="afp ${x[2]}">${x[1]}</i> ${LANG==="en"?x[0]:""}`).join(" ")}</div>
+  return `<div class="card aftc"><div class="aflg"><span>${LG("ކޮންމެ ގޮށެއްގައި ޓެޕްކުރުމުން ބަދަލުވާނެ:","Tap a cell to change:")}</span>${AFR.map(x=>`<i class="afp ${x[2]}">${x[1]}</i> ${LANG==="en"?x[0]:""}`).join(" ")}</div>
     ${und?`<p class="afwarn">${LG(`ތާރީޚެއް ނެތް އިންޑިކޭޓަރު ${und}: ދަރިވަރުގެ ޕޭޕަރގައި ނުފެނޭނެ.`,`${und} scored indicator${und===1?" has":"s have"} no date, so ${und===1?"it":"they"} will not appear on the student paper. Set the date above the column.`)}</p>`:""}
     <div class="afdet" id="afdet">${aflDet(D)}</div>
     <div class="aftw"><table class="aft"><thead><tr><th class="afst afcorner">${LG("ދަރިވަރު","Student")}</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
