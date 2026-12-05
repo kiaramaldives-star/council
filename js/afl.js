@@ -1,7 +1,7 @@
 /* ===== AFL: assessment for learning (outcomes, indicators, class score sheet, student paper) =====
    Only the teacher assigned to a class + subject (and portal admins) can open it. The database enforces
    this (afl_* functions), the tab is just hidden for everyone else. */
-var AFL={me:null,init:0,cur:null,data:null,sc:null,view:"sheet",sel:"",pend:{},stu:"",from:"",to:"",msg:"",busy:0};
+var AFL={g:"",me:null,init:0,cur:null,data:null,sc:null,view:"sheet",sel:"",pend:{},stu:"",from:"",to:"",msg:"",busy:0};
 const AFR=[["Fully Achieved","FA","f"],["Mostly Achieved","MA","m"],["Achieving","A","a"]];
 const aflD=s=>s?enDate(s):"";
 const aflSubT=k=>{const s=(typeof RSUB!=="undefined"&&RSUB.find(x=>x[0]===k))||[k,k,k];return LANG==="en"?s[2]:s[1];};
@@ -15,13 +15,18 @@ async function aflLoad(){const c=AFL.cur;if(!c||AFL.busy)return;AFL.busy=1;
   AFL.busy=0;render();}
 const aflEff=(i,s)=>{const k=i+"|"+s;return k in AFL.pend?AFL.pend[k]:(AFL.sc[k]||"");};
 const aflPill=r=>{const x=AFR.find(y=>y[0]===r);return x?`<i class="afp ${x[2]}">${x[1]}</i>`:"";};
-function aflCards(){const pc=(a,b)=>b?Math.min(100,Math.round(a*100/b)):0;
-  return `<div class="card"><h2 class="h" style="margin:0 0 10px;font-size:20px">${LG("ކްލާހެއް ހޮވާ","Choose a class")}</h2><div class="rccls">${AFL.me.map((c,n)=>{const f=pc(c.scored,c.n*c.students),d=pc(c.dated,c.n);
-    return `<button type="button" class="rcc" data-afpick="${n}"><b class="h">${esc(clsName(c.grade))} · ${esc(aflSubT(c.subject))} <span class="rcst">- <span class="num">${c.students}</span> ${LG("ދަރިވަރުން","Students")}</span></b>
+function aflCardH(key,title,st,sub,data){const pc=(a,b)=>b?Math.min(100,Math.round(a*100/b)):0,f=pc(st.scored,st.n*st.students),d=pc(st.dated,st.n);
+  return `<button type="button" class="rcc" ${data}><b class="h">${title} <span class="rcst">- <span class="num">${st.students}</span> ${LG("ދަރިވަރުން","Students")}</span></b>${sub?`<small><span>${sub}</span></small>`:""}
     <div class="rcsm"><div class="rpsn"><b class="num">${f}%</b><small>${LG("ފުރިފައި","filled")}</small></div><div class="rpsn ap"><b class="num">${d}%</b><small>${LG("ތާރީޚު ޖެހިފައި","dated")}</small></div></div>
-    <div class="rpb big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${f}"><i class="f" style="width:${f}%"></i><i class="a" style="width:${Math.min(f,d)}%"></i></div></button>`;}).join("")}</div></div>`;}
+    <div class="rpb big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${f}"><i class="f" style="width:${f}%"></i><i class="a" style="width:${Math.min(f,d)}%"></i></div></button>`;}
+function aflCards(){const G=[...new Set(AFL.me.map(x=>x.grade))];
+  if(!AFL.g)return `<div class="card"><h2 class="h" style="margin:0 0 10px;font-size:20px">${LG("ކްލާހެއް ހޮވާ","Choose a class")}</h2><div class="rccls">${G.map(g=>{const L=AFL.me.filter(x=>x.grade===g),st={students:L[0].students,n:0,scored:0,dated:0,};
+      L.forEach(x=>{st.n+=+x.n;st.scored+=+x.scored;st.dated+=+x.dated;});st.n=st.n;
+      const tot=L.reduce((a,x)=>a+x.n*x.students,0);return aflCardH(g,esc(clsName(g)),{students:st.students,n:st.n,scored:st.scored,dated:st.dated,_t:tot},"",`data-afg="${esc(g)}"`).replace(/aria-valuenow="\d+"/,"$&");}).join("")}</div></div>`;
+  const L=AFL.me.map((x,n)=>[x,n]).filter(([x])=>x.grade===AFL.g);
+  return `<div class="card"><button class="lnk u2" data-afgback>${LG("← ކްލާސްތަކަށް","← All classes")}</button><h2 class="h" style="margin:6px 0 10px;font-size:20px">${esc(clsName(AFL.g))}</h2><div class="rccls">${L.map(([x,n])=>aflCardH(n,esc(aflSubT(x.subject)),x,"",`data-afpick="${n}"`)).join("")}</div></div>`;}
 function aflView(){const c=AFL.cur,D=AFL.data;if(!c)return aflCards();
-  const sel=`<button class="lnk u2" data-afback>${LG("← ކްލާސްތަކަށް","← All classes")}</button><h3 class="h afh">${aflCls(c)}</h3>`;
+  const sel=`<button class="lnk u2" data-afback>${LG("← ސަބްޖެކްޓްތަކަށް","← Subjects")}</button><h3 class="h afh">${aflCls(c)}</h3>`;
   const seg=`<div class="ctseg afseg">${[["sheet","ސްކޯ ޝީޓް","Score sheet"],["ind","އައުޓްކަމް އަދި އިންޑިކޭޓަރ","Outcomes & indicators"],["paper","ދަރިވަރުގެ ޕޭޕަރ","Student paper"]].map(([k,dv,en])=>`<button type="button" class="${AFL.view===k?"on":""}" data-afv="${k}">${LG(dv,en)}</button>`).join("")}</div>`;
   let body;
   if(!D)body=`<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skl ub"></i><i class="skb"></i><i class="skb"></i></div>`;
@@ -99,6 +104,8 @@ async function aflSave(btn){const D=AFL.data,ch=Object.keys(AFL.pend).map(k=>{co
   catch(e){btn.disabled=false;if(m){m.className="msg err";m.textContent=e.message;}}}
 document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-afpick]")){AFL.cur=AFL.me[+b.dataset.afpick];AFL.data=null;AFL.busy=0;AFL.pend={};AFL.view="sheet";render();window.scrollTo(0,0);return;}
+  if(b=t.closest("[data-afg]")){AFL.g=b.dataset.afg;render();window.scrollTo(0,0);return;}
+  if(b=t.closest("[data-afgback]")){AFL.g="";render();return;}
   if(b=t.closest("[data-afback]")){AFL.cur=null;AFL.data=null;AFL.busy=0;AFL.init=0;AFL.pend={};aflInit();render();return;}
   if(b=t.closest("[data-afv]")){AFL.view=b.dataset.afv;AFL.msg="";render();window.scrollTo(0,0);return;}
   if(b=t.closest("[data-afcell]")){const k=b.dataset.afcell.split("|"),cur=aflEff(k[0],k[1]),i=AFR.findIndex(x=>x[0]===cur),nx=i>=AFR.length-1?"":AFR[i+1][0];aflSetCell(b,nx);return;}
