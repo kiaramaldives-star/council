@@ -1315,3 +1315,5 @@ html[lang=dv] .rgcn small{font-weight:700;color:#374151}
 .s-x{background:#F3F4F6;color:#6B7280}.s-o{background:#FFFBEB;color:#B45309}.s-r{background:#FEE2E2;color:#B91C1C}.s-g{background:#ECFDF3;color:#15803D}
 html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2",sans-serif!important}
 @media(min-width:900px){.rpl-list{grid-template-columns:repeat(2,1fr)}}
+
+.rvlk{margin-top:6px;font-size:13px;font-weight:600;color:#475569}.chips.lk .chp{opacity:.55;cursor:not-allowed}.rcs textarea:disabled,.rcs input:disabled{background:#F3F4F6;color:#475569;cursor:not-allowed}
