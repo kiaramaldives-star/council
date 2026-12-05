@@ -1320,3 +1320,4 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 .rpsn.ap b{color:#15803D}.rpb.big{position:relative}.rpb.big i{position:absolute;top:0;bottom:0;inset-inline-start:0}.rpb.big i.f{background:#86EFAC}.rpb.big i.a{background:#15803D}
 
 .rcsm{display:flex;gap:22px;margin-top:12px}.rcsm .rpsn b{font-size:24px}.rcc .rpb.big{margin-top:8px;flex:none}.rcc .rpb.sk{background:linear-gradient(90deg,#EEF0F3,#F8F9FA,#EEF0F3)}
+.rcst{display:block;margin-top:2px;font-size:14px;color:var(--muted)}.rcst b{display:inline;font-size:15px;color:var(--text)}
