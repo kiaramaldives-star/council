@@ -1,0 +1,118 @@
+/* ===== AFL: assessment for learning (outcomes, indicators, class score sheet, student paper) =====
+   Only the teacher assigned to a class + subject (and portal admins) can open it. The database enforces
+   this (afl_* functions), the tab is just hidden for everyone else. */
+var AFL={me:null,init:0,cur:null,data:null,sc:null,view:"sheet",sel:"",pend:{},stu:"",from:"",to:"",msg:"",busy:0};
+const AFR=[["Fully Achieved","FA","f"],["Mostly Achieved","MA","m"],["Achieving","A","a"]];
+const aflD=s=>s?enDate(s):"";
+const aflSubT=k=>{const s=(typeof RSUB!=="undefined"&&RSUB.find(x=>x[0]===k))||[k,k,k];return LANG==="en"?s[2]:s[1];};
+const aflCls=c=>`${esc(clsName(c.grade))} · ${esc(aflSubT(c.subject))}`;
+function aflInit(){if(AFL.init||!ME)return;AFL.init=1;rpc("afl_me").then(r=>{AFL.me=Array.isArray(r)?r:[];if(AFL.me.length&&!AFL.cur)AFL.cur=AFL.me[0];render();}).catch(()=>{AFL.me=[];});}
+async function aflLoad(){const c=AFL.cur;if(!c||AFL.busy)return;AFL.busy=1;
+  try{const D=await rpc("afl_sheet",{p_grade:c.grade,p_subject:c.subject});AFL.data=D;AFL.sc={};D.scores.forEach(x=>{AFL.sc[x.i+"|"+x.s]=x.r;});AFL.pend={};
+    const ds=D.indicators.map(x=>x.date).filter(Boolean).sort();AFL.from=ds[0]||"";AFL.to=ds[ds.length-1]||"";
+    if(!D.students.some(s=>s.id===AFL.stu))AFL.stu=(D.students[0]||{}).id||"";if(!D.indicators.some(i=>i.id===AFL.sel))AFL.sel="";AFL.msg="";}
+  catch(e){AFL.data={err:e.message};}
+  AFL.busy=0;render();}
+const aflEff=(i,s)=>{const k=i+"|"+s;return k in AFL.pend?AFL.pend[k]:(AFL.sc[k]||"");};
+const aflPill=r=>{const x=AFR.find(y=>y[0]===r);return x?`<i class="afp ${x[2]}">${x[1]}</i>`:"";};
+function aflView(){const c=AFL.cur,D=AFL.data;
+  const sel=AFL.me.length>1?`<label class="afsel"><select data-afcls aria-label="Class and subject">${[...new Set(AFL.me.map(x=>x.grade))].map(g=>`<optgroup label="${esc(clsName(g))}">${AFL.me.map((x,i)=>x.grade===g?`<option value="${i}"${x===c?" selected":""}>${esc(aflSubT(x.subject))}${x.n?" ("+x.n+")":""}</option>`:"").join("")}</optgroup>`).join("")}</select></label>`:`<h3 class="h afh">${aflCls(c)}</h3>`;
+  const seg=`<div class="ctseg afseg">${[["sheet","ސްކޯ ޝީޓް","Score sheet"],["ind","އައުޓްކަމް އަދި އިންޑިކޭޓަރ","Outcomes & indicators"],["paper","ދަރިވަރުގެ ޕޭޕަރ","Student paper"]].map(([k,dv,en])=>`<button type="button" class="${AFL.view===k?"on":""}" data-afv="${k}">${LG(dv,en)}</button>`).join("")}</div>`;
+  let body;
+  if(!D)body=`<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skl ub"></i><i class="skb"></i><i class="skb"></i></div>`;
+  else if(D.err)body=`<div class="card"><p class="msg err">${esc(D.err)}</p></div>`;
+  else body=AFL.view==="ind"?aflInd(D):AFL.view==="paper"?aflPaper(D):aflSheet(D);
+  return `<div class="card afhd">${sel}${seg}</div>${body}`;}
+/* ---------- Score sheet ---------- */
+function aflSheet(D){const I=D.indicators,S=D.students;
+  if(!I.length)return `<div class="card"><p class="pct">${LG("އިންޑިކޭޓަރުތައް އިތުރުކުރައްވާ – 'އައުޓްކަމް އަދި އިންޑިކޭޓަރ' ތެރެއިން.","Add the outcomes and indicators first (Outcomes & indicators tab).")}</p></div>`;
+  if(!S.length)return `<div class="card"><p class="pct">${LG("ކްލާހުގައި ދަރިވަރުން ނެތް.","No students in this class.")}</p></div>`;
+  const und=I.filter(x=>!x.date&&S.some(s=>AFL.sc[x.id+"|"+s.id])).length;
+  const head=I.map(x=>`<th class="afth${x.id===AFL.sel?" sel":""}${x.date?"":" nodate"}" data-afsel="${x.id}"><button type="button" class="afcode" data-afsel="${x.id}">${esc(x.code)}<b>${esc(x.letter)}</b></button><input type="date" data-afdate="${x.id}" value="${esc(x.date||"")}" aria-label="Date"><button type="button" class="afall" data-affill="${x.id}" title="${LANG==="en"?"Mark every empty cell FA":"ހުސް ތަންތަން FA ކުރޭ"}">FA ✓</button></th>`).join("");
+  const rows=S.map((s,n)=>`<tr><th class="afst"><span class="num">${n+1}</span> ${esc(NM(s.name_dv,s.name_en))}</th>${I.map(x=>aflCell(x.id,s.id)).join("")}</tr>`).join("");
+  return `<div class="card aftc"><div class="aflg"><span>${LG("ކޮންމެ ގޮށެއްގައި ޓެޕްކުރުމުން ބަދަލުވާނެ:","Tap a cell to change:")}</span>${AFR.map(x=>`<i class="afp ${x[2]}">${x[1]}</i> ${LANG==="en"?x[0]:""}`).join(" ")}</div>
+    ${und?`<p class="afwarn">${LG(`ތާރީޚެއް ނެތް އިންޑިކޭޓަރު ${und}: ދަރިވަރުގެ ޕޭޕަރގައި ނުފެނޭނެ.`,`${und} scored indicator${und===1?" has":"s have"} no date, so ${und===1?"it":"they"} will not appear on the student paper. Set the date above the column.`)}</p>`:""}
+    <div class="afdet" id="afdet">${aflDet(D)}</div>
+    <div class="aftw"><table class="aft"><thead><tr><th class="afst afcorner">${LG("ދަރިވަރު","Student")}</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="afbar"><span id="afpc">${aflPc()}</span><button type="button" class="btn" data-afsave>${LG("ރައްކާކުރައްވާ","Save")}</button><div class="msg" role="status" aria-live="polite" id="afmsg">${AFL.msg}</div></div></div>`;}
+function aflCell(i,s){const r=aflEff(i,s),x=AFR.find(y=>y[0]===r),ch=(i+"|"+s) in AFL.pend?" ch":"";return `<td><button type="button" class="afc ${x?x[2]:""}${ch}" data-afcell="${i}|${s}" aria-label="${x?x[0]:""}">${x?x[1]:"·"}</button></td>`;}
+function aflPc(){const n=Object.keys(AFL.pend).length;return n?(LANG==="en"?`${n} unsaved change${n===1?"":"s"}`:`ރައްކާނުކުރެވޭ ބަދަލު ${n}`):"";}
+function aflDet(D){const x=D.indicators.find(y=>y.id===AFL.sel);if(!x)return `<p class="pct">${LG("އިންޑިކޭޓަރެއްގެ ކޯޑު ޓެޕްކޮށް ތަފްސީލު ބައްލަވާ.","Tap an indicator code to read it.")}</p>`;
+  const k=D.students.map(s=>AFL.sc[x.id+"|"+s.id]).filter(Boolean);
+  return `<div class="afdt"><b>${esc(x.code)} ${esc(x.letter)}</b> <small>${esc(x.strand||"")}${x.sub?" · "+esc(x.sub):""}</small><p dir="auto">${esc(x.outcome)}</p><p dir="auto"><em>${esc(x.text)}</em></p></div>`;}
+/* ---------- Outcomes & indicators ---------- */
+function aflInd(D){const I=D.indicators,g={};I.forEach(x=>{const s=x.strand||"—";(g[s]=g[s]||{});(g[s][x.code]=g[s][x.code]||[]).push(x);});
+  const list=Object.keys(g).map(s=>`<div class="afstr"><h4 class="h">${esc(s)}</h4>${Object.keys(g[s]).map(c=>{const L=g[s][c];return `<div class="afout"><div class="afoh"><b>${esc(c)}</b><span dir="auto">${esc((L[0].outcome||"").replace(/^[A-Z]+\d+\s*:\s*/,""))}</span></div>
+      ${L.map(x=>`<div class="afir"><span class="afl">${esc(x.letter)}</span><div class="afit" dir="auto">${esc(x.text)}<small>${x.date?aflD(x.date):`<em class="afnd">${LG("ތާރީޚެއް ނެތް","No date")}</em>`}</small></div><div class="afia"><button type="button" class="btn sm ghost" data-afedit="${x.id}">${LG("ބަދަލު","Edit")}</button><button type="button" class="btn sm ghost" data-afdel="${x.id}">${LG("ފޮހެލާ","Delete")}</button></div></div>`).join("")}</div>`;}).join("")}</div>`).join("");
+  return `<div class="card"><div class="aftop"><div><b class="num">${I.length}</b> <span>${LG("އިންޑިކޭޓަރު","indicators")}</span> · <b class="num">${new Set(I.map(x=>x.code)).size}</b> <span>${LG("އައުޓްކަމް","outcomes")}</span></div><button type="button" class="btn" data-afedit="">+ ${LG("އިންޑިކޭޓަރެއް އިތުރުކުރައްވާ","Add indicator")}</button></div>${list||`<p class="pct">${LG("އިންޑިކޭޓަރު ނެތް","No indicators yet.")}</p>`}</div>`;}
+function aflForm(id){const D=AFL.data,x=id?D.indicators.find(y=>y.id===id):null,v=x||{},c=AFL.cur;
+  const m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  const f=(k,l,val,tag)=>`<label class="full"><span>${l}</span>${tag==="ta"?`<textarea dir="auto" rows="3" data-f="${k}">${esc(val||"")}</textarea>`:`<input dir="auto" data-f="${k}" value="${esc(val||"")}"${k==="date"?' type="date"':""}>`}</label>`;
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${id?LG("އިންޑިކޭޓަރު ބަދަލުކުރުން","Edit indicator"):LG("އާ އިންޑިކޭޓަރެއް","New indicator")}</b><small>${aflCls(c)}</small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+   <div class="mdlbd"><div class="rgg">${f("code",LG("އައުޓްކަމް ކޯޑު","Outcome code")+" (ICI201)",v.code)}${f("letter",LG("އަކުރު","Letter")+" (A)",v.letter)}</div>${f("outcome",LG("އައުޓްކަމް","Outcome"),v.outcome,"ta")}${f("text",LG("އިންޑިކޭޓަރު","Indicator"),v.text,"ta")}<div class="rgg">${f("strand",LG("ސްޓްރޭންޑް","Strand"),v.strand)}${f("sub",LG("ސަބް ސްޓްރޭންޑް","Sub strand"),v.sub)}</div>${f("date",LG("ތަޢާރަފްކުރި ތާރީޚު","Assessment date"),v.date)}</div>
+   <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="afFm"></div><button class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button class="btn" data-afformsave="${id||""}">${LG("ރައްކާކުރައްވާ","Save")}</button></div></div>`;
+  document.body.appendChild(m);document.body.classList.add("mdl-open");setTimeout(()=>{const e=m.querySelector("input");if(e)e.focus();},50);}
+/* ---------- Student paper ---------- */
+function aflRows(D,sid,from,to){return D.indicators.filter(x=>x.date&&(!from||x.date>=from)&&(!to||x.date<=to)&&AFL.sc[x.id+"|"+sid]).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(x=>({d:x.date,o:x.outcome,t:x.text,r:AFL.sc[x.id+"|"+sid],code:x.code+" "+x.letter}));}
+function aflPaper(D){const S=D.students;if(!S.length)return `<div class="card"><p class="pct">${LG("ކްލާހުގައި ދަރިވަރުން ނެތް.","No students in this class.")}</p></div>`;
+  const s=S.find(x=>x.id===AFL.stu)||S[0],R=aflRows(D,s.id,AFL.from,AFL.to),cnt=k=>R.filter(x=>x.r===k).length,und=D.indicators.filter(x=>!x.date&&AFL.sc[x.id+"|"+s.id]).length;
+  return `<div class="card"><div class="afpf"><label><span>${LG("ދަރިވަރު","Student")}</span><select data-afstu>${S.map((x,n)=>`<option value="${x.id}"${x.id===s.id?" selected":""}>${n+1}. ${esc(NM(x.name_dv,x.name_en))}</option>`).join("")}</select></label>
+   <label><span>${LG("ފެށުން","From")}</span><input type="date" data-afrng="from" value="${esc(AFL.from)}"></label><label><span>${LG("ނިމުން","To")}</span><input type="date" data-afrng="to" value="${esc(AFL.to)}"></label></div>
+   <div class="afpb"><button type="button" class="btn" data-afprint="one">${LG("ޕްރިންޓް","Print")}</button><button type="button" class="btn ghost" data-afprint="all">${LG("ހުރިހާ ދަރިވަރުންގެ ޕްރިންޓް","Print all students")}</button></div>
+   ${und?`<p class="afwarn">${LG(`ތާރީޚެއް ނެތް ${und} އިންޑިކޭޓަރު މިތާނގައި ނުދައްކާ.`,`${und} scored indicator${und===1?" has":"s have"} no date and ${und===1?"is":"are"} not shown.`)}</p>`:""}
+   <div class="afsum">${AFR.map(x=>`<span class="afp ${x[2]}">${x[1]} <b class="num">${cnt(x[0])}</b></span>`).join("")}<span class="afp t">${LG("ޖުމްލަ","Total")} <b class="num">${R.length}</b></span></div>
+   <div class="rctw"><table class="rct afrt"><thead><tr><th>${LG("ތާރީޚު","Date")}</th><th>${LG("އައުޓްކަމް","Outcome")}</th><th>${LG("އިންޑިކޭޓަރު","Indicator")}</th><th>${LG("ސްކޯ","Score")}</th></tr></thead><tbody>${R.map(x=>`<tr><td class="num">${aflD(x.d)}</td><td dir="auto">${esc(x.o)}</td><td dir="auto">${esc(x.t)}</td><td>${aflPill(x.r)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">${LG("މި މުއްދަތުގައި ސްކޯ ނެތް","No scores in this date range")}</td></tr>`}</tbody></table></div></div>`;}
+function aflPaperHTML(D,ids){const O=location.origin,c=AFL.cur,col={"Fully Achieved":["#DCFCE7","#166534","FA"],"Mostly Achieved":["#FEF3C7","#92400E","MA"],"Achieving":["#FEE2E2","#991B1B","A"]};
+  const pages=ids.map(id=>{const s=D.students.find(x=>x.id===id),R=aflRows(D,id,AFL.from,AFL.to);if(!s)return "";
+    return `<section class="pg"><header><img src="${O}/logo.png" alt=""><div><b>Kondey School</b><span>Ga. Kondey</span></div><div class="rt">Student Performance Report</div></header>
+    <table class="in"><tr><td>Name</td><td><b>${esc(s.name_en||"")}</b>${s.name_dv?`<i class="dv">${esc(s.name_dv)}</i>`:""}</td><td>ID No.</td><td>${esc(s.id_no||"")}</td></tr>
+    <tr><td>Grade</td><td>${esc(clsName(c.grade))}</td><td>Subject</td><td>${esc(aflSubT(c.subject))}</td></tr><tr><td>From</td><td>${aflD(AFL.from)}</td><td>To</td><td>${aflD(AFL.to)}</td></tr></table>
+    <table class="rs"><thead><tr><th style="width:24mm">Date</th><th style="width:62mm">Outcome</th><th>Indicator</th><th style="width:30mm">Score</th></tr></thead><tbody>${R.map(x=>{const k=col[x.r]||["#eee","#000",""];return `<tr><td>${aflD(x.d)}</td><td>${esc(x.o)}</td><td>${esc(x.t)}</td><td><span class="sc" style="background:${k[0]};color:${k[1]}">${esc(x.r)}</span></td></tr>`;}).join("")||'<tr><td colspan="4" style="text-align:center;color:#6b7280">No scores in this date range</td></tr>'}</tbody></table>
+    <p class="key">FA = Fully Achieved · MA = Mostly Achieved · A = Achieving</p></section>`;}).join("");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Student performance report</title><style>
+  @font-face{font-family:Faruma;src:url("${O}/Faruma%20V2.0%20(official%20release).ttf")}
+  @page{size:A4;margin:0}html,body{margin:0;background:#E5E7EB;font:10pt Arial,sans-serif;color:#111827}
+  .bar{position:sticky;top:0;background:#8E0B22;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:600}.bar button{background:#fff;color:#8E0B22;border:0;border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer}
+  .pg{background:#fff;width:210mm;min-height:297mm;box-sizing:border-box;margin:14px auto;padding:14mm 14mm 10mm;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+  header{display:flex;align-items:center;gap:12px;border-bottom:2px solid #8E0B22;padding-bottom:8px;margin-bottom:10px}header img{width:48px;height:48px}header div b{display:block;font-size:15pt}header div span{color:#6b7280}.rt{margin-inline-start:auto;font-weight:700;color:#8E0B22;text-transform:uppercase;letter-spacing:.06em;font-size:11pt}
+  table{width:100%;border-collapse:collapse}.in td{padding:4px 8px;border:1px solid #E5E7EB}.in td:nth-child(odd){background:#F9FAFB;color:#6b7280;width:22mm}.dv{display:block;font-family:Faruma,sans-serif;font-style:normal;direction:rtl;text-align:left;font-size:12pt}
+  .rs{margin-top:10px}.rs th{background:#F3F4F6;text-align:left;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:6px 8px;border:1px solid #E5E7EB}.rs td{padding:5px 8px;border:1px solid #E5E7EB;vertical-align:top;font-size:9pt}.rs tr{break-inside:avoid}
+  .sc{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:700;font-size:8.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.key{margin-top:8px;color:#6b7280;font-size:8.5pt}
+  @media print{html,body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none;break-after:page}}
+  </style></head><body><div class="bar"><span>${ids.length} report${ids.length===1?"":"s"}</span><button onclick="print()">Print / Save as PDF</button></div>${pages}</body></html>`;}
+function aflPrint(all){const D=AFL.data;if(!D||!D.students.length)return;const ids=all?D.students.map(s=>s.id):[AFL.stu||D.students[0].id],w=window.open("","_blank"),html=aflPaperHTML(D,ids);
+  if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
+/* ---------- actions ---------- */
+function aflKeep(fn){const t=document.querySelector(".aftw"),l=t?t.scrollLeft:0,y=window.scrollY;fn();render();const n=document.querySelector(".aftw");if(n)n.scrollLeft=l;window.scrollTo(0,y);}
+function aflSetCell(b,r){const [i,s]=b.dataset.afcell.split("|"),k=i+"|"+s,x=AFR.find(y=>y[0]===r);
+  if((AFL.sc[k]||"")===r)delete AFL.pend[k];else AFL.pend[k]=r;
+  b.className="afc "+(x?x[2]:"")+(k in AFL.pend?" ch":"");b.textContent=x?x[1]:"·";b.setAttribute("aria-label",x?x[0]:"");const p=$("#afpc");if(p)p.textContent=aflPc();}
+async function aflSave(btn){const D=AFL.data,ch=Object.keys(AFL.pend).map(k=>{const [i,s]=k.split("|");return {i,s,r:AFL.pend[k]};});const m=$("#afmsg");
+  if(!ch.length){if(m){m.className="msg";m.textContent=LANG==="en"?"Nothing to save.":"ރައްކާކުރާނެ ބަދަލެއް ނެތް.";}return;}
+  btn.disabled=true;if(m){m.className="msg";m.textContent="...";}
+  try{await rpc("afl_scores_save",{p:ch});ch.forEach(c=>{const k=c.i+"|"+c.s;if(c.r)AFL.sc[k]=c.r;else delete AFL.sc[k];});AFL.pend={};AFL.msg=`<span class="ok">${LANG==="en"?`Saved (${ch.length} change${ch.length===1?"":"s"}).`:`ރައްކާކުރެވިއްޖެ (${ch.length}).`}</span>`;aflKeep(()=>{});}
+  catch(e){btn.disabled=false;if(m){m.className="msg err";m.textContent=e.message;}}}
+document.addEventListener("click",async e=>{const t=e.target;let b;
+  if(b=t.closest("[data-afv]")){AFL.view=b.dataset.afv;AFL.msg="";render();window.scrollTo(0,0);return;}
+  if(b=t.closest("[data-afcell]")){const k=b.dataset.afcell.split("|"),cur=aflEff(k[0],k[1]),i=AFR.findIndex(x=>x[0]===cur),nx=i>=AFR.length-1?"":AFR[i+1][0];aflSetCell(b,nx);return;}
+  if(b=t.closest("[data-affill]")){const i=b.dataset.affill;AFL.data.students.forEach(s=>{if(!aflEff(i,s.id)){const c=document.querySelector(`[data-afcell="${i}|${s.id}"]`);if(c)aflSetCell(c,"Fully Achieved");}});return;}
+  if(b=t.closest("button[data-afsel]")){AFL.sel=b.dataset.afsel;document.querySelectorAll(".afth").forEach(h=>h.classList.toggle("sel",h.dataset.afsel===AFL.sel));const d=$("#afdet");if(d)d.innerHTML=aflDet(AFL.data);return;}
+  if(b=t.closest("[data-afsave]")){aflSave(b);return;}
+  if(b=t.closest("[data-afedit]")){aflForm(b.dataset.afedit);return;}
+  if(b=t.closest("[data-afdel]")){if(!confirm(LANG==="en"?"Delete this indicator and all its scores?":"މި އިންޑިކޭޓަރާއި އޭގެ ހުރިހާ ސްކޯއެއް ފޮހެލަންވީ ހެއްޔެވެ؟"))return;
+    try{await rpc("afl_indicator_delete",{p_id:b.dataset.afdel});AFL.data=null;AFL.busy=0;aflLoad();render();}catch(x){alert(x.message);}return;}
+  if(b=t.closest("[data-afformsave]")){const m=$("#rgModal"),p={id:b.dataset.afformsave||null,grade:AFL.cur.grade,subject:AFL.cur.subject},fm=$("#afFm");
+    m.querySelectorAll("[data-f]").forEach(el=>{p[el.dataset.f]=el.value.trim();});b.disabled=true;
+    try{await rpc("afl_indicator_save",{p});rgClose();AFL.data=null;AFL.busy=0;aflLoad();render();}catch(x){b.disabled=false;if(fm){fm.className="msg err";fm.textContent=x.message;}}return;}
+  if(b=t.closest("[data-afprint]")){aflPrint(b.dataset.afprint==="all");return;}
+});
+document.addEventListener("change",async e=>{const t=e.target;
+  if(t.matches("[data-afcls]")){AFL.cur=AFL.me[+t.value]||AFL.cur;AFL.data=null;AFL.busy=0;AFL.pend={};render();return;}
+  if(t.matches("[data-afstu]")){AFL.stu=t.value;render();return;}
+  if(t.matches("[data-afrng]")){AFL[t.dataset.afrng]=t.value;render();return;}
+  if(t.matches("[data-afdate]")){const id=t.dataset.afdate,x=AFL.data.indicators.find(y=>y.id===id),m=$("#afmsg");
+    try{await rpc("afl_date_set",{p_indicator:id,p_date:t.value||null});x.date=t.value||null;t.closest("th").classList.toggle("nodate",!t.value);if(m){m.className="msg ok";m.textContent=LANG==="en"?"Date saved.":"ތާރީޚު ރައްކާކުރެވިއްޖެ.";}}
+    catch(err){t.value=x.date||"";if(m){m.className="msg err";m.textContent=err.message;}}return;}
+  if(t.matches('#rgModal [data-f="code"]')&&AFL.data){const x=AFL.data.indicators.find(y=>y.code===t.value.trim().toUpperCase()),m=$("#rgModal");
+    if(x&&m){const set=(k,v)=>{const el=m.querySelector(`[data-f="${k}"]`);if(el&&!el.value)el.value=v||"";};set("outcome",x.outcome);set("strand",x.strand);set("sub",x.sub);}}
+});
