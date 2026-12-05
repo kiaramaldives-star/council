@@ -371,6 +371,7 @@ html[lang=en] .pmkl{font-family:"Exo 2",sans-serif}
 }
 .sbrand small,.bt small,.lhead small{font-family:ExoL,"KondeyHeading","Faruma",sans-serif}html[lang=en] .sbrand small,html[lang=en] .bt small,html[lang=en] .lhead small{font-family:"Exo 2",sans-serif}
 .rgtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.rgtop .btn{width:auto}
+.rgbt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.rgbt .btn{width:auto}
 .rgst{display:flex;align-items:baseline;gap:8px}.rgst b{font-size:28px;color:var(--p)}.rgst span{color:var(--muted)}
 .rgcls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.rgcls button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:ExoL,"KondeyHeading","Faruma",sans-serif}html[lang=en] .rgcls button{font-family:"Exo 2",sans-serif}
 .rgcls button span{color:var(--muted);font-size:14px;margin-inline-start:4px}.rgcls button.on{background:var(--p);border-color:var(--p);color:#fff}.rgcls button.on span{color:#fde2e6}

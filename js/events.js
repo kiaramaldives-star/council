@@ -81,6 +81,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-aumore]")){rcAudit(+b.dataset.aumore);return;}
   if(t.closest("[data-rcadmin]")){RC.view="admin";RC.cls="";await rcStaff();render();return;}
   if(t.closest("[data-rcreg]")){try{RC.reg=await rpc("rc_registry");}catch(er){alert(er.message);}render();return;}
+  if(b=t.closest("[data-vcprint]")){vcPrint();return;}
   if(b=t.closest("[data-rcedit]")){rcEditForm(b.dataset.rcedit);return;}
   if(t.closest("[data-rcecancel]")){rgClose();return;}
   if(b=t.closest("[data-rcssave]")){const p={id:b.dataset.rcssave||null},m=$("#rcEMsg");document.querySelectorAll("[data-r]").forEach(el=>p[el.dataset.r]=el.type==="checkbox"?el.checked:(el.value.trim()||null));if(p.sex_en)p.sex_dv=p.sex_en==="Boy"?"ފިރިހެން":"އަންހެން";

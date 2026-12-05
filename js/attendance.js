@@ -193,4 +193,28 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
 async function rcPrint(sid){const w=window.open("","_blank");if(w)w.document.write('<p style="font:16px Arial;padding:20px">Loading…</p>');
   try{const R=await rpc("rc_report",{p_term:RC.term,p_class:RC.cls,p_student:sid||null});const html=rcHTML(R);if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
   catch(e){if(w)w.close();alert(e.message);}}
+/* ---- Stationery voucher letters (Grade 1-9) ---- */
+function vcHTML(L){const O=location.origin,cl=t=>String(t||"").replace(/([\u07a6-\u07b0])\1+/g,"$1").replace(/\s+/g," ").trim(),bl=w=>`<span class="bl" style="min-width:${w}mm"></span>`;
+  const pages=L.map(x=>`<section class="pg"><div class="lt">
+  <p>މިނިސްޓަރ އޮފް އެޑިޔުކޭޝަން، ހަޔަރ އެޑިޔުކޭޝަން އެންޑް ސްކިލްސް ޑިވެލޮޕްމަންޓަށް، ވެދުން ސަލާމަށްފަހު ދަންނަވަމެވެ.</p>
+  <p class="sp">އަޅުގަނޑުގެ ބެލެނިވެރިކަމުގައިވާ <span class="nm">${esc(cl(x.name_dv||x.name_en))}</span> އައި.ޑީ. ކާޑު ނަންބަރު ${bl(38)} އަކީ 2027 ވަނަ އަހަރު ${bl(46)} (ސްކޫލް)ގެ ގްރޭޑް ${bl(14)} ގައި ކިޔެވުމަށް ހަމަޖެހިފައިވާ ކުއްޖެކެވެ.</p>
+  <p>ވީމާ، މި ދަރިވަރަށް ސްކޫލުގައި ކިޔެވުމަށް ބޭނުންވާ ލިޔެކިޔުމުގެ ތަކެތި ހޯދުމަށް ތިޔަ މިނިސްޓްރީން ދެއްވާ ސްޓޭޝަނަރީ ވައުޗަރ ލިބޭނޭގޮތް ހަމަޖައްސަވާދެއްވުން އެދެމެވެ.</p>
+  <p class="sp">އިޙްތިރާމް ޤަބޫލްކުރެއްވުން އެދެމެވެ.</p>
+  <p class="dt"><span dir="ltr">05</span> ޑިސެންބަރު <span dir="ltr">2026</span></p>
+  <div class="sg"><p>ޚާދިމުކުމް / ޚާދިމަތުކުމް</p><p>${bl(42)} (ސޮއި)</p><p>${bl(42)} (ނަން)</p></div></div></section>`).join("");
+  return `<!doctype html><html lang="dv"><head><meta charset="utf-8"><title>Stationery voucher letters</title><style>
+  @font-face{font-family:Faruma;src:url("${O}/Faruma%20V2.0%20(official%20release).ttf")}
+  @page{size:A4;margin:0}html,body{margin:0;background:#E5E7EB}
+  .bar{position:sticky;top:0;z-index:5;background:#8E0B22;color:#fff;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;font:600 14px Arial}.bar button{background:#fff;color:#8E0B22;border:0;border-radius:8px;padding:8px 18px;font:700 13px Arial;cursor:pointer}
+  .pg{background:#fff;width:210mm;height:297mm;margin:14px auto;box-sizing:border-box;padding:28mm 24mm 0;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+  .lt{direction:rtl;text-align:right;font-family:Faruma,sans-serif;font-size:15pt;line-height:2.5;color:#000}.lt p{margin:0}.lt .sp{margin-top:7mm}
+  .nm{border-bottom:1px solid #000;padding:0 3mm}.bl{display:inline-block;border-bottom:1px solid #000;height:1em;vertical-align:baseline}
+  .dt{margin-top:14mm!important}.sg{margin-top:50mm}.sg p{margin-bottom:3mm}
+  @media print{html,body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none;break-after:page}}
+  </style></head><body><div class="bar"><span>${L.length} letter${L.length===1?"":"s"}</span><button onclick="print()">Print / Save as PDF</button></div>${pages||'<p style="padding:20px;font:16px Arial">No students.</p>'}</body></html>`;}
+function vcPrint(){const R=RC.reg||[],g=RC.rg||"",gn=x=>{const m=/^Grade\s*([1-9])$/i.exec(x.grade||"");return m?+m[1]:0;};
+  const L=R.filter(x=>x.active&&gn(x)&&(!g||x.grade===g)).sort((a,b)=>gn(a)-gn(b)||String(a.index_no||"").localeCompare(String(b.index_no||""),undefined,{numeric:true})||String(a.name_en||"").localeCompare(String(b.name_en||"")));
+  if(!L.length){alert(TX("ގްރޭޑް 1 އިން 9 އަށް ދަރިވަރުން ނެތް.","No Grade 1-9 students found."));return;}
+  const w=window.open("","_blank"),html=vcHTML(L);
+  if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
 /* ---- events ---- */
