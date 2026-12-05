@@ -26,7 +26,7 @@ function aflCards(){const G=[...new Set(AFL.me.map(x=>x.grade))];
   const L=AFL.me.map((x,n)=>[x,n]).filter(([x])=>x.grade===AFL.g);
   return `<div class="card"><button class="lnk u2" data-afgback>${LG("← ކްލާސްތަކަށް","← All classes")}</button><h2 class="h" style="margin:6px 0 10px;font-size:20px">${esc(clsName(AFL.g))}</h2><div class="rccls">${L.map(([x,n])=>aflCardH(n,esc(aflSubT(x.subject)),x,"",`data-afpick="${n}"`)).join("")}</div></div>`;}
 function aflView(){const c=AFL.cur,D=AFL.data;if(!c)return aflCards();
-  const sel=`<button class="lnk u2" data-afback>${LG("← ސަބްޖެކްޓްތަކަށް","← Subjects")}</button><h3 class="h afh">${aflCls(c)}</h3>`;
+  const sel=`<button class="lnk u2" data-afback>${LG("← ސަބްޖެކްޓްތަކަށް","← Subjects")}</button><h3 class="h afh">${aflCls(c)}</h3>${ME&&ME.admin?`<div class="afimp"><button type="button" class="btn ghost" data-afimp>⬆ ${LG("އެކްސެލް އަޕްލޯޑް","Import Excel")}</button><input type="file" id="afimpf" accept=".xlsx,.xlsm" hidden></div>`:""}`;
   const seg=`<div class="ctseg afseg">${[["sheet","ސްކޯ ޝީޓް","Score sheet"],["ind","އައުޓްކަމް އަދި އިންޑިކޭޓަރ","Outcomes & indicators"],["paper","ދަރިވަރުގެ ޕޭޕަރ","Student paper"]].map(([k,dv,en])=>`<button type="button" class="${AFL.view===k?"on":""}" data-afv="${k}">${LG(dv,en)}</button>`).join("")}</div>`;
   let body;
   if(!D)body=`<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skl ub"></i><i class="skb"></i><i class="skb"></i></div>`;
@@ -92,6 +92,47 @@ function aflPaperHTML(D,ids){const O=location.origin,c=AFL.cur,col={"Fully Achie
   </style></head><body><div class="bar"><span>${ids.length} report${ids.length===1?"":"s"}</span><button onclick="print()">Print / Save as PDF</button></div>${pages}</body></html>`;}
 function aflPrint(all){const D=AFL.data;if(!D||!D.students.length)return;const ids=all?D.students.map(s=>s.id):[AFL.stu||D.students[0].id],w=window.open("","_blank"),html=aflPaperHTML(D,ids);
   if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
+
+/* ---------- Excel import (admin only) ---------- */
+const aflAr=(ws)=>XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null,blankrows:false});
+const aflTx=v=>v==null?"":String(v).replace(/\s+/g," ").trim();
+function aflIso(v){if(v==null||v==="")return null;if(typeof v==="number"){const d=XLSX.SSF.parse_date_code(v);return d?`${d.y}-${String(d.m).padStart(2,"0")}-${String(d.d).padStart(2,"0")}`:null;}
+  if(v instanceof Date)return `${v.getFullYear()}-${String(v.getMonth()+1).padStart(2,"0")}-${String(v.getDate()).padStart(2,"0")}`;
+  const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[0]:null;}
+function aflParse(wb){const warn=[],W=n=>wb.Sheets[wb.SheetNames.find(x=>x.trim().toLowerCase()===n)];
+  const ss=W("score sheet");if(!ss)throw new Error(LANG==="en"?"The workbook has no 'Score Sheet' sheet.":"'Score Sheet' ޝީޓް ނުފެނުނު.");
+  const A=aflAr(ss),Araw=XLSX.utils.sheet_to_json(ss,{header:1,raw:true,defval:null,blankrows:true});
+  const lab=(r)=>aflTx((Araw[r]||[])[3]).toLowerCase();
+  const rOut=Araw.findIndex((_,r)=>lab(r)==="outcomes"),rInd=Araw.findIndex((_,r)=>lab(r)==="indicators"),rDate=Araw.findIndex((_,r)=>lab(r)==="date"),rHead=Araw.findIndex(r=>aflTx((r||[])[2]).toLowerCase()==="id #");
+  if(rOut<0||rInd<0||rHead<0)throw new Error(LANG==="en"?"Could not find the Outcomes, Indicators and ID # rows on the Score Sheet.":"ސްކޯ ޝީޓްގެ ތާވަލު ނުވިއްޔާ.");
+  const oi={},byTxt={};const os=W("outcomeindicator");
+  if(os)aflAr(os).slice(1).forEach(r=>{const code=aflTx(r[4]),t=aflTx(r[2]);if(!code||code.startsWith("#"))return;const o={code,strand:aflTx(r[5]),sub:aflTx(r[6]),date:aflIso(r[8])};oi[code]=oi[code]||o;if(t)byTxt[t]=o;});
+  const cols=[];const seen={};
+  for(let c=4;c<(Araw[rInd]||[]).length;c++){let code=aflTx(Araw[rInd][c]);if(!code)continue;const text=aflTx((Araw[rInd+1]||[])[c]),o=byTxt[text];
+    if(o&&o.code!==code){warn.push(`${code} → ${o.code}`);code=o.code;}
+    const [oc,...rest]=code.split(" "),letter=rest.join(" ")||"A";
+    if(seen[code]){warn.push((LANG==="en"?"Duplicate indicator skipped: ":"ދެފަހަރު ހުރި އިންޑިކޭޓަރު: ")+code);continue;}seen[code]=1;
+    const meta=oi[code]||{};cols.push({c,code:oc,letter,outcome:aflTx((Araw[rInd-1]||[])[c]),text,strand:meta.strand||"",sub:meta.sub||"",date:aflIso((Araw[rDate]||[])[c])});}
+  if(!cols.length)throw new Error(LANG==="en"?"No indicators found on the Score Sheet.":"އިންޑިކޭޓަރު ނުފެނުނު.");
+  const R=["Fully Achieved","Mostly Achieved","Achieving"],stu=[],scores=[];
+  for(let r=rHead+1;r<Araw.length;r++){const row=Araw[r]||[],id=aflTx(row[2]);if(!id)continue;stu.push({id,name:aflTx(row[3]),grade:aflTx(row[0])});
+    cols.forEach(k=>{const v=aflTx(row[k.c]),rt=R.find(x=>x.toLowerCase()===v.toLowerCase());if(rt)scores.push({code:k.code,letter:k.letter,id,r:rt});});}
+  return {indicators:cols.map((k,n)=>({code:k.code,letter:k.letter,outcome:k.outcome,text:k.text,strand:k.strand,sub:k.sub,date:k.date,sort:n})),scores,stu,warn,grade:(stu[0]||{}).grade};}
+async function aflImpPick(file){const D=AFL.data,c=AFL.cur;
+  try{await (typeof loadXLSX==="function"?loadXLSX():xlLoad());const wb=XLSX.read(await file.arrayBuffer(),{type:"array"}),P=aflParse(wb),have=new Set((D&&D.students||[]).map(x=>x.id_no)),miss=P.stu.filter(x=>!have.has(x.id));
+    AFL.imp={p:{grade:c.grade,subject:c.subject,indicators:P.indicators,scores:P.scores},P,miss};aflImpForm();}
+  catch(e){alert(e.message||"Error");}}
+function aflImpForm(){const {P,miss}=AFL.imp,c=AFL.cur,en=LANG==="en",nd=P.indicators.filter(x=>!x.date).length;
+  const m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${LG("އެކްސެލް އިމްޕޯޓް","Import Excel")}</b><small>${aflCls(c)}</small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+  <div class="mdlbd"><p><b class="num">${P.indicators.length}</b> ${en?"indicators":"އިންޑިކޭޓަރު"} · <b class="num">${P.stu.length-miss.length}</b> ${en?"students matched":"ދަރިވަރުން މެޗްވެއްޖެ"} · <b class="num">${P.scores.length}</b> ${en?"scores":"ސްކޯ"}</p>
+  ${miss.length?`<p class="afwarn">${en?`Not found in this class (their scores are skipped): `:`މި ކްލާހުގައި ނެތް: `}${miss.map(x=>esc(x.id+" "+x.name)).join(", ")}</p>`:""}
+  ${nd?`<p class="afwarn">${en?`${nd} indicator(s) have no date.`:`ތާރީޚެއް ނެތް އިންޑިކޭޓަރު ${nd}.`}</p>`:""}
+  ${P.grade&&P.grade.replace(/\.0$/,"")!==c.grade.replace(/\D/g,"")&&/\d/.test(c.grade)?`<p class="afwarn">${en?`The file says Grade ${esc(P.grade.replace(/\.0$/,""))} but you are importing into ${esc(clsName(c.grade))}.`:`ފައިލުގައި ގްރޭޑް ${esc(P.grade)}.`}</p>`:""}
+  ${P.warn.length?`<p class="afwarn">${esc(P.warn.join("; "))}</p>`:""}
+  <p class="pct"><b>${en?"This replaces all current outcomes, indicators and scores for this class and subject.":"މި ކްލާހާއި ސަބްޖެކްޓްގެ މިހާރުގެ ހުރިހާ ޑޭޓާއެއް ބަދަލުވާނެ."}</b></p></div>
+  <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="afFm"></div><button class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button class="btn" data-afimpgo>${LG("އިމްޕޯޓްކުރޭ","Import")}</button></div></div>`;
+  document.body.appendChild(m);document.body.classList.add("mdl-open");}
 /* ---------- actions ---------- */
 function aflKeep(fn){const t=document.querySelector(".aftw"),l=t?t.scrollLeft:0,y=window.scrollY;fn();render();const n=document.querySelector(".aftw");if(n)n.scrollLeft=l;window.scrollTo(0,y);}
 function aflSetCell(b,r){const [i,s]=b.dataset.afcell.split("|"),k=i+"|"+s,x=AFR.find(y=>y[0]===r);
@@ -103,6 +144,10 @@ async function aflSave(btn){const D=AFL.data,ch=Object.keys(AFL.pend).map(k=>{co
   try{await rpc("afl_scores_save",{p:ch});ch.forEach(c=>{const k=c.i+"|"+c.s;if(c.r)AFL.sc[k]=c.r;else delete AFL.sc[k];});AFL.pend={};AFL.msg=`<span class="ok">${LANG==="en"?`Saved (${ch.length} change${ch.length===1?"":"s"}).`:`ރައްކާކުރެވިއްޖެ (${ch.length}).`}</span>`;aflKeep(()=>{});}
   catch(e){btn.disabled=false;if(m){m.className="msg err";m.textContent=e.message;}}}
 document.addEventListener("click",async e=>{const t=e.target;let b;
+  if(b=t.closest("[data-afimp]")){const f=$("#afimpf");if(f){f.value="";f.click();}return;}
+  if(b=t.closest("[data-afimpgo]")){const fm=$("#afFm");b.disabled=true;if(fm){fm.className="msg";fm.textContent="...";}
+    try{const r=await rpc("afl_import",{p:AFL.imp.p});rgClose();AFL.imp=null;AFL.data=null;AFL.busy=0;AFL.init=0;aflInit();alert((LANG==="en"?`Imported ${r.indicators} indicators and ${r.scores} scores.`:`${r.indicators} އިންޑިކޭޓަރާއި ${r.scores} ސްކޯ އިމްޕޯޓްކުރެވިއްޖެ.`));render();}
+    catch(x){b.disabled=false;if(fm){fm.className="msg err";fm.textContent=x.message;}}return;}
   if(b=t.closest("[data-afpick]")){AFL.cur=AFL.me[+b.dataset.afpick];AFL.data=null;AFL.busy=0;AFL.pend={};AFL.view="sheet";render();window.scrollTo(0,0);return;}
   if(b=t.closest("[data-afg]")){AFL.g=b.dataset.afg;render();window.scrollTo(0,0);return;}
   if(b=t.closest("[data-afgback]")){AFL.g="";render();return;}
@@ -121,6 +166,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-afprint]")){aflPrint(b.dataset.afprint==="all");return;}
 });
 document.addEventListener("change",async e=>{const t=e.target;
+  if(t.id==="afimpf"&&t.files[0]){aflImpPick(t.files[0]);return;}
   if(t.matches("[data-afcls]")){AFL.cur=AFL.me[+t.value]||AFL.cur;AFL.data=null;AFL.busy=0;AFL.pend={};render();return;}
   if(t.matches("[data-afstu]")){AFL.stu=t.value;render();return;}
   if(t.matches("[data-afrng]")){AFL[t.dataset.afrng]=t.value;render();return;}

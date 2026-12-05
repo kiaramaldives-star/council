@@ -1353,3 +1353,4 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 .afrt{width:100%;table-layout:fixed;min-width:0}.afrt th,.afrt td{text-align:start;white-space:normal;word-break:break-word;vertical-align:top;line-height:1.5}
 .afrt th:nth-child(1),.afrt td:nth-child(1){width:112px}.afrt th:nth-child(2),.afrt td:nth-child(2){width:30%}.afrt th:nth-child(4),.afrt td:nth-child(4){width:72px}
 @media(max-width:700px){.afrt{table-layout:auto;min-width:640px}}
+.afimp{margin-top:8px}.afimp .btn{width:auto}
