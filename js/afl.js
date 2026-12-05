@@ -24,7 +24,7 @@ function aflCards(){const G=[...new Set(AFL.me.map(x=>x.grade))];
       L.forEach(x=>{st.n+=+x.n;st.scored+=+x.scored;st.dated+=+x.dated;});st.n=st.n;
       const tot=L.reduce((a,x)=>a+x.n*x.students,0);return aflCardH(g,esc(clsName(g)),{students:st.students,n:st.n,scored:st.scored,dated:st.dated,_t:tot},"",`data-afg="${esc(g)}"`).replace(/aria-valuenow="\d+"/,"$&");}).join("")}</div></div>`;
   const L=AFL.me.map((x,n)=>[x,n]).filter(([x])=>x.grade===AFL.g);
-  return `<div class="card"><button class="lnk u2" data-afgback>${LG("← ކްލާސްތަކަށް","← All classes")}</button><h2 class="h" style="margin:6px 0 10px;font-size:20px">${esc(clsName(AFL.g))}</h2><div class="rccls">${L.map(([x,n])=>aflCardH(n,esc(aflSubT(x.subject)),x,"",`data-afpick="${n}"`)).join("")}</div></div>`;}
+  return `<div class="card"><button class="lnk u2" data-afgback>${LG("← ކްލާސްތަކަށް","← All classes")}</button><h2 class="h" style="margin:6px 0 10px;font-size:20px">${esc(clsName(AFL.g))}</h2><div class="rccls">${L.map(([x,n])=>{const adm=ME&&ME.admin;return `<div class="afcw${adm&&!x.active?" off":""}">${aflCardH(n,esc(aflSubT(x.subject)),x,"",`data-afpick="${n}"`)}${adm?`<label class="afact"><input type="checkbox" data-afact="${n}"${x.active?" checked":""}> <span>${x.active?LG("ޓީޗަރުންނަށް ފެންނާނެ","Active for teachers"):LG("ޓީޗަރުންނަށް ނުފެނޭ – އެކްޓިވް ކުރޭ","Off – tick to activate for teachers")}</span></label>`:""}</div>`;}).join("")}</div></div>`;}
 function aflView(){const c=AFL.cur,D=AFL.data;if(!c)return aflCards();
   const sel=`<button class="lnk u2" data-afback>${LG("← ސަބްޖެކްޓްތަކަށް","← Subjects")}</button><h3 class="h afh">${aflCls(c)}</h3>${ME&&ME.admin?`<div class="afimp"><button type="button" class="btn ghost" data-afimp>⬆ ${LG("އެކްސެލް އަޕްލޯޑް","Import Excel")}</button><input type="file" id="afimpf" accept=".xlsx,.xlsm" hidden></div>`:""}`;
   const seg=`<div class="ctseg afseg">${[["sheet","ސްކޯ ޝީޓް","Score sheet"],["ind","އައުޓްކަމް އަދި އިންޑިކޭޓަރ","Outcomes & indicators"],["paper","ދަރިވަރުގެ ޕޭޕަރ","Student paper"]].map(([k,dv,en])=>`<button type="button" class="${AFL.view===k?"on":""}" data-afv="${k}">${LG(dv,en)}</button>`).join("")}</div>`;
@@ -170,6 +170,8 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-afprint]")){aflPrint(b.dataset.afprint==="all");return;}
 });
 document.addEventListener("change",async e=>{const t=e.target;
+  if(t.matches("[data-afact]")){const x=AFL.me[+t.dataset.afact];t.disabled=true;
+    try{await rpc("afl_active_set",{p_grade:x.grade,p_subject:x.subject,p_on:t.checked});x.active=t.checked;}catch(err){t.checked=!t.checked;alert(err.message);}render();return;}
   if(t.id==="afimpf"&&t.files[0]){aflImpPick(t.files[0]);return;}
   if(t.matches("[data-afcls]")){AFL.cur=AFL.me[+t.value]||AFL.cur;AFL.data=null;AFL.busy=0;AFL.pend={};render();return;}
   if(t.matches("[data-afstu]")){AFL.stu=t.value;render();return;}

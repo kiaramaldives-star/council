@@ -1358,3 +1358,4 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 .afud{margin-top:8px;font-size:14px}.afud summary{cursor:pointer;font-weight:600;color:var(--p)}.afud p{margin:6px 0;line-height:2}.afuc{border:1px solid #FDE68A;background:#FFFBEB;color:#92400E;border-radius:8px;padding:1px 8px;font-size:13px;cursor:pointer}
 @media(max-width:640px){.afuss{grid-template-columns:repeat(2,1fr)}}
 .afhd .afuse{margin:12px 0}
+.afcw{display:flex;flex-direction:column;gap:6px}.afcw>.rcc{flex:1}.afcw.off>.rcc{opacity:.6}.afact{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:2px 6px;cursor:pointer}.afact input{width:18px;height:18px}
