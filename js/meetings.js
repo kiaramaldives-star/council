@@ -539,7 +539,7 @@ function rcProgress(L,subs,c){const M=RC.me,canPrint=M.lead||c.teacher,all=RSUB.
       <div class="rpg">${ps.map(x=>`<span class="rpp s-${x.k}" title="${LANG==="en"?PST[x.k][1]:PST[x.k][0]}"><em>${PST[x.k][2]}</em>${x.n}</span>`).join("")}</div></div>`;}).join("");
   const all_=tot.x+tot.o+tot.r+tot.g,filled=all_-tot.x,gp=all_?Math.round(filled/all_*100):0;
   return `<div class="card"><h3 class="h u3">${LG("ފުރިފައިވާ މިންވަރު","What's been filled in")}</h3>
-    <div class="rpsum"><div class="rpsn"><b class="num">${gp}%</b><small>${LG("ފުރިފައި","filled")} · <span class="num">${filled}/${all_}</span></small></div><div class="rpb big"><i style="width:${gp}%"></i></div></div>
+    <div class="rpsum"><div class="rpsn"><b class="num">${gp}%</b><small>${LG("ފުރިފައި","filled")} · <span class="num">${filled}/${all_}</span></small></div><div class="rpsn ap"><b class="num">${all_?Math.round(tot.g/all_*100):0}%</b><small>${LG("އެޕްރޫވްކުރެވިފައި","approved")} · <span class="num">${tot.g}/${all_}</span></small></div><div class="rpb big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${all_?Math.round(tot.g/all_*100):0}"><i class="f" style="width:${gp}%"></i><i class="a" style="width:${all_?Math.round(tot.g/all_*100):0}%"></i></div></div>
     <div class="rpl">${["x","o","r","g"].map(k=>`<span class="s-${k}"><em>${PST[k][2]}</em>${LG(PST[k][0],PST[k][1])}<b class="num">${tot[k]}</b></span>`).join("")}</div>
     <div class="rpl-list">${cards}</div>
     ${canPrint?`<button class="btn uq" data-rcprint="">${LG("މުޅި ކްލާހުގެ ރިޕޯޓް ކާޑު ޕްރިންޓް","Print all report cards")}</button>`:""}</div>`;}

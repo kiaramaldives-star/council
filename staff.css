@@ -1317,3 +1317,4 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 @media(min-width:900px){.rpl-list{grid-template-columns:repeat(2,1fr)}}
 
 .rvlk{margin-top:6px;font-size:13px;font-weight:600;color:#475569}.chips.lk .chp{opacity:.55;cursor:not-allowed}.rcs textarea:disabled,.rcs input:disabled{background:#F3F4F6;color:#475569;cursor:not-allowed}
+.rpsn.ap b{color:#15803D}.rpb.big{position:relative}.rpb.big i{position:absolute;top:0;bottom:0;inset-inline-start:0}.rpb.big i.f{background:#86EFAC}.rpb.big i.a{background:#15803D}
