@@ -109,8 +109,9 @@ function aflParse(wb){const warn=[],W=n=>wb.Sheets[wb.SheetNames.find(x=>x.trim(
   const ss=W("score sheet");if(!ss)throw new Error(LANG==="en"?"The workbook has no 'Score Sheet' sheet.":"'Score Sheet' ޝީޓް ނުފެނުނު.");
   const A=aflAr(ss),Araw=XLSX.utils.sheet_to_json(ss,{header:1,raw:true,defval:null,blankrows:true});
   const lab=(r)=>aflTx((Araw[r]||[])[3]).toLowerCase();
-  const rOut=Araw.findIndex((_,r)=>lab(r)==="outcomes"),rInd=Araw.findIndex((_,r)=>lab(r)==="indicators"),rDate=Araw.findIndex((_,r)=>lab(r)==="date"),rHead=Araw.findIndex(r=>aflTx((r||[])[2]).toLowerCase()==="id #");
+  let rOut=Araw.findIndex((_,r)=>lab(r)==="outcomes"),rInd=Araw.findIndex((_,r)=>lab(r)==="indicators"),rDate=Araw.findIndex((_,r)=>lab(r)==="date"),rHead=Araw.findIndex(r=>/^(n?id)(\s*(#|no\.?|number))?$/.test(aflTx((r||[])[2]).toLowerCase()));
   if(rOut<0||rInd<0||rHead<0)throw new Error(LANG==="en"?"Could not find the Outcomes, Indicators and ID # rows on the Score Sheet.":"ސްކޯ ޝީޓްގެ ތާވަލު ނުވިއްޔާ.");
+  if(rDate<0&&rHead>rInd+2)rDate=rInd+2;
   const oi={},byTxt={};const os=W("outcomeindicator");
   if(os)aflAr(os).slice(1).forEach(r=>{const code=aflTx(r[4]),t=aflTx(r[2]);if(!code||code.startsWith("#"))return;const o={code,strand:aflTx(r[5]),sub:aflTx(r[6]),date:aflIso(r[8])};oi[code]=oi[code]||o;if(t)byTxt[t]=o;});
   const cols=[];const seen={};
