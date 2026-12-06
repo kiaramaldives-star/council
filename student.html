@@ -109,7 +109,7 @@ function draw(){chrome();$("#app").innerHTML=S.data?dash():login();const f=$("#i
 async function load(){S.busy=1;draw();try{S.data=await rpc("parent_data",{p_token:S.tok});}catch(e){S.tok=null;try{sessionStorage.removeItem("ks_ptok")}catch(x){}S.step="id";S.err=e.message;}S.busy=0;draw();}
 document.addEventListener("submit",async e=>{e.preventDefault();
   if(e.target.id==="fid"){S.id=$("#idn").value.trim();S.err="";S.busy=1;draw();try{await rpc("parent_otp_request",{p_id:S.id});S.step="otp";}catch(x){S.err=x.message;}S.busy=0;draw();}
-  else if(e.target.id==="fotp"){S.err="";S.busy=1;draw();try{const r=await rpc("parent_otp_verify",{p_id:S.id,p_code:$("#otp").value});S.tok=r.token;try{sessionStorage.setItem("ks_ptok",r.token)}catch(x){}await load();return;}catch(x){S.err=x.message;}S.busy=0;draw();}});
+  else if(e.target.id==="fotp"){S.err="";S.busy=1;draw();try{const r=await rpc("parent_otp_verify",{p_id:S.id,p_code:$("#otp").value});if(r.error)throw new Error(LANG==="en"?"The code is incorrect or has expired. Please request a new code.":"ކޯޑު ރަނގަޅެއް ނޫން، ނުވަތަ ވަގުތު ހަމަވެއްޖެ. އައު ކޯޑެއް ހުށަހަޅުއްވާ.");S.tok=r.token;try{sessionStorage.setItem("ks_ptok",r.token)}catch(x){}await load();return;}catch(x){S.err=x.message;}S.busy=0;draw();}});
 document.addEventListener("click",e=>{const t=e.target;let b;
   if(t.closest("#lang")){setLang(LANG==="en"?"dv":"en");return;}
   if(t.closest("#out")){S.data=null;S.tok=null;S.step="id";S.id="";S.err="";try{sessionStorage.removeItem("ks_ptok")}catch(x){}draw();return;}
