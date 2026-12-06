@@ -38,13 +38,14 @@ input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
 [dir=rtl] .kid{padding:6px 6px 6px 16px}
 .kid.on{border-color:var(--p);background:#FFF1F2}.kn{display:flex;flex-direction:column;line-height:1.25}.kn b{font-size:15px}.kn small{color:var(--mut);font-size:12.5px}
 .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F3E4E7;color:var(--p);font-weight:800;font-size:17px}.kid.on .av{background:var(--p);color:#fff}
-.hello{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#A50E28,#7F0A1E);color:#fff;padding:20px 18px}
-.av.big{width:62px;height:62px;font-size:28px;background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.45)}
-.hi{min-width:0}.hello h2{font-size:21px;line-height:1.3;margin:0;color:#fff}
-.hc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hc span{background:rgba(255,255,255,.16);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600}
-.tabs{position:sticky;top:8px;z-index:5;display:flex;background:#fff;border-radius:16px;padding:4px;gap:4px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;border-radius:12px;padding:8px 4px;font:inherit;font-size:13px;cursor:pointer;color:var(--mut)}
-.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stick{position:sticky;top:0;z-index:5;margin:0 -2px 14px;padding:6px 2px 0;background:var(--bg)}
+.hello{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#A50E28,#7F0A1E);color:#fff;border-radius:16px 16px 6px 6px;padding:10px 14px;margin-bottom:4px}
+.hello .av{width:40px;height:40px;font-size:18px;background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.45)}
+.hi{min-width:0;flex:1}.hello h2{font-size:17px;line-height:1.35;margin:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.hc span{background:rgba(255,255,255,.16);border-radius:99px;padding:0 10px;font-size:12px;font-weight:600}
+.tabs{display:flex;background:#fff;border-radius:6px 6px 16px 16px;padding:4px;gap:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;border-radius:12px;padding:6px 4px;font:inherit;font-size:13px;cursor:pointer;color:var(--mut)}
+.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tabs button.on{background:var(--p);color:#fff;font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .tile{background:var(--bg);border-radius:14px;padding:12px}.tile b{display:block;font-size:26px;line-height:1.1;direction:ltr;text-align:start}.tile span{font-size:14px;color:var(--mut)}
@@ -149,8 +150,8 @@ function dash(){const K=S.data.students||[];if(!K.length)return `<div class="car
   const nm=x=>LANG==="en"?x.name_en||x.name_dv||"":x.name_dv||x.name_en||"",ini=x=>(Array.from(String(nm(x)).trim())[0]||"?").toUpperCase(),fn=x=>String(nm(x)).trim().split(/\s+/)[0],gr=x=>(x.grade||"")+(x.section?" "+x.section:"");
   const TI={att:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>',rc:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',afl:'<svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"/></svg>'};
   return `${K.length>1?`<div class="kids">${K.map((x,i)=>`<button type="button" class="kid${i===S.kid?" on":""}" data-kid="${i}"><span class="av">${esc(ini(x))}</span><span class="kn"><b class="${thc(nm(x)).trim()}">${esc(fn(x))}</b><small>${esc(gr(x))}</small></span></button>`).join("")}</div>`:""}
-  <div class="card hello"><span class="av big">${esc(ini(k))}</span><div class="hi"><h2 class="${thc(nm(k)).trim()}">${esc(nm(k))}</h2><div class="hc">${gr(k)?`<span>${esc(gr(k))}</span>`:""}${k.id_no?`<span class="lt">${esc(k.id_no)}</span>`:""}</div></div></div>
-  <div class="tabs">${[["att","ހާޒިރީ","Attendance"],["rc","ރިޕޯޓް ކާޑު","Report card"],["afl","ދަސްކުރުން","Learning"]].map(([a,dv,en])=>`<button type="button" class="${S.tab===a?"on":""}" data-tab="${a}">${TI[a]}<span>${T(dv,en)}</span></button>`).join("")}</div>
+  <div class="stick"><div class="hello"><span class="av">${esc(ini(k))}</span><div class="hi"><h2 class="${thc(nm(k)).trim()}">${esc(nm(k))}</h2><div class="hc">${gr(k)?`<span>${esc(gr(k))}</span>`:""}${k.id_no?`<span class="lt">${esc(k.id_no)}</span>`:""}</div></div></div>
+  <div class="tabs">${[["att","ހާޒިރީ","Attendance"],["rc","ރިޕޯޓް ކާޑު","Report card"],["afl","ދަސްކުރުން","Learning"]].map(([a,dv,en])=>`<button type="button" class="${S.tab===a?"on":""}" data-tab="${a}">${TI[a]}<span>${T(dv,en)}</span></button>`).join("")}</div></div>
   ${S.tab==="rc"?rcv(k):S.tab==="afl"?afl(k):att(k)}`;}
 function draw(){chrome();$("#app").innerHTML=S.data?dash():login();const f=$("#idn")||$("#otp");if(f&&!S.data)f.focus();}
 async function load(){S.busy=1;draw();try{S.data=await rpc("parent_data",{p_token:S.tok});}catch(e){S.tok=null;try{sessionStorage.removeItem("ks_ptok")}catch(x){}S.step="id";S.err=e.message;}S.busy=0;draw();}
