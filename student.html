@@ -55,6 +55,15 @@ input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
 .tt{font-size:14px;color:var(--mut)}
 [dir=rtl] .lt{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .th{direction:rtl;text-align:right}
+.ahero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#E5E7EB 0);display:grid;place-items:center;flex:none}
+.ring>div{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.ring b{font-size:26px;color:var(--c)}.ring small{color:var(--mut);font-size:13px}
+.ahs{flex:1;min-width:220px}.abar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:#E5E7EB;margin-bottom:12px}.abar i{display:block;min-width:4px}
+.aleg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-bottom:8px}.aleg div{display:flex;align-items:center;gap:8px;font-size:15px}.aleg i{width:10px;height:10px;border-radius:50%;flex:none}.aleg b{margin-inline-start:auto}
+.am{margin-top:14px}.amh{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}.amh b{background:var(--bg);border-radius:99px;padding:0 9px}
+.ae{display:flex;gap:12px;align-items:center;border-inline-start:4px solid var(--c);background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:6px}
+.ad{min-width:42px;text-align:center;line-height:1.1}.ad b{display:block;font-size:22px}.ad small{color:var(--mut);font-size:12px;text-transform:uppercase}.ab p{margin:3px 0 0;color:var(--mut);font-size:14.5px}
 .foot{text-align:center;color:var(--mut);font-size:13px;padding:14px}
 </style>
 </head>
@@ -83,10 +92,16 @@ function login(){
   return `<div class="card login"><h2>${T("ކޯޑު ލިޔުއްވާ","Enter the code")}</h2><p>${T("ރަޖިސްޓަރީ ކުރެވިފައިވާ ފޯނަށް 6 ޑިޖިޓްގެ ކޯޑެއް ފޮނުއްވީމެވެ (ID ރަޖިސްޓަރީ ވެފައިވާނަމަ). ކޯޑު ހިފެހެއްޓެނީ 10 މިނިޓަށެވެ.","If this ID is registered, a 6-digit code was sent to the parent's phone. It is valid for 10 minutes.")}</p>
   <form id="fotp"><label for="otp">${T("6 ޑިޖިޓް ކޯޑު","6-digit code")}</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><button class="btn" ${S.busy?"disabled":""}>${S.busy?"…":T("ވަދެވަޑައިގަންނަވާ","Sign in")}</button></form>
   ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}<button class="lnk" id="again" type="button">${T("އިތުރު ކޯޑެއް ހުށަހަޅާ / ID ބަދަލުކުރޭ","Send a new code / change ID")}</button></div>`;}
-function att(k){const a=k.attendance||{},d=+a.days||0,r=d?Math.round(((+a.present||0)+(+a.late||0))/d*1000)/10:0,rc=r<90?"bad":r<95?"warn":"ok";
-  const kt=x=>x.k==="mc"?T("ބަލި (އެމްސީ)","Sick (MC)"):x.k==="sick"?T("ބަލި","Sick"):x.s==="l"?T("ލަސް","Late"):T("ނެތް","Absent"),kc=x=>x.k==="mc"?"p-mc":x.k==="sick"?"p-sick":x.s==="l"?"p-l":"p-a";
-  return `<div class="card"><div class="tiles"><div class="tile ${rc}"><b>${d?r+"%":"—"}</b><span>${T("ހާޒިރީގެ ރޭޓް","Attendance rate")}</span></div><div class="tile"><b>${d}</b><span>${T("ސްކޫލް ދުވަސް","School days")}</span></div><div class="tile ok"><b>${a.present||0}</b><span>${T("ހާޒިރު","Present")}</span></div><div class="tile lv"><b>${a.late||0}</b><span>${T("ލަސް","Late")}</span></div><div class="tile bad"><b>${a.absent||0}</b><span>${T("ނެތް","Absent")}</span></div><div class="tile warn"><b>${(+a.sick||0)+(+a.mc||0)}</b><span>${T("ބަލި","Sick")}</span></div></div></div>
-  <div class="card"><h3>${T("ނެތްދުވަސްތަކާއި ލަސްވި ދުވަސްތައް","Absences and Late Days")}</h3>${(a.recent||[]).length?(a.recent||[]).map(x=>`<div class="row"><span class="lt">${fd(x.d)}</span><span><span class="pill ${kc(x)}">${kt(x)}</span>${x.r?` <small class="tt${thc(x.r)}"> ${esc(x.r)}</small>`:""}</span></div>`).join(""):`<div class="empty">${T("ނެތްދުވަހެއް ނެތް 🎉","No absences or late days 🎉")}</div>`}</div>`;}
+function att(k){const a=k.attendance||{},d=+a.days||0,pr=+a.present||0,la=+a.late||0,ab=+a.absent||0,sk=(+a.sick||0)+(+a.mc||0),r=d?Math.round((pr+la)/d*1000)/10:0,col=r<90?"#B91C1C":r<95?"#C2410C":"#15803D";
+  const kt=x=>x.k==="mc"?T("ބަލި (އެމްސީ)","Sick (MC)"):x.k==="sick"?T("ބަލި","Sick"):x.s==="l"?T("ލަސް","Late"):T("ނެތް","Absent"),kc=x=>x.k==="mc"?"#B45309":x.k==="sick"?"#EA580C":x.s==="l"?"#7E22CE":"#DC2626";
+  const seg=[[pr,"#16A34A",T("ހާޒިރު","Present")],[la,"#7E22CE",T("ލަސް","Late")],[sk,"#EA580C",T("ބަލި","Sick")],[ab,"#DC2626",T("ނެތް","Absent")]];
+  const bar=d?seg.map(x=>x[0]?`<i style="flex:${x[0]};background:${x[1]}" title="${x[2]}"></i>`:"").join(""):"";
+  const grp={};(a.recent||[]).forEach(x=>{const m=String(x.d).slice(0,7);(grp[m]=grp[m]||[]).push(x);});
+  const mn=m=>{const [y,mo]=m.split("-");return `${MON[+mo-1]} ${y}`;};
+  const list=Object.keys(grp).sort().reverse().map(m=>`<div class="am"><div class="amh"><span class="lt">${mn(m)}</span><b>${grp[m].length}</b></div>${grp[m].map(x=>`<div class="ae" style="--c:${kc(x)}"><div class="ad"><b>${+String(x.d).slice(8,10)}</b><small>${MON[+String(x.d).slice(5,7)-1].slice(0,3)}</small></div><div class="ab"><span class="pill" style="background:${kc(x)}1A;color:${kc(x)}">${kt(x)}</span>${x.r?`<p class="${thc(x.r).trim()}">${esc(x.r)}</p>`:""}</div></div>`).join("")}</div>`).join("");
+  return `<div class="card ahero"><div class="ring" style="--p:${r};--c:${col}"><div><b class="lt">${d?r+"%":"—"}</b><small>${T("ހާޒިރީ","Attendance")}</small></div></div>
+  <div class="ahs"><div class="abar">${bar}</div><div class="aleg">${seg.map(x=>`<div><i style="background:${x[1]}"></i><span>${x[2]}</span><b class="lt">${x[0]}</b></div>`).join("")}</div><small class="tt">${T("ސްކޫލް ދުވަސް","School days")}: <span class="lt">${d}</span></small></div></div>
+  <div class="card"><h3>${T("ނެތްދުވަސްތަކާއި ލަސްވި ދުވަސްތައް","Absences and Late Days")}</h3>${list||`<div class="empty">${T("ނެތްދުވަހެއް ނެތް 🎉","No absences or late days 🎉")}</div>`}</div>`;}
 function rcv(k){const TT=k.terms||[];if(!TT.length)return `<div class="card empty">${T("ފާސްކުރެވިފައިވާ ރިޕޯޓް ކާޑެއް އަދި ނެތް","No approved report card is available yet.")}</div>`;
   const t=TT[Math.min(S.term,TT.length-1)],F=t.fields||{},subs=Object.keys(SUBJ).filter(s=>[s+"_comment",s+"_marks",s+"_fa"].some(x=>F[x]!=null&&F[x]!==""));
   const sel=TT.length>1?`<select class="sel" id="tsel">${TT.map((x,i)=>`<option value="${i}"${i===S.term?" selected":""}>${esc(LANG==="en"?x.name_en||x.name_dv:x.name_dv||x.name_en)}</option>`).join("")}</select>`:`<h3 style="margin-bottom:10px">${esc(LANG==="en"?t.name_en||t.name_dv:t.name_dv||t.name_en)}</h3>`;
