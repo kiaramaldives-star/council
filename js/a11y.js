@@ -44,7 +44,7 @@
     const hs=[...hr.cells];if(hs.some(h=>h.colSpan>1||h.rowSpan>1))return;
     const rows=[...t.tBodies].flatMap(b=>[...b.rows]);if(!rows.length)return;
     if(rows.some(r=>r.cells.length!==hs.length||[...r.cells].some(c=>c.colSpan>1||c.rowSpan>1)))return;
-    const lb=hs.map(h=>(h.childNodes.length?h.cloneNode(true):h).textContent.replace(/\s+/g," ").trim());
+    const en=document.documentElement.lang==="en",lb=hs.map(h=>{const c=h.cloneNode(true);c.querySelectorAll(en?".dv":".en").forEach(x=>x.remove());return c.textContent.replace(/\s+/g," ").trim();});
     rows.forEach(r=>[...r.cells].forEach((c,i)=>c.setAttribute("data-label",lb[i]||"")));
     t.classList.add("rc-cards");
   }
