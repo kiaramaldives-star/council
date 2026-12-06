@@ -1372,3 +1372,18 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 .sgem{margin:6px 2px;color:var(--muted);font-size:13.5px}
 @media(max-width:640px){.sgcols{grid-template-columns:1fr}}
 .sgcard{border:1px solid #E5E7EB;border-radius:16px;padding:14px;margin:12px 0}
+
+/* ---- Attendance report redesign ---- */
+.arf .arpr{padding-bottom:4px}.arf .archips button{padding:7px 14px;font-weight:600}.arf .archips button:hover:not(.on){border-color:var(--p);color:var(--p)}
+.arhero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.arring{--c:#16A34A;flex:none;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--v)*1%),#EEF0F3 0);display:grid;place-items:center}.arring.warn{--c:#F59E0B}.arring.bad{--c:#DC2626}
+.arring>div{width:114px;height:114px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.arring b{font-size:30px;line-height:1.1;color:var(--c)}.arring small{font-size:12.5px;color:var(--muted);padding:0 8px}
+.arsts{flex:1;min-width:260px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.arst{background:var(--g100,#F3F4F6);border-radius:14px;padding:12px}.arst b{display:block;font-size:26px;line-height:1.1}.arst span{font-size:13.5px;color:var(--muted)}.arst.bad b{color:var(--err,#DC2626)}.arst.warn b{color:#C2410C}.arst.lv b{color:#7E22CE}
+.arcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.arcc{text-align:start;border:1px solid #E5E7EB;background:#fff;border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:.15s}.arcc:hover{border-color:var(--p);box-shadow:0 4px 14px rgba(200,16,46,.1)}
+.arcc>b{color:var(--p);font-size:16px}.arcc .rcst{color:#374151;font-weight:600;font-size:13.5px}
+.arcr{display:flex;align-items:baseline;gap:8px}.arcr b{font-size:30px;line-height:1}.arcc.ok .arcr b{color:#15803D}.arcc.warn .arcr b{color:#C2410C}.arcc.bad .arcr b{color:var(--err,#DC2626)}.arcr small{color:var(--muted)}
+.armb.big{display:block;width:100%;margin:0;height:8px}
+.arcs{display:flex;gap:6px;flex-wrap:wrap}.arcs .ark{font-size:12.5px}.arcs .ark b{margin-inline-start:3px}
+@media print{.arhero{break-inside:avoid}.arring{-webkit-print-color-adjust:exact;print-color-adjust:exact}.arcc{border:1px solid #ddd}}

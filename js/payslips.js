@@ -437,6 +437,7 @@ document.addEventListener("click",async e=>{
 document.addEventListener("click",async e=>{
   {const op=e.target.closest("[data-otpre]");if(op){otPreset(op.dataset.otpre);return;}}
   {const b=e.target.closest("[data-arpre]");if(b){arPreset(b.dataset.arpre);return;}
+   const pk=e.target.closest("[data-arpick]");if(pk){AR.cls=pk.dataset.arpick;AR.preset=AR.preset||null;AR.all=0;arLoad();window.scrollTo(0,0);return;}
    const so=e.target.closest("[data-arsort]");if(so){AR.sort=so.dataset.arsort;render();return;}
    if(e.target.closest("[data-arall]")){AR.all=1;render();return;}
    if(e.target.closest("[data-arcsv]")){arCSV();return;}
