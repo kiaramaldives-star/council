@@ -217,4 +217,24 @@ function vcPrint(){const R=RC.reg||[],g=RC.rg||"",gn=x=>{const m=/^Grade\s*([1-9
   if(!L.length){alert(TX("ގްރޭޑް 1 އިން 9 އަށް ދަރިވަރުން ނެތް.","No Grade 1-9 students found."));return;}
   const w=window.open("","_blank"),html=vcHTML(L);
   if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
+/* ---- Main registry PDF (print window, Save as PDF) ---- */
+function rgFiltered(){const R=RC.reg||[],q=(RC.rq||"").toLowerCase(),g=RC.rg||"",st=RC.rst||"active";
+  return R.filter(x=>(st==="all"||(st==="active"?x.active:!x.active))&&(!g||x.grade===g)&&(!q||[x.name_en,x.name_dv,x.index_no,x.id_no,x.guardian_en,x.guardian_dv].some(v=>String(v||"").toLowerCase().includes(q))));}
+function rgPrint(){const O=location.origin,en=LANG==="en",g=RC.rg||"",st=RC.rst||"active",
+  L=rgFiltered().slice().sort((a,b)=>String(a.grade||"").localeCompare(String(b.grade||""),undefined,{numeric:true})||String(a.index_no||"").localeCompare(String(b.index_no||""),undefined,{numeric:true})||String(a.name_en||"").localeCompare(String(b.name_en||"")));
+  if(!L.length){alert(TX("ދަރިވަރުން ނެތް.","No students to print."));return;}
+  const e=esc,sub=[g?clsName(g):"All classes",st==="active"?"At school":st==="left"?"Left school":"Everyone"].join(" · "),now=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric",timeZone:"Indian/Maldives"});
+  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Main Registry</title><style>
+  @font-face{font-family:Faruma;src:url("${O}/Faruma%20V2.0%20(official%20release).ttf")}
+  @page{size:A4 landscape;margin:10mm}html,body{margin:0;background:#E5E7EB;font:9.5pt Arial,sans-serif;color:#111827}
+  .bar{position:sticky;top:0;background:#8E0B22;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:600}.bar button{background:#fff;color:#8E0B22;border:0;border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer}
+  .pg{background:#fff;max-width:277mm;margin:14px auto;padding:10mm;box-sizing:border-box;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+  header{display:flex;align-items:center;gap:12px;border-bottom:2px solid #8E0B22;padding-bottom:8px;margin-bottom:10px}header img{width:46px;height:46px}header b{font-size:15pt;display:block}header span{color:#6b7280}.rt{margin-inline-start:auto;text-align:right}.rt b{color:#8E0B22;font-size:13pt;text-transform:uppercase}
+  table{width:100%;border-collapse:collapse}th{background:#F3F4F6;text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:5px 7px;border:1px solid #E5E7EB}td{padding:4px 7px;border:1px solid #E5E7EB;vertical-align:middle}tr{break-inside:avoid}thead{display:table-header-group}
+  .dv{font-family:Faruma,sans-serif;direction:rtl;unicode-bidi:plaintext;font-size:12pt;display:block;text-align:left}.off td{color:#9CA3AF}.n{width:8mm;text-align:center;color:#6b7280}
+  @media print{html,body{background:#fff}.bar{display:none}.pg{margin:0;padding:0;box-shadow:none;max-width:none}}
+  </style></head><body><div class="bar"><span>${L.length} students</span><button onclick="print()">Print / Save as PDF</button></div><div class="pg">
+  <header><img src="${O}/logo.png" alt=""><div><b>Kondey School</b><span>Ga. Kondey</span></div><div class="rt"><b>Main Registry</b><br><span>${e(sub)} · ${L.length} students · ${now}</span></div></header>
+  <table><thead><tr><th>#</th><th>Index</th><th>Name</th><th>Class</th><th>Sex</th><th>ID card</th><th>Guardian</th><th>Phone</th></tr></thead><tbody>${L.map((x,i)=>`<tr class="${x.active?"":"off"}"><td class="n">${i+1}</td><td>${e(x.index_no||"")}</td><td>${e(x.name_en||"")}${x.name_dv?`<span class="dv">${e(x.name_dv)}</span>`:""}</td><td>${e(clsName(x.grade||""))}${x.section?" "+e(x.section):""}</td><td>${e(x.sex_en||"")}</td><td>${e(x.id_no||"")}</td><td>${e(x.guardian_en||"")}${x.guardian_dv?`<span class="dv">${e(x.guardian_dv)}</span>`:""}</td><td>${e(x.guardian_phone||x.phone||"")}</td></tr>`).join("")}</tbody></table></div></body></html>`;
+  const w=window.open("","_blank");if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
 /* ---- events ---- */
