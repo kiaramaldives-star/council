@@ -496,7 +496,7 @@ const clsName=en=>{const c=((RC.me&&RC.me.classes)||[]).find(y=>y.class_en===en)
 function rcNotice(){const R=RC.ret||[];if(!R.length)return "";
   return `<div class="card rvn"><div class="rvnh"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b class="h">${LG(`އިސްލާހަށް ފޮނުވާލެވިފައިވާ ބަޔާން: <span class="num">${R.length}</span>`,`${R.length} comment${R.length===1?"":"s"} sent back for editing`)}</b></div>
    <div class="rvnl">${R.map(x=>`<button type="button" class="rvni" data-rcgo="${esc(x.class_en)}|${esc(x.field)}|${esc(x.student_en)}"><span><b>${esc(LANG==="en"?x.student_en:x.student)}</b> · ${esc(clsName(x.class_en))} · ${fieldName(x.field)}</span><small>${esc(x.note||"")} — ${esc(NM(x.by_dv,x.by)||"")}</small></button>`).join("")}</div></div>`;}
-function rcMyClasses(){const M=RC.me;if(!M||M.err)return[];return M.classes.filter(c=>M.lead||c.teacher||c.subjects.length);}
+function rcMyClasses(){const M=RC.me;if(!M||M.err)return[];return M.classes.filter(c=>M.lead||c.gl||c.teacher||c.subjects.length);}
 function prevTerm(){const T=rcTerm(),A=(RC.me&&RC.me.terms)||[];if(!T.start_date)return null;return A.filter(t=>t.id!==T.id&&t.start_date&&t.start_date<T.start_date).sort((a,b)=>b.start_date.localeCompare(a.start_date))[0]||null;}
 async function rcOpen(cls,view){RC.cls=cls;RC.view=view||"";RC.rows=null;RC.prev=null;RC.stu=0;RC.msg="";render();const P=prevTerm();
   const [cur,prev]=await Promise.all([rpc("rc_class",{p_term:RC.term,p_class:cls}).catch(e=>({err:e.message})),P?rpc("rc_class",{p_term:P.id,p_class:cls}).catch(()=>null):Promise.resolve(null)]);
@@ -535,11 +535,11 @@ const PST={x:["ނުފުރާ","Not filled","○"],o:["އެޕްރޫވަލަށް ފ
 function rcSums(){const M=RC.me;if(!M||M.err||!RC.term||RC.sumT===RC.term)return;RC.sumT=RC.term;RC.sum={};const T=RC.term;
   Promise.all(rcMyClasses().map(c=>rpc("rc_class",{p_term:T,p_class:c.class_en}).then(L=>{if(!Array.isArray(L)||RC.term!==T)return;
     const subs=M.admin?RSUB.map(x=>x[0]).filter(x=>x!=="business"||MARKG.includes(c.class_en)||c.subjects.includes(x)):c.subjects,
-    all=RSUB.filter(x=>subs.includes(x[0])||M.lead||c.teacher).map(x=>x[0]),shown=all.filter(x=>L.some(r=>r.data[x+"_comment"]||r.data[x+"_fa"])||subs.includes(x)),
+    all=RSUB.filter(x=>subs.includes(x[0])||M.lead||c.gl||c.teacher).map(x=>x[0]),shown=all.filter(x=>L.some(r=>r.data[x+"_comment"]||r.data[x+"_fa"])||subs.includes(x)),
     items=["key_comment","general_comment",...shown.map(x=>x+"_comment")],t={x:0,o:0,r:0,g:0};
     L.forEach(r=>items.forEach(f=>{const k=pstat(r,[f],!!r.data[f]);if(k in t)t[k]++;}));
     const n=L.length*items.length;RC.sum[c.class_en]=n?{s:L.length,n,f:Math.round((n-t.x)/n*100),a:Math.round(t.g/n*100),c:t}:{s:L.length,n:0,f:0,a:0,c:t};}).catch(()=>{}))).then(()=>{if(RC.term===T&&!RC.cls&&RC.sumT===T)render();});}
-function rcProgress(L,subs,c){const M=RC.me,canPrint=M.lead||c.teacher,all=RSUB.filter(s=>subs.includes(s[0])||M.lead||c.teacher).map(s=>s[0]);
+function rcProgress(L,subs,c){const M=RC.me,canPrint=M.lead||c.gl||c.teacher,all=RSUB.filter(s=>subs.includes(s[0])||M.lead||c.gl||c.teacher).map(s=>s[0]);
   const shown=all.filter(s=>L.some(r=>r.data[s+"_comment"]||r.data[s+"_fa"])||subs.includes(s));
   const items=[["key_comment",LG("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key competencies comment")],["general_comment",LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class teacher comment")],...shown.map(s=>[s+"_comment",subName(s)])];
   const tot={x:0,o:0,r:0,g:0};
