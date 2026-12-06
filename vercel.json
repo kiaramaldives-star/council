@@ -182,16 +182,6 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "student.kondeyschool.edu.mv"
-        }
-      ],
-      "destination": "/student.html"
-    },
-    {
       "source": "/uniform",
       "destination": "/order.html"
     },
@@ -210,6 +200,17 @@
         }
       ],
       "destination": "/uniform",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "student.kondeyschool.edu.mv"
+        }
+      ],
+      "destination": "/student",
       "permanent": false
     }
   ]
