@@ -535,12 +535,12 @@ const PST={x:["ނުފުރާ","Not filled","○"],o:["އެޕްރޫވަލަށް ފ
 function rcSums(){const M=RC.me;if(!M||M.err||!RC.term||RC.sumT===RC.term)return;RC.sumT=RC.term;RC.sum={};const T=RC.term;
   Promise.all(rcMyClasses().map(c=>rpc("rc_class",{p_term:T,p_class:c.class_en}).then(L=>{if(!Array.isArray(L)||RC.term!==T)return;
     const subs=M.admin?RSUB.map(x=>x[0]).filter(x=>x!=="business"||MARKG.includes(c.class_en)||c.subjects.includes(x)):c.subjects,
-    all=RSUB.filter(x=>subs.includes(x[0])||M.lead||c.gl||c.teacher).map(x=>x[0]),shown=all.filter(x=>L.some(r=>r.data[x+"_comment"]||r.data[x+"_fa"])||subs.includes(x)),
+    all=RSUB.filter(x=>subs.includes(x[0])||M.lead||c.gl||c.teacher).map(x=>x[0]),shown=all.filter(x=>L.some(r=>r.data[x+"_comment"]||r.data[x+"_fa"])||subs.includes(x)||((M.lead||c.gl)&&(x!=="business"||MARKG.includes(c.class_en)))),
     items=["key_comment","general_comment",...shown.map(x=>x+"_comment")],t={x:0,o:0,r:0,g:0};
     L.forEach(r=>items.forEach(f=>{const k=pstat(r,[f],!!r.data[f]);if(k in t)t[k]++;}));
     const n=L.length*items.length;RC.sum[c.class_en]=n?{s:L.length,n,f:Math.round((n-t.x)/n*100),a:Math.round(t.g/n*100),c:t}:{s:L.length,n:0,f:0,a:0,c:t};}).catch(()=>{}))).then(()=>{if(RC.term===T&&!RC.cls&&RC.sumT===T)render();});}
 function rcProgress(L,subs,c){const M=RC.me,canPrint=M.lead||c.gl||c.teacher,all=RSUB.filter(s=>subs.includes(s[0])||M.lead||c.gl||c.teacher).map(s=>s[0]);
-  const shown=all.filter(s=>L.some(r=>r.data[s+"_comment"]||r.data[s+"_fa"])||subs.includes(s));
+  const shown=all.filter(s=>L.some(r=>r.data[s+"_comment"]||r.data[s+"_fa"])||subs.includes(s)||((M.lead||c.gl)&&(s!=="business"||MARKG.includes(c.class_en))));
   const items=[["key_comment",LG("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key competencies comment")],["general_comment",LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class teacher comment")],...shown.map(s=>[s+"_comment",subName(s)])];
   const tot={x:0,o:0,r:0,g:0};
   const cards=L.map(r=>{const d=r.data,ps=items.map(([f,n])=>{const k=pstat(r,[f],!!d[f]);tot[k]++;return {k,n};}),done=ps.filter(x=>x.k!=="x").length,pct=Math.round(done/ps.length*100),full=done===ps.length;
