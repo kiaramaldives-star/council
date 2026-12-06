@@ -63,7 +63,8 @@ input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
 .aleg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-bottom:8px}.aleg div{display:flex;align-items:center;gap:8px;font-size:15px}.aleg i{width:10px;height:10px;border-radius:50%;flex:none}.aleg b{margin-inline-start:auto}
 .am{margin-top:14px}.amh{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}.amh b{background:var(--bg);border-radius:99px;padding:0 9px}
 .ae{display:flex;gap:12px;align-items:center;border-inline-start:4px solid var(--c);background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:6px}
-.ad{min-width:42px;text-align:center;line-height:1.1}.ad b{display:block;font-size:22px}.ad small{color:var(--mut);font-size:12px;text-transform:uppercase}.ab small.tt{display:block;margin-top:3px;font-size:13px}.ab p{margin:3px 0 0;color:var(--mut);font-size:14.5px}
+.ad{min-width:52px;text-align:center;line-height:1.1}.ad b{display:block;font-size:22px}.ad .wd{display:block;margin-top:2px;font-weight:700;text-transform:none}
+.ad small{color:var(--mut);font-size:12px;text-transform:uppercase}.ab small.tt{display:block;margin-top:3px;font-size:13px}.ab p{margin:3px 0 0;color:var(--mut);font-size:14.5px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14.5px;cursor:pointer}.chip i{width:10px;height:10px;border-radius:50%;background:var(--bg,#9CA3AF);border:1px solid rgba(0,0,0,.15)}.chip b{background:var(--bg0,#F3F4F6);border-radius:99px;padding:0 8px;font-size:13px}.chip.on{border-color:var(--p);background:#FFF1F2;font-weight:700}
 .foot{text-align:center;color:var(--mut);font-size:13px;padding:14px}
 </style>
@@ -81,7 +82,8 @@ const T=(dv,en)=>LANG==="en"?en:dv,isTh=t=>/[ހ-޿]/.test(t||"");
 const thc=t=>isTh(t)?" th":"";
 const SUBJ={quran:["ޤުރުއާން","Quran"],islam:["އިސްލާމް","Islam"],dhivehi:["ދިވެހި","Dhivehi"],english:["އިނގިރޭސި","English"],maths:["ހިސާބު","Mathematics"],science:["ސައިންސް","Science"],social:["ސޯޝަލް ސްޓަޑީޒް","Social Studies"],hpe:["ހެލްތު އެންޑް ޕީ.އީ","Health and PE"],arts:["ކްރިއޭޓިވް އާޓް","Creative Art"],business:["ބިޒްނަސް ސްޓަޑީޒް","Business Studies"]};
 const sn=k=>(SUBJ[k]||[k,k])[LANG==="en"?1:0];
-const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WD=[["އާދިއްތަ","Sun"],["ހޯމަ","Mon"],["އަންގާރަ","Tue"],["ބުދަ","Wed"],["ބުރާސްފަތި","Thu"],["ހުކުރު","Fri"],["ހޮނިހިރު","Sat"]],wd=d=>WD[new Date(String(d).slice(0,10)+"T00:00:00Z").getUTCDay()][LANG==="en"?1:0],
+MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const fd=s=>{if(!s)return "";const d=new Date(String(s).slice(0,10)+"T00:00:00");return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;};
 async function rpc(fn,args){const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||T("މައްސަލައެއް ދިމާވި","Something went wrong"));return j;}
@@ -101,7 +103,7 @@ function att(k){const a=k.attendance||{},d=+a.days||0,pr=+a.present||0,la=+a.lat
   const mn=m=>{const [y,mo]=m.split("-");return `${MON[+mo-1]} ${y}`;};
   const mt=t=>{if(!t)return "";const d=new Date(t);if(isNaN(d))return "";try{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Indian/Maldives",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(d).map(x=>[x.type,x.value]));return ` · <span class="lt">${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${String(p.dayPeriod||"").toUpperCase()}</span>`}catch(e){return ""}};
   const mb=(m,t)=>{m=String(m||"").trim();if(!m||/^imported$/i.test(m))return "";if(m.includes("@"))m=m.split("@")[0].replace(/[._]/g," ").replace(/\b\w/g,c=>c.toUpperCase());return `<small class="tt${thc(m)}">${T("ހާޒިރީ މާކް ކުރީ","Marked by")}: ${esc(m)}${mt(t)}</small>`;};
-  const mk=g=>Object.keys(g).sort().reverse().map(m=>`<div class="am"><div class="amh"><span class="lt">${mn(m)}</span><b>${g[m].length}</b></div>${g[m].map(x=>`<div class="ae" style="--c:${kc(x)}"><div class="ad"><b>${+String(x.d).slice(8,10)}</b><small>${MON[+String(x.d).slice(5,7)-1].slice(0,3)}</small></div><div class="ab"><span class="pill" style="background:${kc(x)}1A;color:${kc(x)}">${kt(x)}</span>${x.r?`<p class="${thc(x.r).trim()}">${esc(x.r)}</p>`:""}${mb(x.m,x.t)}</div></div>`).join("")}</div>`).join("");
+  const mk=g=>Object.keys(g).sort().reverse().map(m=>`<div class="am"><div class="amh"><span class="lt">${mn(m)}</span><b>${g[m].length}</b></div>${g[m].map(x=>`<div class="ae" style="--c:${kc(x)}"><div class="ad"><b>${+String(x.d).slice(8,10)}</b><small>${MON[+String(x.d).slice(5,7)-1].slice(0,3)}</small><small class="wd">${wd(x.d)}</small></div><div class="ab"><span class="pill" style="background:${kc(x)}1A;color:${kc(x)}">${kt(x)}</span>${x.r?`<p class="${thc(x.r).trim()}">${esc(x.r)}</p>`:""}${mb(x.m,x.t)}</div></div>`).join("")}</div>`).join("");
   const list=mk(grp),ga={};(a.all||[]).forEach(x=>{const m=String(x.d).slice(0,7);(ga[m]=ga[m]||[]).push(x);});
   const full=mk(ga);
   return `<div class="card ahero"><div class="ring" style="--p:${r};--c:${col}"><div><b class="lt">${d?r+"%":"—"}</b><small>${T("ހާޒިރީ","Attendance")}</small></div></div>
