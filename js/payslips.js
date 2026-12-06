@@ -402,7 +402,7 @@ function countCard(c){const m=marked(c,DATE),tot=c.students||0;if(ABS[c.class_en
       <div class="stp"><button type="button" data-d="-1" data-c="${esc(c.class_en)}">−</button><div class="v num">${a}</div><button type="button" class="plus" data-d="1" data-c="${esc(c.class_en)}">+</button></div>
       <div class="split"><div class="p"><b class="num">${p}</b><small><span class="dv">ހާޒިރު</span><span class="en">Present</span></small></div><div class="a"><b class="num">${a}</b><small><span class="dv">ހާޒިރުނުވާ</span><span class="en">Absent</span></small></div></div>
       <div class="pct u18">${LG("ހާޒިރީ","Attendance")} <span class="num" dir="ltr">${pc}%</span></div>
-      <button class="btn" data-save="${esc(c.class_en)}"><span class="dv">${m?"ބަދަލު ރައްކާކުރައްވާ":"ހާޒިރީ ރައްކާކުރައްވާ"}</span><span class="en u19">${m?"Update":"Save attendance"}</span></button>
+      <button class="btn" data-save="${esc(c.class_en)}"><span class="dv">${m?"ބަދަލު ސޭވްކުރައްވާ":"ހާޒިރީ ސޭވްކުރައްވާ"}</span><span class="en u19">${m?"Update":"Save attendance"}</span></button>
       <div class="msg" role="status" aria-live="polite" id="m-${mid(c.class_en)}"></div>
       ${hist.length?`<div class="hist">${hist.map(x=>`<div><span>${dvDate(x.date)}</span><span class="num">${x.present}/${(+x.present)+(+x.absent)}</span></div>`).join("")}</div>`:""}
     </div>`;}
@@ -415,7 +415,7 @@ function rosterCard(c){const key=c.class_en+"|"+DATE,m=marked(c,DATE),L=ROST[key
   if(EDIT[c.class_en]){const cur=(L||[]).map(s=>s.name).join("\n");
     return `<div class="card cls">${head}<label><span class="dv">ދަރިވަރުންގެ ނަންތައް — ކޮންމެ ނަމެއް ވަކި ލައިނެއްގައި</span><span class="en">One name per line</span></label>
       <textarea class="names" id="ed-${mid(c.class_en)}" rows="10" placeholder="އަޙްމަދު ޢަލީ&#10;ފާޠިމަތު ޙަސަން">${esc(cur)}</textarea>
-      <div class="row2"><button class="btn" data-savelist="${k}"><span class="dv">ލިސްޓް ރައްކާކުރައްވާ</span><span class="en u19">Save list</span></button><button class="btn ghost" data-cancel="${k}"><span class="dv">ކެންސަލް</span><span class="en">Cancel</span></button></div>
+      <div class="row2"><button class="btn" data-savelist="${k}"><span class="dv">ލިސްޓް ސޭވްކުރައްވާ</span><span class="en u19">Save list</span></button><button class="btn ghost" data-cancel="${k}"><span class="dv">ކެންސަލް</span><span class="en">Cancel</span></button></div>
       <div class="msg" role="status" aria-live="polite" id="m-${mid(c.class_en)}"></div></div>`;}
   if(!L)return `<div class="card cls">${head}<div class="empty">...</div></div>`;
   if(L.err)return `<div class="card cls">${head}<div class="msg err">${esc(L.err)}</div></div>`;
@@ -425,7 +425,7 @@ function rosterCard(c){const key=c.class_en+"|"+DATE,m=marked(c,DATE),L=ROST[key
     <div class="split3"><div class="p"><b class="num">${cnt.p}</b><small>${LG("ހާޒިރު","Present")}</small></div><div class="l"><b class="num">${cnt.l}</b><small>${LG("ލަސްވެފައި","Late")}</small></div><div class="a"><b class="num">${cnt.a}</b><small>${LG("ނެތް","Absent")}</small></div></div>
     <div class="tools"><button type="button" class="chip" data-allp="${k}"><span class="dv">ހުރިހާ ދަރިވަރުން ހާޒިރު</span><span class="en">All present</span></button><span class="pct">${LG("ހާޒިރީ","Attendance")} <span class="num" dir="ltr">${pc}%</span></span></div>
     <div class="stl">${L.map((s,i)=>{const v=M[s.id]||"p";return `<div class="stu ${v}"><span class="no num">${i+1}</span><b class="nm">${esc(NM(s.name_dv,s.name_en)||s.name)}</b><div class="seg">${ST.map(([x,dv,en])=>`<button type="button" class="${x}${v===x?" on":""}" data-mk="${k}" data-id="${esc(s.id)}" data-v="${x}" title="${en}">${LG(dv,en)}</button>`).join("")}</div></div>`;}).join("")}</div>
-    <button class="btn" data-savemarks="${k}" style="margin-top:14px"><span class="dv">${m?"ބަދަލު ރައްކާކުރައްވާ":"ހާޒިރީ ރައްކާކުރައްވާ"}</span><span class="en u19">${m?"Update":"Save attendance"}</span></button>
+    <button class="btn" data-savemarks="${k}" style="margin-top:14px"><span class="dv">${m?"ބަދަލު ސޭވްކުރައްވާ":"ހާޒިރީ ސޭވްކުރައްވާ"}</span><span class="en u19">${m?"Update":"Save attendance"}</span></button>
     <div class="msg" role="status" aria-live="polite" id="m-${mid(c.class_en)}"></div>
   </div>`;}
 document.addEventListener("click",async e=>{
