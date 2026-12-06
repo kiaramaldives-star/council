@@ -30,6 +30,23 @@
       ]
     },
     {
+      "source": "/student.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
       "source": "/admin.html",
       "headers": [
         {
@@ -165,8 +182,22 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "student.kondeyschool.edu.mv"
+        }
+      ],
+      "destination": "/student.html"
+    },
+    {
       "source": "/uniform",
       "destination": "/order.html"
+    },
+    {
+      "source": "/student",
+      "destination": "/student.html"
     }
   ],
   "redirects": [

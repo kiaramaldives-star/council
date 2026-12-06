@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="dv" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#A50E28">
+<title>Kon'dey School – Parent portal</title>
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:"Exo 2";src:url("/Exo2-VariableFont_wght.woff2") format("woff2"),url("/Exo2-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Waheed;src:url("/MV_A_Waheed_Bold.woff2") format("woff2"),url("/MV_A_Waheed_Bold.ttf") format("truetype");font-display:swap}
+@font-face{font-family:FarumaReal;src:url("/Faruma%20V2.0%20(official%20release).ttf") format("truetype");font-display:swap}
+:root{--p:#A50E28;--ink:#111827;--mut:#6B7280;--line:#E5E7EB;--bg:#F3F4F6}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Exo 2",FarumaReal,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;min-height:100vh}
+body.dv{font-family:FarumaReal,"Exo 2",Arial,sans-serif;font-size:17px}
+.dvf,.th{font-family:FarumaReal,"Exo 2",sans-serif;line-height:2}
+h1,h2,h3{font-family:Waheed,"Exo 2",sans-serif;margin:0}
+.top{background:var(--p);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.top img{width:42px;height:42px;background:#fff;border-radius:50%;padding:3px}
+.top h1{font-size:20px;line-height:1.2}.top small{opacity:.85;display:block;font-size:13px}
+.top .sp{margin-inline-start:auto;display:flex;gap:8px}
+.top button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.login{max-width:430px;margin:8vh auto 0}.login h2{font-size:24px;color:var(--p);margin-bottom:6px}
+.login p{color:var(--mut);margin:4px 0 14px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:5px}
+input{width:100%;padding:14px;border:1px solid #D1D5DB;border-radius:12px;font:inherit;font-size:18px;direction:ltr;text-align:center;letter-spacing:.06em}
+input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
+.btn{width:100%;margin-top:12px;background:var(--p);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.6}.btn.ghost{background:#fff;color:var(--p);border:1px solid var(--line)}
+.lnk{background:none;border:0;color:var(--p);font:inherit;cursor:pointer;margin-top:12px;padding:4px}
+.err{color:#B91C1C;background:#FEF2F2;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}.ok{color:#166534;background:#F0FDF4;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:15px}
+.kids{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.kid{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font:inherit;cursor:pointer;text-align:start}
+.kid.on{border-color:var(--p);background:#FFF1F2}.kid b{display:block}.kid small{color:var(--mut)}
+.tabs{display:flex;background:#fff;border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;border-radius:11px;padding:10px 6px;font:inherit;font-size:15px;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:var(--p);color:#fff;font-weight:700}
+.hello h2{font-size:22px}.hello small{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.tile{background:var(--bg);border-radius:14px;padding:12px}.tile b{display:block;font-size:26px;line-height:1.1;direction:ltr;text-align:start}.tile span{font-size:14px;color:var(--mut)}
+.tile.bad b{color:#B91C1C}.tile.warn b{color:#C2410C}.tile.lv b{color:#7E22CE}.tile.ok b{color:#15803D}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.pill{display:inline-block;border-radius:8px;padding:1px 10px;font-size:13px;font-weight:700}
+.p-a{background:#FEE2E2;color:#991B1B}.p-sick{background:#FFEDD5;color:#9A3412}.p-mc{background:#FEF3C7;color:#92400E}.p-l{background:#F3E8FF;color:#6B21A8}
+.s-f{background:#DCFCE7;color:#166534}.s-m{background:#FEF3C7;color:#92400E}.s-a{background:#FEE2E2;color:#991B1B}
+.sel{width:100%;padding:11px;border:1px solid #D1D5DB;border-radius:12px;font:inherit;background:#fff;margin-bottom:12px}
+.sub{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}.sub h3{font-size:18px;color:var(--p);margin-bottom:6px}
+.sub p{margin:6px 0;white-space:pre-wrap}.sc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th{background:var(--bg);color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;text-align:start;padding:8px}td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.empty{color:var(--mut);text-align:center;padding:20px 8px}
+.tt{font-size:14px;color:var(--mut)}
+[dir=rtl] .lt{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.th{direction:rtl;text-align:right}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:14px}
+</style>
+</head>
+<body class="dv">
+<div class="top"><img src="/logo.png" alt=""><div><h1>Kon'dey School</h1><small id="sub"></small></div><div class="sp"><button id="lang" type="button">EN</button><button id="out" type="button" hidden></button></div></div>
+<main id="app"></main>
+<div class="foot" id="foot"></div>
+<script>
+const SB_URL="https://tmjjrhdwuoencmtmolvs.supabase.co",SB_KEY="sb_publishable_BG4KiDiwGlQUmMb9vDqG2g_KvrRmhdx";
+let LANG=(()=>{try{return localStorage.getItem("ks_plang")||"dv"}catch(e){return "dv"}})(),S={step:"id",id:"",busy:0,msg:"",err:"",tok:null,data:null,kid:0,tab:"att",term:0,subj:""};
+try{S.tok=sessionStorage.getItem("ks_ptok")}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T=(dv,en)=>LANG==="en"?en:dv,isTh=t=>/[ހ-޿]/.test(t||"");
+const thc=t=>isTh(t)?" th":"";
+const SUBJ={quran:["ޤުރުއާން","Quran"],islam:["އިސްލާމް","Islam"],dhivehi:["ދިވެހި","Dhivehi"],english:["އިނގިރޭސި","English"],maths:["ހިސާބު","Mathematics"],science:["ސައިންސް","Science"],social:["ސޯޝަލް ސްޓަޑީޒް","Social Studies"],hpe:["ހެލްތު އެންޑް ޕީ.އީ","Health and PE"],arts:["ކްރިއޭޓިވް އާޓް","Creative Art"],business:["ބިޒްނަސް ސްޓަޑީޒް","Business Studies"]};
+const sn=k=>(SUBJ[k]||[k,k])[LANG==="en"?1:0];
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fd=s=>{if(!s)return "";const d=new Date(String(s).slice(0,10)+"T00:00:00");return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;};
+async function rpc(fn,args){const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||T("މައްސަލައެއް ދިމާވި","Something went wrong"));return j;}
+function setLang(l){LANG=l;try{localStorage.setItem("ks_plang",l)}catch(e){}document.documentElement.lang=l==="en"?"en":"dv";document.documentElement.dir=l==="en"?"ltr":"rtl";document.body.className=l==="en"?"":"dv";draw();}
+function chrome(){$("#lang").textContent=LANG==="en"?"ދިވެހި":"EN";$("#sub").textContent=T("ބެލެނިވެރިންގެ ޕޯޓަލް","Parent portal");const o=$("#out");o.hidden=!S.data;o.textContent=T("ނިކުމެވަޑައިގަންނަވާ","Sign out");$("#foot").textContent="© Kon'dey School"; }
+function login(){
+  if(S.step==="id")return `<div class="card login"><h2>${T("ބެލެނިވެރިންގެ ޕޯޓަލް","Parent portal")}</h2><p>${T("ދަރިވަރުގެ އައިޑީ ކާޑު ނަންބަރު ލިޔުއްވާ. ރަޖިސްޓަރީ ކުރެވިފައިވާ ފޯނު ނަންބަރަށް ކޯޑެއް ފޮނުވާނެ.","Enter your child's ID card number. A code will be sent to the phone number registered with the school.")}</p>
+  <form id="fid"><label for="idn">${T("އައިޑީ ކާޑު ނަންބަރު","ID card number")}</label><input id="idn" autocomplete="off" autocapitalize="characters" placeholder="A123456" value="${esc(S.id)}" required><button class="btn" ${S.busy?"disabled":""}>${S.busy?"…":T("ކޯޑު ފޮނުއްވާ","Send code")}</button></form>${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}</div>`;
+  return `<div class="card login"><h2>${T("ކޯޑު ލިޔުއްވާ","Enter the code")}</h2><p>${T("ރަޖިސްޓަރީ ކުރެވިފައިވާ ފޯނަށް 6 ޑިޖިޓްގެ ކޯޑެއް ފޮނުއްވީމެވެ (ID ރަޖިސްޓަރީ ވެފައިވާނަމަ). ކޯޑު ހިފެހެއްޓެނީ 10 މިނިޓަށެވެ.","If this ID is registered, a 6-digit code was sent to the parent's phone. It is valid for 10 minutes.")}</p>
+  <form id="fotp"><label for="otp">${T("6 ޑިޖިޓް ކޯޑު","6-digit code")}</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><button class="btn" ${S.busy?"disabled":""}>${S.busy?"…":T("ވަދެވަޑައިގަންނަވާ","Sign in")}</button></form>
+  ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}<button class="lnk" id="again" type="button">${T("އިތުރު ކޯޑެއް ހުށަހަޅާ / ID ބަދަލުކުރޭ","Send a new code / change ID")}</button></div>`;}
+function att(k){const a=k.attendance||{},d=+a.days||0,r=d?Math.round(((+a.present||0)+(+a.late||0))/d*1000)/10:0,rc=r<90?"bad":r<95?"warn":"ok";
+  const kt=x=>x.k==="mc"?T("ބަލި (އެމްސީ)","Sick (MC)"):x.k==="sick"?T("ބަލި","Sick"):x.s==="l"?T("ލަސް","Late"):T("ނެތް","Absent"),kc=x=>x.k==="mc"?"p-mc":x.k==="sick"?"p-sick":x.s==="l"?"p-l":"p-a";
+  return `<div class="card"><div class="tiles"><div class="tile ${rc}"><b>${d?r+"%":"—"}</b><span>${T("ހާޒިރީގެ ރޭޓް","Attendance rate")}</span></div><div class="tile"><b>${d}</b><span>${T("ސްކޫލް ދުވަސް","School days")}</span></div><div class="tile ok"><b>${a.present||0}</b><span>${T("ހާޒިރު","Present")}</span></div><div class="tile lv"><b>${a.late||0}</b><span>${T("ލަސް","Late")}</span></div><div class="tile bad"><b>${a.absent||0}</b><span>${T("ނެތް","Absent")}</span></div><div class="tile warn"><b>${(+a.sick||0)+(+a.mc||0)}</b><span>${T("ބަލި","Sick")}</span></div></div></div>
+  <div class="card"><h3>${T("ނެތްދުވަސްތަކާއި ލަސްވި ދުވަސްތައް","Absences and late days")}</h3>${(a.recent||[]).length?(a.recent||[]).map(x=>`<div class="row"><span class="lt">${fd(x.d)}</span><span><span class="pill ${kc(x)}">${kt(x)}</span>${x.r?` <small class="tt${thc(x.r)}"> ${esc(x.r)}</small>`:""}</span></div>`).join(""):`<div class="empty">${T("ނެތްދުވަހެއް ނެތް 🎉","No absences or late days 🎉")}</div>`}</div>`;}
+function rcv(k){const TT=k.terms||[];if(!TT.length)return `<div class="card empty">${T("ފާސްކުރެވިފައިވާ ރިޕޯޓް ކާޑެއް އަދި ނެތް","No approved report card is available yet.")}</div>`;
+  const t=TT[Math.min(S.term,TT.length-1)],F=t.fields||{},subs=Object.keys(SUBJ).filter(s=>[s+"_comment",s+"_marks",s+"_fa"].some(x=>F[x]!=null&&F[x]!==""));
+  const sel=TT.length>1?`<select class="sel" id="tsel">${TT.map((x,i)=>`<option value="${i}"${i===S.term?" selected":""}>${esc(LANG==="en"?x.name_en||x.name_dv:x.name_dv||x.name_en)}</option>`).join("")}</select>`:`<h3 style="margin-bottom:10px">${esc(LANG==="en"?t.name_en||t.name_dv:t.name_dv||t.name_en)}</h3>`;
+  const cm=(l,v)=>v?`<div class="sub"><h3>${l}</h3><p class="${thc(v).trim()}">${esc(v)}</p></div>`:"";
+  return `<div class="card">${sel}${cm(T("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key competencies comment"),F.key_comment)}${cm(T("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class teacher's comment"),F.general_comment)}
+  ${subs.map(s=>`<div class="sub"><h3>${sn(s)}</h3>${F[s+"_comment"]?`<p class="${thc(F[s+"_comment"]).trim()}">${esc(F[s+"_comment"])}</p>`:""}<div class="sc">${F[s+"_marks"]!=null&&F[s+"_marks"]!==""?`<span class="pill" style="background:#EEF2FF;color:#3730A3">${T("މާކްސް","Marks")} ${esc(F[s+"_marks"])}</span>`:""}${["fa","ma","a"].map(x=>F[s+"_"+x]!=null&&F[s+"_"+x]!==""?`<span class="pill s-${x==="fa"?"f":x==="ma"?"m":"a"}">${x.toUpperCase()} ${esc(F[s+"_"+x])}</span>`:"").join("")}</div></div>`).join("")}
+  <p class="tt">${T("FA = ފުރިހަމައަށް ހާސިލްވި، MA = ބައެއް ހާސިލްވި، A = ހާސިލްވަމުން އަންނަ","FA = fully achieved, MA = mostly achieved, A = achieving (number of outcomes)")}</p></div>`;}
+function afl(k){const A=k.afl||[];if(!A.length)return `<div class="card empty">${T("އަދި ސްކޯއެއް ނެތް","No learning scores to show yet.")}</div>`;
+  const cur=A.find(x=>x.subject===S.subj)||A[0],pc=r=>r==="Fully Achieved"?["s-f","FA"]:r==="Mostly Achieved"?["s-m","MA"]:["s-a","A"];
+  return `<div class="card"><select class="sel" id="ssel">${A.map(x=>`<option value="${x.subject}"${x.subject===cur.subject?" selected":""}>${sn(x.subject)}</option>`).join("")}</select>
+  <div class="tw"><table><thead><tr><th>${T("ތާރީޚު","Date")}</th><th>${T("އައުޓްކަމް","Outcome")}</th><th>${T("އިންޑިކޭޓަރު","Indicator")}</th><th>${T("ސްކޯ","Score")}</th></tr></thead><tbody>${cur.rows.map(x=>{const p=pc(x.r);return `<tr><td><span class="lt">${fd(x.d)}</span></td><td class="${thc(x.o).trim()}">${esc(x.o)}</td><td class="${thc(x.t).trim()}">${esc(x.t)}</td><td><span class="pill ${p[0]}">${p[1]}</span></td></tr>`;}).join("")}</tbody></table></div>
+  <p class="tt">FA = ${T("ފުރިހަމައަށް ހާސިލްވި","Fully Achieved")} · MA = ${T("ބައެއް ހާސިލްވި","Mostly Achieved")} · A = ${T("ހާސިލްވަމުން އަންނަ","Achieving")}</p></div>`;}
+function dash(){const K=S.data.students||[];if(!K.length)return `<div class="card empty">${T("މި ފޯނު ނަންބަރާ ގުޅޭ ދަރިވަރެއް ނުފެނުނު","No students found for this phone number.")}</div>`;
+  const k=K[Math.min(S.kid,K.length-1)];
+  return `${K.length>1?`<div class="kids">${K.map((x,i)=>`<button type="button" class="kid${i===S.kid?" on":""}" data-kid="${i}"><b class="${thc(LANG==="en"?x.name_en:x.name_dv).trim()}">${esc(LANG==="en"?x.name_en||x.name_dv:x.name_dv||x.name_en)}</b><small>${esc(x.grade||"")}${x.section?" "+esc(x.section):""}</small></button>`).join("")}</div>`:""}
+  <div class="card hello"><h2 class="${thc(LANG==="en"?k.name_en:k.name_dv).trim()}">${esc(LANG==="en"?k.name_en||k.name_dv:k.name_dv||k.name_en)}</h2><small>${esc(k.grade||"")}${k.section?" · "+esc(k.section):""} · <span class="lt">${esc(k.id_no||"")}</span></small></div>
+  <div class="tabs">${[["att","ހާޒިރީ","Attendance"],["rc","ރިޕޯޓް ކާޑު","Report card"],["afl","ދަސްކުރުން","Learning"]].map(([a,dv,en])=>`<button type="button" class="${S.tab===a?"on":""}" data-tab="${a}">${T(dv,en)}</button>`).join("")}</div>
+  ${S.tab==="rc"?rcv(k):S.tab==="afl"?afl(k):att(k)}`;}
+function draw(){chrome();$("#app").innerHTML=S.data?dash():login();const f=$("#idn")||$("#otp");if(f&&!S.data)f.focus();}
+async function load(){S.busy=1;draw();try{S.data=await rpc("parent_data",{p_token:S.tok});}catch(e){S.tok=null;try{sessionStorage.removeItem("ks_ptok")}catch(x){}S.step="id";S.err=e.message;}S.busy=0;draw();}
+document.addEventListener("submit",async e=>{e.preventDefault();
+  if(e.target.id==="fid"){S.id=$("#idn").value.trim();S.err="";S.busy=1;draw();try{await rpc("parent_otp_request",{p_id:S.id});S.step="otp";}catch(x){S.err=x.message;}S.busy=0;draw();}
+  else if(e.target.id==="fotp"){S.err="";S.busy=1;draw();try{const r=await rpc("parent_otp_verify",{p_id:S.id,p_code:$("#otp").value});S.tok=r.token;try{sessionStorage.setItem("ks_ptok",r.token)}catch(x){}await load();return;}catch(x){S.err=x.message;}S.busy=0;draw();}});
+document.addEventListener("click",e=>{const t=e.target;let b;
+  if(t.closest("#lang")){setLang(LANG==="en"?"dv":"en");return;}
+  if(t.closest("#out")){S.data=null;S.tok=null;S.step="id";S.id="";S.err="";try{sessionStorage.removeItem("ks_ptok")}catch(x){}draw();return;}
+  if(t.closest("#again")){S.step="id";S.err="";draw();return;}
+  if(b=t.closest("[data-kid]")){S.kid=+b.dataset.kid;S.term=0;S.subj="";draw();return;}
+  if(b=t.closest("[data-tab]")){S.tab=b.dataset.tab;draw();return;}});
+document.addEventListener("change",e=>{if(e.target.id==="tsel"){S.term=+e.target.value;draw();}if(e.target.id==="ssel"){S.subj=e.target.value;draw();}});
+setLang(LANG);if(S.tok)load();
+</script>
+</body>
+</html>
