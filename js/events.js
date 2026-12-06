@@ -85,6 +85,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(t.closest("[data-rcadmin]")){RC.view="admin";RC.cls="";await rcStaff();render();return;}
   if(t.closest("[data-rcreg]")){try{RC.reg=await rpc("rc_registry");}catch(er){alert(er.message);}render();return;}
   if(b=t.closest("[data-rgpdf]")){rgPrint();return;}
+  if(b=t.closest("[data-vhprint]")){vhPrint();return;}
   if(b=t.closest("[data-vcprint]")){vcPrint();return;}
   if(b=t.closest("[data-rcedit]")){rcEditForm(b.dataset.rcedit);return;}
   if(t.closest("[data-rcecancel]")){rgClose();return;}
