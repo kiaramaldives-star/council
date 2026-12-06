@@ -55,12 +55,17 @@ input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
 .tt{font-size:14px;color:var(--mut)}
 [dir=rtl] .lt{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .th{direction:rtl;text-align:right}
-.ahero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.ring{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#E5E7EB 0);display:grid;place-items:center;flex:none}
-.ring>div{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
-.ring b{font-size:26px;color:var(--c)}.ring small{color:var(--mut);font-size:13px}
-.ahs{flex:1;min-width:220px}.abar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:#E5E7EB;margin-bottom:12px}.abar i{display:block;min-width:4px}
-.aleg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-bottom:8px}.aleg div{display:flex;align-items:center;gap:8px;font-size:15px}.aleg i{width:10px;height:10px;border-radius:50%;flex:none}.aleg b{margin-inline-start:auto;font-size:15px}.aleg b em{font-style:normal;font-weight:500;color:var(--mut);font-size:12.5px;margin-inline-start:5px}
+.ahero{display:block}
+.ahtop{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.ring{width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#E5E7EB 0);display:grid;place-items:center;flex:none}
+.ring>div{width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.ring b{font-size:22px;color:var(--c)}
+.ahi{display:flex;flex-direction:column;gap:3px;min-width:0}.ahi small{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.06em}.ahi strong{font-size:22px;line-height:1.2}
+.abar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;background:#E5E7EB;margin-bottom:14px}.abar i{display:block;min-width:4px}
+.aleg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.aleg div{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"dot lab" "pct pct" "cnt cnt";align-items:center;column-gap:7px;row-gap:1px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 20%,#fff)}
+.aleg i{grid-area:dot;width:10px;height:10px;border-radius:50%;background:var(--c)}.aleg span{grid-area:lab;font-size:14px;font-weight:600;color:var(--ink)}
+.aleg b{grid-area:pct;font-size:24px;line-height:1.15;color:var(--c);margin-top:2px}.aleg em{grid-area:cnt;font-style:normal;font-size:12.5px;color:var(--mut)}
 .am{margin-top:18px}.amh{display:flex;justify-content:space-between;align-items:center;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.02em;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .mc{display:flex;gap:10px;font-style:normal;font-weight:600;font-size:12.5px;color:var(--mut)}.mc i{display:inline-flex;align-items:center;gap:4px;font-style:normal}.mc u{width:8px;height:8px;border-radius:50%;background:#16A34A}.mc .d-l u{background:#7E22CE}.mc .d-a u{background:#DC2626}
 .ae{display:flex;gap:14px;align-items:center;background:color-mix(in srgb,var(--c) 7%,#fff);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:16px;padding:10px 12px;margin-bottom:8px}
@@ -112,8 +117,10 @@ function att(k){const a=k.attendance||{},d=+a.days||0,pr=+a.present||0,la=+a.lat
   const mk=g=>Object.keys(g).sort().reverse().map(m=>`<div class="am"><div class="amh"><span class="lt">${mn(m)}</span><span class="mc">${mc(g[m])}</span></div>${g[m].map(x=>`<div class="ae${x.s==="p"?" ok":""}" style="--c:${kc(x)}"><div class="ad"><small class="wd">${wd(x.d)}</small><b>${+String(x.d).slice(8,10)}</b><small>${MON[+String(x.d).slice(5,7)-1].slice(0,3)}</small></div><div class="ab"><span class="pill" style="background:${kc(x)}1A;color:${kc(x)}">${kt(x)}</span>${x.r?`<p class="${thc(x.r).trim()}">${esc(x.r)}</p>`:""}${mb(x.m,x.t,x.d)}</div></div>`).join("")}</div>`).join("");
   const list=mk(grp),ga={};(a.all||[]).forEach(x=>{const m=String(x.d).slice(0,7);(ga[m]=ga[m]||[]).push(x);});
   const full=mk(ga);
-  return `<div class="card ahero"><div class="ring" style="--p:${r};--c:${col}"><div><b class="lt">${d?r+"%":"—"}</b><small>${T("ހާޒިރީ","Attendance")}</small></div></div>
-  <div class="ahs"><div class="abar">${bar}</div><div class="aleg">${seg.map(x=>`<div><i style="background:${x[1]}"></i><span>${x[2]}</span><b class="lt">${pc(x[0])}<em>${x[0]}</em></b></div>`).join("")}</div><small class="tt">${T("ސްކޫލް ދުވަސް","School days")}: <span class="lt">${d}</span></small></div></div>
+  const lv=r>=95?T("މޮޅު","Excellent"):r>=90?T("ރަނގަޅު","Good"):T("ސަމާލުކަމެއް ދޭންޖެހޭ","Needs attention");
+  return `<div class="card ahero"><div class="ahtop"><div class="ring" style="--p:${r};--c:${col}"><div><b class="lt">${d?r+"%":"—"}</b></div></div>
+  <div class="ahi"><small>${T("ހާޒިރީ","Attendance")}</small><strong style="color:${col}">${d?lv:"—"}</strong><span class="tt">${T("ސްކޫލް ދުވަސް","School days")}: <b class="lt">${d}</b></span></div></div>
+  <div class="abar">${bar}</div><div class="aleg">${seg.map(x=>`<div style="--c:${x[1]}"><i></i><span>${x[2]}</span><b class="lt">${pc(x[0])}</b><em class="lt">${x[0]} ${T("ދުވަސް","days")}</em></div>`).join("")}</div></div>
   <div class="card"><h3>${T("ނެތްދުވަސްތަކާއި ލަސްވި ދުވަސްތައް","Absences and Late Days")}</h3>${list||`<div class="empty">${T("ނެތްދުވަހެއް ނެތް 🎉","No absences or late days 🎉")}</div>`}</div>
   ${full?`<div class="card"><h3>${T("ހުރިހާ ހާޒިރީ","All Attendance")}</h3>${full}</div>`:""}`;}
 function rcv(k){const TT=k.terms||[];if(!TT.length)return `<div class="card empty">${T("ފާސްކުރެވިފައިވާ ރިޕޯޓް ކާޑެއް އަދި ނެތް","No approved report card is available yet.")}</div>`;
