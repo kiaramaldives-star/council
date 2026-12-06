@@ -99,7 +99,7 @@ function att(k){const a=k.attendance||{},d=+a.days||0,pr=+a.present||0,la=+a.lat
   const bar=d?seg.map(x=>x[0]?`<i style="flex:${x[0]};background:${x[1]}" title="${x[2]}"></i>`:"").join(""):"";
   const grp={};(a.recent||[]).forEach(x=>{const m=String(x.d).slice(0,7);(grp[m]=grp[m]||[]).push(x);});
   const mn=m=>{const [y,mo]=m.split("-");return `${MON[+mo-1]} ${y}`;};
-  const mb=m=>{m=String(m||"").trim();if(!m||/^imported$/i.test(m))return "";if(m.includes("@"))m=m.split("@")[0].replace(/[._]/g," ").replace(/\b\w/g,c=>c.toUpperCase());return `<small class="tt${thc(m)}">${T("ހާޒިރީ ޖެއްސެވީ","Marked by")}: ${esc(m)}</small>`;};
+  const mb=m=>{m=String(m||"").trim();if(!m||/^imported$/i.test(m))return "";if(m.includes("@"))m=m.split("@")[0].replace(/[._]/g," ").replace(/\b\w/g,c=>c.toUpperCase());return `<small class="tt${thc(m)}">${T("ހާޒިރީ މާކް ކުރީ","Marked by")}: ${esc(m)}</small>`;};
   const mk=g=>Object.keys(g).sort().reverse().map(m=>`<div class="am"><div class="amh"><span class="lt">${mn(m)}</span><b>${g[m].length}</b></div>${g[m].map(x=>`<div class="ae" style="--c:${kc(x)}"><div class="ad"><b>${+String(x.d).slice(8,10)}</b><small>${MON[+String(x.d).slice(5,7)-1].slice(0,3)}</small></div><div class="ab"><span class="pill" style="background:${kc(x)}1A;color:${kc(x)}">${kt(x)}</span>${x.r?`<p class="${thc(x.r).trim()}">${esc(x.r)}</p>`:""}${mb(x.m)}</div></div>`).join("")}</div>`).join("");
   const list=mk(grp),ga={};(a.all||[]).forEach(x=>{const m=String(x.d).slice(0,7);(ga[m]=ga[m]||[]).push(x);});
   const full=mk(ga);
