@@ -231,7 +231,7 @@ document.addEventListener("change",e=>{const t=e.target;
 document.addEventListener("input",e=>{if(e.target.id==="blQ"){BL.q=e.target.value;clearTimeout(BL.qt);BL.qt=setTimeout(()=>{render();const q=$("#blQ");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}},250);}});
 
 
-const TGRP={home:0,myatt:0,myleave:0,mypay:0,meet:0,otw:0,hol:0,all:1,report:1,afl:1,unit:1};
+const TGRP={home:0,myatt:0,myleave:0,mypay:0,meet:0,otw:0,hol:0,all:1,report:1,afl:1,unit:1,hrep:2,staff:2};
 const TGN=[LG("މަގޭ ކަންތައް","My work"),LG("ކްލާސްތައް","Classes"),LG("އޮފީސް","Office")];
 const tabGroup=k=>k in TGRP?TGRP[k]:2;
 function groupTabs(t){if(!t||t.dataset.g)return;const it=[];
