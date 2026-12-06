@@ -57,6 +57,11 @@ input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
 .sel{width:100%;padding:11px;border:1px solid #D1D5DB;border-radius:12px;font:inherit;background:#fff;margin-bottom:12px}
 .sub{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}.sub h3{font-size:18px;color:var(--p);margin-bottom:6px}
 .sub p{margin:6px 0;white-space:pre-wrap}.sc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip,.kid{color:var(--ink)}.chip.on{background:#FFF1F2;border-color:var(--p)}
+.lrs{display:flex;flex-direction:column;gap:10px}.lr{border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:14px;padding:12px 14px;background:#fff}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.ld{color:var(--mut);font-size:13px;font-weight:600}
+.oc{display:inline-block;background:var(--bg);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;color:var(--p);margin-bottom:4px}
+.lo{margin:0 0 8px;font-weight:700;font-size:15px;line-height:1.45}.li{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.5;color:#374151}.li small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th{background:var(--bg);color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;text-align:start;padding:8px}td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .empty{color:var(--mut);text-align:center;padding:20px 8px}
 .tt{font-size:14px;color:var(--mut)}
@@ -143,8 +148,8 @@ function afl(k){const A=k.afl||[];if(!A.length)return `<div class="card empty">$
   const f=S.rf&&cnt[S.rf]?S.rf:"",rows=f?cur.rows.filter(r=>r.r===f):cur.rows,lb=x=>RT[x][3][LANG==="en"?1:0];
   const pill=x=>{const t=RT[x]||RT.Achieving;return `<span class="pill" style="background:${t[1]};color:${t[2]}">${lb(RT[x]?x:"Achieving")}</span>`;};
   return `<div class="card"><select class="sel" id="ssel">${A.map(x=>`<option value="${x.subject}"${x.subject===cur.subject?" selected":""}>${sn(x.subject)}</option>`).join("")}</select>
-  <div class="chips"><button type="button" class="chip${f?"":" on"}" data-rf="">${T("ހުރިހާ","All")} <b class="lt">${cur.rows.length}</b></button>${keys.filter(x=>cnt[x]).map(x=>`<button type="button" class="chip${f===x?" on":""}" data-rf="${x}" style="--bg:${RT[x][1]};--fg:${RT[x][2]}"><i></i>${lb(x)} <b class="lt">${cnt[x]}</b></button>`).join("")}</div>
-  <div class="tw"><table><thead><tr><th>${T("ތާރީޚު","Date")}</th><th>${T("އައުޓްކަމް","Outcome")}</th><th>${T("އިންޑިކޭޓަރު","Indicator")}</th><th>${T("ސްކޯ","Score")}</th></tr></thead><tbody>${rows.map(x=>`<tr><td><span class="lt">${fd(x.d)}</span></td><td class="${thc(x.o).trim()}">${esc(x.o)}</td><td class="${thc(x.t).trim()}">${esc(x.t)}</td><td>${pill(x.r)}</td></tr>`).join("")}</tbody></table></div></div>`;}
+  <div class="abar" style="margin-bottom:12px">${keys.filter(x=>cnt[x]).map(x=>`<i style="flex:${cnt[x]};background:${RT[x][1]}" title="${lb(x)}"></i>`).join("")}</div><div class="chips"><button type="button" class="chip${f?"":" on"}" data-rf="">${T("ހުރިހާ","All")} <b class="lt">${cur.rows.length}</b></button>${keys.filter(x=>cnt[x]).map(x=>`<button type="button" class="chip${f===x?" on":""}" data-rf="${x}" style="--bg:${RT[x][1]};--fg:${RT[x][2]}"><i></i>${lb(x)} <b class="lt">${cnt[x]}</b></button>`).join("")}</div>
+  <div class="lrs">${rows.map(x=>{const o=String(x.o||""),mm=o.match(/^([A-Za-z]{2,}\d+[A-Za-z]*)\s+([\s\S]*)$/),t=RT[x.r]||RT.Achieving;return `<div class="lr" style="--c:${t[1]}"><div class="lh"><span class="lt ld">${fd(x.d)}</span>${pill(x.r)}</div>${mm?`<span class="oc lt">${esc(mm[1])}</span>`:""}<p class="lo ${thc(o).trim()}">${esc(mm?mm[2]:o)}</p><div class="li ${thc(x.t).trim()}"><small>${T("އިންޑިކޭޓަރު","Indicator")}</small>${esc(x.t)}</div></div>`}).join("")}</div></div>`;}
 function dash(){const K=S.data.students||[];if(!K.length)return `<div class="card empty">${T("މި ފޯނު ނަންބަރާ ގުޅޭ ދަރިވަރެއް ނުފެނުނު","No students found for this phone number.")}</div>`;
   const k=K[Math.min(S.kid,K.length-1)];
   const nm=x=>LANG==="en"?x.name_en||x.name_dv||"":x.name_dv||x.name_en||"",ini=x=>(Array.from(String(nm(x)).trim())[0]||"?").toUpperCase(),fn=x=>String(nm(x)).trim().split(/\s+/)[0],gr=x=>(x.grade||"")+(x.section?" "+x.section:"");
