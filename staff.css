@@ -1416,3 +1416,4 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 @font-face{font-family:FarumaReal;src:url("/Faruma%20V2.0%20(official%20release).ttf") format("truetype");font-display:swap}
 .afdv{font-family:FarumaReal,Faruma,sans-serif!important;font-weight:400!important;font-size:1.2em;line-height:2;direction:rtl;text-align:right}
 .afdv em{font-style:normal}
+.aftb{display:flex;gap:8px;flex-wrap:wrap}.aftb .btn{width:auto}

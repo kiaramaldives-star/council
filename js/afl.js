@@ -59,7 +59,7 @@ function aflDet(D){const x=D.indicators.find(y=>y.id===AFL.sel);if(!x)return `<p
 function aflInd(D){const I=D.indicators,g={};I.forEach(x=>{const s=x.strand||"—";(g[s]=g[s]||{});(g[s][x.code]=g[s][x.code]||[]).push(x);});
   const list=Object.keys(g).map(s=>`<div class="afstr"><h4 class="h">${esc(s)}</h4>${Object.keys(g[s]).map(c=>{const L=g[s][c];return `<div class="afout"><div class="afoh"><b>${esc(c)}</b><span dir="auto" class="${aflTh(L[0].outcome).trim()}">${esc((L[0].outcome||"").replace(/^[A-Z]+\d+\s*:\s*/,""))}</span></div>
       ${L.map(x=>`<div class="afir"><span class="afl">${esc(x.letter)}</span><div class="afit${aflTh(x.text)}" dir="auto">${esc(x.text)}<small>${x.date?aflD(x.date):`<em class="afnd">${LG("ތާރީޚެއް ނެތް","No date")}</em>`}</small></div><div class="afia"><button type="button" class="btn sm ghost" data-afedit="${x.id}">${LG("ބަދަލު","Edit")}</button><button type="button" class="btn sm ghost" data-afdel="${x.id}">${LG("ފޮހެލާ","Delete")}</button></div></div>`).join("")}</div>`;}).join("")}</div>`).join("");
-  return `<div class="card"><div class="aftop"><div><b class="num">${I.length}</b> <span>${LG("އިންޑިކޭޓަރު","indicators")}</span> · <b class="num">${new Set(I.map(x=>x.code)).size}</b> <span>${LG("އައުޓްކަމް","outcomes")}</span></div><button type="button" class="btn" data-afedit="">+ ${LG("އިންޑިކޭޓަރެއް އިތުރުކުރައްވާ","Add indicator")}</button></div>${list||`<p class="pct">${LG("އިންޑިކޭޓަރު ނެތް","No indicators yet.")}</p>`}</div>`;}
+  return `<div class="card"><div class="aftop"><div><b class="num">${I.length}</b> <span>${LG("އިންޑިކޭޓަރު","indicators")}</span> · <b class="num">${new Set(I.map(x=>x.code)).size}</b> <span>${LG("އައުޓްކަމް","outcomes")}</span></div><div class="aftb">${ME&&ME.admin?`<button type="button" class="btn ghost" data-afoi>⬆ ${LG("އައުޓްކަމް އަދި އިންޑިކޭޓަރު އަޕްލޯޑް","Upload outcomes & indicators")}</button><input type="file" id="afoif" accept=".xlsx,.xlsm" hidden>`:""}<button type="button" class="btn" data-afedit="">+ ${LG("އިންޑިކޭޓަރެއް އިތުރުކުރައްވާ","Add indicator")}</button></div></div>${list||`<p class="pct">${LG("އިންޑިކޭޓަރު ނެތް","No indicators yet.")}</p>`}</div>`;}
 function aflForm(id){const D=AFL.data,x=id?D.indicators.find(y=>y.id===id):null,v=x||{},c=AFL.cur;
   const m=document.createElement("div");m.id="rgModal";m.className="mdl";
   const f=(k,l,val,tag)=>`<label class="full"><span>${l}</span>${tag==="ta"?`<textarea dir="auto" rows="3" data-f="${k}">${esc(val||"")}</textarea>`:`<input dir="auto" data-f="${k}" value="${esc(val||"")}"${k==="date"?' type="date"':""}>`}</label>`;
@@ -139,6 +139,27 @@ function aflImpForm(){const {P,miss}=AFL.imp,c=AFL.cur,en=LANG==="en",nd=P.indic
   <p class="pct"><b>${en?"This replaces all current outcomes, indicators and scores for this class and subject.":"މި ކްލާހާއި ސަބްޖެކްޓްގެ މިހާރުގެ ހުރިހާ ޑޭޓާއެއް ބަދަލުވާނެ."}</b></p></div>
   <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="afFm"></div><button class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button class="btn" data-afimpgo>${LG("އިމްޕޯޓްކުރޭ","Import")}</button></div></div>`;
   document.body.appendChild(m);document.body.classList.add("mdl-open");}
+
+/* ---------- Outcomes & indicators upload (admin only; keeps scores) ---------- */
+function aflOiParse(wb){const nm=wb.SheetNames.find(x=>x.trim().toLowerCase()==="outcomeindicator")||wb.SheetNames[0],R=aflAr(wb.Sheets[nm]);
+  const hi=R.findIndex(r=>r.some(c=>/^indicator$/i.test(aflTx(c))));if(hi<0)throw new Error(LANG==="en"?"Could not find the header row (Code, Outcomes, Indicator, …).":"ހެޑަރ ނުފެނުނު.");
+  const H=R[hi].map(c=>aflTx(c).toLowerCase()),ix=(...k)=>H.findIndex(h=>k.includes(h)),cC=ix("code"),cO=ix("outcomes","outcome"),cI=ix("indicator"),cK=ix("indicator code"),cS=ix("strand"),cB=ix("sub strand","substrand","sub-strand");
+  let cL=cI+1;if(cL===cK||H[cL])cL=-1;const out=[],seen={};
+  R.slice(hi+1).forEach(r=>{let code=aflTx(r[cC]),text=aflTx(r[cI]);if(!code||!text||code.startsWith("#"))return;
+    let letter=cL>=0?aflTx(r[cL]):"";if(!letter&&cK>=0){const k=aflTx(r[cK]).split(" ");letter=k.length>1?k[k.length-1]:"";}
+    letter=letter||"A";const key=code+" "+letter;if(seen[key])return;seen[key]=1;
+    out.push({code,letter,outcome:aflTx(r[cO]),text,strand:cS>=0?aflTx(r[cS]):"",sub:cB>=0?aflTx(r[cB]):""});});
+  if(!out.length)throw new Error(LANG==="en"?"No outcomes or indicators found in the file.":"އައުޓްކަމް ނުވަތަ އިންޑިކޭޓަރު ނުފެނުނު.");return out;}
+async function aflOiPick(file){const D=AFL.data;
+  try{await (typeof loadXLSX==="function"?loadXLSX():xlLoad());const I=aflOiParse(XLSX.read(await file.arrayBuffer(),{type:"array"})),have=new Set((D.indicators||[]).map(x=>x.code+" "+x.letter)),nw=I.filter(x=>!have.has(x.code+" "+x.letter)).length;
+    AFL.oi={p:{grade:AFL.cur.grade,subject:AFL.cur.subject,indicators:I},nw,up:I.length-nw};aflOiForm();}
+  catch(e){alert(e.message||"Error");}}
+function aflOiForm(){const {nw,up,p}=AFL.oi,en=LANG==="en",m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${LG("އައުޓްކަމް އަދި އިންޑިކޭޓަރު އަޕްލޯޑް","Upload outcomes & indicators")}</b><small>${aflCls(AFL.cur)}</small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+  <div class="mdlbd"><p><b class="num">${p.indicators.length}</b> ${en?"indicators in the file":"ފައިލްގައި"} · <b class="num">${nw}</b> ${en?"new":"އާ"} · <b class="num">${up}</b> ${en?"will be updated":"އަދާހަމަވާނެ"}</p>
+  <p class="pct">${en?"Existing scores and dates are kept. Indicators that are not in the file are not removed.":"މިހާރު ހުރި ސްކޯއާއި ތާރީޚު ބާކީވާނެ. ފައިލްގައި ނެތް އިންޑިކޭޓަރުތައް ނުފޮހޭނެ."}</p></div>
+  <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="afFm"></div><button class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button class="btn" data-afoigo>${LG("އަޕްލޯޑް","Upload")}</button></div></div>`;
+  document.body.appendChild(m);document.body.classList.add("mdl-open");}
 /* ---------- actions ---------- */
 function aflKeep(fn){const t=document.querySelector(".aftw"),l=t?t.scrollLeft:0,y=window.scrollY;fn();render();const n=document.querySelector(".aftw");if(n)n.scrollLeft=l;window.scrollTo(0,y);}
 function aflSetCell(b,r){const [i,s]=b.dataset.afcell.split("|"),k=i+"|"+s,x=AFR.find(y=>y[0]===r);
@@ -150,6 +171,10 @@ async function aflSave(btn){const D=AFL.data,ch=Object.keys(AFL.pend).map(k=>{co
   try{await rpc("afl_scores_save",{p:ch});ch.forEach(c=>{const k=c.i+"|"+c.s;if(c.r)AFL.sc[k]=c.r;else delete AFL.sc[k];});AFL.pend={};AFL.msg=`<span class="ok">${LANG==="en"?`Saved (${ch.length} change${ch.length===1?"":"s"}).`:`ރައްކާކުރެވިއްޖެ (${ch.length}).`}</span>`;aflKeep(()=>{});}
   catch(e){btn.disabled=false;if(m){m.className="msg err";m.textContent=e.message;}}}
 document.addEventListener("click",async e=>{const t=e.target;let b;
+  if(b=t.closest("[data-afoi]")){const f=$("#afoif");if(f){f.value="";f.click();}return;}
+  if(b=t.closest("[data-afoigo]")){const fm=$("#afFm");b.disabled=true;if(fm){fm.className="msg";fm.textContent="...";}
+    try{const r=await rpc("afl_outcomes_import",{p:AFL.oi.p});rgClose();AFL.oi=null;AFL.data=null;AFL.busy=0;AFL.init=0;aflInit();alert(LANG==="en"?`Added ${r.added}, updated ${r.updated}.`:`އިތުރުކުރެވުނު ${r.added}، އަދާހަމަވި ${r.updated}.`);render();}
+    catch(x){b.disabled=false;if(fm){fm.className="msg err";fm.textContent=x.message;}}return;}
   if(b=t.closest("[data-afimp]")){const f=$("#afimpf");if(f){f.value="";f.click();}return;}
   if(b=t.closest("[data-afimpgo]")){const fm=$("#afFm");b.disabled=true;if(fm){fm.className="msg";fm.textContent="...";}
     try{const r=await rpc("afl_import",{p:AFL.imp.p});rgClose();AFL.imp=null;AFL.data=null;AFL.busy=0;AFL.init=0;aflInit();alert((LANG==="en"?`Imported ${r.indicators} indicators and ${r.scores} scores.`:`${r.indicators} އިންޑިކޭޓަރާއި ${r.scores} ސްކޯ އިމްޕޯޓްކުރެވިއްޖެ.`));render();}
@@ -175,6 +200,7 @@ document.addEventListener("change",async e=>{const t=e.target;
   if(t.matches("[data-afact]")){const x=AFL.me[+t.dataset.afact];t.disabled=true;
     try{await rpc("afl_active_set",{p_grade:x.grade,p_subject:x.subject,p_on:t.checked});x.active=t.checked;}catch(err){t.checked=!t.checked;alert(err.message);}render();return;}
   if(t.id==="afimpf"&&t.files[0]){aflImpPick(t.files[0]);return;}
+  if(t.id==="afoif"&&t.files[0]){aflOiPick(t.files[0]);return;}
   if(t.matches("[data-afcls]")){AFL.cur=AFL.me[+t.value]||AFL.cur;AFL.data=null;AFL.busy=0;AFL.pend={};render();return;}
   if(t.matches("[data-afstu]")){AFL.stu=t.value;render();return;}
   if(t.matches("[data-afrng]")){AFL[t.dataset.afrng]=t.value;render();return;}
