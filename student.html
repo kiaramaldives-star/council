@@ -60,7 +60,7 @@ input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
 .ring>div{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
 .ring b{font-size:26px;color:var(--c)}.ring small{color:var(--mut);font-size:13px}
 .ahs{flex:1;min-width:220px}.abar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:#E5E7EB;margin-bottom:12px}.abar i{display:block;min-width:4px}
-.aleg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-bottom:8px}.aleg div{display:flex;align-items:center;gap:8px;font-size:15px}.aleg i{width:10px;height:10px;border-radius:50%;flex:none}.aleg b{margin-inline-start:auto}
+.aleg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin-bottom:8px}.aleg div{display:flex;align-items:center;gap:8px;font-size:15px}.aleg i{width:10px;height:10px;border-radius:50%;flex:none}.aleg b{margin-inline-start:auto;font-size:15px}.aleg b em{font-style:normal;font-weight:500;color:var(--mut);font-size:12.5px;margin-inline-start:5px}
 .am{margin-top:18px}.amh{display:flex;justify-content:space-between;align-items:center;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.02em;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .mc{display:flex;gap:10px;font-style:normal;font-weight:600;font-size:12.5px;color:var(--mut)}.mc i{display:inline-flex;align-items:center;gap:4px;font-style:normal}.mc u{width:8px;height:8px;border-radius:50%;background:#16A34A}.mc .d-l u{background:#7E22CE}.mc .d-a u{background:#DC2626}
 .ae{display:flex;gap:14px;align-items:center;background:color-mix(in srgb,var(--c) 7%,#fff);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-radius:16px;padding:10px 12px;margin-bottom:8px}
@@ -101,7 +101,7 @@ function login(){
   ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:""}<button class="lnk" id="again" type="button">${T("އިތުރު ކޯޑެއް ހުށަހަޅާ / ID ބަދަލުކުރޭ","Send a new code / change ID")}</button></div>`;}
 function att(k){const a=k.attendance||{},d=+a.days||0,pr=+a.present||0,la=+a.late||0,ab=+a.absent||0,sk=(+a.sick||0)+(+a.mc||0),r=d?Math.round((pr+la)/d*1000)/10:0,col=r<90?"#B91C1C":r<95?"#C2410C":"#15803D";
   const kt=x=>x.s==="p"?T("ހާޒިރު","Present"):x.k==="mc"?T("ބަލި (އެމްސީ)","Sick (MC)"):x.k==="sick"?T("ބަލި","Sick"):x.s==="l"?T("ލަސް","Late"):T("ނެތް","Absent"),kc=x=>x.s==="p"?"#16A34A":x.k==="mc"?"#B45309":x.k==="sick"?"#EA580C":x.s==="l"?"#7E22CE":"#DC2626";
-  const seg=[[pr,"#16A34A",T("ހާޒިރު","Present")],[la,"#7E22CE",T("ލަސް","Late")],[sk,"#EA580C",T("ބަލި","Sick")],[ab,"#DC2626",T("ނެތް","Absent")]];
+  const seg=[[pr,"#16A34A",T("ހާޒިރު","Present")],[sk,"#EA580C",T("ބަލި","Sick")],[la,"#7E22CE",T("ލަސް","Late")],[ab,"#DC2626",T("ނެތް","Absent")]],pc=n=>d?(Math.round(n/d*1000)/10)+"%":"0%";
   const bar=d?seg.map(x=>x[0]?`<i style="flex:${x[0]};background:${x[1]}" title="${x[2]}"></i>`:"").join(""):"";
   const grp={};(a.recent||[]).forEach(x=>{const m=String(x.d).slice(0,7);(grp[m]=grp[m]||[]).push(x);});
   const mn=m=>{const [y,mo]=m.split("-");return `${MON[+mo-1]} ${y}`;};
@@ -113,7 +113,7 @@ function att(k){const a=k.attendance||{},d=+a.days||0,pr=+a.present||0,la=+a.lat
   const list=mk(grp),ga={};(a.all||[]).forEach(x=>{const m=String(x.d).slice(0,7);(ga[m]=ga[m]||[]).push(x);});
   const full=mk(ga);
   return `<div class="card ahero"><div class="ring" style="--p:${r};--c:${col}"><div><b class="lt">${d?r+"%":"—"}</b><small>${T("ހާޒިރީ","Attendance")}</small></div></div>
-  <div class="ahs"><div class="abar">${bar}</div><div class="aleg">${seg.map(x=>`<div><i style="background:${x[1]}"></i><span>${x[2]}</span><b class="lt">${x[0]}</b></div>`).join("")}</div><small class="tt">${T("ސްކޫލް ދުވަސް","School days")}: <span class="lt">${d}</span></small></div></div>
+  <div class="ahs"><div class="abar">${bar}</div><div class="aleg">${seg.map(x=>`<div><i style="background:${x[1]}"></i><span>${x[2]}</span><b class="lt">${pc(x[0])}<em>${x[0]}</em></b></div>`).join("")}</div><small class="tt">${T("ސްކޫލް ދުވަސް","School days")}: <span class="lt">${d}</span></small></div></div>
   <div class="card"><h3>${T("ނެތްދުވަސްތަކާއި ލަސްވި ދުވަސްތައް","Absences and Late Days")}</h3>${list||`<div class="empty">${T("ނެތްދުވަހެއް ނެތް 🎉","No absences or late days 🎉")}</div>`}</div>
   ${full?`<div class="card"><h3>${T("ހުރިހާ ހާޒިރީ","All Attendance")}</h3>${full}</div>`:""}`;}
 function rcv(k){const TT=k.terms||[];if(!TT.length)return `<div class="card empty">${T("ފާސްކުރެވިފައިވާ ރިޕޯޓް ކާޑެއް އަދި ނެތް","No approved report card is available yet.")}</div>`;
