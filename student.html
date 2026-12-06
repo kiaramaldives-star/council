@@ -64,6 +64,7 @@ input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
 .am{margin-top:14px}.amh{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}.amh b{background:var(--bg);border-radius:99px;padding:0 9px}
 .ae{display:flex;gap:12px;align-items:center;border-inline-start:4px solid var(--c);background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:6px}
 .ad{min-width:42px;text-align:center;line-height:1.1}.ad b{display:block;font-size:22px}.ad small{color:var(--mut);font-size:12px;text-transform:uppercase}.ab p{margin:3px 0 0;color:var(--mut);font-size:14.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14.5px;cursor:pointer}.chip i{width:10px;height:10px;border-radius:50%;background:var(--bg,#9CA3AF);border:1px solid rgba(0,0,0,.15)}.chip b{background:var(--bg0,#F3F4F6);border-radius:99px;padding:0 8px;font-size:13px}.chip.on{border-color:var(--p);background:#FFF1F2;font-weight:700}
 .foot{text-align:center;color:var(--mut);font-size:13px;padding:14px}
 </style>
 </head>
@@ -73,7 +74,7 @@ input:focus{outline:2px solid var(--p);outline-offset:1px;border-color:var(--p)}
 <div class="foot" id="foot"></div>
 <script>
 const SB_URL="https://tmjjrhdwuoencmtmolvs.supabase.co",SB_KEY="sb_publishable_BG4KiDiwGlQUmMb9vDqG2g_KvrRmhdx";
-let LANG=(()=>{try{return localStorage.getItem("ks_plang")||"dv"}catch(e){return "dv"}})(),S={step:"id",id:"",busy:0,msg:"",err:"",tok:null,data:null,kid:0,tab:"att",term:0,subj:""};
+let LANG=(()=>{try{return localStorage.getItem("ks_plang")||"dv"}catch(e){return "dv"}})(),S={step:"id",id:"",busy:0,msg:"",err:"",tok:null,data:null,kid:0,tab:"att",term:0,subj:"",rf:""};
 try{S.tok=sessionStorage.getItem("ks_ptok")}catch(e){}
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const T=(dv,en)=>LANG==="en"?en:dv,isTh=t=>/[ހ-޿]/.test(t||"");
@@ -109,11 +110,14 @@ function rcv(k){const TT=k.terms||[];if(!TT.length)return `<div class="card empt
   return `<div class="card">${sel}${cm(T("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key competencies comment"),F.key_comment)}${cm(T("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class teacher's comment"),F.general_comment)}
   ${subs.map(s=>`<div class="sub"><h3>${sn(s)}</h3>${F[s+"_comment"]?`<p class="${thc(F[s+"_comment"]).trim()}">${esc(F[s+"_comment"])}</p>`:""}<div class="sc">${F[s+"_marks"]!=null&&F[s+"_marks"]!==""?`<span class="pill" style="background:#EEF2FF;color:#3730A3">${T("މާކްސް","Marks")} ${esc(F[s+"_marks"])}</span>`:""}${["fa","ma","a"].map(x=>F[s+"_"+x]!=null&&F[s+"_"+x]!==""?`<span class="pill s-${x==="fa"?"f":x==="ma"?"m":"a"}">${x.toUpperCase()} ${esc(F[s+"_"+x])}</span>`:"").join("")}</div></div>`).join("")}
   <p class="tt">${T("FA = ފުރިހަމައަށް ހާސިލްވި، MA = ބައެއް ހާސިލްވި، A = ހާސިލްވަމުން އަންނަ","FA = fully achieved, MA = mostly achieved, A = achieving (number of outcomes)")}</p></div>`;}
+const RT={"Fully Achieved":["FA","#15803D","#fff",["ފުރިހަމައަށް ހާސިލްވި","Fully Achieved"]],"Mostly Achieved":["MA","#BBF7D0","#166534",["ބައެއް ހާސިލްވި","Mostly Achieved"]],"Achieving":["A","#FDE68A","#92400E",["ހާސިލްވަމުން އަންނަ","Achieving"]],"Not Assessed":["NA","#B91C1C","#fff",["ދަސްނުކުރެވި","Not Assessed"]]};
 function afl(k){const A=k.afl||[];if(!A.length)return `<div class="card empty">${T("އަދި ސްކޯއެއް ނެތް","No learning scores to show yet.")}</div>`;
-  const cur=A.find(x=>x.subject===S.subj)||A[0],pc=r=>r==="Fully Achieved"?["s-f","FA"]:r==="Mostly Achieved"?["s-m","MA"]:["s-a","A"];
+  const cur=A.find(x=>x.subject===S.subj)||A[0],keys=Object.keys(RT),cnt={};keys.forEach(x=>cnt[x]=cur.rows.filter(r=>r.r===x).length);
+  const f=S.rf&&cnt[S.rf]?S.rf:"",rows=f?cur.rows.filter(r=>r.r===f):cur.rows,lb=x=>RT[x][3][LANG==="en"?1:0];
+  const pill=x=>{const t=RT[x]||RT.Achieving;return `<span class="pill" style="background:${t[1]};color:${t[2]}">${lb(RT[x]?x:"Achieving")}</span>`;};
   return `<div class="card"><select class="sel" id="ssel">${A.map(x=>`<option value="${x.subject}"${x.subject===cur.subject?" selected":""}>${sn(x.subject)}</option>`).join("")}</select>
-  <div class="tw"><table><thead><tr><th>${T("ތާރީޚު","Date")}</th><th>${T("އައުޓްކަމް","Outcome")}</th><th>${T("އިންޑިކޭޓަރު","Indicator")}</th><th>${T("ސްކޯ","Score")}</th></tr></thead><tbody>${cur.rows.map(x=>{const p=pc(x.r);return `<tr><td><span class="lt">${fd(x.d)}</span></td><td class="${thc(x.o).trim()}">${esc(x.o)}</td><td class="${thc(x.t).trim()}">${esc(x.t)}</td><td><span class="pill ${p[0]}">${p[1]}</span></td></tr>`;}).join("")}</tbody></table></div>
-  <p class="tt">FA = ${T("ފުރިހަމައަށް ހާސިލްވި","Fully Achieved")} · MA = ${T("ބައެއް ހާސިލްވި","Mostly Achieved")} · A = ${T("ހާސިލްވަމުން އަންނަ","Achieving")}</p></div>`;}
+  <div class="chips"><button type="button" class="chip${f?"":" on"}" data-rf="">${T("ހުރިހާ","All")} <b class="lt">${cur.rows.length}</b></button>${keys.filter(x=>cnt[x]).map(x=>`<button type="button" class="chip${f===x?" on":""}" data-rf="${x}" style="--bg:${RT[x][1]};--fg:${RT[x][2]}"><i></i>${lb(x)} <b class="lt">${cnt[x]}</b></button>`).join("")}</div>
+  <div class="tw"><table><thead><tr><th>${T("ތާރީޚު","Date")}</th><th>${T("އައުޓްކަމް","Outcome")}</th><th>${T("އިންޑިކޭޓަރު","Indicator")}</th><th>${T("ސްކޯ","Score")}</th></tr></thead><tbody>${rows.map(x=>`<tr><td><span class="lt">${fd(x.d)}</span></td><td class="${thc(x.o).trim()}">${esc(x.o)}</td><td class="${thc(x.t).trim()}">${esc(x.t)}</td><td>${pill(x.r)}</td></tr>`).join("")}</tbody></table></div></div>`;}
 function dash(){const K=S.data.students||[];if(!K.length)return `<div class="card empty">${T("މި ފޯނު ނަންބަރާ ގުޅޭ ދަރިވަރެއް ނުފެނުނު","No students found for this phone number.")}</div>`;
   const k=K[Math.min(S.kid,K.length-1)];
   return `${K.length>1?`<div class="kids">${K.map((x,i)=>`<button type="button" class="kid${i===S.kid?" on":""}" data-kid="${i}"><b class="${thc(LANG==="en"?x.name_en:x.name_dv).trim()}">${esc(LANG==="en"?x.name_en||x.name_dv:x.name_dv||x.name_en)}</b><small>${esc(x.grade||"")}${x.section?" "+esc(x.section):""}</small></button>`).join("")}</div>`:""}
@@ -130,8 +134,9 @@ document.addEventListener("click",e=>{const t=e.target;let b;
   if(t.closest("#out")){S.data=null;S.tok=null;S.step="id";S.id="";S.err="";try{sessionStorage.removeItem("ks_ptok")}catch(x){}draw();return;}
   if(t.closest("#again")){S.step="id";S.err="";draw();return;}
   if(b=t.closest("[data-kid]")){S.kid=+b.dataset.kid;S.term=0;S.subj="";draw();return;}
+  if(b=t.closest("[data-rf]")){S.rf=b.dataset.rf;draw();return;}
   if(b=t.closest("[data-tab]")){S.tab=b.dataset.tab;draw();return;}});
-document.addEventListener("change",e=>{if(e.target.id==="tsel"){S.term=+e.target.value;draw();}if(e.target.id==="ssel"){S.subj=e.target.value;draw();}});
+document.addEventListener("change",e=>{if(e.target.id==="tsel"){S.term=+e.target.value;draw();}if(e.target.id==="ssel"){S.subj=e.target.value;S.rf="";draw();}});
 setLang(LANG);if(S.tok)load();
 </script>
 </body>
