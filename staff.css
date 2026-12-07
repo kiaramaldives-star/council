@@ -1543,3 +1543,8 @@ table.reg{width:100%;border-collapse:collapse;min-width:640px;background:#fff}
 .reg tr.a td.rnm,.reg tr.a td.rn{background:#FEF2F2}.reg tr.l td.rnm,.reg tr.l td.rn{background:#FFFBEB}
 html[lang=dv] .reg .nm,html[lang=dv] .reg th.rnm,html[lang=dv] .reg th .dvh{font-family:FarumaReal,"Exo 2",sans-serif!important;font-weight:400}html[lang=dv] .reg th .dvh{font-size:14px}html[lang=dv] .reg th.rnm,html[lang=dv] .reg td.rnm{text-align:right}
 @media(min-width:900px){.cls .regw{grid-column:1/-1}}
+.split3{grid-template-columns:repeat(4,1fr)}.split3 .s b{color:#B45309}
+.reg .seg button{width:30px;font-size:12px}.reg .seg button.s.on{background:#F59E0B;border-color:#F59E0B;color:#fff}.reg .seg button.m.on{background:#B45309;border-color:#B45309;color:#fff}
+.reg td.rt{width:200px;min-width:200px}.reg td.xMC{color:#92400E}
+.seg button.s.on{background:#F59E0B;border-color:#F59E0B;color:#fff}.seg button.m.on{background:#B45309;border-color:#B45309;color:#fff}
+.stu.s,.stu.m,.reg tr.s td.rnm,.reg tr.s td.rn,.reg tr.m td.rnm,.reg tr.m td.rn{background:#FFF7ED}

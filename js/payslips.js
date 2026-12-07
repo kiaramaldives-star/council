@@ -408,15 +408,15 @@ function countCard(c){const m=marked(c,DATE),tot=c.students||0;if(ABS[c.class_en
     </div>`;}
 
 let WK={};
-function wkLoad(cls,ws){const key=cls+"|"+ws;if(WK[key])return;WK[key]={busy:1};rpc("att_report",{p_from:ws,p_to:addDays(ws,4),p_class:cls}).then(D=>{const mk={},ab={};(D.days||[]).filter(x=>x.grade===cls).forEach(x=>{mk[x.date]=1;});(D.absences||[]).forEach(a=>{ab[a.id+"|"+a.date]=a.status==="l"?"L":a.kind?"S":"A";});WK[key]={mk,ab};}).catch(()=>{WK[key]={mk:{},ab:{}};}).finally(()=>{if(typeof TAB!=="undefined"&&TAB==="mark")render();});}
+function wkLoad(cls,ws){const key=cls+"|"+ws;if(WK[key])return;WK[key]={busy:1};rpc("att_report",{p_from:ws,p_to:addDays(ws,4),p_class:cls}).then(D=>{const mk={},ab={};(D.days||[]).filter(x=>x.grade===cls).forEach(x=>{mk[x.date]=1;});(D.absences||[]).forEach(a=>{ab[a.id+"|"+a.date]=a.status==="l"?"L":a.kind==="mc"?"MC":a.kind?"S":"A";});WK[key]={mk,ab};}).catch(()=>{WK[key]={mk:{},ab:{}};}).finally(()=>{if(typeof TAB!=="undefined"&&TAB==="mark")render();});}
 function regTable(k,L,M){const dow=new Date(DATE+"T00:00:00").getDay();if(dow>4)return "";const ws=addDays(DATE,-dow),W=WK[k+"|"+ws];if(!W)wkLoad(k,ws);const R=W&&W.mk?W:{mk:{},ab:{}},days=[0,1,2,3,4].map(i=>addDays(ws,i)),col=["#BFDBFE","#DDD6FE","#BBF7D0","#FBCFE8","#FEF08A"],nm=LANG==="en"?["Sun","Mon","Tue","Wed","Thu"]:["އާދީއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި"];
   const fd=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-  const rows=L.map((s,i)=>{const v=M[s.id]||"p";return `<tr class="${v}"><td class="rn num">${i+1}</td><td class="rnm"><b class="nm">${esc(NM(s.name_dv,s.name_en)||s.name)}</b></td>${days.map(d=>{if(d===DATE)return `<td class="rt"><div class="seg">${ST.map(([x,dv,en])=>`<button type="button" class="${x}${v===x?" on":""}" data-mk="${k}" data-id="${esc(s.id)}" data-v="${x}" title="${en}">${x==="p"?"✓":x==="l"?"L":"A"}</button>`).join("")}</div></td>`;const m=R.mk[d]?(R.ab[s.id+"|"+d]||"✓"):"";return `<td class="rc ${m==="✓"?"ok":m?"x"+m:""}">${m}</td>`;}).join("")}</tr>`;}).join("");
+  const rows=L.map((s,i)=>{const v=M[s.id]||"p";return `<tr class="${v}"><td class="rn num">${i+1}</td><td class="rnm"><b class="nm">${esc(NM(s.name_dv,s.name_en)||s.name)}</b></td>${days.map(d=>{if(d===DATE)return `<td class="rt"><div class="seg">${ST.map(([x,dv,en])=>`<button type="button" class="${x}${v===x?" on":""}" data-mk="${k}" data-id="${esc(s.id)}" data-v="${x}" title="${en}">${x==="p"?"✓":x==="l"?"L":x==="a"?"A":x==="s"?"S":"MC"}</button>`).join("")}</div></td>`;const m=R.mk[d]?(R.ab[s.id+"|"+d]||"✓"):"";return `<td class="rc ${m==="✓"?"ok":m?"x"+m:""}">${m}</td>`;}).join("")}</tr>`;}).join("");
   return `<div class="regw"><table class="reg"><thead><tr><th class="rn">No</th><th class="rnm">${LG("ދަރިވަރު","Student Name")}</th>${days.map((d,i)=>`<th class="${d===DATE?"cur":""}" style="background:${col[i]}"><span class="${LANG==="en"?"":"dvh"}">${nm[i]}</span><small class="num">${fd(d)}</small></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;}
 const mid=k=>String(k).replace(/\W/g,"_");
 let ROST={},MARK={},EDIT={},LOADING={};
-const ST=[["p","ހާޒިރު","Present"],["l","ލަސްވެފައި","Late"],["a","ނެތް","Absent"]];
-async function loadRoster(c){const key=c.class_en+"|"+DATE;LOADING[key]=1;try{const L=await rpc("class_roster",{p_class:c.class_en,p_date:DATE});ROST[key]=L;MARK[key]={};L.forEach(s=>MARK[key][s.id]=s.status||"p");}catch(e){ROST[key]=[];ROST[key].err=e.message;}delete LOADING[key];render();}
+const ST=[["p","ހާޒިރު","Present"],["l","ލަސްވެފައި","Late"],["a","ނެތް","Absent"],["s","ބަލި","Sick"],["m","ބަލި (އެމްސީ)","Sick (MC)"]];
+async function loadRoster(c){const key=c.class_en+"|"+DATE;LOADING[key]=1;try{const L=await rpc("class_roster",{p_class:c.class_en,p_date:DATE});ROST[key]=L;MARK[key]={};L.forEach(s=>MARK[key][s.id]=s.status==="a"&&s.kind?(s.kind==="mc"?"m":"s"):(s.status||"p"));}catch(e){ROST[key]=[];ROST[key].err=e.message;}delete LOADING[key];render();}
 function rosterCard(c){const key=c.class_en+"|"+DATE,m=marked(c,DATE),L=ROST[key],k=esc(c.class_en);
   const head=`<h2 class="h">${esc(NM(c.class_dv,c.class_en))}<span><b class="num">${c.roster||0}</b> ${LG("ދަރިވަރުން","students")}</span></h2>`;
   if(EDIT[c.class_en]){const cur=(L||[]).map(s=>s.name).join("\n");
@@ -426,10 +426,10 @@ function rosterCard(c){const key=c.class_en+"|"+DATE,m=marked(c,DATE),L=ROST[key
       <div class="msg" role="status" aria-live="polite" id="m-${mid(c.class_en)}"></div></div>`;}
   if(!L)return `<div class="card cls">${head}<div class="empty">...</div></div>`;
   if(L.err)return `<div class="card cls">${head}<div class="msg err">${esc(L.err)}</div></div>`;
-  const M=MARK[key]||{},cnt={p:0,l:0,a:0};L.forEach(s=>cnt[M[s.id]||"p"]++);const tot=L.length,pres=cnt.p+cnt.l,pc=tot?Math.round(pres/tot*100):0;
+  const M=MARK[key]||{},cnt={p:0,l:0,a:0,s:0,m:0};L.forEach(s=>cnt[M[s.id]||"p"]++);const tot=L.length,pres=cnt.p+cnt.l,pc=tot?Math.round(pres/tot*100):0;
   return `<div class="card cls">${head}
     ${m?`<span class="status yes">${LG("ނަގައިފި","Marked")} ✓ <span class="num">${esc((m.marked_at||"").slice(11))}</span></span>`:`<span class="status no"><span class="dv">އަދި ނުނަގާ</span><span class="en">Not marked</span></span>`}
-    <div class="split3"><div class="p"><b class="num">${cnt.p}</b><small>${LG("ހާޒިރު","Present")}</small></div><div class="l"><b class="num">${cnt.l}</b><small>${LG("ލަސްވެފައި","Late")}</small></div><div class="a"><b class="num">${cnt.a}</b><small>${LG("ނެތް","Absent")}</small></div></div>
+    <div class="split3"><div class="p"><b class="num">${cnt.p}</b><small>${LG("ހާޒިރު","Present")}</small></div><div class="l"><b class="num">${cnt.l}</b><small>${LG("ލަސްވެފައި","Late")}</small></div><div class="a"><b class="num">${cnt.a}</b><small>${LG("ނެތް","Absent")}</small></div><div class="s"><b class="num">${cnt.s+cnt.m}</b><small>${LG("ބަލި","Sick")}</small></div></div>
     <div class="tools"><button type="button" class="chip" data-allp="${k}"><span class="dv">ހުރިހާ ދަރިވަރުން ހާޒިރު</span><span class="en">All present</span></button><span class="pct">${LG("ހާޒިރީ","Attendance")} <span class="num" dir="ltr">${pc}%</span></span></div>
     ${regTable(k,L,M)||`<div class="stl">${L.map((s,i)=>{const v=M[s.id]||"p";return `<div class="stu ${v}"><span class="no num">${i+1}</span><b class="nm">${esc(NM(s.name_dv,s.name_en)||s.name)}</b><div class="seg">${ST.map(([x,dv,en])=>`<button type="button" class="${x}${v===x?" on":""}" data-mk="${k}" data-id="${esc(s.id)}" data-v="${x}" title="${en}">${LG(dv,en)}</button>`).join("")}</div></div>`;}).join("")}</div>`}
     <button class="btn" data-savemarks="${k}" style="margin-top:14px"><span class="dv">${m?"ބަދަލު ސޭވްކުރައްވާ":"ހާޒިރީ ސޭވްކުރައްވާ"}</span><span class="en u19">${m?"Update":"Save attendance"}</span></button>
@@ -439,7 +439,7 @@ function rosterCard(c){const key=c.class_en+"|"+DATE,m=marked(c,DATE),L=ROST[key
 async function regPrint(cls){const w=window.open("","_blank");if(w)w.document.write('<p style="font:16px Arial;padding:20px">Loading…</p>');
   try{const dt=new Date(DATE+"T00:00:00"),ws=addDays(DATE,-dt.getDay()),we=addDays(ws,4),D=await rpc("att_report",{p_from:ws,p_to:we,p_class:cls}),dv=LANG!=="en";
   const S=(D.students||[]).filter(x=>x.grade===cls&&x.active).sort((a,b)=>(a.name_en||"").localeCompare(b.name_en||"")),mk={};(D.days||[]).filter(x=>x.grade===cls).forEach(x=>{mk[x.date]=1;});
-  const ab={};(D.absences||[]).forEach(a=>{ab[a.id+"|"+a.date]=a.status==="l"?"L":a.kind?"S":"A";});
+  const ab={};(D.absences||[]).forEach(a=>{ab[a.id+"|"+a.date]=a.status==="l"?"L":a.kind==="mc"?"MC":a.kind?"S":"A";});
   const days=[0,1,2,3,4].map(i=>addDays(ws,i)),col=["#BFDBFE","#DDD6FE","#BBF7D0","#FBCFE8","#FEF08A"],nm=dv?["އާދީއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި"]:["Sun","Mon","Tue","Wed","Thu"];
   const fd=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}),cn=NM((ME.all_classes||[]).find(y=>y.class_en===cls)?.class_dv,cls);
   const rows=S.map((x,i)=>`<tr><td class="c">${i+1}</td><td class="n">${esc(dv?(x.name_dv||x.name_en):x.name_en)}</td>${days.map(d=>{const v=mk[d]?(ab[x.id+"|"+d]||"✓"):"";return `<td class="c ${v==="✓"?"ok":v?"x"+v:""}">${v}</td>`;}).join("")}</tr>`).join("");
@@ -501,7 +501,7 @@ document.addEventListener("click",async e=>{
     try{await rpc("set_roster",{p_class:k,p_students:list});delete EDIT[k];Object.keys(ROST).filter(x=>x.startsWith(k+"|")).forEach(x=>{delete ROST[x];delete MARK[x];});ME=await rpc("staff_me");render();}
     catch(err){sl.disabled=false;msg.className="msg err";msg.textContent=err.message;}return;}
   const sm=e.target.closest("[data-savemarks]");if(sm){const k=sm.dataset.savemarks,key=k+"|"+DATE,msg=document.getElementById("m-"+mid(k)),M=MARK[key]||{};
-    const marks=(ROST[key]||[]).map(s=>({id:s.id,status:M[s.id]||"p"}));sm.disabled=true;msg.className="msg";msg.textContent="...";
+    const marks=(ROST[key]||[]).map(s=>{const v=M[s.id]||"p";return {id:s.id,status:v==="s"?"sick":v==="m"?"mc":v};});sm.disabled=true;msg.className="msg";msg.textContent="...";
     try{await rpc("mark_students",{p_date:DATE,p_class:k,p_marks:marks});delete ROST[key];WK={};ME=await rpc("staff_me");await loadRoster((ME.classes||[]).find(x=>x.class_en===k));const m2=document.getElementById("m-"+mid(k));if(m2){m2.className="msg ok";m2.textContent=LANG==="en"?"Saved — the website is updated.":"ރައްކާކުރެވިއްޖެ. ވެބްސައިޓް އަޕްޑޭޓްވެއްޖެ.";}}
     catch(err){sm.disabled=false;msg.className="msg err";msg.textContent=err.message;}return;}
 });
