@@ -71,4 +71,4 @@ function dashToday(extra){if(!ME||!ME.staff)return "";const td=todayMV(),w=new D
   if(TT.data&&!TT.data.err&&TT.data.me&&w<5){const R=ttMine(w);if(R.length){const cur=R.find(r=>r.pp.s&&hm>=r.pp.s&&hm<r.pp.e),nx=R.find(r=>r.pp.s&&r.pp.s>hm),r=cur||nx;
     out+=`<button type="button" class="tsc ${cur?"ok":r?"":"idle"}" data-tab="tt">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<div><small>${cur?LG("މިހާރުގެ ޕީރިއަޑް","Current Period"):LG("ދެން އޮތް ޕީރިއަޑް","Next Period")}</small><b>${r?`${esc(r.s)} · ${esc(ttCls(r.c))} <span class="num tst">${esc(r.pp.s)}</span>`:LG("މިއަދުގެ ފިލާވަޅުތައް ނިމިއްޖެ","Lessons Done")}</b></div></button>`;}}
   else if(!TT.data)ttLoad();
-  return hero+(typeof dashRecentAdm==="function"?dashRecentAdm():"")+cab+(out?`<div class="tstrip">${out}</div>`:"");}
+  return hero+(typeof dashPerfect==="function"?dashPerfect():"")+(typeof dashRecentAdm==="function"?dashRecentAdm():"")+cab+(out?`<div class="tstrip">${out}</div>`:"");}
