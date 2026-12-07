@@ -1573,3 +1573,4 @@ html[lang=dv] .reglg span{font-family:FarumaReal,"Exo 2",sans-serif}
 .regpop{position:static;transform:none;box-shadow:none;border:0;padding:4px 2px;background:transparent;flex-wrap:nowrap}
 .reg td.rt:has(.regpop){min-width:210px;background:#F1F5F9}
 .reg th.cur{box-shadow:none}
+.admm{gap:6px}.admc{min-width:34px}.admc.emp b{color:#CBD5E1}.admc small{font-size:11.5px}
