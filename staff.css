@@ -1684,3 +1684,26 @@ html[lang=dv] .hrdt b{font-size:24px}html[lang=dv] .hrx .dtlv span{font-size:15p
 .hrci{gap:10px}
 @media(max-width:420px){.hrci{padding:12px 10px;gap:8px}.hrci>i{width:38px;height:38px;border-radius:12px}.hrci>i svg{width:19px;height:19px}.hrci b{font-size:22px}}
 .hrci>div{justify-content:flex-start}.hrci>i{align-self:flex-start;margin-top:3px}
+/* home hero v2: attendance card with equal check-in / check-out cells, leave balances as a stat row */
+.hero{border-radius:24px;padding:20px 16px 16px;background:linear-gradient(150deg,#6F1216 0%,#A31C25 55%,#C8102E 100%)}
+.hero::before{width:220px;height:220px;top:-110px;inset-inline-end:-70px;background:rgba(255,255,255,.07)}.hero::after{display:none}
+.hrtop{padding-inline:4px;margin-bottom:16px}.hrdt small{margin-bottom:2px}
+.hca{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:start;font:inherit;color:#0F172A;background:#fff;border:0;border-radius:18px;padding:0;cursor:pointer;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.hca .hc{display:flex;flex-direction:column;gap:8px;padding:14px 14px 13px;min-width:0}.hca .hc+.hc{border-inline-start:1px solid #EEF0F3}
+.hca .hcl{display:flex;align-items:center;gap:8px;min-width:0}
+.hca .hcl i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#DCFCE7;color:#15803D}
+.hca.late .in .hcl i{background:#FEF3C7;color:#B45309}.hca .out .hcl i{background:#FEE2E2;color:#B91C1C}.hca.idle .hcl i,.hca .out.none .hcl i{background:#F1F5F9;color:#64748B}
+.hca small{font-size:13px;line-height:1.3;color:#64748B}
+.hca .hc b{display:block;font:800 30px/1.1 "Exo 2",sans-serif;color:#0F172A;font-variant-numeric:tabular-nums}
+.hca .out.none b{color:#CBD5E1}.hca .hc b.nt{font-family:inherit;font-size:17px;font-weight:600;line-height:1.95;color:#64748B}
+.hca .hcf{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#F8FAFC;border-top:1px solid #EEF0F3}
+.hca .hcf em{font-style:normal;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 12px;background:#DCFCE7;color:#15803D}.hca.late .hcf em{background:#FEF3C7;color:#B45309}
+.hca .hcw{display:flex;align-items:baseline;gap:8px}.hca .hcw b{font:700 15px "Exo 2",sans-serif;color:#0F172A}
+html[lang=dv] .hca small,html[lang=dv] .hca .hcf em,html[lang=dv] .hca .hc b.nt{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}
+.hrx .dtlv{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 0}
+.hrx .dtlv span,html[lang=dv] .hrx .dtlv span{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center;background:none;border-radius:0;padding:0 8px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.88)}
+.hrx .dtlv span+span{border-inline-start:1px solid rgba(255,255,255,.18)}
+.hrx .dtlv b,html[lang=dv] .hrx .dtlv b{font:800 24px/1.1 "Exo 2",sans-serif;color:#fff}
+.hrx .dtact .btn{min-height:46px;font-size:15px}
+@media(max-width:380px){.hca .hc{padding:12px 10px}.hca .hc b{font-size:26px}.hca .hcf{padding:8px 10px}}
+@media(min-width:900px){.hero{padding:22px 26px}.hrx .dtlv{flex:1;max-width:520px}}
