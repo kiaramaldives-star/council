@@ -1552,3 +1552,5 @@ html[lang=dv] .reg .nm,html[lang=dv] .reg th.rnm,html[lang=dv] .reg th .dvh{font
 .regall{display:block;margin:3px auto 0;border:0;background:rgba(255,255,255,.7);border-radius:8px;font:600 10.5px "Exo 2",sans-serif;color:#15803D;padding:1px 7px;cursor:pointer}.regall:hover{background:#fff}
 .regnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.regnav b{font-size:14px;color:#334155}.regnav .chip:disabled{opacity:.4;cursor:default}
 html[lang=dv] .regnav .chip{font-family:FarumaReal,"Exo 2",sans-serif}
+.reg th{font-weight:500}.reg th>span{font-weight:600}.reg th.rnm,.reg th.rn{font-weight:500}.regall{font-weight:500}.regnav b{font-weight:500}
+.reg td.rc{font-weight:600}
