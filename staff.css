@@ -1557,3 +1557,16 @@ html[lang=dv] .regnav .chip{font-family:FarumaReal,"Exo 2",sans-serif}
 .reg td.hol{background:repeating-linear-gradient(135deg,#F1F5F9 0 8px,#E8EDF3 8px 16px)}
 .reghol{display:block;font-style:normal;font-weight:600;font-size:10.5px;color:#9B1B1E;background:#FEE2E2;border-radius:8px;padding:1px 7px;margin:3px auto 0;width:max-content;max-width:100%}
 html[lang=dv] .reghol{font-family:FarumaReal,"Exo 2",sans-serif;font-size:12px;font-weight:400}
+/* register code cells */
+.reg td.rt{width:96px;min-width:96px;padding:0;text-align:center;position:relative;overflow:visible}table.reg{min-width:640px}
+.rcw{position:relative;display:flex;justify-content:center}
+.rcode{display:inline-grid;place-items:center;min-width:38px;height:32px;padding:0 8px;border-radius:10px;border:1.5px solid #E2E8F0;background:#fff;color:#64748B;font:700 13px "Exo 2",sans-serif;cursor:pointer;transition:.12s}
+button.rcode:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(15,23,42,.12)}
+.rcode.p{background:#DCFCE7;border-color:#86EFAC;color:#15803D}.rcode.l{background:#DBEAFE;border-color:#93C5FD;color:#1D4ED8}.rcode.a{background:#FEE2E2;border-color:#FCA5A5;color:#B91C1C}.rcode.s{background:#FEF3C7;border-color:#FCD34D;color:#B45309}.rcode.m{background:#FFEDD5;border-color:#FDBA74;color:#9A3412}.rcode.u{border-style:dashed;color:#94A3B8}
+.regpop{position:absolute;z-index:20;top:calc(100% + 4px);left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:6px;box-shadow:0 10px 28px rgba(15,23,42,.2)}
+.regpop .rcode{min-width:36px}.regpop .rcode.cur{outline:2px solid #0F172A;outline-offset:1px}
+.reglg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 2px;font-size:13px;color:#475569}.reglg span{display:flex;align-items:center;gap:6px}.reglg .rcode{min-width:30px;height:24px;border-radius:8px;font-size:11.5px;padding:0 6px}
+.reg td.rc{font-weight:700;width:96px}.reg td.ok{color:#15803D}
+.reg td.rc:not(.hol):not(:empty){}
+html[lang=dv] .reglg span{font-family:FarumaReal,"Exo 2",sans-serif}
+.regw{overflow-x:auto;overflow-y:visible}
