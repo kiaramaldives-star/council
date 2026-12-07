@@ -1531,3 +1531,15 @@ html[lang=dv] .cls .dv,html[lang=dv] .cls .stl .nm,html[lang=dv] .cls .split3 sm
 html[lang=dv] .cls .split3 small,html[lang=dv] .cls .seg button,html[lang=dv] .cls .status,html[lang=dv] .cls .tools .chip{font-size:15px}
 html[lang=dv] .cls .stu .nm{font-size:17px}
 html[lang=dv] .cls .num,html[lang=dv] .cls b.num{font-family:"Exo 2",sans-serif!important}
+/* register-style class attendance (Sun-Thu) */
+.regw{overflow-x:auto;border:1px solid #CBD5E1;border-radius:12px;margin-top:6px}
+table.reg{width:100%;border-collapse:collapse;min-width:640px;background:#fff}
+.reg th,.reg td{border:1px solid #CBD5E1;padding:0 8px;height:44px}
+.reg th{font-weight:700;font-size:14px;color:#0F172A;text-align:center;line-height:1.2;padding:6px 4px}.reg th small{display:block;font-weight:500;font-size:11px;color:#475569}
+.reg th.rn{background:#FEF08A;width:42px}.reg th.rnm{background:#FECACA;text-align:start;min-width:170px}.reg th.cur{box-shadow:inset 0 -3px 0 #9B1B1E}
+.reg td.rn{text-align:center;color:#64748B}.reg td.rnm{text-align:start}.reg .nm{font-weight:400;font-size:16px;line-height:1.6}
+.reg td.rc{text-align:center;font-weight:800;font-size:16px;width:13%}.reg td.ok{color:#15803D}.reg td.xA{color:#B91C1C}.reg td.xS{color:#B45309}.reg td.xL{color:#1D4ED8}
+.reg td.rt{padding:0 4px;background:#F8FAFC;width:13%}.reg .seg{justify-content:center;gap:3px}.reg .seg button{width:28px;height:30px;padding:0;font-weight:700;font-size:13px;border-radius:8px}
+.reg tr.a td.rnm,.reg tr.a td.rn{background:#FEF2F2}.reg tr.l td.rnm,.reg tr.l td.rn{background:#FFFBEB}
+html[lang=dv] .reg .nm,html[lang=dv] .reg th.rnm,html[lang=dv] .reg th .dvh{font-family:FarumaReal,"Exo 2",sans-serif!important;font-weight:400}html[lang=dv] .reg th .dvh{font-size:14px}html[lang=dv] .reg th.rnm,html[lang=dv] .reg td.rnm{text-align:right}
+@media(min-width:900px){.cls .regw{grid-column:1/-1}}
