@@ -811,6 +811,7 @@ html[lang=dv] .mchip{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}.
 .dhtod .ddc{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);box-shadow:none;backdrop-filter:blur(2px)}
 .dhtod .ddc small{color:rgba(255,255,255,.88)}.dhtod .ddc b{color:rgba(255,255,255,.55)}
 .dhtod .ddc.has{background:#fff;border-color:#fff}.dhtod .ddc.has small{color:#8E0B22}.dhtod .ddc.has b{color:#111827}.dhtod .ddc.in.has b{color:#15803D}.dhtod .ddc.out.has b{color:var(--err)}
+.ddwk{display:flex;align-items:baseline;justify-content:center;gap:14px;margin-top:12px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}.ddwk small{font-size:14px;color:rgba(255,255,255,.88);font-family:Waheed,ExoL,sans-serif}.ddwk b{font:800 24px/1.1 "Exo 2",sans-serif;color:rgba(255,255,255,.55)}.ddwk.has b{color:#fff}
 }
 @media(min-width:900px){
 .dhdesk{align-items:stretch!important}.dhdesk .dhs,.dhdesk .dhs .dhml,.dhdesk .dhs .dhml>.lvb{height:100%}.dhdesk .dhs{display:block!important}
