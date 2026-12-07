@@ -1743,3 +1743,20 @@ html[lang=dv] .cabh b,html[lang=dv] .cabh small,html[lang=dv] .cabc b,html[lang=
 /* My Attendance: month switcher and day titles use the same size as the "Attendance Records" heading */
 .mah h3,.marh>div>b{font-size:18.72px}
 .manav.manavl span{font-size:18.72px}
+
+/* dashboard today card: dropdown with break and overtime punches */
+.hcbx{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.16);color:#0F172A}
+.hcbx .hca{border-radius:0;box-shadow:none}
+.hcx{display:grid;place-items:center;width:100%;height:34px;border:0;border-top:1px solid #EEF0F3;background:#fff;color:#475569;cursor:pointer}
+.hcx svg{transition:transform .2s}
+.hcx[aria-expanded=true]{color:var(--p)}
+.hcx[aria-expanded=true] svg{transform:rotate(180deg)}
+.hcxp{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #EEF0F3}
+.hcxp[hidden]{display:none}
+.hcxc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;text-align:center}
+.hcxc:nth-child(even){border-inline-start:1px solid #EEF0F3}
+.hcxc:nth-child(n+3){border-top:1px solid #EEF0F3}
+.hcxc small{font-size:13px;line-height:1.3;color:#64748B}
+.hcxc b{font:700 20px/1.1 "Exo 2",sans-serif;color:#0F172A;font-variant-numeric:tabular-nums}
+.hcxc.none b{color:#CBD5E1}
+html[lang=dv] .hcxc small{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}
