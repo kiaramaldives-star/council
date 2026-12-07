@@ -936,6 +936,7 @@ html[lang=dv] .mas span{font-family:ExoL,Waheed,Faruma,sans-serif}
 .matog[aria-expanded=true]{background:#FFF1F2;color:var(--p)}
 .matog[aria-expanded=true] svg{transform:rotate(180deg)}
 .malogs{padding:0 14px 14px}
+.marec:has(.matog) .marh,.marec:has(.matog) .mabs{cursor:pointer}
 .malogs[hidden]{display:none}
 .malogs .mlogs{border-radius:16px;background:#F8FAFC}
 .mabs{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--g100)}
