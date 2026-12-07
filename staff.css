@@ -1700,6 +1700,9 @@ html[lang=dv] .hrdt b{font-size:24px}html[lang=dv] .hrx .dtlv span{font-size:15p
 .hca .hcf{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#F8FAFC;border-top:1px solid #EEF0F3}
 .hca .hcf em{font-style:normal;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 12px;background:#DCFCE7;color:#15803D}.hca.late .hcf em{background:#FEF3C7;color:#B45309}
 .hca .hcw{display:flex;align-items:baseline;gap:8px}.hca .hcw b{font:700 15px "Exo 2",sans-serif;color:#0F172A}
+.hca .hcws{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:4px 16px;min-width:0}
+.hca .hcw.hco b{color:#94A3B8}
+.hca .hcw.hco.on b{color:#B45309}
 html[lang=dv] .hca small,html[lang=dv] .hca .hcf em,html[lang=dv] .hca .hc b.nt{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}
 .hrx .dtlv{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 0}
 .hrx .dtlv span,html[lang=dv] .hrx .dtlv span{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center;background:none;border-radius:0;padding:0 8px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.88)}
