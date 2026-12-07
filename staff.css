@@ -931,6 +931,13 @@ html[lang=dv] .mas span{font-family:ExoL,Waheed,Faruma,sans-serif}
 .mach2{display:inline-flex;align-items:center;gap:4px;margin-top:4px;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}html[lang=dv] .mach2{font-family:ExoL,Waheed,Faruma,sans-serif;font-weight:400}
 .mach2.n{background:#FFE4E6;color:#BE123C}.mach2.w{background:#FFEDD5;color:#C2410C}.mach2.l{background:#F3E8FF;color:#7E22CE}.mach2.o{background:var(--g100);color:var(--muted)}.mach2.a{background:#FEE2E2;color:#991B1B}
 .malv{font-weight:700;color:#7E22CE}
+.matog{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#F1F5F9;color:#475569;cursor:pointer}
+.matog svg{transition:transform .2s}
+.matog[aria-expanded=true]{background:#FFF1F2;color:var(--p)}
+.matog[aria-expanded=true] svg{transform:rotate(180deg)}
+.malogs{padding:0 14px 14px}
+.malogs[hidden]{display:none}
+.malogs .mlogs{border-radius:16px;background:#F8FAFC}
 .mabs{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--g100)}
 .mab{background:#F9FAFB;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}.mab b{font-size:20px;color:#111827;white-space:nowrap}.mab span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}html[lang=dv] .mab span{font-family:ExoL,Waheed,Faruma,sans-serif}
 .mab i{width:8px;height:8px;border-radius:50%}.mab i.g{background:#E11D48}.mab i.w{background:#F59E0B}.mab i.r{background:#9F1239}
