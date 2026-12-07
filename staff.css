@@ -1667,3 +1667,10 @@ html[lang=dv] .hrdt b{font-size:24px}html[lang=dv] .hrx .dtlv span{font-size:15p
 @media(max-width:899px){.dash .rcnl{gap:10px;padding:6px 0 4px}.dash .rcni{flex:0 0 66px}.dash .lvnw .rcni{flex:0 0 78px}}
 .dash .paw{border-inline-start:4px solid #F59E0B!important}
 .dash .dtt{border-radius:18px}
+/* home: equal spacing between all sections */
+.dash{display:flex;flex-direction:column;gap:14px}
+.dash>*{margin-top:0!important;margin-bottom:0!important;min-width:0}.dash>:empty{display:none}
+.dash .hero,.dash .tstrip,.dash .rcnw,.dash .paw,.dash .dtt,.dash .dgrid1,body.in .dash .dgrid1{margin-bottom:0!important}
+.dash .dgrid1>*{margin-top:0!important;margin-bottom:14px!important}.dash .dgrid1>:last-child{margin-bottom:0!important}
+.dash .pawtop>*{margin:0!important}
+@media(min-width:900px){.dash{gap:16px}.dash .dhtod{margin-bottom:0!important}}
