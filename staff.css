@@ -1760,3 +1760,11 @@ html[lang=dv] .cabh b,html[lang=dv] .cabh small,html[lang=dv] .cabc b,html[lang=
 .hcxc b{font:700 20px/1.1 "Exo 2",sans-serif;color:#0F172A;font-variant-numeric:tabular-nums}
 .hcxc.none b{color:#CBD5E1}
 html[lang=dv] .hcxc small{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}
+
+/* Staff on Leave Today: leave code sits inside the photo circle; card kept compact */
+.lvnw .rcnp{position:relative}
+.lvnw .rcnp .lvin{position:absolute;left:0;right:0;bottom:0;display:block;padding:1px 0 3px;border-radius:0;background:rgba(107,33,168,.88);color:#fff;font:700 10.5px/1.25 "Exo 2",sans-serif;letter-spacing:.03em;text-align:center}
+.dash .lvnw{padding:10px 14px 8px!important}
+.dash .lvnw .rcnh{margin-bottom:2px}
+.dash .lvnw .rcnl{padding:6px 0 0;gap:6px}
+.dash .lvnw .rcni b.lvnm{margin-top:2px;line-height:1.3}
