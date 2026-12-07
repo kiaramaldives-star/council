@@ -372,11 +372,11 @@ function render0(){
   if(TAB==="registry"&&CAN("registry")){v.innerHTML=h+tabs+rgView();return;}
   if(TAB==="staff"&&(CAN("staffatt")||CAN("leave")||CAN("schedule"))){v.innerHTML=h+tabs+stView();return;}
   if(TAB==="all"){v.innerHTML=h+tabs+myPunch()+(ME.lead?`<button type="button" class="btn ghost mobonly stfbtn" data-tab="staff">${LG("މުވައްޒަފުންގެ ހާޒިރީ (ފިންގަރޕްރިންޓް)","Staff attendance (fingerprint)")}</button>`:"")+dateCard+overview();return;}
-  h+=tabs+myPunch();
+  h+=tabs+(TAB==="mark"?"":myPunch());
   if(!C.length){v.innerHTML=h+`<div class="card empty"><span class="dv">ތިޔަބޭފުޅަކީ އެއްވެސް ކްލާހެއްގެ ކްލާސް ޓީޗަރެއް ނޫން.</span><span class="en">You are not a class teacher, so there is no attendance to mark.</span><br><a href="/#attendance"><span class="dv">ސްކޫލުގެ ހާޒިރީ ބައްލަވާ</span><span class="en">View school attendance</span></a></div>`;return;}
   const wd=new Date(DATE+"T00:00:00").getDay(),school=wd!==5&&wd!==6,pending=C.filter(c=>!marked(c,DATE));
   h+= pending.length&&school?`<div class="alert"><div><b><span class="dv">ހާޒިރީ ނަގަންޖެހޭ</span><span class="en u15">Please mark attendance</span></b><small>${pending.map(c=>esc(NM(c.class_dv,c.class_en))).join("، ")} · ${dvDate(DATE)}</small></div></div>`
-     : !pending.length?`<div class="alert done"><div><b><span class="dv">ހާޒިރީ ނަގައިފި ✓</span><span class="en u16">Attendance done</span></b><small>${dvDate(DATE)}</small></div></div>`:"";
+     : "";
   h+=dateBox();
   for(const c of C){h+=(c.roster>0||EDIT[c.class_en])?rosterCard(c):countCard(c);}
   v.innerHTML=h;
