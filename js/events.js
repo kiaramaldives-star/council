@@ -29,7 +29,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(t.closest("[data-lvsend]")){const msg=$("#lvMsg"),p=lvRead();if(!p.p_reason){msg.className="msg err";msg.textContent=LANG==="en"?"Please write a reason.":"ސަބަބު ލިޔުއްވާ.";return;}
     const opt=$("#lvT").selectedOptions[0],fi=$("#lvDoc"),file=fi&&fi.files[0];if(opt&&opt.dataset.doc&&!file){msg.className="msg err";msg.textContent=LANG==="en"?"Please choose the document to upload for this leave.":"މި ޗުއްޓީއަށް ޑޮކިއުމަންޓް އަޕްލޯޑް ކުރައްވާ.";return;}
     const sb=t.closest("[data-lvsend]");sb.disabled=true;try{if(file&&opt&&opt.dataset.doc){msg.className="msg";msg.textContent=LANG==="en"?"Uploading…":"އަޕްލޯޑް ކުރަނީ…";p.p_doc=await lvUpload(file);}
-    const r=await rpc("leave_request",p);msg.className="msg ok";msg.textContent=(LANG==="en"?"Request sent for ":"ފޮނުވިއްޖެ: ")+dnum(r.days)+(LANG==="en"?" day(s). A supervisor will review it.":" ދުވަސް");if($("#lvBody"))setTimeout(lvMine,900);else{DB.lv=null;setTimeout(()=>{rgClose();render();},1200);}}catch(er){msg.className="msg err";msg.textContent=er.message;}sb.disabled=false;return;}
+    const r=await rpc("leave_request",p);msg.className="msg ok";msg.textContent=(LANG==="en"?"Request Sent for ":"ފޮނުވިއްޖެ: ")+dnum(r.days)+(LANG==="en"?" day(s). A supervisor will review it.":" ދުވަސް");if($("#lvBody"))setTimeout(lvMine,900);else{DB.lv=null;setTimeout(()=>{rgClose();render();},1200);}}catch(er){msg.className="msg err";msg.textContent=er.message;}sb.disabled=false;return;}
   if(b=t.closest("[data-lvcancel]")){try{await rpc("leave_cancel",{p_id:+b.dataset.lvcancel});lvMine();}catch(er){alert(er.message);}return;}
   if(b=t.closest("[data-lvf]")){SA.lvf=b.dataset.lvf;SA.lv=null;render();return;}
   if(t.closest("[data-lvadd]")){lvAddModal();return;}
@@ -127,6 +127,6 @@ document.addEventListener("change",async e=>{const t=e.target;
 
 if(S)start();else document.documentElement.classList.remove("boot");
 if(!S){hoWatch();hoTry();}
-if(HO_DONE)HO_DONE.then(ok=>{if(!ok)return;const d=document.createElement("div");d.className="hoban";d.innerHTML=`<b>✓ ${LANG==="en"?"Signed in":"ލޮގިން ވެއްޖެ"}</b><span>${LANG==="en"?"Tap “Done” at the top to go back to the Staff Portal app.":"އެޕަށް އެނބުރި ދިއުމަށް މަތީގައިވާ “Done” އަށް ފިތާލައްވާ."}</span>`;document.body.appendChild(d);setTimeout(()=>d.remove(),15000);});
+if(HO_DONE)HO_DONE.then(ok=>{if(!ok)return;const d=document.createElement("div");d.className="hoban";d.innerHTML=`<b>✓ ${LANG==="en"?"Signed In":"ލޮގިން ވެއްޖެ"}</b><span>${LANG==="en"?"Tap “Done” at the top to go back to the Staff Portal app.":"އެޕަށް އެނބުރި ދިއުމަށް މަތީގައިވާ “Done” އަށް ފިތާލައްވާ."}</span>`;document.body.appendChild(d);setTimeout(()=>d.remove(),15000);});
 
 /* ---- Modal accessibility: label, focus trap, Escape, focus return ---- */
