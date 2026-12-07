@@ -409,10 +409,15 @@ function countCard(c){const m=marked(c,DATE),tot=c.students||0;if(ABS[c.class_en
 
 let WK={};
 function wkLoad(cls,ws){const key=cls+"|"+ws;if(WK[key])return;WK[key]={busy:1};rpc("att_report",{p_from:ws,p_to:addDays(ws,4),p_class:cls}).then(D=>{const mk={},ab={};(D.days||[]).filter(x=>x.grade===cls).forEach(x=>{mk[x.date]=1;});(D.absences||[]).forEach(a=>{ab[a.id+"|"+a.date]=a.status==="l"?"L":a.kind==="mc"?"MC":a.kind?"S":"A";});WK[key]={mk,ab};}).catch(()=>{WK[key]={mk:{},ab:{}};}).finally(()=>{if(typeof TAB!=="undefined"&&TAB==="mark")render();});}
-function regTable(k,L,M){const dow=new Date(DATE+"T00:00:00").getDay();if(dow>4)return "";const ws=addDays(DATE,-dow),W=WK[k+"|"+ws];if(!W)wkLoad(k,ws);const R=W&&W.mk?W:{mk:{},ab:{}},days=[0,1,2,3,4].map(i=>addDays(ws,i)),col=["#BFDBFE","#DDD6FE","#BBF7D0","#FBCFE8","#FEF08A"],nm=LANG==="en"?["Sun","Mon","Tue","Wed","Thu"]:["އާދީއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި"];
-  const fd=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-  const rows=L.map((s,i)=>{const v=M[s.id]||"p";return `<tr class="${v}"><td class="rn num">${i+1}</td><td class="rnm"><b class="nm">${esc(NM(s.name_dv,s.name_en)||s.name)}</b></td>${days.map(d=>{if(d===DATE)return `<td class="rt"><div class="seg">${ST.map(([x,dv,en])=>`<button type="button" class="${x}${v===x?" on":""}" data-mk="${k}" data-id="${esc(s.id)}" data-v="${x}" title="${en}">${x==="p"?"✓":x==="l"?"L":x==="a"?"A":x==="s"?"S":"MC"}</button>`).join("")}</div></td>`;const m=R.mk[d]?(R.ab[s.id+"|"+d]||"✓"):"";return `<td class="rc ${m==="✓"?"ok":m?"x"+m:""}">${m}</td>`;}).join("")}</tr>`;}).join("");
-  return `<div class="regw"><table class="reg"><thead><tr><th class="rn">No</th><th class="rnm">${LG("ދަރިވަރު","Student Name")}</th>${days.map((d,i)=>`<th class="${d===DATE?"cur":""}" style="background:${col[i]}"><span class="${LANG==="en"?"":"dvh"}">${nm[i]}</span><small class="num">${fd(d)}</small></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;}
+let MARKD={},TOUCH={};
+const WCODE={"✓":"p",L:"l",A:"a",S:"s",MC:"m"};
+function wkCode(k,d,sid,R){const o=MARKD[k+"|"+d];if(o&&o[sid])return o[sid];if(R&&R.mk&&R.mk[d])return WCODE[R.ab[sid+"|"+d]||"✓"]||"p";return "";}
+function regTable(k,L,M){const dow=new Date(DATE+"T00:00:00").getDay();if(dow>4)return "";const ws=addDays(DATE,-dow),W=WK[k+"|"+ws];if(!W)wkLoad(k,ws);const R=W&&W.mk?W:{mk:{},ab:{}},days=[0,1,2,3,4].map(i=>addDays(ws,i)),col=["#BFDBFE","#DDD6FE","#BBF7D0","#FBCFE8","#FEF08A"],nm=LANG==="en"?["Sun","Mon","Tue","Wed","Thu"]:["އާދީއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި"],td=todayMV(),lo=addDays(td,-14);
+  const fd=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}),LB={p:"✓",l:"L",a:"A",s:"S",m:"MC"},ed=d=>d<=td&&d>=lo;
+  const btns=(d,s,v)=>`<div class="seg">${ST.map(([x,dv,en])=>`<button type="button" class="${x}${v===x?" on":""}" ${d===DATE?`data-mk="${k}"`:`data-mkd="${k}" data-dt="${d}"`} data-id="${esc(s.id)}" data-v="${x}" title="${en}">${LB[x]}</button>`).join("")}</div>`;
+  const rows=L.map((s,i)=>{const v=M[s.id]||"p";return `<tr class="${v}"><td class="rn num">${i+1}</td><td class="rnm"><b class="nm">${esc(NM(s.name_dv,s.name_en)||s.name)}</b></td>${days.map(d=>{if(d===DATE)return `<td class="rt">${btns(d,s,v)}</td>`;const c=wkCode(k,d,s.id,R);if(ed(d))return `<td class="rt">${btns(d,s,c)}</td>`;const m=c?LB[c]:"";return `<td class="rc ${c==="p"?"ok":c?"x"+m:""}">${m}</td>`;}).join("")}</tr>`;}).join("");
+  return `<div class="regw"><table class="reg"><thead><tr><th class="rn">No</th><th class="rnm">${LG("ދަރިވަރު","Student Name")}</th>${days.map((d,i)=>`<th class="${d===DATE?"cur":""}" style="background:${col[i]}"><span class="${LANG==="en"?"":"dvh"}">${nm[i]}</span><small class="num">${fd(d)}</small>${ed(d)&&d!==DATE?`<button type="button" class="regall" data-allpd="${k}|${d}" title="${LANG==="en"?"All present":"ހުރިހާ ހާޒިރު"}">✓ ${LANG==="en"?"all":"ހުރިހާ"}</button>`:""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;}
+
 const mid=k=>String(k).replace(/\W/g,"_");
 let ROST={},MARK={},EDIT={},LOADING={};
 const ST=[["p","ހާޒިރު","Present"],["l","ލަސްވެފައި","Late"],["a","ނެތް","Absent"],["s","ބަލި","Sick"],["m","ބަލި (އެމްސީ)","Sick (MC)"]];
@@ -491,7 +496,9 @@ document.addEventListener("click",async e=>{
   if(e.target.closest("#bellB")){bellOpen();return;}if(!e.target.closest("#bellP"))bellClose();
   const dg=e.target.closest("[data-dgo]");if(dg){const [t,m]=dg.dataset.dgo.split(":");TAB=t;if(m){SA.mode=m;if(m==="leave"){SA.lvf="pending";SA.lv=null;}if(m==="req"){SA.mlf="pending";SA.ml=null;}}render();window.scrollTo(0,0);return;}
   const tb=e.target.closest("[data-tab]");if(tb){TAB=tb.dataset.tab;if(TAB==="lvbal"){TAB="staff";SA.mode="leave";SA.lvf="bal";SA.lv=null;SA.lvb=null;}render();window.scrollTo(0,0);return;}
-  const mk=e.target.closest("[data-mk]");if(mk){const key=mk.dataset.mk+"|"+DATE;(MARK[key]=MARK[key]||{})[mk.dataset.id]=mk.dataset.v;render();return;}
+  const mkd=e.target.closest("[data-mkd]");if(mkd){const kk=mkd.dataset.mkd+"|"+mkd.dataset.dt;(MARKD[kk]=MARKD[kk]||{})[mkd.dataset.id]=mkd.dataset.v;render();return;}
+  const apd=e.target.closest("[data-allpd]");if(apd){const [kk,dt]=apd.dataset.allpd.split("|");MARKD[kk+"|"+dt]={};(ROST[kk+"|"+DATE]||[]).forEach(x=>MARKD[kk+"|"+dt][x.id]="p");render();return;}
+  const mk=e.target.closest("[data-mk]");if(mk){const key=mk.dataset.mk+"|"+DATE;TOUCH[key]=1;(MARK[key]=MARK[key]||{})[mk.dataset.id]=mk.dataset.v;render();return;}
   const ap=e.target.closest("[data-allp]");if(ap){const key=ap.dataset.allp+"|"+DATE;(ROST[key]||[]).forEach(s=>(MARK[key]=MARK[key]||{})[s.id]="p");render();return;}
   const ed=e.target.closest("[data-edit]");if(ed){const c=(ME.classes||[]).find(x=>x.class_en===ed.dataset.edit);EDIT[c.class_en]=1;if(c.roster>0&&!ROST[c.class_en+"|"+DATE])await loadRoster(c);render();return;}
   const cn=e.target.closest("[data-cancel]");if(cn){delete EDIT[cn.dataset.cancel];render();return;}
@@ -502,7 +509,11 @@ document.addEventListener("click",async e=>{
     catch(err){sl.disabled=false;msg.className="msg err";msg.textContent=err.message;}return;}
   const sm=e.target.closest("[data-savemarks]");if(sm){const k=sm.dataset.savemarks,key=k+"|"+DATE,msg=document.getElementById("m-"+mid(k)),M=MARK[key]||{};
     const marks=(ROST[key]||[]).map(s=>{const v=M[s.id]||"p";return {id:s.id,status:v==="s"?"sick":v==="m"?"mc":v};});sm.disabled=true;msg.className="msg";msg.textContent="...";
-    try{await rpc("mark_students",{p_date:DATE,p_class:k,p_marks:marks});delete ROST[key];WK={};ME=await rpc("staff_me");await loadRoster((ME.classes||[]).find(x=>x.class_en===k));const m2=document.getElementById("m-"+mid(k));if(m2){m2.className="msg ok";m2.textContent=LANG==="en"?"Saved — the website is updated.":"ރައްކާކުރެވިއްޖެ. ވެބްސައިޓް އަޕްޑޭޓްވެއްޖެ.";}}
+    try{const od=Object.keys(MARKD).filter(x=>x.startsWith(k+"|")&&Object.keys(MARKD[x]).length),cc=(ME.classes||[]).find(x=>x.class_en===k);
+      if(!od.length||TOUCH[key]||(cc&&marked(cc,DATE)))await rpc("mark_students",{p_date:DATE,p_class:k,p_marks:marks});
+      const dow=new Date(DATE+"T00:00:00").getDay(),R0=WK[k+"|"+addDays(DATE,-dow)];
+      for(const x of od){const d=x.split("|")[1];const mm=(ROST[key]||[]).map(st=>{const v=wkCode(k,d,st.id,R0)||"p";return {id:st.id,status:v==="s"?"sick":v==="m"?"mc":v};});await rpc("mark_students",{p_date:d,p_class:k,p_marks:mm});}
+      MARKD={};TOUCH={};delete ROST[key];WK={};ME=await rpc("staff_me");await loadRoster((ME.classes||[]).find(x=>x.class_en===k));const m2=document.getElementById("m-"+mid(k));if(m2){m2.className="msg ok";m2.textContent=LANG==="en"?"Saved — the website is updated.":"ރައްކާކުރެވިއްޖެ. ވެބްސައިޓް އަޕްޑޭޓްވެއްޖެ.";}}
     catch(err){sm.disabled=false;msg.className="msg err";msg.textContent=err.message;}return;}
 });
 document.addEventListener("change",e=>{if(e.target.id==="dt"&&e.target.value){DATE=e.target.value;ABS={};render();}});
