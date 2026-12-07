@@ -1597,3 +1597,5 @@ html[lang=dv] .reglg span{font-family:FarumaReal,"Exo 2",sans-serif}
 .ov .ova span{display:inline-flex;align-items:center;gap:5px;font-size:13.5px}.ov .ova span::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 html[lang=dv] .ov .ovn span,html[lang=dv] .ov .ovm small,html[lang=dv] .ovring small{font-family:FarumaReal,"Exo 2",sans-serif;font-size:14px}
 .ovk{display:none}
+/* attendance filter panel: MV Waheed */
+html[lang=dv] .arf .arfr label>span,html[lang=dv] .arf .arfr select,html[lang=dv] .arf .arfr option,html[lang=dv] .arf .archips button,html[lang=dv] .arf .arbtns .btn,html[lang=dv] .arf .arbtns .btn *,html[lang=dv] .arf .arfr label{font-family:Waheed,ExoL,Faruma,sans-serif!important;font-weight:400;font-size:17px}
