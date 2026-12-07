@@ -423,12 +423,30 @@ function rosterCard(c){const key=c.class_en+"|"+DATE,m=marked(c,DATE),L=ROST[key
   return `<div class="card cls">${head}
     ${m?`<span class="status yes">${LG("ނަގައިފި","Marked")} ✓ <span class="num">${esc((m.marked_at||"").slice(11))}</span></span>`:`<span class="status no"><span class="dv">އަދި ނުނަގާ</span><span class="en">Not marked</span></span>`}
     <div class="split3"><div class="p"><b class="num">${cnt.p}</b><small>${LG("ހާޒިރު","Present")}</small></div><div class="l"><b class="num">${cnt.l}</b><small>${LG("ލަސްވެފައި","Late")}</small></div><div class="a"><b class="num">${cnt.a}</b><small>${LG("ނެތް","Absent")}</small></div></div>
-    <div class="tools"><button type="button" class="chip" data-allp="${k}"><span class="dv">ހުރިހާ ދަރިވަރުން ހާޒިރު</span><span class="en">All present</span></button><span class="pct">${LG("ހާޒިރީ","Attendance")} <span class="num" dir="ltr">${pc}%</span></span></div>
+    <div class="tools"><button type="button" class="chip" data-allp="${k}"><span class="dv">ހުރިހާ ދަރިވަރުން ހާޒިރު</span><span class="en">All present</span></button><button type="button" class="chip" data-regp="${k}">🖨 ${LG("ރަޖިސްޓަރ ޕްރިންޓް","Print register")}</button><span class="pct">${LG("ހާޒިރީ","Attendance")} <span class="num" dir="ltr">${pc}%</span></span></div>
     <div class="stl">${L.map((s,i)=>{const v=M[s.id]||"p";return `<div class="stu ${v}"><span class="no num">${i+1}</span><b class="nm">${esc(NM(s.name_dv,s.name_en)||s.name)}</b><div class="seg">${ST.map(([x,dv,en])=>`<button type="button" class="${x}${v===x?" on":""}" data-mk="${k}" data-id="${esc(s.id)}" data-v="${x}" title="${en}">${LG(dv,en)}</button>`).join("")}</div></div>`;}).join("")}</div>
     <button class="btn" data-savemarks="${k}" style="margin-top:14px"><span class="dv">${m?"ބަދަލު ސޭވްކުރައްވާ":"ހާޒިރީ ސޭވްކުރައްވާ"}</span><span class="en u19">${m?"Update":"Save attendance"}</span></button>
     <div class="msg" role="status" aria-live="polite" id="m-${mid(c.class_en)}"></div>
   </div>`;}
+
+async function regPrint(cls){const w=window.open("","_blank");if(w)w.document.write('<p style="font:16px Arial;padding:20px">Loading…</p>');
+  try{const dt=new Date(DATE+"T00:00:00"),ws=addDays(DATE,-dt.getDay()),we=addDays(ws,4),D=await rpc("att_report",{p_from:ws,p_to:we,p_class:cls}),dv=LANG!=="en";
+  const S=(D.students||[]).filter(x=>x.grade===cls&&x.active).sort((a,b)=>(a.name_en||"").localeCompare(b.name_en||"")),mk={};(D.days||[]).filter(x=>x.grade===cls).forEach(x=>{mk[x.date]=1;});
+  const ab={};(D.absences||[]).forEach(a=>{ab[a.id+"|"+a.date]=a.status==="l"?"L":a.kind?"S":"A";});
+  const days=[0,1,2,3,4].map(i=>addDays(ws,i)),col=["#BFDBFE","#DDD6FE","#BBF7D0","#FBCFE8","#FEF08A"],nm=dv?["އާދީއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި"]:["Sun","Mon","Tue","Wed","Thu"];
+  const fd=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}),cn=NM((ME.all_classes||[]).find(y=>y.class_en===cls)?.class_dv,cls);
+  const rows=S.map((x,i)=>`<tr><td class="c">${i+1}</td><td class="n">${esc(dv?(x.name_dv||x.name_en):x.name_en)}</td>${days.map(d=>{const v=mk[d]?(ab[x.id+"|"+d]||"✓"):"";return `<td class="c ${v==="✓"?"ok":v?"x"+v:""}">${v}</td>`;}).join("")}</tr>`).join("");
+  const html=`<!doctype html><html lang="${dv?"dv":"en"}"><head><meta charset="utf-8"><title>Class attendance</title><style>@font-face{font-family:FarumaReal;src:url("${location.origin}/Faruma%20V2.0%20(official%20release).ttf")}@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font:14px "Exo 2",Arial,sans-serif;color:#111;margin:0}h1{margin:0 0 14px;font-size:34px;letter-spacing:1px;font-weight:300}h1 b{font-weight:900}
+.m{display:flex;gap:30px;font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:14px}.m span{border-bottom:1px solid #111;display:inline-block;min-width:170px;letter-spacing:0;padding:0 6px;font-weight:600}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;height:${S.length>30?22:28}px;padding:0 8px}th{font-weight:700}th small{display:block;font-weight:400;font-size:10px}th.no{background:#FEF08A;width:36px}th.sn{background:#FECACA}td.c{text-align:center;width:11%}td.n{white-space:nowrap}td.ok{color:#15803D;font-weight:700}td.xA{color:#B91C1C;font-weight:800}td.xS{color:#B45309;font-weight:800}td.xL{color:#1D4ED8;font-weight:800}
+.dv{font-family:FarumaReal,"Exo 2",sans-serif}.lg{margin-top:10px;font-size:11px;color:#444}th,td,.m,h1{-webkit-print-color-adjust:exact;print-color-adjust:exact}${dv?"td.n,th.sn,.m,h1{font-family:FarumaReal,'Exo 2',sans-serif;direction:rtl}td.n{text-align:right}":""}</style></head><body>
+<h1><b>${dv?"ހާޒިރީ":"CLASS"}</b> ${dv?"ރަޖިސްޓަރ":"ATTENDANCE"}</h1><div class="m"><div>${dv?"ކްލާސް":"CLASS"}: <span>${esc(dv?cn:cls)}</span></div><div>${dv?"ހަފްތާ":"WEEK"}: <span>${fd(ws)} – ${fd(we)} ${we.slice(0,4)}</span></div></div>
+<table><thead><tr><th class="no">No</th><th class="sn">${dv?"ދަރިވަރުގެ ނަން":"Student Name"}</th>${days.map((d,i)=>`<th style="background:${col[i]}">${nm[i]}<small>${fd(d)}</small></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+<div class="lg">✓ ${dv?"ހާޒިރު":"Present"} · L ${dv?"ލަސް":"Late"} · A ${dv?"ނެތް":"Absent"} · S ${dv?"ބަލި":"Sick"}</div><script>window.onload=()=>setTimeout(()=>print(),600)<\/script></body></html>`;
+  if(w){w.document.open();w.document.write(html);w.document.close();}else location.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));}
+  catch(e){if(w)w.close();alert(e.message);}}
 document.addEventListener("click",async e=>{
+  const rg=e.target.closest("[data-regp]");if(rg){regPrint(rg.dataset.regp);return;}
   const b=e.target.closest("[data-d]");if(b){const c=(ME.classes||[]).find(x=>x.class_en===b.dataset.c);ABS[c.class_en]=Math.max(0,Math.min(c.students||0,(ABS[c.class_en]||0)+(+b.dataset.d)));render();return;}
   const s=e.target.closest("[data-save]");if(s){const k=s.dataset.save,m=document.getElementById("m-"+mid(k));s.disabled=true;m.className="msg";m.textContent="...";
     try{await rpc("mark_attendance",{p_date:DATE,p_class:k,p_absent:ABS[k]||0});ME=await rpc("staff_me");render();const m2=document.getElementById("m-"+mid(k));if(m2){m2.className="msg ok";m2.textContent=LANG==="en"?"Saved — the website is updated.":"ރައްކާކުރެވިއްޖެ. ވެބްސައިޓް އަޕްޑޭޓްވެއްޖެ.";}}
