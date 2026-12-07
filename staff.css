@@ -1429,3 +1429,9 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
  .rcbh{display:block;font-weight:700;color:var(--p);margin-bottom:2px}
  .rcc .rplc{flex-direction:column;align-items:stretch;gap:6px;margin:0}.rcc .rplc span{justify-content:flex-start;font-size:14px;padding:5px 12px 5px 6px}.rcc .rplc span b{margin-inline-start:auto}
 }
+
+.dlvth{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.dlvn{background:#F3E8FF;color:#7E22CE;border-radius:99px;padding:1px 12px;font-size:16px}
+.dlvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.dlvi{display:flex;align-items:center;gap:10px;background:#FAF5FF;border:1px solid #E9D5FF;border-radius:12px;padding:8px 10px}
+.dlva{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#7E22CE;color:#fff;display:grid;place-items:center;font-weight:800}.dlva img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dlvi>div{flex:1;min-width:0}.dlvi b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlvi small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlvt2{font-style:normal;background:#7E22CE1A;color:#6B21A8;border-radius:8px;padding:1px 9px;font-size:13px;font-weight:700;white-space:nowrap}

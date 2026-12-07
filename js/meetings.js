@@ -330,6 +330,8 @@ function dashStaff(school){if(!ME.lead)return "";const D=DB.day||{},S=(D.staff||
      ${lt.length?`<div class="dlist"><small>${LG("ލަސްވި","Late")}:</small> ${lt.map(x=>`<span>${esc(NM(x.name_dv,x.name_en))} <i class="num">${tmMV(x.first_in)}</i></span>`).join("")}</div>`:""}
      ${lvS.length?`<div class="dlist lvl"><small>${LG("ޗުއްޓީ","On leave")}:</small> ${lvS.map(x=>`<span>${esc(NM(x.name_dv,x.name_en))}${x.leave&&x.leave.short?` <i>${esc(x.leave.short)}</i>`:""}</span>`).join("")}</div>`:""}
      ${abs.length?`<div class="dlist bad"><small>${LG("އަދި ނުވަދެ","Not in yet")}:</small> ${abs.map(x=>`<span>${esc(NM(x.name_dv,x.name_en))}</span>`).join("")}</div>`:""}`;}
+function dashLvToday(){if(!ME||!ME.lead||!DB.day)return "";const S=((DB.day||{}).staff||[]).filter(x=>x.emp_code&&x.leave);
+  return `<div class="card dcard dlvt"><div class="dlvth"><h3 class="h">${LG("މިއަދު ޗުއްޓީގައި ތިބިމީހުން","Staff on leave today")}</h3><b class="dlvn num">${S.length}</b></div>${S.length?`<div class="dlvl">${S.map(x=>`<div class="dlvi"><span class="dlva">${x.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy">`:esc(String(NM(x.name_dv,x.name_en)||"?").trim().charAt(0))}</span><div><b class="${LANG==="en"?"":"h"}">${esc(NM(x.name_dv,x.name_en))}</b><small>${esc(NM(x.title_dv,x.title_en)||"")}</small></div>${x.leave&&(x.leave.short||x.leave.name)?`<i class="dlvt2">${esc(x.leave.short||x.leave.name)}</i>`:""}</div>`).join("")}</div>`:`<div class="dbig muted">${LG("މިއަދު ޗުއްޓީގައި އެއްވެސް މުވައްޒަފެއް ނެތް","No one is on leave today")}</div>`}</div>`;}
 function dashView(){return `<div class="dash">${dashView0()}</div>`;}
 function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>120000)&&!DB.loading)dashLoad();
   if(!DB.at)return `<div class="card skd" aria-busy="true"><div class="skrow">${"<i class=\"skp\"></i>".repeat(6)}</div><i class="skl u10"></i><i class="skl u11"></i><div class="skgrid">${"<i class=\"skc\"></i>".repeat(4)}</div></div>`;
@@ -398,7 +400,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
     ${T.length?`<div class="dtasks">${T.join("")}</div>`:""}
     ${B.length?`<div class="dtlv">${B.slice(0,3).map(b=>`<span><b class="num">${dnum(Math.max(0,b.allow-b.used))}</b> ${esc(b.short||NM(b.name_dv,b.name_en))}</span>`).join("")}</div>`:""}
     <div class="dtact"><button type="button" class="btn sm" data-tab="myleave">${LG("ޗުއްޓީއަށް އެދުން","Request leave")}</button><button type="button" class="btn ghost sm" data-myman>${LG("މެނުއަލް ރިކުއެސްޓް","Manual request")}</button></div></div>`;
-  return `${dtop}<div class="pawtop">${dashPerfect()}</div>${dashRecentAdm()}<div class="dhrow"><div class="dgrid1">${my}</div></div><div class="dhtod">${dtod}</div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
+  return `${dtop}<div class="pawtop">${dashPerfect()}</div>${dashRecentAdm()}${dashLvToday()}<div class="dhrow"><div class="dgrid1">${my}</div></div><div class="dhtod">${dtod}</div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
   const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard uz"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
