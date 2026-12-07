@@ -1701,6 +1701,8 @@ html[lang=dv] .hrdt b{font-size:24px}html[lang=dv] .hrx .dtlv span{font-size:15p
 .hca .hcf em{font-style:normal;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 12px;background:#DCFCE7;color:#15803D}.hca.late .hcf em{background:#FEF3C7;color:#B45309}
 .hca .hcw{display:flex;align-items:baseline;gap:8px}.hca .hcw b{font:700 15px "Exo 2",sans-serif;color:#0F172A}
 .hca .hcws{display:contents}
+.hca .hc{align-items:center;text-align:center}
+.hca .hcl{justify-content:center}
 .hca .hcw.hco b{color:#94A3B8}
 .hca .hcw.hco.on b{color:#B45309}
 html[lang=dv] .hca small,html[lang=dv] .hca .hcf em,html[lang=dv] .hca .hc b.nt{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}
