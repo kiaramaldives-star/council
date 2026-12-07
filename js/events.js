@@ -102,6 +102,7 @@ document.addEventListener("change",async e=>{const t=e.target;
   if(t.dataset&&t.dataset.scrow){const v=t.value||null;scSet(t.dataset.scrow,{0:v,1:v,2:v,3:v,4:v});return;}
   if(t.id==="otFrom"||t.id==="otTo"){OT.from=$("#otFrom").value||OT.from;OT.to=$("#otTo").value||OT.to;if(OT.to<OT.from)OT.to=OT.from;OT.preset=null;OT.err=null;otLoad();return;}
   if(t.id==="arFrom"||t.id==="arTo"||t.id==="arCls"){AR.from=$("#arFrom").value||AR.from;AR.to=$("#arTo").value||AR.to;AR.cls=$("#arCls").value;AR.preset=null;AR.all=0;arLoad();return;}
+  if(t.id==="arKs"||t.id==="arSx"){AR.ks=$("#arKs").value;AR.sx=$("#arSx").value;AR.open="";render();return;}
   if(t.id==="shBk"){const f=$("#shBkF");if(f)f.hidden=!t.checked;return;}
   if(t.id==="lvT"){const l=$("#lvDocL");if(l)l.hidden=!(t.selectedOptions[0]&&t.selectedOptions[0].dataset.doc);return;}
   if(t.dataset&&t.dataset.aaset!=null){const m=$("#salMsg"),v=t.value===""?null:+t.value;try{await rpc("aa_set",{p_emp:t.dataset.aaset,p_amount:v});if(v==null)delete OT.aa[t.dataset.aaset];else OT.aa[t.dataset.aaset]=v;const x=(OT.slist||[]).find(y=>y.emp_code===t.dataset.aaset);if(x)x.aa_day=v;if(m){m.className="msg ok";m.textContent=LANG==="en"?"Saved ✓":"ރައްކާވެއްޖެ ✓";}render();}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}return;}
