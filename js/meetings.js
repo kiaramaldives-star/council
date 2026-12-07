@@ -455,7 +455,7 @@ function arDash(D,MD,PV){
  /* weekly trend Sun-Thu */
  const ws=addDays(AR.to,-new Date(AR.to+"T00:00:00").getDay()),wk=[],map={};[(MD&&MD.days)||[],D.days||[]].forEach((arr,i)=>arr.forEach(x=>{if(!inK(x.grade))return;const k=x.date;if(i===1&&map[k]&&map[k].src===0)return;const o=map[k]&&map[k].src===i?map[k]:(map[k]={src:i,n:0,pr:0,lt:0,ab:0,sk:0});o.n+=+x.n;o.pr+=+x.pr;o.lt+=+x.lt;o.ab+=+x.ab;o.sk+=+x.sk||0;}));
  const WD=LANG==="en"?["Sun","Mon","Tue","Wed","Thu"]:["އާދީއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި"];let mx=1;for(let i=0;i<5;i++){const o=map[addDays(ws,i)];if(o&&o.n>mx)mx=o.n;wk.push(o);}
- const seg=(v,n,c,l)=>v>0?`<i class="${c}" style="height:${v/n*100}%" title="${l}: ${v}"></i>`:"";
+ const seg=(v,n,c,l)=>v>0?`<i class="${c}" style="height:${v/n*100}%" title="${String(l).replace(/<[^>]*>/g,"")}: ${v}"></i>`:"";
  const wkH=wk.map((o,i)=>`<div class="adwc"><div class="adwb">${o?`<div class="adws" style="height:${o.n/mx*100}%">${seg(o.ab-o.sk,o.n,"r",LG("ނެތް","Absent"))}${seg(o.sk,o.n,"y",LG("ބަލި","Sick"))}${seg(o.lt,o.n,"b",LG("ލަސް","Late"))}${seg(o.pr-o.lt,o.n,"g",LG("ހާޒިރު","Present"))}</div>`:""}</div><small class="${LANG==="en"?"":"h"}">${WD[i]}</small></div>`).join("");
  /* monthly (long ranges) */
  let mon="";const spanD=Math.round((new Date(AR.to)-new Date(AR.from))/864e5);if(spanD>60){const mm={};(D.days||[]).forEach(x=>{if(!inK(x.grade))return;const k=x.date.slice(0,7),o=mm[k]||(mm[k]={n:0,pr:0});o.n+=+x.n;o.pr+=+x.pr;});const MN=LANG==="en"?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]:["ޖެނުއަރީ","ފެބްރުއަރީ","މާރިޗު","އޭޕްރިލް","މޭ","ޖޫން","ޖުލައި","އޯގަސްޓް","ސެޕްޓެމްބަރު","އޮކްޓޯބަރު","ނޮވެމްބަރު","ޑިސެމްބަރު"];
