@@ -1444,3 +1444,4 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 .artcp .dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#16A34A;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translate(-50%,-50%)}.artcp .dot.warn{background:#F59E0B}.artcp .dot.bad{background:#DC2626}
 .artcx{position:absolute;top:calc(100% + 8px);transform:translateX(-50%);font-size:12px;color:#6B7280;white-space:nowrap}
 @media(max-width:700px){.artcw{height:190px}}
+html[lang=dv] .artcx,html[lang=dv] .artcs span,html[lang=dv] .armd{font-family:FarumaReal,"Exo 2",sans-serif!important;font-size:14px;font-weight:400}html[lang=dv] .artcs b{font-family:"Exo 2",sans-serif}

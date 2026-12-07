@@ -459,7 +459,7 @@ function arView(){arDefaults();if(!AR.data&&!AR.loading&&!AR.err)arLoad();else i
    <div class="artcw"><div class="artcy">${tk.map(v=>`<span style="top:${yp(v)}%" class="num">${v}%</span>`).join("")}</div><div class="artcp">${tk.map(v=>`<i class="g" style="top:${yp(v)}%"></i>`).join("")}${95>=lo?`<i class="g t95" style="top:${yp(95)}%"></i>`:""}
    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="arcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50E28" stop-opacity=".22"/><stop offset="1" stop-color="#A50E28" stop-opacity="0"/></linearGradient></defs><path d="${line} L${xp(PT.length-1)} 100 L${xp(0)} 100 Z" fill="url(#arcg)"/><path d="${line}" fill="none" stroke="#A50E28" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
    ${PT.map((x,k)=>`<span class="dot ${rateCls(x.r)||"ok"}" style="left:${xp(k)}%;top:${yp(x.r)}%" title="${esc(String(fdd(x.d)).replace(/<[^>]*>/g,""))}: ${x.r}% (${x.pr}/${x.n})"></span>`).join("")}
-   ${PT.map((x,k)=>k%step===0||k===PT.length-1?`<small class="artcx num" style="left:${xp(k)}%">${fdd(x.d)}</small>`:"").join("")}</div></div></div>`;
+   ${PT.map((x,k)=>k%step===0||k===PT.length-1?`<small class="artcx" style="left:${xp(k)}%">${fdd(x.d)}</small>`:"").join("")}</div></div></div>`;
   // per class
   const G=[...new Set(S.map(x=>x.grade))].sort((a,b)=>{const i=GORD.indexOf(a),j=GORD.indexOf(b);return (i<0?99:i)-(j<0?99:j);});
   const row=(lab,X)=>{const n=X.reduce((t,x)=>t+(+x.days||0),0),pr=X.reduce((t,x)=>t+(+x.p||0)+(+x.l||0),0),r=arPct(pr,n),f=k=>X.reduce((t,x)=>t+(+x[k]||0),0);
