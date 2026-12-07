@@ -1572,3 +1572,4 @@ html[lang=dv] .reglg span{font-family:FarumaReal,"Exo 2",sans-serif}
 .regw{overflow-x:auto;overflow-y:visible}
 .regpop{position:static;transform:none;box-shadow:none;border:0;padding:4px 2px;background:transparent;flex-wrap:nowrap}
 .reg td.rt:has(.regpop){min-width:210px;background:#F1F5F9}
+.reg th.cur{box-shadow:none}
