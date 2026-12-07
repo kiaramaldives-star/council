@@ -1739,3 +1739,6 @@ html[lang=dv] .hca small,html[lang=dv] .hca .hcf em,html[lang=dv] .hca .hc b.nt{
 button.cabc{cursor:pointer}.cabc.mine.ok{border-color:#16A34A;box-shadow:0 0 0 2px rgba(22,163,74,.2)}.cabc.mine.bad{border-color:#DC2626;box-shadow:0 0 0 2px rgba(220,38,38,.2)}
 html[lang=dv] .cabh b,html[lang=dv] .cabh small,html[lang=dv] .cabc b,html[lang=dv] .cabc small{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}html[lang=dv] .cab .num{font-family:"Exo 2",sans-serif}
 @media(min-width:900px){.cabg{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}}
+
+/* My Attendance: month switcher and day titles use the same size as the "Attendance Records" heading */
+.mah h3,.manav.manavl span,.marh>div>b{font-size:18.72px}
