@@ -418,7 +418,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   return h;}
 /* ================= ATTENDANCE REPORT ================= */
 const AR={};
-function arDefaults(){if(AR.from)return;const t=todayMV();AR.from=t.slice(0,8)+"01";AR.to=t;AR.cls="";AR.sort="name";}
+function arDefaults(){if(AR.from)return;const t=todayMV();AR.from=addDays(t,-29);AR.to=t;AR.preset="30";AR.cls="";AR.sort="name";}
 async function arLoad(){AR.loading=1;AR.err=null;render();try{AR.data=await rpc("att_report",{p_from:AR.from,p_to:AR.to,p_class:AR.cls||null});AR.key=AR.from+AR.to+AR.cls;}catch(e){AR.err=e.message;}AR.loading=0;render();}
 const clsNm=g=>{const c=(ME.all_classes||[]).find(y=>y.class_en===g);return NM(c&&c.class_dv,g);};
 const arPct=(a,b)=>b?Math.round(a/b*1000)/10:null;
@@ -427,6 +427,7 @@ function arPreset(k){const t=todayMV(),y=+t.slice(0,4),m=+t.slice(5,7);const p=n
   if(k==="month"){AR.from=t.slice(0,8)+"01";AR.to=t;}
   else if(k==="last"){const ly=m===1?y-1:y,lm=m===1?12:m-1,ld=new Date(ly,lm,0).getDate();AR.from=`${ly}-${p(lm)}-01`;AR.to=`${ly}-${p(lm)}-${p(ld)}`;}
   else if(k==="week"){AR.from=addDays(t,-6);AR.to=t;}
+  else if(k==="30"){AR.from=addDays(t,-29);AR.to=t;}
   else if(k==="term"){const T=(RC.me&&RC.me.terms||[]).find(x=>x.is_current);if(T&&T.start_date){AR.from=T.start_date;AR.to=T.end_date&&T.end_date<t?T.end_date:t;}else{AR.from=`${y}-01-01`;AR.to=t;}}
   else if(k==="year"){AR.from=`${y}-01-01`;AR.to=t;}
   AR.preset=k;arLoad();}
@@ -437,7 +438,7 @@ function arMissing(D,from,to,cls){const td=todayMV(),end=to<td?to:td,C=(D.classe
   for(let d=from;d<=end;d=addDays(d,1)){if(!schoolDay(d))continue;const m=C.filter(g=>!have[d+"|"+g]);if(m.length)out.push({d,m});}return out.reverse();}
 function arView(){arDefaults();if(!AR.data&&!AR.loading&&!AR.err)arLoad();else if(AR.data&&AR.key!==AR.from+AR.to+AR.cls&&!AR.loading)arLoad();
   const D=AR.data||{},CL=D.classes||[];
-  const bar=`<div class="card arf noprint"><div class="archips arpr">${[["week","7 ދުވަސް","Last 7 days"],["month","މި މަސް","This month"],["last","ފާއިތުވި މަސް","Last month"],["term","މި ޓާމް","This term"],["year","މި އަހަރު","This year"]].map(([k,dv,en])=>`<button type="button" class="${AR.preset===k?"on":""}" data-arpre="${k}">${LG(dv,en)}</button>`).join("")}</div>
+  const bar=`<div class="card arf noprint"><div class="archips arpr">${[["week","7 ދުވަސް","Last 7 days"],["30","30 ދުވަސް","Last 30 days"],["month","މި މަސް","This month"],["last","ފާއިތުވި މަސް","Last month"],["term","މި ޓާމް","This term"],["year","މި އަހަރު","This year"]].map(([k,dv,en])=>`<button type="button" class="${AR.preset===k?"on":""}" data-arpre="${k}">${LG(dv,en)}</button>`).join("")}</div>
      <div class="arfr"><label><span>${LG("ފެށޭ ތާރީޚު","From")}</span><input type="date" id="arFrom" value="${AR.from}"></label><label><span>${LG("ނިމޭ ތާރީޚު","To")}</span><input type="date" id="arTo" value="${AR.to}"></label>
      <label><span>${LG("ކްލާސް","Class")}</span><select id="arCls"><option value="">${LANG==="en"?"All classes":"ހުރިހާ ކްލާހެއް"}</option>${CL.map(g=>`<option value="${esc(g)}" ${AR.cls===g?"selected":""}>${esc(LANG==="en"?g:clsNm(g))}</option>`).join("")}</select></label>
      <div class="arbtns"><button class="btn ghost" data-arcsv>⬇ ${LG("ސީއެސްވީ","CSV")}</button><button class="btn" data-arprint><svg class='ei' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/><rect x='6' y='14' width='12' height='8'/></svg> ${LG("ޕްރިންޓް","Print")}</button></div></div></div>`;
@@ -457,7 +458,7 @@ function arView(){arDefaults();if(!AR.data&&!AR.loading&&!AR.err)arLoad();else i
   const trend=`<div class="card artc"><div class="artch"><h3 class="h u3">${LG("ދުވަހުން ދުވަހަށް ހާޒިރީ","Daily attendance")}</h3><div class="artcs"><span class="ok">${LG("އެވްރެޖް","Average")} <b class="num">${avg}%</b></span><span class="ok">${LG("އެންމެ މަތި","Best")} <b class="num">${best.r}%</b> · ${fdd(best.d)}</span><span class="${rateCls(worst.r)||"ok"}">${LG("އެންމެ ދަށް","Lowest")} <b class="num">${worst.r}%</b> · ${fdd(worst.d)}</span></div></div>
    <div class="artcw"><div class="artcy">${tk.map(v=>`<span style="top:${yp(v)}%" class="num">${v}%</span>`).join("")}</div><div class="artcp">${tk.map(v=>`<i class="g" style="top:${yp(v)}%"></i>`).join("")}${95>=lo?`<i class="g t95" style="top:${yp(95)}%"></i>`:""}
    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="arcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50E28" stop-opacity=".22"/><stop offset="1" stop-color="#A50E28" stop-opacity="0"/></linearGradient></defs><path d="${line} L${xp(PT.length-1)} 100 L${xp(0)} 100 Z" fill="url(#arcg)"/><path d="${line}" fill="none" stroke="#A50E28" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
-   ${PT.map((x,k)=>`<span class="dot ${rateCls(x.r)||"ok"}" style="left:${xp(k)}%;top:${yp(x.r)}%" title="${fdd(x.d)}: ${x.r}% (${x.pr}/${x.n})"></span>`).join("")}
+   ${PT.map((x,k)=>`<span class="dot ${rateCls(x.r)||"ok"}" style="left:${xp(k)}%;top:${yp(x.r)}%" title="${esc(String(fdd(x.d)).replace(/<[^>]*>/g,""))}: ${x.r}% (${x.pr}/${x.n})"></span>`).join("")}
    ${PT.map((x,k)=>k%step===0||k===PT.length-1?`<small class="artcx num" style="left:${xp(k)}%">${fdd(x.d)}</small>`:"").join("")}</div></div></div>`;
   // per class
   const G=[...new Set(S.map(x=>x.grade))].sort((a,b)=>{const i=GORD.indexOf(a),j=GORD.indexOf(b);return (i<0?99:i)-(j<0?99:j);});
