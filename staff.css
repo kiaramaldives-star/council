@@ -1599,3 +1599,5 @@ html[lang=dv] .ov .ovn span,html[lang=dv] .ov .ovm small,html[lang=dv] .ovring s
 .ovk{display:none}
 /* attendance filter panel: MV Waheed */
 html[lang=dv] .arf .arfr label>span,html[lang=dv] .arf .arfr select,html[lang=dv] .arf .arfr option,html[lang=dv] .arf .archips button,html[lang=dv] .arf .arbtns .btn,html[lang=dv] .arf .arbtns .btn *,html[lang=dv] .arf .arfr label{font-family:Waheed,ExoL,Faruma,sans-serif!important;font-weight:400;font-size:17px}
+.afrt th:nth-child(4),.afrt td:nth-child(4){width:150px;text-align:center;vertical-align:middle}
+.afrt td:nth-child(4) .pill,.afrt td:nth-child(4)>*{margin-inline:auto}
