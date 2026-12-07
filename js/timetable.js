@@ -49,6 +49,9 @@ document.addEventListener("input",e=>{const t=e.target;if(!t||!t.dataset)return;
   else if(t.dataset.pds!=null&&TT.pd){TT.pd[+t.dataset.pds].s=t.value;}
   else if(t.dataset.pde!=null&&TT.pd){TT.pd[+t.dataset.pde].e=t.value;}});
 
+/* report card status per class for the home page (rc_status: counts only, any staff) */
+const RCS={d:null,t:0,busy:0};
+async function rcsLoad(){if(RCS.busy)return;RCS.busy=1;RCS.t=Date.now();try{RCS.d=await rpc("rc_status");}catch(e){if(!RCS.d)RCS.d={err:e.message};}RCS.busy=0;try{if(TAB==="home")render();}catch(e){}}
 /* ===== "Today" strip on the home page ===== */
 function dashToday(extra){if(!ME||!ME.staff)return "";const td=todayMV(),w=new Date(td+"T00:00:00").getDay(),en=LANG==="en",n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
   const ic=p=>`<i class="tsi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i>`;
@@ -71,10 +74,16 @@ function dashToday(extra){if(!ME||!ME.staff)return "";const td=todayMV(),w=new D
   if(AC.length&&school&&isT){const B=AC.map(c=>{const ok=!!marked(c,td),mine=mineC.some(x=>x.class_en===c.class_en),tg=mine?"button":"div";
       return {ok,h:`<${tg} ${mine?'type="button" data-tab="mark" ':""}class="cabc ${ok?"ok":"bad"}${mine?" mine":""}"><b>${esc(NM(c.class_dv,c.class_en))}</b><small>${ok?LG("ނަގައިފި ✓","Marked ✓"):LG("ނުނަގާ","Not Marked")}</small></${tg}>`};});
     cab=`<div class="cab"><div class="cabh"><b>${LG("ކްލާސް ހާޒިރީ","Class Attendance")}</b><small><span class="num">${B.filter(x=>x.ok).length}/${B.length}</span> ${LG("ނަގައިފި","marked")}</small></div><div class="cabg">${B.map(x=>x.h).join("")}</div></div>`;}
+  /* report cards: one block per class for every teacher (current term); opens the class only for those who can edit or review it */
+  let rcb="";if(AC.length&&isT){if(!RCS.d||Date.now()-RCS.t>300000)rcsLoad();const D=RCS.d;
+    if(D&&!D.err&&(D.classes||[]).length){const my=typeof rcMyClasses==="function"&&typeof RC!=="undefined"&&RC.term?rcMyClasses().map(x=>x.class_en):[];
+      const B=D.classes.filter(c=>+c.n>0).map(c=>{const cl=AC.find(y=>y.class_en===c.class_en)||{},pc=Math.floor(c.filled/c.n*100),done=c.filled>=c.n,st=done?"ok":c.filled>0?"mid":"bad",go=my.includes(c.class_en),tg=go?"button":"div";
+        return {done,h:`<${tg} ${go?`type="button" data-sbcls="${esc(c.class_en)}" `:""}class="cabc ${st}${go?" mine":""}"><b>${esc(NM(cl.class_dv,c.class_en))}</b><small>${done?(c.approved>=c.n?LG("އެޕްރޫވްކުރެވިފައި ✓","Approved ✓"):LG("ފުރިހަމަ ✓","Completed ✓")):c.filled>0?`<span class="num">${pc}%</span> ${LG("ފުރިފައި","filled")}`:LG("ނުފަށާ","Not Started")}</small></${tg}>`};});
+      if(B.length)rcb=`<div class="cab"><div class="cabh"><b>${LG("ރިޕޯޓް ކާޑު","Report Cards")}${D.term?` <em class="cabt">${esc(NM(D.term.name_dv,D.term.name_en)||"")}</em>`:""}</b><small><span class="num">${B.filter(x=>x.done).length}/${B.length}</span> ${LG("ފުރިހަމަ","completed")}</small></div><div class="cabg">${B.map(x=>x.h).join("")}</div></div>`;}}
   if(TT.data&&!TT.data.err&&TT.data.me&&w<5){const R=ttMine(w);if(R.length){const cur=R.find(r=>r.pp.s&&hm>=r.pp.s&&hm<r.pp.e),nx=R.find(r=>r.pp.s&&r.pp.s>hm),r=cur||nx;
     out+=`<button type="button" class="tsc ${cur?"ok":r?"":"idle"}" data-tab="tt">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<div><small>${cur?LG("މިހާރުގެ ޕީރިއަޑް","Current Period"):LG("ދެން އޮތް ޕީރިއަޑް","Next Period")}</small><b>${r?`${esc(r.s)} · ${esc(ttCls(r.c))} <span class="num tst">${esc(r.pp.s)}</span>`:LG("މިއަދުގެ ފިލާވަޅުތައް ނިމިއްޖެ","Lessons Done")}</b></div></button>`;}}
   else if(!TT.data)ttLoad();
-  return hero+(typeof dashLvToday==="function"?dashLvToday():"")+(typeof dashPerfect==="function"?dashPerfect():"")+(typeof dashRecentAdm==="function"?dashRecentAdm():"")+cab+(out?`<div class="tstrip">${out}</div>`:"");}
+  return hero+(typeof dashLvToday==="function"?dashLvToday():"")+(typeof dashPerfect==="function"?dashPerfect():"")+(typeof dashRecentAdm==="function"?dashRecentAdm():"")+cab+rcb+(out?`<div class="tstrip">${out}</div>`:"");}
 
 /* today's card dropdown (break / overtime punches) */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hcx]");if(!b)return;const p=document.getElementById("hcxp"),on=!window.HCXOPEN;window.HCXOPEN=on;if(p)p.hidden=!on;b.setAttribute("aria-expanded",on?"true":"false");});
