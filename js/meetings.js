@@ -418,7 +418,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   return h;}
 /* ================= ATTENDANCE REPORT ================= */
 const AR={};
-function arDefaults(){if(AR.from)return;const t=todayMV();AR.from=addDays(t,-29);AR.to=t;AR.preset="30";AR.cls="";AR.sort="name";}
+function arDefaults(){if(AR.from)return;const t=todayMV();AR.from=t;AR.to=t;AR.preset="today";AR.cls="";AR.sort="name";}
 async function arLoad(){AR.loading=1;AR.err=null;render();try{AR.data=await rpc("att_report",{p_from:AR.from,p_to:AR.to,p_class:AR.cls||null});AR.key=AR.from+AR.to+AR.cls;}catch(e){AR.err=e.message;}AR.loading=0;render();}
 const clsNm=g=>{const c=(ME.all_classes||[]).find(y=>y.class_en===g);return NM(c&&c.class_dv,g);};
 const arPct=(a,b)=>b?Math.round(a/b*1000)/10:null;
@@ -427,6 +427,7 @@ function arPreset(k){const t=todayMV(),y=+t.slice(0,4),m=+t.slice(5,7);const p=n
   if(k==="month"){AR.from=t.slice(0,8)+"01";AR.to=t;}
   else if(k==="last"){const ly=m===1?y-1:y,lm=m===1?12:m-1,ld=new Date(ly,lm,0).getDate();AR.from=`${ly}-${p(lm)}-01`;AR.to=`${ly}-${p(lm)}-${p(ld)}`;}
   else if(k==="week"){AR.from=addDays(t,-6);AR.to=t;}
+  else if(k==="today"){AR.from=t;AR.to=t;}
   else if(k==="30"){AR.from=addDays(t,-29);AR.to=t;}
   else if(k==="term"){const T=(RC.me&&RC.me.terms||[]).find(x=>x.is_current);if(T&&T.start_date){AR.from=T.start_date;AR.to=T.end_date&&T.end_date<t?T.end_date:t;}else{AR.from=`${y}-01-01`;AR.to=t;}}
   else if(k==="year"){AR.from=`${y}-01-01`;AR.to=t;}
@@ -440,7 +441,7 @@ function arMissing(D,from,to,cls){const td=todayMV(),end=to<td?to:td,C=(D.classe
   for(let d=from;d<=end;d=addDays(d,1)){if(!schoolDay(d))continue;const m=C.filter(g=>!have[d+"|"+g]);if(m.length)out.push({d,m});}return out.reverse();}
 function arView(){arDefaults();if(!AR.data&&!AR.loading&&!AR.err)arLoad();else if(AR.data&&AR.key!==AR.from+AR.to+AR.cls&&!AR.loading)arLoad();
   const D=AR.data||{},CL=D.classes||[];
-  const bar=`<div class="card arf noprint"><div class="archips arpr">${[["week","7 ދުވަސް","Last 7 days"],["30","30 ދުވަސް","Last 30 days"],["month","މި މަސް","This month"],["last","ފާއިތުވި މަސް","Last month"],["term","މި ޓާމް","This term"],["year","މި އަހަރު","This year"]].map(([k,dv,en])=>`<button type="button" class="${AR.preset===k?"on":""}" data-arpre="${k}">${LG(dv,en)}</button>`).join("")}</div>
+  const bar=`<div class="card arf noprint"><div class="archips arpr">${[["today","މިއަދު","Today"],["week","7 ދުވަސް","Last 7 days"],["30","30 ދުވަސް","Last 30 days"],["month","މި މަސް","This month"],["last","ފާއިތުވި މަސް","Last month"],["term","މި ޓާމް","This term"],["year","މި އަހަރު","This year"]].map(([k,dv,en])=>`<button type="button" class="${AR.preset===k?"on":""}" data-arpre="${k}">${LG(dv,en)}</button>`).join("")}</div>
      <div class="arfr"><label><span>${LG("ފެށޭ ތާރީޚު","From")}</span><input type="date" id="arFrom" value="${AR.from}"></label><label><span>${LG("ނިމޭ ތާރީޚު","To")}</span><input type="date" id="arTo" value="${AR.to}"></label>
      <label><span>${LG("ކްލާސް","Class")}</span><select id="arCls"><option value="">${LANG==="en"?"All classes":"ހުރިހާ ކްލާހެއް"}</option>${CL.map(g=>`<option value="${esc(g)}" ${AR.cls===g?"selected":""}>${esc(LANG==="en"?g:clsNm(g))}</option>`).join("")}</select></label>
      <div class="arbtns"><button class="btn ghost" data-arcsv>⬇ ${LG("ސީއެސްވީ","CSV")}</button><button class="btn" data-arprint><svg class='ei' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/><rect x='6' y='14' width='12' height='8'/></svg> ${LG("ޕްރިންޓް","Print")}</button></div></div></div>`;
