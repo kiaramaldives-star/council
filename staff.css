@@ -1741,4 +1741,5 @@ html[lang=dv] .cabh b,html[lang=dv] .cabh small,html[lang=dv] .cabc b,html[lang=
 @media(min-width:900px){.cabg{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}}
 
 /* My Attendance: month switcher and day titles use the same size as the "Attendance Records" heading */
-.mah h3,.manav.manavl span,.marh>div>b{font-size:18.72px}
+.mah h3,.marh>div>b{font-size:18.72px}
+.manav.manavl span{font-size:17px}
