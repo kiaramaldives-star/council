@@ -1445,3 +1445,18 @@ html[lang=en] .rpp,html[lang=en] .rpl,html[lang=en] .rph .nm{font-family:"Exo 2"
 .artcx{position:absolute;top:calc(100% + 8px);transform:translateX(-50%);font-size:12px;color:#6B7280;white-space:nowrap}
 @media(max-width:700px){.artcw{height:190px}}
 html[lang=dv] .artcx,html[lang=dv] .artcs span,html[lang=dv] .armd{font-family:FarumaReal,"Exo 2",sans-serif!important;font-size:14px;font-weight:400}html[lang=dv] .artcs b{font-family:"Exo 2",sans-serif}
+/* attendance report tiles: flip on hover to list students (desktop) */
+.arbk{display:none}
+@media (hover:hover) and (min-width:900px){
+ .arst{perspective:900px;padding:0;background:none;height:88px}
+ .arst .arin{position:relative;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+ .arst .arfr2,.arst .arbk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+ .arst .arfr2{background:var(--g100,#F3F4F6);padding:12px}
+ .arst .arbk{display:flex;flex-direction:column;transform:rotateY(180deg);background:#fff;border:1px solid var(--line,#E5E7EB);box-shadow:0 6px 18px rgba(0,0,0,.08);padding:8px 10px;overflow:hidden}
+ .arst:hover .arin{transform:rotateY(180deg)}
+ .arbh{font-size:12px;font-weight:700;color:var(--p);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .arbl{flex:1;overflow:auto;font-size:13px;scrollbar-width:thin}.arbr{display:flex;align-items:center;gap:6px;padding:1px 0}.arbr span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arbr small{color:var(--muted)}.arbr i{font-style:normal;font-weight:700;color:var(--p)}.arbe{color:var(--muted)}
+ .arbd{display:flex;flex-wrap:wrap;gap:3px 6px}.arbd span{font-size:12px;background:var(--g100,#F3F4F6);border-radius:6px;padding:0 5px}
+ html[lang=dv] .arbr span,html[lang=dv] .arbh{font-family:FarumaReal,"Exo 2",sans-serif}
+}
+@media (hover:none),(max-width:899px){.arst .arfr2{display:block}}
