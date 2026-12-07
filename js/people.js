@@ -123,7 +123,7 @@ function mlvView(){if(!DB.lv&&!MLV.loading){MLV.loading=1;rpc("my_leaves").then(
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mlv]");if(b){MLV.sel=+b.dataset.mlv;render();}});
 const DB={};
 async function dashLoad(){if(DB.loading)return;DB.loading=1;const td=todayMV();setTimeout(paLoad,50);setTimeout(calLoad,80);
-  try{holLoad().then(()=>{if(TAB==="home")render();});const jobs=[rpc("my_punch_history",{p_from:addDays(td,-13),p_to:td}).catch(()=>[]),rpc("my_leaves").catch(()=>null)];rpc("school_stats").then(x=>{DB.ss=x;if(TAB==="home")render();}).catch(()=>{});rpc("my_manual_requests").then(x=>{DB.mr=x||[];render();}).catch(()=>{DB.mr=[];});
+  try{holLoad().then(()=>{if(TAB==="home")render();});const jobs=[rpc("my_punch_history",{p_from:addDays(td,-13),p_to:td}).catch(()=>[]),rpc("my_leaves").catch(()=>null)];rpc("leave_today").then(x=>{DB.lvt=x||[];if(TAB==="home")render();}).catch(()=>{});rpc("school_stats").then(x=>{DB.ss=x;if(TAB==="home")render();}).catch(()=>{});rpc("my_manual_requests").then(x=>{DB.mr=x||[];render();}).catch(()=>{DB.mr=[];});
     if(ME.lead)jobs.push(rpc("staff_att_day",{p_date:td}).catch(e=>({err:e.message})),rpc("dash_lead").catch(e=>({err:e.message})));
     rpc("staff_me").then(x=>{if(x&&x.staff){ME=x;if(TAB==="home")render();}}).catch(()=>{});const [pun,lv,day,dl]=await Promise.all(jobs);Object.assign(DB,{date:td,pun:pun||[],lv,day,dl,at:Date.now()});
     if(ME.lead)manPend();if(!RC.me)await rcLoad().catch(()=>{});if(RC.term&&!RC.ret)await rcRet();}
