@@ -398,9 +398,10 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
     dtTxt=onLv?LG("ޗުއްޓީ","On Leave Today"):tq?`${LG("ޗެކް އިން","Checked In")} <span class="num">${tm4(tqq&&tqq.in)}</span>`:dtDay?LG("ބަންދު ދުވަސް","Day Off Today"):LG("މިއަދު އަދި ފިންގަރ ނުޖަހާ","No Check-in Yet Today");
   const dtop=`<div class="card dcard dtop"><div class="dtst ${dtCls}"><i></i><b>${dtTxt}</b>${tq&&tlate>0&&!onLv?`<small>${LG("ލަސްވި","Late")} · <span class="num">${tlate}</span></small>`:""}</div>
     ${T.length?`<div class="dtasks">${T.join("")}</div>`:""}
-    ${B.length?`<div class="dtlv">${B.slice(0,3).map(b=>`<span><b class="num">${dnum(Math.max(0,b.allow-b.used))}</b> ${esc(b.short||NM(b.name_dv,b.name_en))}</span>`).join("")}</div>`:""}
-    <div class="dtact"><button type="button" class="btn sm" data-tab="myleave">${LG("ޗުއްޓީއަށް އެދުން","Request Leave")}</button><button type="button" class="btn ghost sm" data-myman>${LG("މެނުއަލް ރިކުއެސްޓް","Manual Request")}</button></div></div>`;
-  return `${dtop}${dashToday()}<div class="pawtop">${dashPerfect()}</div>${dashRecentAdm()}${dashLvToday()}${dashTT()}<div class="dhrow"><div class="dgrid1">${my}</div></div><div class="dhtod">${dtod}</div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
+    </div>`;
+  const dtx=`${B.length?`<div class="dtlv">${B.slice(0,3).map(b=>`<span><b class="num">${dnum(Math.max(0,b.allow-b.used))}</b> ${esc(b.short||NM(b.name_dv,b.name_en))}</span>`).join("")}</div>`:""}
+    <div class="dtact"><button type="button" class="btn sm" data-tab="myleave">${LG("ޗުއްޓީއަށް އެދުން","Request Leave")}</button><button type="button" class="btn ghost sm" data-myman>${LG("މެނުއަލް ރިކުއެސްޓް","Manual Request")}</button></div>`;
+  return `${dtop}${dashToday(dtx)}<div class="pawtop">${dashPerfect()}</div>${dashRecentAdm()}${dashLvToday()}${dashTT()}<div class="dhrow"><div class="dgrid1">${my}</div></div><div class="dhtod">${dtod}</div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
   const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard uz"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors

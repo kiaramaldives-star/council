@@ -1632,3 +1632,7 @@ html[lang=dv] .tsc small,html[lang=dv] .tsc b,html[lang=dv] .ttses{font-family:W
 @media(max-width:560px){.tstrip{grid-template-columns:1fr 1fr}.tsc{padding:10px}.tsi{width:30px;height:30px}.tsc.date{grid-column:1/-1}}
 @media(max-width:560px){.tstrip{grid-template-columns:1fr}.tsc b{white-space:normal}}
 .tsc.bad b{white-space:normal}
+.tsc.date{flex-direction:column;align-items:stretch;gap:10px}.tsd{display:flex;align-items:center;gap:12px}
+.tsx{flex:none!important;display:flex;flex-direction:column;gap:10px}.tsx .dtlv{display:flex;flex-wrap:wrap;gap:6px;margin:0}.tsx .dtlv span{background:#F1F5F9;border-radius:99px;padding:4px 12px;font-size:13.5px}.tsx .dtlv b{display:inline;font-size:15px;font-weight:700}
+.tsx .dtact{display:flex;gap:8px;margin:0}.tsx .dtact .btn{flex:1}
+@media(min-width:561px){.tsc.date{grid-column:1/-1}.tsx{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.tsx .dtact .btn{flex:none}}

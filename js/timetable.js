@@ -50,11 +50,11 @@ document.addEventListener("input",e=>{const t=e.target;if(!t||!t.dataset)return;
   else if(t.dataset.pde!=null&&TT.pd){TT.pd[+t.dataset.pde].e=t.value;}});
 
 /* ===== "Today" strip on the home page ===== */
-function dashToday(){if(!ME||!ME.staff)return "";const td=todayMV(),w=new Date(td+"T00:00:00").getDay(),en=LANG==="en",n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+function dashToday(extra){if(!ME||!ME.staff)return "";const td=todayMV(),w=new Date(td+"T00:00:00").getDay(),en=LANG==="en",n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
   const ic=p=>`<i class="tsi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></i>`;
   const dtx=en?new Date(td+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}):String(dvDate(td)).replace(/<[^>]*>/g,"");
   const hol=typeof holOf==="function"?holOf(td):null,school=typeof schoolDay==="function"?schoolDay(td):(w<5&&!hol);
-  let out=`<div class="tsc date">${ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>')}<div><small>${LG("މިއަދު","Today")}</small><b>${dvDate(td)}</b>${!school?`<em class="off">${esc(hol&&!hol.fri?(NM(hol.name_dv,hol.name_en)||""):LG("ސްކޫލް ނެތް","No School"))}</em>`:""}</div></div>`;
+  let out=`<div class="tsc date"><div class="tsd">${ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>')}<div><small>${LG("މިއަދު","Today")}</small><b>${dvDate(td)}</b>${!school?`<em class="off">${esc(hol&&!hol.fri?(NM(hol.name_dv,hol.name_en)||""):LG("ސްކޫލް ނެތް","No School"))}</em>`:""}</div></div>${extra?`<div class="tsx">${extra}</div>`:""}</div>`;
   const P=(DB.pun||[]).find(x=>x.day===td),lt=P?lateBy(P.in,P.shift):0;
   out+=`<button type="button" class="tsc ${P?(lt>0?"warn":"ok"):"idle"}" data-tab="myatt">${ic('<path d="M12 11c0 3.5-1 6.5-3 9M8.5 6.5A6 6 0 0 1 18 11c0 2-.3 4-.9 5.8M6 9.5A6 6 0 0 0 6 11c0 2.2-.6 4.2-1.6 5.8M12 7a4 4 0 0 1 4 4c0 1-.1 2-.3 3"/>')}<div><small>${LG("ޗެކް އިން","Check-in")}</small><b>${P?`<span class="num">${tmMV(P.in)}</span>${lt>0?` <em class="lt">${LG("ލަސް","Late")}</em>`:P.shift?` <em class="on">${LG("ވަގުތުގައި","On Time")}</em>`:""}`:LG("އަދި ނުޖަހާ","Not Yet")}</b></div></button>`;
   const C=(ME.classes||[]).filter(c=>c.roster>0||c.students>0);if(C.length&&school){const pend=C.filter(c=>!marked(c,td)),ses=[...new Set(C.map(c=>ttSes(c.class_en)))];
