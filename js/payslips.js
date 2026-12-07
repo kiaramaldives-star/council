@@ -439,7 +439,6 @@ document.addEventListener("click",async e=>{
   {const b=e.target.closest("[data-arpre]");if(b){arPreset(b.dataset.arpre);return;}
    const pk=e.target.closest("[data-arpick]");if(pk){AR.cls=pk.dataset.arpick;AR.preset=AR.preset||null;AR.all=0;arLoad();window.scrollTo(0,0);return;}
    const ao=e.target.closest("[data-aropen]");if(ao){AR.open=AR.open===ao.dataset.aropen?"":ao.dataset.aropen;render();return;}
-   if(e.target.closest("[data-arref]")){AR.ms=null;AR.pv=null;arLoad();return;}
    const so=e.target.closest("[data-arsort]");if(so){AR.sort=so.dataset.arsort;render();return;}
    if(e.target.closest("[data-arall]")){AR.all=1;render();return;}
    if(e.target.closest("[data-arcsv]")){arCSV();return;}
