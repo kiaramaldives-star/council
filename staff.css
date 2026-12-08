@@ -1851,3 +1851,24 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 @media(max-width:560px){.afuss.afr4{grid-template-columns:repeat(2,1fr)}}
 .afrh{margin:14px 0 8px;font-size:17px}
 .afrn{margin-top:10px;font-size:12.5px}
+
+/* AFL outcome results: PDF */
+.afrb{margin:0 0 10px;display:flex;justify-content:flex-end}
+.afpdf{font-family:"Exo 2",Arial,Faruma,sans-serif}
+.afpdf h4{margin:14px 0 6px;font:800 15px "Exo 2",Arial,sans-serif}
+.afps{display:flex;gap:10px;margin:0 0 8px}
+.afps span{flex:1;background:#F3F4F6;border-radius:8px;padding:7px 10px;font-size:12px;color:#4B5563}
+.afps b{display:block;font-size:18px;color:#111827}
+.afpk{font-size:11px;color:#4B5563;margin:6px 0}
+.afpt{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed;margin-bottom:8px}
+.afpt th{background:#FFF1F2;border:1px solid #F3D1D6;padding:5px 3px;font-weight:800;text-align:center}
+.afpt td{border:1px solid #E5E7EB;padding:3px;text-align:center;vertical-align:middle}
+.afpt small{display:block;font-size:9.5px;color:#6B7280;font-weight:500;margin-top:1px}
+.afpt .afpn{width:190px;text-align:left;font-weight:600;padding-left:6px}
+.afpt .afpv{background:#FFF7F8}
+.afpt .afp{font-size:11px;padding:1px 7px;min-width:26px}
+.afpt.afpsm .afpn{width:80px}
+.afpt.afpsm th:nth-child(2){width:400px}
+.afpt.afpsm .afpo{white-space:normal;text-align:left;padding-left:6px}
+.afpt.afpsm .afpo.afdv{text-align:right;font-family:Faruma,sans-serif}
+.afpt tr{page-break-inside:avoid}
