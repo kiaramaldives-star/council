@@ -1954,3 +1954,25 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .afq.afqmp{padding:0 16px}
 .afq.afqmp .afqp{padding:14px 0}
 .afqp2 .afqm{margin-bottom:4px}
+
+/* AFL outcome results PDF: A4 landscape pages */
+.afq.afqa4{width:1076px;padding:0}
+.afqa4 .afqp{min-height:736px;display:flex;flex-direction:column;padding:4px 2px 0}
+.afqa4 .afqh{padding-bottom:10px}
+.afqa4 .afqh img{width:50px;height:50px}
+.afqa4 .afqhs b{font-size:22px}
+.afqa4 .afqht b{font-size:19px}
+.afqa4 .afqm div{padding:6px 12px}
+.afqa4 .afqk{margin-top:10px}
+.afqa4 .afqkc{padding:8px 14px}
+.afqa4 .afqkc>b{font-size:24px;margin:1px 0 4px}
+.afqa4 .afqkd{padding:8px 14px}
+.afqa4 h4{margin:12px 0 6px}
+.afqa4 .afqt{margin-bottom:10px}
+.afqa4 .afqt .afqn{width:226px}
+.afqa4 .afqt.afqsm .afqn{width:82px}
+.afqfoot{margin-top:auto;padding-top:6px}
+.afqfoot .afqsg{justify-content:flex-end;margin-top:24px}
+.afqfoot .afqnote{margin:8px 0 0;padding-top:5px;font-size:8.5px;line-height:1.5}
+.afqfoot .afqnote span{display:block}
+.afqpn{font-weight:700;color:#6B7280}
