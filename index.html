@@ -964,6 +964,27 @@ html[lang=en] .nimg-b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700
 .pd-pad .pbx{min-width:0}
 .pd-pad .pbx b{overflow-wrap:anywhere}
 .pd-pad .pbx b.num{font-size:15px!important;line-height:1.6!important;letter-spacing:-.01em}
+/* uniform policy page */
+.up-nt{margin:14px 0 4px;border-color:#FED7AA;background:#FFFBF5}
+.up-q{font-size:18px;margin:20px 0 10px;color:var(--p)}
+.up-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.up-st button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:.15s}
+.up-st button b{display:block;font-size:16px;line-height:1.6}
+.up-st button small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.up-st button.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 6px 16px rgba(160,14,40,.22)}
+.up-st button.on small{color:rgba(255,255,255,.85)}
+.up-gd{display:flex;gap:6px;background:#F3F4F6;border-radius:14px;padding:5px;margin:12px 0 14px}
+.up-gd button{flex:1;border:0;background:none;border-radius:10px;padding:9px 10px;cursor:pointer;font:inherit;color:#4B5563}
+.up-gd button.on{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.up-fs{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;border-radius:14px;padding:10px 14px;margin:0 0 12px;line-height:1.9}
+.up-im{display:grid;gap:10px;margin-bottom:8px}
+.up-im.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.up-im a{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.up-im img{display:block;width:100%;height:auto}
+.up-hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.up-tx{list-style:none;padding-inline-start:18px!important}
+.up-tx li{line-height:2.1}
+@media(max-width:640px){.up-st{grid-template-columns:1fr}.up-im.n2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1038,8 +1059,8 @@ const IC={clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" str
   xx:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21l-6.5 7.4L22 22h-6l-4.7-6.1L5.8 22H3l7-8L2 2h6.1l4.2 5.6zM17.2 20h1.6L7 3.9H5.3z"/></svg>'
 };
 const MENU=[["home","ފުރަތަމަ ސަފްޙާ","Home"],["about","ސުކޫލާއި ބެހޭ","About"],["news","ޚަބަރު","News"],["publications","ޕަބްލިކޭޝަންސް","Publications"],["schedule","ދުވަހުގެ ތާވަލު","Daily schedule"],["calendar","ތަޢުލީމީ ކަލަންޑަރު","Academic calendar"],["activities","ހަރަކާތްތަކުގެ ކަލަންޑަރު","Activity calendar"],["students","ދަރިވަރުން","Students"],["gallery","ގެލަރީ","Gallery"],["contact","ގުޅުއްވާ","Contact"]];
-const SUBMENU={publications:[["notices","އިޢުލާން","Notices"],["tenders","ބީލަން","Procurement"],["downloads","ޑައުންލޯޑްސް","Downloads"],["vacancies","ވަޒީފާ","Jobs"]],students:[["snotices","ދަރިވަރުންގެ އިޢުލާން","Student notices"],["attendance","ދަރިވަރުންގެ ހާޒިރީ","Attendance"],["srules","ދަރިވަރުންގެ ގަވާއިދު","Student rules"],["scouncil","ދަރިވަރުންގެ ކައުންސިލް","Student Council"],["pta","ބެލެނިވެރިންގެ ޖަމްޢިއްޔާ","Parent Teacher Association"]],about:[["principal","ޕްރިންސިޕަލްގެ ބަސް","Principal's message"],["structure","އޯގަނައިޒޭޝަނަލް ސްޓްރަކްޗަރ","Organisational structure"],["committees","ކޮމިޓީތައް","Committees"],["staff","މުވައްޒަފުން","Staff"],["charter","ސަރވިސް ޗާޓަރ","Service charter"]]};
-const PARENT={principal:"about",notices:"publications",tenders:"publications",downloads:"publications",vacancies:"publications",committees:"about",attendance:"students",srules:"students",snotices:"students",scouncil:"students",pta:"students",structure:"about",staff:"about",charter:"about","about/motto":"about","about/vision":"about","about/mission":"about"};
+const SUBMENU={publications:[["notices","އިޢުލާން","Notices"],["tenders","ބީލަން","Procurement"],["downloads","ޑައުންލޯޑްސް","Downloads"],["vacancies","ވަޒީފާ","Jobs"]],students:[["snotices","ދަރިވަރުންގެ އިޢުލާން","Student notices"],["attendance","ދަރިވަރުންގެ ހާޒިރީ","Attendance"],["srules","ދަރިވަރުންގެ ގަވާއިދު","Student rules"],["uniform","ޔުނިފޯމް ޕޮލިސީ","Uniform policy"],["scouncil","ދަރިވަރުންގެ ކައުންސިލް","Student Council"],["pta","ބެލެނިވެރިންގެ ޖަމްޢިއްޔާ","Parent Teacher Association"]],about:[["principal","ޕްރިންސިޕަލްގެ ބަސް","Principal's message"],["structure","އޯގަނައިޒޭޝަނަލް ސްޓްރަކްޗަރ","Organisational structure"],["committees","ކޮމިޓީތައް","Committees"],["staff","މުވައްޒަފުން","Staff"],["charter","ސަރވިސް ޗާޓަރ","Service charter"]]};
+const PARENT={principal:"about",notices:"publications",tenders:"publications",downloads:"publications",vacancies:"publications",committees:"about",attendance:"students",srules:"students",uniform:"students",snotices:"students",scouncil:"students",pta:"students",structure:"about",staff:"about",charter:"about","about/motto":"about","about/vision":"about","about/mission":"about"};
 const TYPES={notice:["އިޢުލާން","Notice"],vacancy:["ވަޒީފާ","Vacancy"],tender:["ބީލަން","Tender"],circular:["ސަރކިއުލަރ","Circular"],student:["ދަރިވަރުންނަށް","Students"]};
 const ROLES={principal:["ޕްރިންސިޕަލް","Principal"],deputy:["ޑެޕިއުޓީ ޕްރިންސިޕަލް","Deputy Principal"],leading:["ލީޑިންގ ޓީޗަރ","Leading Teacher"],teacher:["ޓީޗަރ","Teacher"],admin:["އިދާރީ މުވައްޒަފު","Administrative Staff"],support:["އެހީތެރި މުވައްޒަފު","Support Staff"]};
 const EVT={event:["ހަރަކާތް","Event"],holiday:["ބަންދު","Holiday"],exam:["އިމްތިޙާން","Exam"]};
@@ -1281,6 +1302,56 @@ function rulesPage(){return pageHead("ދަރިވަރުންގެ ގަވާއިދު"
   <p class="sr-note">${bi("ހުރިހާ ދަރިވަރުން އަދި ބެލެނިވެރިން މި ގަވާއިދަށް ބަލައި ޢަމަލުކުރުން އެދެމެވެ. ބާބެއް ހުޅުވުމަށް އޭގައި ފިތާލައްވާ.","Tap a section to open it.")}</p>
   <div class="sr-l">${SRULES.map(([h,L],i)=>`<details class="sr"${i==0?" open":""}><summary><span class="sr-n num">${i+1}</span><b class="h">${h}</b><span class="sr-c"></span></summary><ul>${L.map(x=>`<li>${numify(esc(x))}</li>`).join("")}</ul></details>`).join("")}</div>
   <a class="btn btn-p ac-pdf" href="/docs/school-student-rules-2023.pdf" target="_blank" rel="noopener">${bi("ސަރކިއުލަރ PDF ބައްލަވާ","Open the circular (PDF)")}</a>
+  </div></div></div>`;}
+/* ---------- Uniform policy (interactive) ---------- */
+const UPN=["މިއުސޫލު އާންމުކުރާ ދުވަހުން ފެށިގެން ދަރިވަރުންނަށް އައު ޔުނިފޯމް ބޭނުންކުރުމުގެ ފުރުސަތު ލިބިގެންދާނެއެވެ.",
+"އެހެންކަމުން، 2026 ވަނަ އަހަރު ތެރޭގައި އަލަށް ޔުނިފޯމް ފަހާނަމަ، އައު ޔުނިފޯމުގެ ޑިޒައިނަށް ޔުނިފޯމް ފެހުން އެދެވިގެންވެއެވެ. އެހެނަސް 2026 ވަނަ އަހަރު އައު ޔުނިފޯމުލުން މަޖުބޫރެއް ނުވާނެއެވެ.",
+"ނަމަވެސް 2027 ވަނަ އަހަރުން ފެށިގެން ހުރިހައި ދަރިވަރުން ވެސް ބޭނުންކުރަންވާނީ މިއުސޫލުގައި ބަޔާންކުރާ އައު ޔުނިފޯމެވެ.",
+"2026 ވަނަ އަހަރުން ފެށިގެން ސްކޫލުގެ ދަރިވަރުން ބޭނުންކުރާނީ އައު އެކްޓިވިޓީ ޔުނިފޯމެވެ. އަދި 2025 ވަނަ އަހަރު ބޭނުންކުރި ޔުނިފޯމުވެސް މިއަހަރުގައި ބޭނުންކުރެވޭނެއެވެ. އެހެންނަމަވެސް، 2027 ވަނަ އަހަރުން ފެށިގެން ދަރިވަރުން ބޭނުންކުރާނީ އައު އެކްޓިވިޓީ ޔުނިފޯމެވެ."];
+const UPX={
+ badge:"ގަމީހުގެ ޖީބުގައި ބެޖު ހަރުކޮށްފައި ހުންނަންވާނެއެވެ.",
+ belt:"ރަސްމީ ޔުނިފޯމާއިއެކު ދަރިވަރުން ބޭނުންކުރާނީ ޑިޒައިން ނުހުންނަ ކަޅު ބެލްޓެވެ.",
+ beltG:"ރަސްމީ ޔުނިފޯމާއިއެކު އަންހެން ދަރިވަރުން ބެލްޓު ބޭނުންކުރާނީ ސްކަރޓާއިއެކު ގަމީސް ދަށަށް ޖަހާނަމައެވެ. ދަރިވަރުން ބޭނުންކުރާނީ ޑިޒައިން ނުހުންނަ ކަޅު ބެލްޓެވެ.",
+ socks:"ރަސްމީ ޔުނިފޯމާއިއެކު ދަރިވަރުން ބޭނުންކުރާނީ ކަޅު އިސްޓާކީނެވެ.",
+ bootS:"ރަސްމީ ޔުނިފޯމާއިއެކު ދަރިވަރުން ބޭނުންކުރާނީ ސްކޫލް ކަޅު ބޫޓެވެ.",
+ boot:"ރަސްމީ ޔުނިފޯމާއިއެކު ދަރިވަރުން ބޭނުންކުރާނީ ކަޅު ބޫޓެވެ.",
+ burqa:"ރަސްމީ ޔުނިފޯމާއިއެކު ބުރުގާ އަޅާ ދަރިވަރުން ބޭނުންކުރާނީ ރަތްކުލައިގެ ޝިފޯން މެޓީރިއަލްގެ ބުރުގާއެވެ. ބުރުގާގެ ދެފަރާތުން ނަގާބައި ބޮލުމައްޗަށް ނަގައި ހަރުކޮށްފައި ބަހައްޓައިގެން ނުވާނެއެވެ. އަދި ފުރަގަހަށް ހުންނަ ބައި ހުންނަންވާނީ އުނަގަނޑުން ތިރި ނުވާ ގޮތަށެވެ.",
+ tie:"މިދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ޓައީ ބޭނުންކުރާނެއެވެ. ދަރިވަރުން ބޭނުންކުރާނީ ނަމޫނާގައިވާގޮތަށް ސްކޫލް ބެޖު (އެމްބްރޮއިޑަރކޮށް) ޖަހާފައި ހުންނަ ރަތްކުލައިގެ ޓައީއެވެ. ޓައީގެ ދިގުމިން ހުންނަންވާނީ ބަކަލްޕްލޭޓް އާއި ހަމައަށެވެ.",
+ shirtB:g=>`ފިރިހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީހެވެ. ގަމީހުގައި ހުންނަންވާނީ ހުދުކުލައިގެ ޓްރާންސްލޫސެންޓް ގޮށެވެ. ގްރޭޑް ${g}ގެ ދަރިވަރުން ތިބެންވާނީ ގަމީސް ދަށަށް ޖަހާފައެވެ.`,
+ noTie:g=>`ގްރޭޑް ${g}ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ޓައީއެއް ނާޅާނެއެވެ.`,
+ pants:g=>`ގްރޭޑް ${g}ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ފަޓުލޫނެވެ.`,
+ topTail:"ގަމީސް ޓޮޕް ހުންނަންވާނީ ހުދުކުލައިގެ ޓްރާންސްލޫސެންޓް ގޮށެވެ. ގްރޭޑް 1،2،3ގެ ދަރިވަރުންގެ ގަމީސް ޓޮޕްގެ ފަސްބައި ހުންނަންވާނީ ވަށްކޮށެވެ.",
+ topLen:"އަދި ގަމީސް ޓޮޕްގެ ދިގުމިން ހުންނަންވާނީ (ފޫކޮޅު ފޮރުވޭވަރަށް) ފޫކޮޅުގެ ތިރިން 2 އިންޗިއާއި 4 އިންޗިއާއި ދެމެދުގެ މިންގަނޑަކަށެވެ.",
+ skirt:g=>`ގްރޭޑް ${g}ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ފަޓުލޫނެވެ. އަދި މިކީސްޓޭޖް ދަރިވަރުން ބޭނުންނަމަ ރަސްމީ ޔުނިފޯމާއިއެކު ސްކާރޓް ލެވޭނެއެވެ. ނަމަވެސް ސްކާރޓްލާ ދަރިވަރުން، ސްކާރޓާއެކު ހަރުވާޅެއް ލާންވާނެއެވެ. އަންހެން ދަރިވަރުންގެ ސްކާރޓް ހުންނަންވާނީ ކަކުލުން ތިރިއަށް 2 އިންޗި ހުންނަ ވަރަށެވެ. ސްކަރޓުގެ ކުރިމަތިންނާއި ފުރަގަހުން ކޮންމެ ފަރާތެއްގެ 2 ރޫ ނަގާފައި ހުންނަންވާނެއެވެ. އަދި އަރިމަތީގެ ކޮންމެ ރުލެއްގެ ފުޅާމިނުގައި 2 އިންޗި ހުންނަންވާނެއެވެ. އަދި މެދުގައި ހުންނަންވާނީ ބޮކްސް ޕްލީޓެކެވެ. ފަޓުލޫނު ބޭނުންކުރާ އަންހެން ދަރިވަރުންނަށް، ގަމީސް ދަށަކަށް ނުޖެހޭނެއެވެ. ނަމަވެސް، ގަމީހާއިއެކު ސްކާރޓް ބޭނުންކުރާ ދަރިވަރުންނަށް، ދަރިވަރު ބޭނުންނަމަ، ގަމީސް ދަށަށް ޖެހިދާނެއެވެ.`};
+const UPL={shirt:["ގަމީސް","Shirt"],top:["ގަމީސް ޓޮޕް","Shirt top"],badge:["ބެޖު","Badge"],short:["ސޯޓު / ފަޓުލޫނު","Shorts / trousers"],pants:["ފަޓުލޫނު","Trousers"],skirt:["ސްކާޓް / ފަޓުލޫނު","Skirt / trousers"],belt:["ބެލްޓް","Belt"],socks:["އިސްޓާކީނު","Socks"],boot:["ބޫޓު","Shoes"],burqa:["ބުރުގާ","Burqa"],tie:["ޓައީ","Tie"]};
+const UPS=[
+ {dv:"ފައުންޑޭޝަން ސްޓޭޖް އަދި ކީ ސްޓޭޖް 1",en:"Foundation Stage & Key Stage 1",sdv:"LKG، UKG، ގްރޭޑް 1، 2، 3",sen:"LKG, UKG, Grades 1–3",
+  note:["ފައުންޑޭޝަން ސްޓޭޖް (LKG، UKG) ގެ ދަރިވަރުންވެސް ބޭނުންކުރާނީ ކީ ސްޓޭޖް 1 (ގްރޭޑް 1، 2، 3) ގެ ޔުނިފޯމެވެ.","Foundation Stage (LKG, UKG) students wear the same uniform as Key Stage 1 (Grades 1–3)."],
+  b:{img:["b13"],it:[["shirt",UPX.shirtB("1،2،3")],["badge",UPX.badge],["short","ގްރޭޑް 1،2،3ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ސޯޓު ނުވަތަ ފަޓުލޫނެވެ. ސޯޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުގެ ތިރިކައިރިއާއި ހަމައަށެވެ."],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.bootS],["tie",UPX.noTie("1،2،3")]]},
+  g:{img:["g13a","g13b"],it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topTail],["badge",UPX.badge],["skirt","ގްރޭޑް 1،2،3ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ސްކާޓް ނުވަތަ ފަޓުލޫނެވެ. ސްކަރޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުން ތިރިއަށް 2 އިންޗި ހުންނަވަރަށެވެ. ސްކާޓް ބޭނުންކުރާ ދަރިވަރުންނަށް ސްކާޓާއިއެކު ފަޓުލޫން ބޭނުންކުރެވޭނެއެވެ. ހަމައެކަނި ފަޓުލޫން ބޭނުންކުރާ އަންހެން ދަރިވަރުންނަށް ގަމީސް ދަށަކަށް ނުޖެހޭނެއެވެ. ނަމަވެސް ގަމީހާއިއެކު ސްކާރޓް ބޭނުންކުރާ ދަރިވަރުންނަށް، ދަރިވަރު ބޭނުންނަމަ، ގަމީސް ދަށަށް ޖެހިދާނެއެވެ."],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.noTie("1،2،3")]]}},
+ {dv:"ގްރޭޑް 4، 5، 6",en:"Grades 4–6",sdv:"ކީ ސްޓޭޖް 2",sen:"Key Stage 2",
+  b:{img:["b46"],it:[["shirt",UPX.shirtB("4،5،6")],["badge",UPX.badge],["pants",UPX.pants("4،5،6")],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.bootS]]},
+  g:{img:["g46a","g46b"],it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topLen+" "+UPX.topTail],["badge",UPX.badge],["skirt",UPX.skirt("4،5،6")],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.noTie("4،5،6")]]}},
+ {dv:"ގްރޭޑް 7، 8، 9، 10",en:"Grades 7–10",sdv:"ކީ ސްޓޭޖް 3 އަދި 4",sen:"Key Stages 3 & 4",
+  b:{img:["b710"],it:[["shirt",UPX.shirtB("7،8،9،10")],["badge",UPX.badge],["pants",UPX.pants("7،8،9،10")],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.boot],["tie",UPX.tie]]},
+  g:{img:["g710a","g710b"],it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ ގައިން ދޫކޮށް ހުންނަ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topLen+" "+UPX.topTail],["badge","މިގްރޭޑްތަކުގެ ދަރިވަރުންގެ ގަމީހުގެ ޖީބެއް ނުހުންނާނެއެވެ. ބެޖު ހުންނާނީ ޓައީގައެވެ."],["skirt",UPX.skirt("7،8،9،10")],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.tie]]}}];
+let UPV={s:0,g:"b"};
+function upPanel(){const S=UPS[UPV.s],P=S[UPV.g];
+  return `${S.note?`<p class="up-fs">${bi(...S.note)}</p>`:""}
+  <div class="up-im n${P.img.length}">${P.img.map(k=>`<a href="/img/uniform-policy-${k}.jpg" target="_blank" rel="noopener"><img src="/img/uniform-policy-${k}.jpg" alt="" loading="lazy"></a>`).join("")}</div>
+  <p class="up-hint">${bi("ފޮޓޯ ބޮޑުކޮށް ބެއްލެވުމަށް ފޮޓޯގައި ފިތާލައްވާ. ތަފްސީލު ބެއްލެވުމަށް ތިރީގައިވާ ބައިތަކުގައި ފިތާލައްވާ.","Tap a picture to enlarge it. Tap an item below to read the rule.")}</p>
+  <div class="sr-l">${P.it.map(([k,t],i)=>`<details class="sr"${i==0?" open":""}><summary><span class="sr-n num">${i+1}</span><b class="h">${bi(...UPL[k])}</b><span class="sr-c"></span></summary><ul class="up-tx"><li>${numify(esc(t))}</li></ul></details>`).join("")}</div>`;}
+function upDraw(){const st=document.querySelector(".up-st"),gd=document.querySelector(".up-gd"),pn=document.getElementById("upPanel");if(!pn)return;
+  st.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===UPV.s));gd.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.upg===UPV.g));pn.innerHTML=upPanel();}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ups]"),g=e.target.closest("[data-upg]");if(a){UPV.s=+a.dataset.ups;upDraw();}else if(g){UPV.g=g.dataset.upg;upDraw();}});
+function uniformPage(){return pageHead("ޔުނިފޯމް ޕޮލިސީ","Uniform policy")+`<div class="pb"><div class="wrap"><div class="panel">
+  <div class="sr-top"><span class="gp-ic">${IC.book||IC.cap}</span><div><h2 class="h">${bi("ކޮނޑޭ ސްކޫލުގެ ޔުނިފޯމް ޕޮލިސީ","Kondey School Uniform Policy")}</h2><small>${bi("ރަސްމީ ޔުނިފޯމުގެ ބައިތަކާއި މިންގަނޑުތައް","Parts and standards of the official uniform")}</small></div></div>
+  <details class="sr up-nt" open><summary><span class="sr-n">!</span><b class="h">${bi("މުހިންމު ބައެއް ކަންކަން","Important points")}</b><span class="sr-c"></span></summary><ul>${UPN.map(x=>`<li>${numify(esc(x))}</li>`).join("")}</ul></details>
+  <h3 class="h up-q">${bi("ދަރިވަރުގެ ގްރޭޑް ޚިޔާރުކުރައްވާ","Choose the student's grade")}</h3>
+  <div class="up-st">${UPS.map((s,i)=>`<button type="button" data-ups="${i}" class="${i===UPV.s?"on":""}"><b class="h">${bi(s.dv,s.en)}</b><small>${bi(s.sdv,s.sen)}</small></button>`).join("")}</div>
+  <div class="up-gd"><button type="button" data-upg="b" class="${UPV.g==="b"?"on":""}">${bi("ފިރިހެން ދަރިވަރުން","Boys")}</button><button type="button" data-upg="g" class="${UPV.g==="g"?"on":""}">${bi("އަންހެން ދަރިވަރުން","Girls")}</button></div>
+  <div id="upPanel">${upPanel()}</div>
+  <a class="btn btn-p ac-pdf" href="/docs/kondey-school-uniform-policy.pdf" target="_blank" rel="noopener">${bi("ޔުނިފޯމް ޕޮލިސީ PDF ބައްލަވާ","Open the uniform policy (PDF)")}</a>
   </div></div></div>`;}
 let ATD=null,ATT_T=null;
 function attDates(){return [...new Set(ATT.map(a=>a.date).filter(Boolean))].sort();}
@@ -1707,7 +1778,7 @@ function route(){
   else if(h.startsWith("album-")){html=albumPage(ALBUMS.find(a=>a.id===h.slice(6)));key="gallery";}
   else if(h.startsWith("committee-")){html=committeePage(h.slice(10));key="committees";}
   else if(h.startsWith("about/")){html=aboutPage();key=h;}
-  else html=({home,principal:principalPage,committees:committeesPage,attendance:attendancePage,srules:rulesPage,pta:()=>groupPage("pta"),scouncil:()=>groupPage("scouncil"),snotices:studentNoticesPage,structure:structurePage,calendar:calendarPage,activities:activitiesPage,schedule:schedulePage,charter:charterPage,about:aboutPage,staff:staffPage,news:newsPage,notices:noticesPage,students:studentsPage,gallery:galleryPage,contact:contactPage}[h]||home)();
+  else html=({home,principal:principalPage,committees:committeesPage,attendance:attendancePage,srules:rulesPage,uniform:uniformPage,pta:()=>groupPage("pta"),scouncil:()=>groupPage("scouncil"),snotices:studentNoticesPage,structure:structurePage,calendar:calendarPage,activities:activitiesPage,schedule:schedulePage,charter:charterPage,about:aboutPage,staff:staffPage,news:newsPage,notices:noticesPage,students:studentsPage,gallery:galleryPage,contact:contactPage}[h]||home)();
   document.getElementById("app").innerHTML=html;setTimeout(fszFill,50);
   const pk=PARENT[key]||key;document.querySelectorAll("[data-k]").forEach(a=>a.classList.toggle("on",a.dataset.k===key||a.dataset.k===pk));
   document.getElementById("mnav").classList.remove("open");
