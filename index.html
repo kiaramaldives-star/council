@@ -1017,6 +1017,26 @@ html[lang=dv] .up-yrs b{text-align:right}
 .up button:focus-visible,.up-fig [data-upp]:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 @media(min-width:860px){.up-h{font-size:32px}.up-pick{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}.up-gd{grid-template-columns:1fr;}
  .up-body{grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:28px;align-items:start}.up-board{position:sticky;top:90px}}
+.up-in{margin:-6px 0 18px;line-height:2.1;color:#3A3A40;font-size:16.5px}
+.up-ty button.on{background:var(--up-ink);border-color:var(--up-ink)}
+.up-fig.act .te .m{fill:#C8102E;stroke:#8E0B22;stroke-width:1.4;stroke-linejoin:round}
+.up-fig.act .te .c{fill:#A50E28;stroke:#8E0B22;stroke-width:1.2;stroke-linejoin:round}
+.up-fig.act .te .d{stroke:#8E0B22}
+.up-fig .pl{fill:#A50E28;stroke:#8E0B22;stroke-width:1}
+.up-fig .ti .m{fill:#C8102E;stroke:#8E0B22}
+.up-fig .on .m,.up-fig.act .te.on .m{stroke:#111;stroke-width:3.2;stroke-dasharray:7 5}
+.up-fig .bt.on .m,.up-fig .bl.on .m,.up-fig .so.on .m,.up-fig .bo.on .m{stroke:var(--p)}
+.up-rule ul{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.up-rule li{font-size:17.5px;line-height:2.1;color:var(--up-ink)}
+.up-rule li::marker{color:var(--p)}
+html[lang=en] .up-rule ul,html[lang=en] .up-more ul,html[lang=en] .up-more ol,html[lang=en] .up-more p,html[lang=en] .up-in{direction:rtl;text-align:right}
+.up-more{margin-top:0;border-top:1.5px solid var(--up-ink);padding:10px 0}
+.up-body+.up-more{margin-top:28px}
+.up-more summary{font-size:20px;color:var(--up-ink);padding:6px 0}
+.up-more p{line-height:2.1;color:#3A3A40;margin:6px 0 10px}
+.up-more ol{margin:10px 0 0;padding-inline-start:26px;line-height:2;color:#3A3A40}
+.up-ptie{display:block;width:70px;height:auto;margin:16px auto 6px}
+@media(min-width:860px){.up-pick{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1091,7 +1111,7 @@ const IC={clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" str
   xx:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21l-6.5 7.4L22 22h-6l-4.7-6.1L5.8 22H3l7-8L2 2h6.1l4.2 5.6zM17.2 20h1.6L7 3.9H5.3z"/></svg>'
 };
 const MENU=[["home","ފުރަތަމަ ސަފްޙާ","Home"],["about","ސުކޫލާއި ބެހޭ","About"],["news","ޚަބަރު","News"],["publications","ޕަބްލިކޭޝަންސް","Publications"],["schedule","ދުވަހުގެ ތާވަލު","Daily schedule"],["calendar","ތަޢުލީމީ ކަލަންޑަރު","Academic calendar"],["activities","ހަރަކާތްތަކުގެ ކަލަންޑަރު","Activity calendar"],["students","ދަރިވަރުން","Students"],["gallery","ގެލަރީ","Gallery"],["contact","ގުޅުއްވާ","Contact"]];
-const SUBMENU={publications:[["notices","އިޢުލާން","Notices"],["tenders","ބީލަން","Procurement"],["downloads","ޑައުންލޯޑްސް","Downloads"],["vacancies","ވަޒީފާ","Jobs"]],students:[["snotices","ދަރިވަރުންގެ އިޢުލާން","Student notices"],["attendance","ދަރިވަރުންގެ ހާޒިރީ","Attendance"],["srules","ދަރިވަރުންގެ ގަވާއިދު","Student rules"],["uniform","ޔުނިފޯމް ޕޮލިސީ","Uniform policy"],["scouncil","ދަރިވަރުންގެ ކައުންސިލް","Student Council"],["pta","ބެލެނިވެރިންގެ ޖަމްޢިއްޔާ","Parent Teacher Association"]],about:[["principal","ޕްރިންސިޕަލްގެ ބަސް","Principal's message"],["structure","އޯގަނައިޒޭޝަނަލް ސްޓްރަކްޗަރ","Organisational structure"],["committees","ކޮމިޓީތައް","Committees"],["staff","މުވައްޒަފުން","Staff"],["charter","ސަރވިސް ޗާޓަރ","Service charter"]]};
+const SUBMENU={publications:[["notices","އިޢުލާން","Notices"],["tenders","ބީލަން","Procurement"],["downloads","ޑައުންލޯޑްސް","Downloads"],["vacancies","ވަޒީފާ","Jobs"]],students:[["snotices","ދަރިވަރުންގެ އިޢުލާން","Student notices"],["attendance","ދަރިވަރުންގެ ހާޒިރީ","Attendance"],["srules","ދަރިވަރުންގެ ގަވާއިދު","Student rules"],["uniform","ޔުނިފޯމު އުސޫލު","Uniform policy"],["scouncil","ދަރިވަރުންގެ ކައުންސިލް","Student Council"],["pta","ބެލެނިވެރިންގެ ޖަމްޢިއްޔާ","Parent Teacher Association"]],about:[["principal","ޕްރިންސިޕަލްގެ ބަސް","Principal's message"],["structure","އޯގަނައިޒޭޝަނަލް ސްޓްރަކްޗަރ","Organisational structure"],["committees","ކޮމިޓީތައް","Committees"],["staff","މުވައްޒަފުން","Staff"],["charter","ސަރވިސް ޗާޓަރ","Service charter"]]};
 const PARENT={principal:"about",notices:"publications",tenders:"publications",downloads:"publications",vacancies:"publications",committees:"about",attendance:"students",srules:"students",uniform:"students",snotices:"students",scouncil:"students",pta:"students",structure:"about",staff:"about",charter:"about","about/motto":"about","about/vision":"about","about/mission":"about"};
 const TYPES={notice:["އިޢުލާން","Notice"],vacancy:["ވަޒީފާ","Vacancy"],tender:["ބީލަން","Tender"],circular:["ސަރކިއުލަރ","Circular"],student:["ދަރިވަރުންނަށް","Students"]};
 const ROLES={principal:["ޕްރިންސިޕަލް","Principal"],deputy:["ޑެޕިއުޓީ ޕްރިންސިޕަލް","Deputy Principal"],leading:["ލީޑިންގ ޓީޗަރ","Leading Teacher"],teacher:["ޓީޗަރ","Teacher"],admin:["އިދާރީ މުވައްޒަފު","Administrative Staff"],support:["އެހީތެރި މުވައްޒަފު","Support Staff"]};
@@ -1336,82 +1356,130 @@ function rulesPage(){return pageHead("ދަރިވަރުންގެ ގަވާއިދު"
   <a class="btn btn-p ac-pdf" href="/docs/school-student-rules-2023.pdf" target="_blank" rel="noopener">${bi("ސަރކިއުލަރ PDF ބައްލަވާ","Open the circular (PDF)")}</a>
   </div></div></div>`;}
 /* ---------- Uniform policy (interactive) ---------- */
-const UPN=["މިއުސޫލު އާންމުކުރާ ދުވަހުން ފެށިގެން ދަރިވަރުންނަށް އައު ޔުނިފޯމް ބޭނުންކުރުމުގެ ފުރުސަތު ލިބިގެންދާނެއެވެ.",
-"އެހެންކަމުން، 2026 ވަނަ އަހަރު ތެރޭގައި އަލަށް ޔުނިފޯމް ފަހާނަމަ، އައު ޔުނިފޯމުގެ ޑިޒައިނަށް ޔުނިފޯމް ފެހުން އެދެވިގެންވެއެވެ. އެހެނަސް 2026 ވަނަ އަހަރު އައު ޔުނިފޯމުލުން މަޖުބޫރެއް ނުވާނެއެވެ.",
-"ނަމަވެސް 2027 ވަނަ އަހަރުން ފެށިގެން ހުރިހައި ދަރިވަރުން ވެސް ބޭނުންކުރަންވާނީ މިއުސޫލުގައި ބަޔާންކުރާ އައު ޔުނިފޯމެވެ.",
-"2026 ވަނަ އަހަރުން ފެށިގެން ސްކޫލުގެ ދަރިވަރުން ބޭނުންކުރާނީ އައު އެކްޓިވިޓީ ޔުނިފޯމެވެ. އަދި 2025 ވަނަ އަހަރު ބޭނުންކުރި ޔުނިފޯމުވެސް މިއަހަރުގައި ބޭނުންކުރެވޭނެއެވެ. އެހެންނަމަވެސް، 2027 ވަނަ އަހަރުން ފެށިގެން ދަރިވަރުން ބޭނުންކުރާނީ އައު އެކްޓިވިޓީ ޔުނިފޯމެވެ."];
-const UPX={
- badge:"ގަމީހުގެ ޖީބުގައި ބެޖު ހަރުކޮށްފައި ހުންނަންވާނެއެވެ.",
- belt:"ރަސްމީ ޔުނިފޯމާއިއެކު ދަރިވަރުން ބޭނުންކުރާނީ ޑިޒައިން ނުހުންނަ ކަޅު ބެލްޓެވެ.",
- beltG:"ރަސްމީ ޔުނިފޯމާއިއެކު އަންހެން ދަރިވަރުން ބެލްޓު ބޭނުންކުރާނީ ސްކަރޓާއިއެކު ގަމީސް ދަށަށް ޖަހާނަމައެވެ. ދަރިވަރުން ބޭނުންކުރާނީ ޑިޒައިން ނުހުންނަ ކަޅު ބެލްޓެވެ.",
- socks:"ރަސްމީ ޔުނިފޯމާއިއެކު ދަރިވަރުން ބޭނުންކުރާނީ ކަޅު އިސްޓާކީނެވެ.",
- bootS:"ރަސްމީ ޔުނިފޯމާއިއެކު ދަރިވަރުން ބޭނުންކުރާނީ ސްކޫލް ކަޅު ބޫޓެވެ.",
- boot:"ރަސްމީ ޔުނިފޯމާއިއެކު ދަރިވަރުން ބޭނުންކުރާނީ ކަޅު ބޫޓެވެ.",
- burqa:"ރަސްމީ ޔުނިފޯމާއިއެކު ބުރުގާ އަޅާ ދަރިވަރުން ބޭނުންކުރާނީ ރަތްކުލައިގެ ޝިފޯން މެޓީރިއަލްގެ ބުރުގާއެވެ. ބުރުގާގެ ދެފަރާތުން ނަގާބައި ބޮލުމައްޗަށް ނަގައި ހަރުކޮށްފައި ބަހައްޓައިގެން ނުވާނެއެވެ. އަދި ފުރަގަހަށް ހުންނަ ބައި ހުންނަންވާނީ އުނަގަނޑުން ތިރި ނުވާ ގޮތަށެވެ.",
- tie:"މިދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ޓައީ ބޭނުންކުރާނެއެވެ. ދަރިވަރުން ބޭނުންކުރާނީ ނަމޫނާގައިވާގޮތަށް ސްކޫލް ބެޖު (އެމްބްރޮއިޑަރކޮށް) ޖަހާފައި ހުންނަ ރަތްކުލައިގެ ޓައީއެވެ. ޓައީގެ ދިގުމިން ހުންނަންވާނީ ބަކަލްޕްލޭޓް އާއި ހަމައަށެވެ.",
- shirtB:g=>`ފިރިހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީހެވެ. ގަމީހުގައި ހުންނަންވާނީ ހުދުކުލައިގެ ޓްރާންސްލޫސެންޓް ގޮށެވެ. ގްރޭޑް ${g}ގެ ދަރިވަރުން ތިބެންވާނީ ގަމީސް ދަށަށް ޖަހާފައެވެ.`,
- noTie:g=>`ގްރޭޑް ${g}ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ޓައީއެއް ނާޅާނެއެވެ.`,
- pants:g=>`ގްރޭޑް ${g}ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ފަޓުލޫނެވެ.`,
- topTail:"ގަމީސް ޓޮޕް ހުންނަންވާނީ ހުދުކުލައިގެ ޓްރާންސްލޫސެންޓް ގޮށެވެ. ގްރޭޑް 1،2،3ގެ ދަރިވަރުންގެ ގަމީސް ޓޮޕްގެ ފަސްބައި ހުންނަންވާނީ ވަށްކޮށެވެ.",
- topLen:"އަދި ގަމީސް ޓޮޕްގެ ދިގުމިން ހުންނަންވާނީ (ފޫކޮޅު ފޮރުވޭވަރަށް) ފޫކޮޅުގެ ތިރިން 2 އިންޗިއާއި 4 އިންޗިއާއި ދެމެދުގެ މިންގަނޑަކަށެވެ.",
- skirt:g=>`ގްރޭޑް ${g}ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ފަޓުލޫނެވެ. އަދި މިކީސްޓޭޖް ދަރިވަރުން ބޭނުންނަމަ ރަސްމީ ޔުނިފޯމާއިއެކު ސްކާރޓް ލެވޭނެއެވެ. ނަމަވެސް ސްކާރޓްލާ ދަރިވަރުން، ސްކާރޓާއެކު ހަރުވާޅެއް ލާންވާނެއެވެ. އަންހެން ދަރިވަރުންގެ ސްކާރޓް ހުންނަންވާނީ ކަކުލުން ތިރިއަށް 2 އިންޗި ހުންނަ ވަރަށެވެ. ސްކަރޓުގެ ކުރިމަތިންނާއި ފުރަގަހުން ކޮންމެ ފަރާތެއްގެ 2 ރޫ ނަގާފައި ހުންނަންވާނެއެވެ. އަދި އަރިމަތީގެ ކޮންމެ ރުލެއްގެ ފުޅާމިނުގައި 2 އިންޗި ހުންނަންވާނެއެވެ. އަދި މެދުގައި ހުންނަންވާނީ ބޮކްސް ޕްލީޓެކެވެ. ފަޓުލޫނު ބޭނުންކުރާ އަންހެން ދަރިވަރުންނަށް، ގަމީސް ދަށަކަށް ނުޖެހޭނެއެވެ. ނަމަވެސް، ގަމީހާއިއެކު ސްކާރޓް ބޭނުންކުރާ ދަރިވަރުންނަށް، ދަރިވަރު ބޭނުންނަމަ، ގަމީސް ދަށަށް ޖެހިދާނެއެވެ.`};
-const UPL={shirt:["ގަމީސް","Shirt"],top:["ގަމީސް ޓޮޕް","Shirt top"],badge:["ބެޖު","Badge"],short:["ސޯޓު / ފަޓުލޫނު","Shorts / trousers"],pants:["ފަޓުލޫނު","Trousers"],skirt:["ސްކާޓް / ފަޓުލޫނު","Skirt / trousers"],belt:["ބެލްޓް","Belt"],socks:["އިސްޓާކީނު","Socks"],boot:["ބޫޓު","Shoes"],burqa:["ބުރުގާ","Burqa"],tie:["ޓައީ","Tie"]};
-const UPS=[
- {dv:"ފައުންޑޭޝަން ސްޓޭޖް އަދި ކީ ސްޓޭޖް 1",en:"Foundation Stage & Key Stage 1",sdv:"LKG، UKG، ގްރޭޑް 1، 2، 3",sen:"LKG, UKG, Grades 1–3",
-  note:["ފައުންޑޭޝަން ސްޓޭޖް (LKG، UKG) ގެ ދަރިވަރުންވެސް ބޭނުންކުރާނީ ކީ ސްޓޭޖް 1 (ގްރޭޑް 1، 2، 3) ގެ ޔުނިފޯމެވެ.","Foundation Stage (LKG, UKG) students wear the same uniform as Key Stage 1 (Grades 1–3)."],
-  b:{it:[["shirt",UPX.shirtB("1،2،3")],["badge",UPX.badge],["short","ގްރޭޑް 1،2،3ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ސޯޓު ނުވަތަ ފަޓުލޫނެވެ. ސޯޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުގެ ތިރިކައިރިއާއި ހަމައަށެވެ."],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.bootS],["tie",UPX.noTie("1،2،3")]]},
-  g:{it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topTail],["badge",UPX.badge],["skirt","ގްރޭޑް 1،2،3ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ސްކާޓް ނުވަތަ ފަޓުލޫނެވެ. ސްކަރޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުން ތިރިއަށް 2 އިންޗި ހުންނަވަރަށެވެ. ސްކާޓް ބޭނުންކުރާ ދަރިވަރުންނަށް ސްކާޓާއިއެކު ފަޓުލޫން ބޭނުންކުރެވޭނެއެވެ. ހަމައެކަނި ފަޓުލޫން ބޭނުންކުރާ އަންހެން ދަރިވަރުންނަށް ގަމީސް ދަށަކަށް ނުޖެހޭނެއެވެ. ނަމަވެސް ގަމީހާއިއެކު ސްކާރޓް ބޭނުންކުރާ ދަރިވަރުންނަށް، ދަރިވަރު ބޭނުންނަމަ، ގަމީސް ދަށަށް ޖެހިދާނެއެވެ."],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.noTie("1،2،3")]]}},
- {dv:"ގްރޭޑް 4، 5، 6",en:"Grades 4–6",sdv:"ކީ ސްޓޭޖް 2",sen:"Key Stage 2",
-  b:{it:[["shirt",UPX.shirtB("4،5،6")],["badge",UPX.badge],["pants",UPX.pants("4،5،6")],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.bootS]]},
-  g:{it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topLen+" "+UPX.topTail],["badge",UPX.badge],["skirt",UPX.skirt("4،5،6")],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.noTie("4،5،6")]]}},
- {dv:"ގްރޭޑް 7، 8، 9، 10",en:"Grades 7–10",sdv:"ކީ ސްޓޭޖް 3 އަދި 4",sen:"Key Stages 3 & 4",
-  b:{it:[["shirt",UPX.shirtB("7،8،9،10")],["badge",UPX.badge],["pants",UPX.pants("7،8،9،10")],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.boot],["tie",UPX.tie]]},
-  g:{it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ ގައިން ދޫކޮށް ހުންނަ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topLen+" "+UPX.topTail],["badge","މިގްރޭޑްތަކުގެ ދަރިވަރުންގެ ގަމީހުގެ ޖީބެއް ނުހުންނާނެއެވެ. ބެޖު ހުންނާނީ ޓައީގައެވެ."],["skirt",UPX.skirt("7،8،9،10")],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.tie]]}}];
-let UPV={s:0,g:"b",sl:"s",bt:"sh",bq:0,p:"shirt"};
-const upBot=()=>UPV.g==="b"?(UPV.s===0?[["sh","ސޯޓު","Shorts"],["t","ފަޓުލޫނު","Trousers"]]:[["t","ފަޓުލޫނު","Trousers"]]):(UPV.s===0?[["k","ސްކާޓް","Skirt"],["kt","ސްކާޓާއި ފަޓުލޫނު","Skirt and trousers"],["t","ފަޓުލޫނު","Trousers"]]:[["t","ފަޓުލޫނު","Trousers"],["kt","ސްކާޓާއި ފަޓުލޫނު","Skirt and trousers"]]);
-function upFix(){const P=UPS[UPV.s][UPV.g],B=upBot();if(!B.some(x=>x[0]===UPV.bt))UPV.bt=B[0][0];if(UPV.g==="b")UPV.bq=0;if(!P.it.some(x=>x[0]===UPV.p))UPV.p=P.it[0][0];return P;}
-function upFig(){const P=upFix(),girl=UPV.g==="g",tie=UPV.s===2,long=UPV.sl==="l",has=k=>P.it.some(x=>x[0]===k),on=k=>UPV.p===k?" on":"";
-  const pk=girl?"top":"shirt",bk=has("short")?"short":has("skirt")?"skirt":"pants",hem=girl?258:226,INK="#17171A",LN="#8B8B92";
-  const badge=(x,y,s)=>`<path d="M${x} ${y}h${s}v${s*.62}q0 ${s*.5}-${s/2} ${s*.72}q-${s/2}-${s*.22}-${s/2}-${s*.72}z" fill="#B5122B"/><path d="M${x+s*.28} ${y+s*.34}h${s*.44}M${x+s/2} ${y+s*.18}v${s*.6}" stroke="#fff" stroke-width="1.1"/>`;
+const UPI="މިއީ ކޮނޑޭ ސްކޫލުގެ ދަރިވަރުން ބޭނުންކުރާ ރަސްމީ އަދި އެކްޓިވިޓީ ޔުނިފޯމު ހުންނަންޖެހޭ ގޮތާއި ޔުނިފޯމު އެޅުމުގެ މިންގަނޑު ދަރިވަރުންނާއި ބެލެނިވެރިންނަށް ބަޔާންކޮށްދޭ އުސޫލެވެ. ދަރިވަރުން ޔުނިފޯމު އެޅުމުގައި ޢަމަލުކުރަންވާނީ މި އުސޫލުގައި ބަޔާންކޮށްފައިވާ އެންމެހާ ބައިތަކަށެވެ.";
+const UPC0="ޔުނިފޯމު ކޯޑު ފުރިހަމަވެފައިވާ ކަމުގައި ބަލާނީ ޔުނިފޯމު ކޯޑުގައި ހިމެނޭ އެންމެހާ ބައެއް ފުރިހަމަވުމުންނެވެ. ޔުނިފޯމު ކޯޑު ތެރޭގައި ހިމެނެނީ ރަސްމީ އަދި އެކްޓިވިޓީ ޔުނިފޯމު އެޅުމުގެ އެންމެހާ މިންގަނޑުތަކުގެ އިތުރުން ތިރީގައިވާ އެންމެހާ ކަމެކެވެ.";
+const UPC=["ދަރިވަރުން ސްކޫލަށް ހާޒިރުވާންވާނީ އަދި ސްކޫލު ތަމްސީލުކުރަންވާނީ ސްކޫލު ޔުނިފޯމު ނުވަތަ ސްކޫލުން ކަނޑައަޅާ ހެދުމެއްގައެވެ.",
+"ސްކޫލު ޔުނިފޯމާއެކު އަންހެން ދަރިވަރުންނަށް ގަހަނާގެ ގޮތުގައި ބޭނުންކުރެވޭނީ ކަރުގައި އަޅާ ފަށަކާއި ކަންފަތުގައި ލާ އެއްޗެކެވެ. ފަށް އަޅަންވާނީ ޔުނިފޯމުގެ ބޭރުން ފަށް ނުފެންނަ ގޮތަށެވެ. އަދި ކަންފަތުލާ އެތީގެ ގޮތުގައި ބޭނުންކުރަންވާނީ އެލިފައި ނުހުންނަ (އާދައިގެ ސްޓަޑެއް ފަދަ) އެއްޗެކެވެ.",
+"އަންހެން ދަރިވަރުންގެ ކަންފަތު ފޫޅު އެންމެ ތަނަކުން ފިޔަވައި އެހެން ތަންތަން ތޮރުފުމަކީ މަނާ ކަމެކެވެ. އަދި ފިރިހެން ދަރިވަރުން ހަށިގަނޑުން އެއްވެސް ތަނެއް ތޮރުފުމަކީ މަނާ ކަމެކެވެ.",
+"ފިރިހެން ދަރިވަރުން އެއްވެސް ބާވަތެއްގެ ގަހަނާއެއް ޔުނިފޯމާއެކު ބޭނުންކުރުމަކީ މަނާކަމެކެވެ.",
+"ކީ ސްޓޭޖު 2 ން ފެށިގެން މަތީގެ ދަރިވަރުންނަށް ޔުނިފޯމާއެކު އާދައިގެ އަތުކުރީ ގަޑިއެއް އެޅިދާނެއެވެ. ނަމަވެސް ސްމާރޓް ވޮޗް އެޅުމަކީ މަނާކަމެކެވެ.",
+"ބުރުގާ ނާޅާ އަންހެން ދަރިވަރުން އިސްތަށިގަނޑު (ކޮނޑަށްވުރެ) ދިގުނަމަ އިސްތަށިގަނޑު ހުންނަންވާނީ އެއްފަހަރާ ނުވަތަ ދެފަހަރާ ގަތައި ރަތް ރިބަން އައްސާފައެވެ. އިސްތަށިގަނޑު ނޭއްސޭ ވަރަށް ކުރުނަމަ ރިބަނުން ޓައީއެއް ޖަހަންވާނެއެވެ. އަދި އިސްތަށިގަނޑުގައި ކުލަޖައްސާ ހައިލައިޓް ކޮށް، ޑައީ ކޮށްގެން ނުވާނެއެވެ.",
+"ފިރިހެން ދަރިވަރުންގެ ބޮލުގެ އިސްތަށިގަނޑު ހުންނަންވާނީ ކުރުކޮށް ކޮށާފައެވެ. އަދި އިސްތަށިގަނޑުގައި ކުލަޖައްސާ ހައިލައިޓް ކޮށް ޑައީ ކޮށްގެން ނުވާނެއެވެ.",
+"ކީ ސްޓޭޖު 4 (ގްރޭޑު 9 އަދި 10) ގެ ދަރިވަރުންގެ ތެރެއިން ތުނބުޅި މަތިމަސް ބަހައްޓަން ބޭނުންވާ ދަރިވަރުންގެ ތުނބުޅި މަތިމަސް ހުންނަންވާނީ އެއްވަރަށް ކުރުކޮށް ކޮށާފައެވެ.",
+"ހުރިހާ ދަރިވަރުންގެ ވެސް ނިޔަފަތިތައް ހުންނަންވާނީ ކަނޑައި، ސާފުކޮށްފައެވެ. އަދި ނިޔަފަތީގައި ކުލަ ޖެއްސުމަކީ މަނާކަމެކެވެ.",
+"ސްކޫލު ދަރިވަރަކު އެއްވެސް ބާވަތެއްގެ ޓެޓޫއެއް ޖެހުމަކީ މަނާކަމެކެވެ.",
+"ސްކޫލު ޔުނިފޯމާއެކު އެއްވެސް ބާވަތެއްގެ މޭކަޕެއް ކުރުމަކީ މަނާކަމެކެވެ.",
+"ކުލާސް މާހައުލުގައި ދަރިވަރަކަށް ފިނިގެ ސަބަބުން އުނދަގޫވާނަމަ، ޑިޒައިން ނުހުންނަ ކާރޑިގަނެއް ބޭނުންކުރެވިދާނެއެވެ. އަދި ކާރޑިގަންގައި އެއްވެސް ބެޖެއް / ލޯގޯއެއް ހުރެގެން ނުވާނެއެވެ.",
+"ސްކޫލު ތަމްސީލު ކުރާ ހަރަކާތެއް ފިޔަވައި އިތުރު ކަމެއްގައި ސްކޫލު ޔުނިފޯމު ބޭނުންކުރުމަކީ މަނާކަމެކެވެ."];
+const UPP0="ޕްރިފެކްޓް ދަރިވަރުންގެ ޔުނިފޯމު ހުންނާނީ އަންނަނިވި މިންގަނޑުތަކާ އެއްގޮތަށެވެ.";
+const UPP=["ޕްރިފެކްޓަކަށް ވުމުން ނުވަތަ ސްކޫލުގެ އިސްމަގާމަކަށް ހޮވުމުން އެ ދަރިވަރުންގެ ސްކޫލު ޔުނިފޯމުގެ ކުލައަށް ނުވަތަ ބައްޓަން އިތުރު އެއްވެސް ބަދަލެއް ނާންނާނެއެވެ.",
+"އިސްވާރު ދަރިވަރުން އަދި ޕްރިފެކްޓުން އާންމުކޮށް ބޭނުންކުރާނީ އެ ސްކޫލެއްގައި ޕްރިފެކްޓް ދަރިވަރުން ބޭނުންކުރުމަށް ހާއްސަކުރެވިފައިވާ ޓައީ އެވެ. ޓައީ ހުންނާނީ ގޮތުގެ ނަމޫނާ ތިރީގައި އެވަނީއެވެ.",
+"އިސްވާރުންގެ އިސްމަގާމުތަކުގައި ތިބޭ ދަރިވަރުންނަށް ސްކޫލުގައި އަދި ޤައުމީ ފެންވަރުގައި ބާއްވާ އެކި ހަރަކާތްތަކުގައި ބައިވެރިވުމަށް ޔުނިފޯމާއި އެކު ސޫޓު ބޭނުންކުރެވޭނެއެވެ.",
+"ސޫޓު ބޭނުން ކުރާނީ އަންނަނިވި މަގާމުތަކުގައި ތިބޭ ދަރިވަރުންނެވެ. މިގޮތުން ބޭނުންކުރެވޭނީ ކަޅު ކުލައިގެ ސޫޓެކެވެ.",
+"އަދި ސޫޓު ބޭނުން ކުރާ ދަރިވަރުން ސޫޓާއެކު ސޭޝް ބޭނުމެއް ނުކުރާނެއެވެ."];
+const UPPL=["ސްކޫލު ކެޕްޓަން","ސްކޫލު ޑެޕިޔުޓީ ކެޕްޓަން","އެކްޓިވިޓީ ކެޕްޓަން","ޑެޕިޔުޓީ އެކްޓިވިޓީ ކެޕްޓަން"];
+const UPX=(()=>{const btn="ހުންނަންވާނީ ހުދުކުލައިގެ ޓްރާންސްލޫސެންޓް ގޮށެވެ.",sB="ފިރިހެން ދަރިވަރުން ބޭނުން ކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީހެވެ. ގަމީހުގައި "+btn+" ",
+ col="ގިރުވާނުގެ ކުލަ ހުންނަންވާނީ ޓީޝާޓުގެ ކުލަ ކަމުގައިވާ ސްކޫލުގެ ރަތްކުލައިންނެވެ.",mat="ޓީޝާޓު ހުންނަންވާނީ ޖާޒީ މެޓީރިއަލް ނުވަތަ ޕީކް ފެބްރިކް (ޕޯލޯ މެޓީރިއަލް) ގައެވެ.",len="ޓީޝާޓުގެ ދިގުމިން ހުންނަންވާނީ ކޮޅަށް ހުންނައިރު އަތުގެ ކުޑަހުޅާ ހަމައަށެވެ.",
+ low="ޓީޝާޓުގެ ކަނާތު ފަރާތުން ތިރީގައި ސްކޫލުގެ ބެޖު، އަދި ޓީޝާޓުގެ ފުރަގަހުން އުނަގަނޑާ (ވެއިސްޓް ލައިން އާ) ހަމައިގައި ސްކޫލުގެ ނަން ޖަހާފައި ހުންނަންވާނެއެވެ.",
+ nod="ގައި އެއްވެސް ޑިޒައިނެއް ނުވަތަ ބެޖެއް/ލޯގޯއެއް ހުރެގެން ނުވާނެއެވެ.",
+ topL="އަންހެން ދަރިވަރުން ބޭނުން ކުރާނީ ގަޔަށް ދޫކޮށް ހުންނަ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސްޓޮޕެވެ. އަދި ގަމީސްޓޮޕުގެ ދިގުމިން ހުންނަންވާނީ (ފޫކޮޅު ފޮރުވޭވަރަށް) ބެޑުގެ ތިރިން 2 އިންޗިއާއި 4 އިންޗިއާ ދެމެދުގެ މިންގަނޑަކަށެވެ. އަދި ފަސްބައި ހުންނަންވާނީ ވަށްކޮށެވެ. ގަމީސްޓޮޕްގައި "+btn,
+ skO=k=>["ރަސްމީ ޔުނިފޯމާ އެކު އަންހެން ދަރިވަރުން ބޭނުން ކުރާނީ ފަޓުލޫނެވެ. އަދި "+k+" ދަރިވަރުން ބޭނުންނަމަ ރަސްމީ ޔުނިފޯމާ އެކު ސްކަރޓް ލެވޭނެއެވެ. ނަމަވެސް ސްކަރޓް ލާ ދަރިވަރުން، ސްކަރޓާ އެކު ހަރުވާޅު ލާން ވާނެއެވެ. ސްކަރޓް ހުންނަންވާނީ ކަކުލުން ތިރިއަށް 2 އިންޗި ހުންނަވަރަށެވެ. ސްކަރޓުގެ ކުރިމަތިންނާއި ފުރަގަހުން ކޮންމެ ފަރާތެއްގައި 2 ރޫ ނަގާފައި ހުންނަންވާނެއެވެ. އަދި އަރިމަތީގެ ކޮންމެ ރުލެއްގެ ފުޅާމިނުގައި 2 އިންޗި ހުންނަން ވާނެއެވެ. އަދި މެދުގައި ހުންނާނީ ބޮކްސް ޕްލީޓް އެކެވެ.","ފަޓުލޫނު ބޭނުންކުރާ އަންހެން ދަރިވަރުންނަށް ގަމީސް ދަށަކަށް ނުޖެހޭނެއެވެ. ނަމަވެސް ގަމީހާއެކު ސްކަރޓް ބޭނުންކުރާ އަންހެން ދަރިވަރުން ބޭނުން ނަމަ ގަމީސް ދަށަށް ޖެހޭނެއެވެ."],
+ skA="އެކްޓިވިޓީ ޔުނިފޯމާއެކު ބޭނުން ކުރާނީ ކަޅުކުލައިގެ 3 އިންޗި ފުޅާމިނުގައި އާދައިގެ ރޫ ނަގާފައި ހުންނަ ސްކަރޓެކެވެ. ސްކަރޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލާ ހަމައަށެވެ. ސްކަރޓު"+nod,
+ shA="ސޯޓު ހުންނަންވާނީ ކަޅުކުލައިގައެވެ. ސޯޓު"+nod+" އަދި ސޯޓު ހުންނަންވާނީ އެކަށީގެންވާ ބޮޑުމިނެއްގައެވެ. ސޯޓުގެ ދިގުމިން ހުންނަން ވާނީ ކަކުލާ ހަމައަށެވެ.";
+ return {badge:"ގަމީހުގެ ޖީބުގައި ބެޖު ހަރުކޮށްފައި ހުންނަންވާނެއެވެ.",
+ belt:"ރަސްމީ ޔުނިފޯމާއެކު ދަރިވަރުން ބޭނުންކުރާނީ ޑިޒައިން ނުހުންނަ ކަޅު ބެލްޓެވެ.",
+ socks:"ރަސްމީ ޔުނިފޯމާއެކު ދަރިވަރުން ބޭނުންކުރާނީ ކަޅު އިސްޓާކީނެވެ.",
+ boot:"ރަސްމީ ޔުނިފޯމާއެކު ދަރިވަރުން ބޭނުން ކުރާނީ ސްކޫލު ކަޅު ބޫޓެވެ.",
+ burqa:"ރަސްމީ ޔުނިފޯމާއެކު އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ ރަތް ކުލައިގެ ޝިފޯން މެޓީރިއަލްގެ ބުރުގާއެވެ.",
+ noTie:k=>k+" ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއެކު ޓައީއެއް ނާޅާނެއެވެ.",
+ tie:"މި ކީ ސްޓޭޖުގެ ދަރިވަރުން ޓައީ އަޅާނެއެވެ. ޓައީ ހުންނަންވާނީ ސްކޫލުގެ ރަތްކުލައިގައި، ސްކޫލުގެ ބެޖު ޖަހާފައެވެ. އަދި ޓައީގެ ދިގުމިން ހުންނަންވާނީ ބަކަލްޕްލޭޓް އާ ހަމައަށެވެ.",
+ shirtB1:sB+"ކީ ސްޓޭޖު 1 ގެ ދަރިވަރުން ތިބެންވާނީ ގަމީސް ދަށަށް ޖަހާފައެވެ.",shirtB2:sB+"އަދި ދަރިވަރުން ތިބެންވާނީ ގަމީސް ދަށަށް ޖަހާފައެވެ.",shirtB3:sB+"އަދި ގަމީސް ހުންނަންވާނީ ދަށަށް ޖަހާފައެވެ.",
+ pants:k=>k+" ގެ ފިރިހެން ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއެކު ބޭނުންކުރާނީ ފަޓުލޫނެވެ.",
+ short1:"ކީ ސްޓޭޖު 1 ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއެކު ބޭނުން ކުރާނީ ސޯޓު ނުވަތަ ފަޓުލޫނެވެ. ސޯޓުގެ ދިގުމިން ހުންނަން ވާނީ ކަކުލުގެ ތިރީކައިރިއާ ހަމައަށެވެ.",
+ top1:"އަންހެން ދަރިވަރުން ބޭނުން ކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސްޓޮޕެވެ. ގަމީސްޓޮޕްގައި "+btn+" އަދި ފަސްބައި ހުންނަންވާނީ ވަށްކޮށެވެ.",topL,
+ skirt1:"ކީ ސްޓޭޖު 1 ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއެކު ބޭނުން ކުރާނީ ސްކަރޓް ނުވަތަ ފަޓުލޫނެވެ. ސްކަރޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުން ތިރިއަށް 2 އިންޗި ހުންނަވަރަށެވެ. މި ކީ ސްޓޭޖުގައި ސްކަރޓް ބޭނުންކުރާ ދަރިވަރުންނަށް ސްކަރޓާއެކު ހަރުވާޅު ބޭނުން ކުރެވޭނެއެވެ.",skO,
+ noPocket:"މި ކީ ސްޓޭޖު ތަކުގެ އަންހެން ދަރިވަރުންގެ ގަމީހުގެ ޖީބެއް ނުހުންނާނެއެވެ.",
+ tee:{s:[len,col,mat,"ޓީޝާޓުގެ ކުރިމަތިން ވާތްފަރާތުން މަތީގައި ސްކޫލުގެ ބެޖު، އަދި ޓީޝާޓުގެ ފުރަގަހުން މަތީގައި ސްކޫލުގެ ނަން ޖަހާފައި ހުންނަންވާނެއެވެ."],l:[len,col,mat,low],x:["ޓީޝާޓު ގެ ދިގުމިން ހުންނަންވާނީ ފައިގެ ފަލަމަސްގަނޑުގެ މެދާ ހަމައަށެވެ.",col,mat,low]},
+ track:"ޓްރެކްސޫޓު ހުންނަންވާނީ ކަޅުކުލައިގައެވެ. ޓްރެކްސޫޓު"+nod+" އަދި ޓްރެކްސޫޓު ހުންނަންވާނީ އެކަށީގެންވާ ބޮޑު މިނެއްގައެވެ.",
+ shB:shA+" އެކްޓިވިޓީ ޔުނިފޯމާއެކު ސޯޓު ބޭނުންކުރާނީ ކީ ސްޓޭޖު 1 ގެ ދަރިވަރުންނެވެ. ނަމަވެސް އެކްޓިވިޓީ ޔުނިފޯމާއެކު މި ކީ ސްޓޭޖުގެ ދަރިވަރުންގެ ތެރެއިން ޓްރެކްސޫޓު ލާން ބޭނުންވާ ދަރިވަރުންނަށް ޓްރެކްސޫޓު ލެވޭނެއެވެ.",
+ shG:shA+" ނަމަވެސް އެކްޓިވިޓީ ޔުނިފޯމާއެކު މި ކީ ސްޓޭޖުގެ ދަރިވަރުންގެ ތެރެއިން ޓްރެކްސޫޓު ލާން ބޭނުންވާ ދަރިވަރުންނަށް ޓްރެކްސޫޓު ލެވޭނެއެވެ.",
+ skA1:[skA,"ކީ ސްޓޭޖު 1 ގެ ދަރިވަރުން އެކްޓިވިޓީ ޔުނިފޯމާއެކު ސްކަރޓް ބޭނުންކުރާނަމަ، ސްކަރޓާއެކު ޓްރެކްސޫޓު ބޭނުންކުރާކަށް ނުޖެހޭނެއެވެ."],
+ skA2:k=>[skA,k+" ދަރިވަރުން އެކްޓިވިޓީ ޔުނިފޯމާއެކު ސްކަރޓް ބޭނުންކުރާނަމަ، ސްކަރޓާއެކު ޓްރެކްސޫޓު ބޭނުން ކުރަން ވާނެއެވެ."],
+ burqaA:["އަންހެން ދަރިވަރުންގެ އެކްޓިވިޓީ ޔުނިފޯމާއެކު ބޭނުންކުރާނީ މި ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއެކު ބޭނުންކުރާ ބުރުގާއެވެ.","އިންޓަރކްލާސް/އިންޓަރހައުސް ކުޅިވަރު ހަރަކާތްތަކުގައި އެކްޓިވިޓީ ޔުނިފޯމާއެކު އެއްވެސް ޑިޒައިނެއް / ލޯގޯއެއް ނުހުންނަ ރަތްކުލައިގެ ވަށް ބުރުގާ ބޭނުން ކުރެވިދާނެއެވެ."],
+ feet:"އެކްޓިވިޓީ ޔުނިފޯމާއެކު ބޭނުންކުރާނީ ޑިޒައިނެއް ނުހުންނަ އިސްޓާކީނު އަދި ސްޕޯޓްސް ބޫޓެވެ. ނަމަވެސް އެކެޑެމިކް ހަރަކާތްތަކުގައި އެކްޓިވިޓީ ޔުނިފޯމާއެކު (ރަސްމީ ޔުނިފޯމާއެކު) ބޭނުންކުރާ ބޫޓަށް އެރިދާނެއެވެ."};})();
+const UPL={shirt:["ގަމީސް","Shirt"],top:["ގަމީސް ޓޮޕް","Shirt top"],badge:["ބެޖު","Badge"],short:["ސޯޓު / ފަޓުލޫނު","Shorts / trousers"],pants:["ފަޓުލޫނު","Trousers"],skirt:["ސްކަރޓް / ފަޓުލޫނު","Skirt / trousers"],belt:["ބެލްޓް","Belt"],socks:["އިސްޓާކީނު","Socks"],boot:["ބޫޓު","Shoes"],burqa:["ބުރުގާ","Burqa"],tie:["ޓައީ","Tie"],
+ tee:["ޓީޝާޓު","T-shirt"],track:["ޓްރެކްސޫޓު","Track pants"],ashort:["ސޯޓު","Shorts"],askirt:["ސްކަރޓް","Skirt"],feet:["އިސްޓާކީނު އަދި ބޫޓު","Socks and shoes"]};
+const UPTL={s:["އޮޕްޝަން 1 - އަތްކުރު ޓީޝާޓު","Option 1 – short-sleeve T-shirt"],l:["އޮޕްޝަން 2 - އަތްދިގު ޓީޝާޓު","Option 2 – long-sleeve T-shirt"],x:["އޮޕްޝަން 3 - އަތްދިގު ޓީޝާޓު","Option 3 – long-sleeve, longer T-shirt"]};
+const UPS=(()=>{const X=UPX,c=[X.belt],so=["socks",X.socks],bo=["boot",X.boot],bl=["belt",X.belt],bd=["badge",X.badge],bq=["burqa",X.burqa],k1="ކީ ސްޓޭޖު 1",k2="ކީ ސްޓޭޖު 2",
+  aB=["tee",null],tr=["track",X.track],ft=["feet",X.feet],bqA=["burqa",X.burqaA];
+ return [
+ {dv:"ފައުންޑޭޝަން ސްޓޭޖު އަދި ކީ ސްޓޭޖު 1",en:"Foundation Stage and Key Stage 1",
+  note:["ފައުންޑޭޝަން ސްޓޭޖު (LKG، UKG) ގެ ދަރިވަރުންވެސް ބޭނުންކުރާނީ ކީ ސްޓޭޖު 1 (ގްރޭޑު 1، 2، 3) ގެ ޔުނިފޯމެވެ.","Foundation Stage (LKG, UKG) students wear the same uniform as Key Stage 1 (Grades 1–3)."],
+  off:{b:[["shirt",X.shirtB1],["short",X.short1],bl,so,bo,bd,["tie",X.noTie(k1)]],g:[["top",X.top1],bd,["skirt",X.skirt1],bl,so,bo,bq,["tie",X.noTie(k1)]]},
+  act:{b:[aB,["ashort",X.shB],tr,ft],g:[aB,tr,["askirt",X.skA1],["ashort",X.shG],bqA,ft]}},
+ {dv:"ކީ ސްޓޭޖު 2",en:"Key Stage 2",
+  off:{b:[["shirt",X.shirtB2],["pants",X.pants(k2)],bl,so,bo,bd,["tie",X.noTie(k2)]],g:[["top",X.topL],bd,bl,["skirt",X.skO("މި ކީ ސްޓޭޖުގެ")],["tie",X.noTie(k2)],so,bo,bq]},
+  act:{b:[aB,tr,ft],g:[aB,tr,["askirt",X.skA2("ކީ ސްޓޭޖު 2 ގެ")],bqA,ft]}},
+ {dv:"ކީ ސްޓޭޖު 3 އަދި 4",en:"Key Stages 3 and 4",
+  off:{b:[["shirt",X.shirtB3],["pants",X.pants("ކީ ސްޓޭޖު 3،4")],bl,so,bo,["tie",X.tie],bd],g:[["top",X.topL],["badge",X.noPocket],bl,so,bo,["tie",X.tie],bq,["skirt",X.skO("މި ކީ ސްޓޭޖުތަކުގެ")]]},
+  act:{b:[aB,tr,ft],g:[aB,tr,["askirt",X.skA2("މި ކީ ސްޓޭޖުތަކުގެ")],bqA,ft]}}];})();
+let UPV={s:0,g:"b",t:"off",sl:"s",bt:"sh",bq:0,p:"shirt"};
+const LANG_EN=()=>document.documentElement.lang==="en";
+const upBot=()=>{const g=UPV.g==="g",s0=UPV.s===0,T=["t","ފަޓުލޫނު","Trousers"],R=["tr","ޓްރެކްސޫޓު","Track pants"],SH=["sh","ސޯޓު","Shorts"];
+  if(UPV.t==="act")return g?(s0?[R,["k","ސްކަރޓް","Skirt"],SH]:[R,["kt","ސްކަރޓާއި ޓްރެކްސޫޓު","Skirt and track pants"]]):(s0?[SH,R]:[R]);
+  return g?(s0?[["k","ސްކަރޓް","Skirt"],["kt","ސްކަރޓާއި ފަޓުލޫނު","Skirt and trousers"],T]:[T,["kt","ސްކަރޓާއި ފަޓުލޫނު","Skirt and trousers"]]):(s0?[SH,T]:[T]);};
+const upSl=()=>UPV.t==="act"&&UPV.g==="g"?[["s","އަތްކުރު","Short sleeve"],["l","އަތްދިގު","Long sleeve"],["x","ދިގު ޓީޝާޓު","Longer T-shirt"]]:[["s","އަތްކުރު","Short sleeve"],["l","އަތްދިގު","Long sleeve"]];
+function upFix(){const P=UPS[UPV.s][UPV.t][UPV.g],B=upBot();if(!B.some(x=>x[0]===UPV.bt))UPV.bt=B[0][0];if(!upSl().some(x=>x[0]===UPV.sl))UPV.sl="l";if(UPV.g==="b")UPV.bq=0;if(!P.some(x=>x[0]===UPV.p))UPV.p=P[0][0];return P;}
+function upFig(){const P=upFix(),girl=UPV.g==="g",act=UPV.t==="act",tie=!act&&UPV.s===2,long=UPV.sl!=="s",has=k=>P.some(x=>x[0]===k),on=k=>UPV.p===k?" on":"",INK="#17171A",LN="#8B8B92",RED="#C8102E";
+  const pk=act?"tee":girl?"top":"shirt",bk=has("short")?"short":has("skirt")?"skirt":"pants",hem=act?(UPV.sl==="x"?306:240):girl?258:226;
+  const logo=(x,y,s)=>`<circle cx="${x+s/2}" cy="${y+s/2}" r="${s/2}" fill="#fff"/><image href="/logo.png" x="${x}" y="${y}" width="${s}" height="${s}"/>`;
   const sleeve=long?`<path class="m" d="M97 74 60 214l24 7 22-96z"/><path class="m" d="M203 74l37 140-24 7-22-96z"/><path d="M62 205l24 7M238 205l-24 7" class="d"/>`:`<path class="m" d="M97 74 52 116l24 26 26-26z"/><path class="m" d="M203 74l45 42-24 26-26-26z"/>`;
-  const body=girl?`<path class="m" d="M97 74h106l4 160q0 24-24 24h-66q-24 0-24-24z"/>`:`<path class="m" d="M97 74h106l3 152H94z"/>`;
-  let btn="";for(let y=112;y<hem-12;y+=30)btn+=`<circle cx="150" cy="${y}" r="3" fill="#fff" fill-opacity=".75" stroke="#C98C89" stroke-width=".8"/>`;
-  const shirt=`<g data-upp="${pk}" class="sh${on(pk)}">${sleeve}${body}<path d="M150 92V${hem}" class="d"/>${tie?"":btn}<path class="c" d="M150 80 127 60l-9 26 22 13z"/><path class="c" d="M150 80l23-20 9 26-22 13z"/></g>`;
-  const pocket=!tie||!girl?`<g data-upp="badge" class="pk${on("badge")}"><path class="m" d="M164 116h28v22l-14 9-14-9z"/>${badge(172,121,12)}</g>`:"";
-  const tieG=tie?`<g data-upp="tie" class="ti${on("tie")}"><path class="m" d="M143 84h14l-3 13h-8z"/><path class="m" d="M146 97h8l7 106-11 16-11-16z"/>${girl?badge(144,176,12):""}</g>`:"";
-  const tieBadge=tie&&girl?`<g data-upp="badge" class="tb${on("badge")}"><circle class="m" cx="150" cy="184" r="13" fill="none"/></g>`:"";
-  const burqa=girl&&UPV.bq?`<g data-upp="burqa" class="bq${on("burqa")}"><path class="m" d="M150 4c-19 0-28 15-28 34 0 16-16 44-16 64 0 14 22 22 44 22s44-8 44-22c0-20-16-48-16-64 0-19-9-34-28-34z" fill="${INK}"/><ellipse cx="150" cy="38" rx="14" ry="18" fill="#FBF1EF"/></g>`:"";
-  let y=hem+18,bot="";const band=(x,w)=>`<g data-upp="belt" class="bl${on("belt")}"><rect class="m" x="${x}" y="0" width="${w}" height="13" rx="2" fill="${INK}"/><rect x="141" y="2.5" width="18" height="8" rx="1.5" fill="none" stroke="${LN}" stroke-width="1.4"/></g>`;
-  const piece=(k,h,inner)=>{bot+=`<g transform="translate(0 ${y})"><g data-upp="${bk}" class="bt${on(bk)}">${inner}</g>${band(k==="k"?111:104,k==="k"?78:92)}</g>`;y+=h+16;};
-  const skirt=`<path class="m" d="M111 12h78l24 108H87z" fill="${INK}"/><path d="M128 16l-14 100M142 16l-6 102M158 16l6 102M172 16l14 100" stroke="${LN}" stroke-width="1" fill="none"/>`;
+  const body=act||girl?`<path class="m" d="M97 74h106l4 ${hem-98}q0 24-24 24h-66q-24 0-24-24z"/>`:`<path class="m" d="M97 74h106l3 152H94z"/>`;
+  let btn="";if(!tie&&!act)for(let y=112;y<hem-12;y+=30)btn+=`<circle cx="150" cy="${y}" r="3" fill="#fff" fill-opacity=".75" stroke="#C98C89" stroke-width=".8"/>`;
+  const collar=`<path class="c" d="M150 80 127 60l-9 26 22 13z"/><path class="c" d="M150 80l23-20 9 26-22 13z"/>`;
+  const shirt=act?`<g data-upp="tee" class="te${on("tee")}">${sleeve}${body}${girl&&UPV.bq?"":`<path d="M144 86h12v42h-12z" class="pl"/><circle cx="150" cy="98" r="2" fill="#fff"/><circle cx="150" cy="110" r="2" fill="#fff"/><circle cx="150" cy="122" r="2" fill="#fff"/>`}${collar}${long?logo(108,hem-36,22):logo(166,104,22)}</g>`
+   :`<g data-upp="${pk}" class="sh${on(pk)}">${sleeve}${body}<path d="M150 92V${hem}" class="d"/>${btn}${collar}</g>`;
+  const pocket=!act&&!(tie&&girl)?`<g data-upp="badge" class="pk${on("badge")}"><path class="m" d="M162 114h32v26l-16 10-16-10z"/>${logo(168,117,20)}</g>`:"";
+  const tieG=tie?`<g data-upp="tie" class="ti${on("tie")}"><path class="m" d="M143 84h14l-3 13h-8z"/><path class="m" d="M146 97h8l7 106-11 16-11-16z"/>${logo(142,172,16)}</g>`:"";
+  const burqa=girl&&UPV.bq?`<g data-upp="burqa" class="bq${on("burqa")}"><path class="m" d="M150 4c-19 0-28 15-28 34 0 16-16 44-16 64 0 14 22 22 44 22s44-8 44-22c0-20-16-48-16-64 0-19-9-34-28-34z" fill="${RED}"/><ellipse cx="150" cy="38" rx="14" ry="18" fill="#FBF1EF"/></g>`:"";
+  let y=hem+18,bot="";const band=(x,w)=>act?"":`<g data-upp="belt" class="bl${on("belt")}"><rect class="m" x="${x}" y="0" width="${w}" height="13" rx="2" fill="${INK}"/><rect x="141" y="2.5" width="18" height="8" rx="1.5" fill="none" stroke="${LN}" stroke-width="1.4"/></g>`;
+  const piece=(k,key,h,inner)=>{bot+=`<g transform="translate(0 ${y})"><g data-upp="${key}" class="bt${on(key)}">${inner}</g>${band(k==="k"?111:104,k==="k"?78:92)}</g>`;y+=h+16;};
+  const skirt=`<path class="m" d="M111 ${act?0:12}h78l24 ${act?120:108}H87z" fill="${INK}"/><path d="M128 16l-14 100M142 16l-6 102M158 16l6 102M172 16l14 100" stroke="${LN}" stroke-width="1" fill="none"/>${act?`<path d="M111 9h78" stroke="${LN}" stroke-width="1"/>`:""}`;
   const trs=`<path class="m" d="M104 12h92l6 216h-44l-8-150-8 150H98z" fill="${INK}"/><path d="M150 14v34M112 16q4 22 16 26M188 16q-4 22-16 26" stroke="${LN}" stroke-width="1" fill="none"/>`;
   const shorts=`<path class="m" d="M104 12h92l8 98h-46l-8-48-8 48H96z" fill="${INK}"/><path d="M150 14v30M112 16q4 20 16 24M188 16q-4 20-16 24" stroke="${LN}" stroke-width="1" fill="none"/>`;
-  if(UPV.bt==="k"||UPV.bt==="kt")piece("k",120,skirt);if(UPV.bt==="t"||UPV.bt==="kt")piece("t",228,trs);if(UPV.bt==="sh")piece("sh",110,shorts);
-  const shoe=(x,f)=>`<g transform="translate(${x} ${y})${f?" scale(-1 1)":""}"><g data-upp="socks" class="so${on("socks")}"><path class="m" d="M4 0h18v26H4z" fill="#2B2B30"/></g><g data-upp="boot" class="bo${on("boot")}"><path class="m" d="M0 24h24l22 10q6 3 6 10v2H0z" fill="${INK}"/><path d="M0 42h52" stroke="${LN}" stroke-width="1.2"/></g></g>`;
-  const H=y+56;return `<svg class="up-fig" viewBox="0 0 300 ${H}" role="img" aria-label="${LANG_EN()?"Uniform illustration":"ޔުނިފޯމުގެ ކުރެހުން"}">${shirt}${pocket}${tieG}${tieBadge}${burqa}${bot}${shoe(84)}${shoe(216,1)}</svg>`;}
-const LANG_EN=()=>document.documentElement.lang==="en";
+  const track=`<path class="m" d="M106 0h88l2 14-6 214h-34l-6-150-6 150h-34l-6-214z" fill="${INK}"/><path d="M106 11h88" stroke="${LN}" stroke-width="1"/><path d="M146 12v20M154 12v20" stroke="#fff" stroke-width="1.6"/><circle cx="146" cy="33" r="2" fill="#fff"/><circle cx="154" cy="33" r="2" fill="#fff"/>`;
+  const ashorts=`<path class="m" d="M104 0h92l8 96h-46l-8-46-8 46H96z" fill="${INK}"/><path d="M104 11h92" stroke="${LN}" stroke-width="1"/><path d="M146 12v16M154 12v16" stroke="#fff" stroke-width="1.6"/>`;
+  const b=UPV.bt;if(b==="k"||b==="kt")piece("k",act?"askirt":bk,120,skirt);if(b==="t"||(b==="kt"&&!act))piece("t",bk,228,trs);if(b==="tr"||(b==="kt"&&act))piece("tr","track",228,track);if(b==="sh")piece("sh",act?"ashort":bk,act?96:110,act?ashorts:shorts);
+  const shoe=(x,f)=>act?`<g transform="translate(${x} ${y})${f?" scale(-1 1)":""}" data-upp="feet" class="so${on("feet")}"><path class="m" d="M4 0h18v24H4z" fill="#2B2B30"/><path class="m" d="M0 22h24l14 6q14 4 16 12v6H0z" fill="#1F2A44"/><path d="M0 40h54v6H0z" fill="#fff" stroke="#1F2A44" stroke-width="1"/><path d="M26 27l8 4M30 25l8 4" stroke="#fff" stroke-width="1.4"/></g>`
+   :`<g transform="translate(${x} ${y})${f?" scale(-1 1)":""}"><g data-upp="socks" class="so${on("socks")}"><path class="m" d="M4 0h18v26H4z" fill="#2B2B30"/></g><g data-upp="boot" class="bo${on("boot")}"><path class="m" d="M0 24h24l22 10q6 3 6 10v2H0z" fill="${INK}"/><path d="M0 42h52" stroke="${LN}" stroke-width="1.2"/></g></g>`;
+  const H=y+56;return `<svg class="up-fig${act?" act":""}" viewBox="0 0 300 ${H}" role="img" aria-label="${LANG_EN()?"Uniform illustration":"ޔުނިފޯމުގެ ކުރެހުން"}">${shirt}${pocket}${tieG}${burqa}${bot}${shoe(84)}${shoe(216,1)}</svg>`;}
 function upSeg(key,cur,opts){return opts.length>1?`<div class="up-seg">${opts.map(o=>`<button type="button" data-upo="${key}:${o[0]}" class="${String(cur)===String(o[0])?"on":""}">${bi(o[1],o[2])}</button>`).join("")}</div>`:"";}
-function upBody(){const P=upFix(),S=UPS[UPV.s],cur=P.it.find(x=>x[0]===UPV.p);
+const upTxt=t=>Array.isArray(t)?`<ul>${t.map(x=>`<li>${numify(esc(x))}</li>`).join("")}</ul>`:`<p>${numify(esc(t))}</p>`;
+function upBody(){const P=upFix(),S=UPS[UPV.s],cur=P.find(x=>x[0]===UPV.p),tee=cur[0]==="tee";
   return `<div class="up-board"><div class="up-figw">${upFig()}</div>
-    <div class="up-opt">${upSeg("sl",UPV.sl,[["s","އަތްކުރު","Short sleeve"],["l","އަތްދިގު","Long sleeve"]])}${upSeg("bt",UPV.bt,upBot())}${UPV.g==="g"?upSeg("bq",UPV.bq,[[0,"ބުރުގާ ނާޅާ","Without burqa"],[1,"ބުރުގާ އަޅާ","With burqa"]]):""}</div></div>
+    <div class="up-opt">${upSeg("sl",UPV.sl,upSl())}${upSeg("bt",UPV.bt,upBot())}${UPV.g==="g"?upSeg("bq",UPV.bq,[[0,"ބުރުގާ ނާޅާ","Without burqa"],[1,"ބުރުގާ އަޅާ","With burqa"]]):""}</div></div>
    <div class="up-side">${S.note?`<p class="up-fs">${bi(...S.note)}</p>`:""}
     <p class="up-hint">${bi("ކުރެހުމުގެ ބައެއްގައި ނުވަތަ ތިރީގައިވާ ނަމެއްގައި ފިތާލައްވާ.","Tap a part of the drawing, or a name below, to read its rule.")}</p>
-    <div class="up-chips">${P.it.map(([k])=>`<button type="button" data-upp="${k}" class="${k===UPV.p?"on":""}">${bi(...UPL[k])}</button>`).join("")}</div>
-    <div class="up-rule" aria-live="polite"><h3 class="h">${bi(...UPL[cur[0]])}</h3><p>${numify(esc(cur[1]))}</p></div></div>`;}
-function upDraw(){const el=document.getElementById("upBody");if(!el)return;document.querySelectorAll(".up-gr button").forEach((b,i)=>b.classList.toggle("on",i===UPV.s));document.querySelectorAll(".up-gd button").forEach(b=>b.classList.toggle("on",b.dataset.upg===UPV.g));el.innerHTML=upBody();}
+    <div class="up-chips">${P.map(([k])=>`<button type="button" data-upp="${k}" class="${k===UPV.p?"on":""}">${bi(...UPL[k])}</button>`).join("")}</div>
+    <div class="up-rule" aria-live="polite"><h3 class="h">${bi(...(tee?UPTL[UPV.sl]:UPL[cur[0]]))}</h3>${upTxt(tee?UPX.tee[UPV.sl]:cur[1])}</div></div>`;}
+function upDraw(){const el=document.getElementById("upBody");if(!el)return;const q=(s,f)=>document.querySelectorAll(s).forEach(f);
+  q(".up-gr button",(b,i)=>b.classList.toggle("on",i===UPV.s));q(".up-gd button",b=>b.classList.toggle("on",b.dataset.upg===UPV.g));q(".up-ty button",b=>b.classList.toggle("on",b.dataset.upt===UPV.t));el.innerHTML=upBody();}
 document.addEventListener("click",e=>{const t=e.target;let b;if(!document.getElementById("upBody"))return;
   if(b=t.closest("[data-ups]")){UPV.s=+b.dataset.ups;upDraw();}
   else if(b=t.closest("[data-upg]")){UPV.g=b.dataset.upg;upDraw();}
-  else if(b=t.closest("[data-upo]")){const [k,v]=b.dataset.upo.split(":");UPV[k]=k==="bq"?+v:v;if(k==="bq"&&+v){UPV.sl="l";UPV.p="burqa";}upDraw();}
-  else if(b=t.closest("[data-upp]")){UPV.p=b.dataset.upp;if(UPV.p==="burqa")UPV.bq=1;upDraw();}});
-function uniformPage(){upFix();return pageHead("ޔުނިފޯމް ޕޮލިސީ","Uniform policy")+`<div class="pb"><div class="wrap"><div class="panel up">
-  <h2 class="h up-h">${bi("ދަރިވަރު ސްކޫލަށް އަންނަންވީ ކޮން ހެދުމެއްގައި؟","What should your child wear to school?")}</h2>
+  else if(b=t.closest("[data-upt]")){UPV.t=b.dataset.upt;upDraw();}
+  else if(b=t.closest("[data-upo]")){const [k,v]=b.dataset.upo.split(":");UPV[k]=k==="bq"?+v:v;if(k==="bq"&&+v){if(UPV.t==="off")UPV.sl="l";UPV.p="burqa";}if(k==="sl"&&UPV.t==="act")UPV.p="tee";if(k==="bt"&&UPV.t==="act")UPV.p=v==="sh"?"ashort":v==="tr"?"track":"askirt";upDraw();}
+  else if(b=t.closest("[data-upp]")){const p=UPV.p=b.dataset.upp;if(p==="burqa")UPV.bq=1;if(UPV.t==="act"){const O=upBot().map(x=>x[0]);if(p==="ashort")UPV.bt="sh";if(p==="track"&&UPV.bt!=="kt")UPV.bt="tr";if(p==="askirt"&&UPV.bt!=="k"&&UPV.bt!=="kt")UPV.bt=O.includes("k")?"k":"kt";}upDraw();}});
+function uniformPage(){upFix();const ptie=`<svg class="up-ptie" viewBox="0 0 80 190" role="img" aria-label="Prefect tie"><path d="M28 4h24l-5 20H33z" fill="#C8102E"/><path d="M33 24h14l13 130-20 30-20-30z" fill="#C8102E"/><path d="M27 92l27-16M26 102l29-17" stroke="#fff" stroke-width="3"/><circle cx="40" cy="138" r="10" fill="#fff"/><image href="/logo.png" x="30" y="128" width="20" height="20"/></svg>`;
+  return pageHead("ޔުނިފޯމު އުސޫލު","Uniform policy")+`<div class="pb"><div class="wrap"><div class="panel up">
+  <h2 class="h up-h">${bi("ކޮނޑޭ ސްކޫލުގެ ދަރިވަރުންގެ ޔުނިފޯމު އުސޫލު","Kondey School student uniform policy")}</h2>
+  <p class="up-in">${numify(esc(UPI))}</p>
   <div class="up-pick"><div class="up-gr">${UPS.map((s,i)=>`<button type="button" data-ups="${i}" class="${i===UPV.s?"on":""}"><b class="num">${["LKG – 3","4 – 6","7 – 10"][i]}</b><small>${bi(s.dv,s.en)}</small></button>`).join("")}</div>
-   <div class="up-gd"><button type="button" data-upg="b" class="${UPV.g==="b"?"on":""}">${bi("ފިރިހެން ދަރިވަރުން","Boys")}</button><button type="button" data-upg="g" class="${UPV.g==="g"?"on":""}">${bi("އަންހެން ދަރިވަރުން","Girls")}</button></div></div>
+   <div class="up-gd"><button type="button" data-upg="b" class="${UPV.g==="b"?"on":""}">${bi("ފިރިހެން ދަރިވަރުން","Boys")}</button><button type="button" data-upg="g" class="${UPV.g==="g"?"on":""}">${bi("އަންހެން ދަރިވަރުން","Girls")}</button></div>
+   <div class="up-gd up-ty"><button type="button" data-upt="off" class="${UPV.t==="off"?"on":""}">${bi("ރަސްމީ ޔުނިފޯމު","Official uniform")}</button><button type="button" data-upt="act" class="${UPV.t==="act"?"on":""}">${bi("އެކްޓިވިޓީ ޔުނިފޯމު","Activity uniform")}</button></div></div>
   <div class="up-body" id="upBody">${upBody()}</div>
-  <div class="up-yrs"><div><b class="num">2026</b><span>${bi("އައު ޔުނިފޯމް ބޭނުންކުރެވޭނެ؛ މަޖުބޫރެއް ނޫން","New uniform may be worn; not compulsory yet")}</span></div><div><b class="num">2027</b><span>${bi("ހުރިހާ ދަރިވަރުންވެސް އައު ޔުނިފޯމް","New uniform for every student")}</span></div></div>
-  <details class="up-more"><summary class="h">${bi("މުހިންމު ބައެއް ކަންކަން","Important points")}</summary><ul>${UPN.map(x=>`<li>${numify(esc(x))}</li>`).join("")}</ul></details>
-  <a class="btn btn-p ac-pdf" href="/docs/kondey-school-uniform-policy.pdf" target="_blank" rel="noopener">${bi("ޔުނިފޯމް ޕޮލިސީ PDF ބައްލަވާ","Open the uniform policy (PDF)")}</a>
+  <details class="up-more" open><summary class="h">${bi("ޔުނިފޯމު ކޯޑު","Uniform code")}</summary><p>${numify(esc(UPC0))}</p><ul>${UPC.map(x=>`<li>${numify(esc(x))}</li>`).join("")}</ul></details>
+  <details class="up-more"><summary class="h">${bi("ޕްރިފެކްޓް އަދި އިސްވާރު ދަރިވަރުންގެ ޔުނިފޯމު","Prefects and student leaders")}</summary><p>${esc(UPP0)}</p><ul>${UPP.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><ol>${UPPL.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${ptie}</details>
   </div></div></div>`;}
 let ATD=null,ATT_T=null;
 function attDates(){return [...new Set(ATT.map(a=>a.date).filter(Boolean))].sort();}
