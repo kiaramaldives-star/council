@@ -72,7 +72,7 @@ function dashToday(extra){if(!ME||!ME.staff)return "";const td=todayMV(),w=new D
   /* class attendance: one block per class for every teacher; only the class teacher's own blocks open marking */
   let cab="";const AC=ME.all_classes||[],mineC=ME.classes||[],isT=/teacher/i.test(String(ME.staff.title_en||""))||mineC.length>0||!!ME.lead||!!ME.admin;
   if(AC.length&&school&&isT){const B=AC.map(c=>{const mk=marked(c,td),ok=!!mk,mp=mk?+mk.present:NaN,mt=mk?mp+(+mk.absent||0):0,cnt=ok&&mp>=0&&mt>0,mine=mineC.some(x=>x.class_en===c.class_en),tg=mine?"button":"div";
-      return {ok,h:`<${tg} ${mine?'type="button" data-tab="mark" ':""}class="cabc ${ok?"ok":"bad"}${mine?" mine":""}"><b>${esc(NM(c.class_dv,c.class_en))}</b><small>${cnt?`<span class="num" dir="ltr">${mp}/${mt}</span> ${LG("ހާޒިރު","Present")}`:ok?LG("ނަގައިފި ✓","Marked ✓"):LG("ނުނަގާ","Not Marked")}</small></${tg}>`};});
+      return {ok,h:`<${tg} ${mine?'type="button" data-tab="mark" ':""}class="cabc ${!ok?"bad":cnt&&mp<mt?"mid":"ok"}${mine?" mine":""}"><b>${esc(NM(c.class_dv,c.class_en))}</b><small>${cnt?`<span class="num" dir="ltr">${mp}/${mt}</span> ${LG("ހާޒިރު","Present")}`:ok?LG("ނަގައިފި ✓","Marked ✓"):LG("ނުނަގާ","Not Marked")}</small></${tg}>`};});
     cab=`<div class="cab"><div class="cabh"><b>${LG("ކްލާސް ހާޒިރީ","Class Attendance")}</b><small><span class="num">${B.filter(x=>x.ok).length}/${B.length}</span> ${LG("ނަގައިފި","marked")}</small></div><div class="cabg">${B.map(x=>x.h).join("")}</div></div>`;}
   /* report cards: one block per class for every teacher (current term); opens the class only for those who can edit or review it */
   let rcb="";if(AC.length&&isT){if(!RCS.d||Date.now()-RCS.t>300000)rcsLoad();const D=RCS.d;
