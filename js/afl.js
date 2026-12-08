@@ -2,7 +2,7 @@
    Only the teacher assigned to a class + subject (and portal admins) can open it. The database enforces
    this (afl_* functions), the tab is just hidden for everyone else. */
 var AFL={g:"",me:null,init:0,cur:null,data:null,sc:null,view:"sheet",sel:"",pend:{},stu:"",from:"",to:"",msg:"",busy:0};
-const AFR=[["Fully Achieved","FA","f"],["Mostly Achieved","MA","m"],["Achieving","A","a"]];
+const AFR=[["Fully Achieved","FA","f"],["Mostly Achieved","MA","m"],["Achieving","A","a"],["Not Assessed","NA","n"]];
 const aflTh=t=>/[\u0780-\u07BF]/.test(t||"")?" afdv":"";
 const aflD=s=>s?enDate(s):"";
 const aflSubT=k=>{const s=(typeof RSUB!=="undefined"&&RSUB.find(x=>x[0]===k))||[k,k,k];return LANG==="en"?s[2]:s[1];};
@@ -39,7 +39,7 @@ function aflSheet(D){const I=D.indicators,S=D.students;
   if(!I.length)return `<div class="card"><p class="pct">${LG("އިންޑިކޭޓަރުތައް އިތުރުކުރައްވާ – 'އައުޓްކަމް އަދި އިންޑިކޭޓަރ' ތެރެއިން.","Add the outcomes and indicators first (Outcomes & indicators tab).")}</p></div>`;
   if(!S.length)return `<div class="card"><p class="pct">${LG("ކްލާހުގައި ދަރިވަރުން ނެތް.","No students in this class.")}</p></div>`;
   const und=I.filter(x=>!x.date&&S.some(s=>AFL.sc[x.id+"|"+s.id])).length;
-  const head=I.map(x=>`<th class="afth${x.id===AFL.sel?" sel":""}${x.date?"":" nodate"}" data-afsel="${x.id}"><button type="button" class="afcode" data-afsel="${x.id}">${esc(x.code)}<b>${esc(x.letter)}</b></button><input type="date" data-afdate="${x.id}" value="${esc(x.date||"")}" aria-label="Date"><button type="button" class="afall" data-affill="${x.id}" title="${LANG==="en"?"Mark every empty cell FA":"ހުސް ތަންތަން FA ކުރޭ"}">FA ✓</button></th>`).join("");
+  const head=I.map(x=>`<th class="afth${x.id===AFL.sel?" sel":""}${x.date?"":" nodate"}" data-afsel="${x.id}"><button type="button" class="afcode" data-afsel="${x.id}">${esc(x.code)}<b>${esc(x.letter)}</b></button><input type="date" data-afdate="${x.id}" value="${esc(x.date||"")}" aria-label="Date"><button type="button" class="afall" data-affill="${x.id}" title="${LANG==="en"?"Mark every empty cell FA":"ހުސް ތަންތަން FA ކުރޭ"}">FA ✓</button><button type="button" class="afall na" data-affill="${x.id}" data-affr="Not Assessed" title="${LANG==="en"?"Mark every empty cell Not Assessed":"ހުސް ތަންތަން NA ކުރޭ"}">NA</button></th>`).join("");
   const rows=S.map((s,n)=>`<tr><th class="afst"><span class="num">${n+1}</span> ${esc(NM(s.name_dv,s.name_en))}</th>${I.map(x=>aflCell(x.id,s.id)).join("")}</tr>`).join("");
   return `<div class="card aftc"><div class="aflg"><span>${LG("ކޮންމެ ގޮށެއްގައި ޓެޕްކުރުމުން ބަދަލުވާނެ:","Tap a cell to change:")}</span>${AFR.map(x=>`<i class="afp ${x[2]}">${x[1]}</i> ${LANG==="en"?x[0]:""}`).join(" ")}</div>
     ${und?`<p class="afwarn">${LG(`ތާރީޚެއް ނެތް އިންޑިކޭޓަރު ${und}: ދަރިވަރުންގެ ސްކޯޝީޓް އިން ނުފެންނާނެ.`,`${und} scored indicator${und===1?" has":"s have"} no date, so ${und===1?"it":"they"} will not appear on the student paper. Set the date above the column.`)}</p>`:""}
@@ -77,13 +77,13 @@ function aflPaper(D){const S=D.students;if(!S.length)return `<div class="card"><
    ${und?`<p class="afwarn">${LG(`ތާރީޚެއް ނެތް ${und} އިންޑިކޭޓަރު މިތާނގައި ނުދައްކާ.`,`${und} scored indicator${und===1?" has":"s have"} no date and ${und===1?"is":"are"} not shown.`)}</p>`:""}
    <div class="afsum">${AFR.map(x=>`<span class="afp ${x[2]}">${x[1]} <b class="num">${cnt(x[0])}</b></span>`).join("")}<span class="afp t">${LG("ޖުމްލަ","Total")} <b class="num">${R.length}</b></span></div>
    <div class="rctw"><table class="rct afrt"><thead><tr><th>${LG("ތާރީޚު","Date")}</th><th>${LG("އައުޓްކަމް","Outcome")}</th><th>${LG("އިންޑިކޭޓަރު","Indicator")}</th><th>${LG("ސްކޯ","Score")}</th></tr></thead><tbody>${R.map(x=>`<tr><td class="num">${aflD(x.d)}</td><td dir="auto" class="${aflTh(x.o).trim()}">${esc(x.o)}</td><td dir="auto" class="${aflTh(x.t).trim()}">${esc(x.t)}</td><td>${aflPill(x.r)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">${LG("މި މުއްދަތުގައި ސްކޯ ނެތް","No scores in this date range")}</td></tr>`}</tbody></table></div></div>`;}
-function aflPaperHTML(D,ids){const O=location.origin,c=AFL.cur,col={"Fully Achieved":["#DCFCE7","#166534","FA"],"Mostly Achieved":["#FEF3C7","#92400E","MA"],"Achieving":["#FEE2E2","#991B1B","A"]};
+function aflPaperHTML(D,ids){const O=location.origin,c=AFL.cur,col={"Fully Achieved":["#DCFCE7","#166534","FA"],"Mostly Achieved":["#FEF3C7","#92400E","MA"],"Achieving":["#FEE2E2","#991B1B","A"],"Not Assessed":["#E0E7FF","#3730A3","NA"]};
   const pages=ids.map(id=>{const s=D.students.find(x=>x.id===id),R=aflRows(D,id,AFL.from,AFL.to);if(!s)return "";
     return `<section class="pg"><header><img src="${O}/logo.png" alt=""><div><b>Kondey School</b><span>Ga. Kondey</span></div><div class="rt">Student Performance Report</div></header>
     <table class="in"><tr><td>Name</td><td><b>${esc(s.name_en||"")}</b>${s.name_dv?`<i class="dv">${esc(s.name_dv)}</i>`:""}</td><td>ID No.</td><td>${esc(s.id_no||"")}</td></tr>
     <tr><td>Grade</td><td>${esc(clsName(c.grade))}</td><td>Subject</td><td>${esc(aflSubT(c.subject))}</td></tr><tr><td>From</td><td>${aflD(AFL.from)}</td><td>To</td><td>${aflD(AFL.to)}</td></tr></table>
     <table class="rs"><thead><tr><th style="width:24mm">Date</th><th style="width:62mm">Outcome</th><th>Indicator</th><th style="width:30mm">Score</th></tr></thead><tbody>${R.map(x=>{const k=col[x.r]||["#eee","#000",""];return `<tr><td>${aflD(x.d)}</td><td class="${aflTh(x.o).trim()}">${esc(x.o)}</td><td class="${aflTh(x.t).trim()}">${esc(x.t)}</td><td><span class="sc" style="background:${k[0]};color:${k[1]}">${esc(x.r)}</span></td></tr>`;}).join("")||'<tr><td colspan="4" style="text-align:center;color:#6b7280">No scores in this date range</td></tr>'}</tbody></table>
-    <p class="key">FA = Fully Achieved · MA = Mostly Achieved · A = Achieving</p></section>`;}).join("");
+    <p class="key">FA = Fully Achieved · MA = Mostly Achieved · A = Achieving · NA = Not Assessed</p></section>`;}).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Student performance report</title><style>
   @font-face{font-family:Faruma;src:url("${O}/Faruma%20V2.0%20(official%20release).ttf")}
   .afdv{font-family:Faruma,sans-serif;direction:rtl;text-align:right;font-size:12pt;line-height:1.9}
@@ -121,7 +121,7 @@ function aflParse(wb){const warn=[],W=n=>wb.Sheets[wb.SheetNames.find(x=>x.trim(
     if(seen[code]){warn.push((LANG==="en"?"Duplicate indicator skipped: ":"ދެފަހަރު ހުރި އިންޑިކޭޓަރު: ")+code);continue;}seen[code]=1;
     const meta=oi[code]||{};cols.push({c,code:oc,letter,outcome:aflTx((Araw[rInd-1]||[])[c]),text,strand:meta.strand||"",sub:meta.sub||"",date:aflIso((Araw[rDate]||[])[c])});}
   if(!cols.length)throw new Error(LANG==="en"?"No indicators found on the Score Sheet.":"އިންޑިކޭޓަރު ނުފެނުނު.");
-  const R=["Fully Achieved","Mostly Achieved","Achieving"],stu=[],scores=[];
+  const R=["Fully Achieved","Mostly Achieved","Achieving","Not Assessed"],stu=[],scores=[];
   for(let r=rHead+1;r<Araw.length;r++){const row=Araw[r]||[],id=aflTx(row[2]);if(!id)continue;stu.push({id,name:aflTx(row[3]),grade:aflTx(row[0])});
     cols.forEach(k=>{const v=aflTx(row[k.c]),rt=R.find(x=>x.toLowerCase()===v.toLowerCase());if(rt)scores.push({code:k.code,letter:k.letter,id,r:rt});});}
   return {indicators:cols.map((k,n)=>({code:k.code,letter:k.letter,outcome:k.outcome,text:k.text,strand:k.strand,sub:k.sub,date:k.date,sort:n})),scores,stu,warn,grade:(stu[0]||{}).grade};}
@@ -186,7 +186,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-afback]")){AFL.cur=null;AFL.data=null;AFL.busy=0;AFL.init=0;AFL.pend={};aflInit();render();return;}
   if(b=t.closest("[data-afv]")){AFL.view=b.dataset.afv;AFL.msg="";render();window.scrollTo(0,0);return;}
   if(b=t.closest("[data-afcell]")){const k=b.dataset.afcell.split("|"),cur=aflEff(k[0],k[1]),i=AFR.findIndex(x=>x[0]===cur),nx=i>=AFR.length-1?"":AFR[i+1][0];aflSetCell(b,nx);return;}
-  if(b=t.closest("[data-affill]")){const i=b.dataset.affill;AFL.data.students.forEach(s=>{if(!aflEff(i,s.id)){const c=document.querySelector(`[data-afcell="${i}|${s.id}"]`);if(c)aflSetCell(c,"Fully Achieved");}});return;}
+  if(b=t.closest("[data-affill]")){const i=b.dataset.affill;AFL.data.students.forEach(s=>{if(!aflEff(i,s.id)){const c=document.querySelector(`[data-afcell="${i}|${s.id}"]`);if(c)aflSetCell(c,b.dataset.affr||"Fully Achieved");}});return;}
   if(b=t.closest("button[data-afsel]")){AFL.sel=b.dataset.afsel;document.querySelectorAll(".afth").forEach(h=>h.classList.toggle("sel",h.dataset.afsel===AFL.sel));const d=$("#afdet");if(d)d.innerHTML=aflDet(AFL.data);return;}
   if(b=t.closest("[data-afsave]")){aflSave(b);return;}
   if(b=t.closest("[data-afedit]")){aflForm(b.dataset.afedit);return;}
