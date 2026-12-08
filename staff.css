@@ -1830,3 +1830,4 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .dash .hero .hcxc:nth-child(n+3){background:#FAFBFC}
 }
 @media(min-width:900px) and (max-width:1180px){.dash .hero{grid-template-columns:minmax(0,1fr) minmax(300px,420px);grid-template-areas:"top lv" "act lv" "card card"}.dash .hero .hcbx{grid-template-columns:minmax(0,2.4fr) minmax(0,4fr)}.dash .hero .hcxc b{font-size:20px}.dash .hero .hca .hc b{font-size:26px}}
+@media(min-width:900px){.dash .hero .hca .hcf{justify-content:center;gap:18px}}
