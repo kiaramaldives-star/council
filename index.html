@@ -965,26 +965,58 @@ html[lang=en] .nimg-b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700
 .pd-pad .pbx b{overflow-wrap:anywhere}
 .pd-pad .pbx b.num{font-size:15px!important;line-height:1.6!important;letter-spacing:-.01em}
 /* uniform policy page */
-.up-nt{margin:14px 0 4px;border-color:#FED7AA;background:#FFFBF5}
-.up-q{font-size:18px;margin:20px 0 10px;color:var(--p)}
-.up-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.up-st button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:.15s}
-.up-st button b{display:block;font-size:16px;line-height:1.6}
-.up-st button small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.up-st button.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 6px 16px rgba(160,14,40,.22)}
-.up-st button.on small{color:rgba(255,255,255,.85)}
-.up-gd{display:flex;gap:6px;background:#F3F4F6;border-radius:14px;padding:5px;margin:12px 0 14px}
-.up-gd button{flex:1;border:0;background:none;border-radius:10px;padding:9px 10px;cursor:pointer;font:inherit;color:#4B5563}
-.up-gd button.on{background:#fff;color:var(--p);box-shadow:0 1px 3px rgba(16,24,40,.12)}
-.up-fs{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;border-radius:14px;padding:10px 14px;margin:0 0 12px;line-height:1.9}
-.up-im{display:grid;gap:10px;margin-bottom:8px}
-.up-im.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.up-im a{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
-.up-im img{display:block;width:100%;height:auto}
-.up-hint{color:var(--muted);font-size:14px;margin:0 0 12px}
-.up-tx{list-style:none;padding-inline-start:18px!important}
-.up-tx li{line-height:2.1}
-@media(max-width:640px){.up-st{grid-template-columns:1fr}.up-im.n2{grid-template-columns:1fr}}
+.up{--up-pink:#F3B9B6;--up-pinkd:#E39C99;--up-ink:#17171A;--up-mat:#FBF1EF}
+.up-h{font-size:26px;line-height:1.6;margin:0 0 16px;color:var(--up-ink)}
+.up-pick{display:grid;gap:10px;margin-bottom:16px}
+.up-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--up-ink);border-radius:18px;overflow:hidden}
+.up-gr button{border:0;border-inline-start:1.5px solid var(--up-ink);background:#fff;padding:12px 8px 10px;cursor:pointer;font:inherit;color:var(--up-ink);text-align:center}
+.up-gr button:first-child{border-inline-start:0}
+.up-gr b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em;direction:ltr}
+.up-gr small{display:block;font-size:12.5px;line-height:1.6;color:#55555C;margin-top:2px}
+.up-gr button.on{background:var(--up-ink);color:#fff}
+.up-gr button.on small{color:#D6D6DB}
+.up-gd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.up-gd button,.up-seg button,.up-chips button{font:inherit;cursor:pointer}
+.up-gd button{border:1.5px solid #D9D9DE;background:#fff;border-radius:14px;padding:10px;color:#3A3A40}
+.up-gd button.on{border-color:var(--p);background:var(--p);color:#fff}
+.up-body{display:grid;gap:16px}
+.up-board{background:var(--up-mat);background-image:radial-gradient(#E6C9C5 1.1px,transparent 1.2px);background-size:18px 18px;border-radius:22px;padding:18px 14px 14px}
+.up-figw{display:grid;place-items:center}
+.up-fig{width:min(100%,290px);height:auto;display:block}
+.up-fig [data-upp]{cursor:pointer}
+.up-fig .sh .m,.up-fig .pk .m{fill:var(--up-pink);stroke:#C98C89;stroke-width:1.4;stroke-linejoin:round}
+.up-fig .sh .c{fill:var(--up-pinkd);stroke:#C98C89;stroke-width:1.2;stroke-linejoin:round}
+.up-fig .d{stroke:#C98C89;stroke-width:1.2;fill:none}
+.up-fig .ti .m{fill:#DE7C86;stroke:#B85662;stroke-width:1.2;stroke-linejoin:round}
+.up-fig .tb .m{stroke:none}
+.up-fig .on .m{stroke:var(--p);stroke-width:3.2;stroke-dasharray:7 5}
+.up-fig .tb.on .m{stroke:var(--p);stroke-width:2.6;stroke-dasharray:5 4}
+.up-opt{display:grid;gap:8px;margin-top:12px}
+.up-seg{display:flex;background:#fff;border-radius:12px;padding:4px;gap:4px;box-shadow:0 0 0 1px #EBD6D3}
+.up-seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 6px;color:#55555C;font-size:14.5px;line-height:1.6}
+.up-seg button.on{background:var(--up-ink);color:#fff}
+.up-fs{border-inline-start:4px solid var(--up-pinkd);padding:4px 12px;margin:0 0 14px;line-height:1.9;color:#3A3A40}
+.up-hint{color:#6B6B73;font-size:14px;margin:0 0 10px}
+.up-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.up-chips button{border:1.5px solid #D9D9DE;background:#fff;border-radius:999px;padding:6px 14px;color:#3A3A40;line-height:1.7}
+.up-chips button.on{border-color:var(--p);color:var(--p);box-shadow:inset 0 0 0 1px var(--p)}
+.up-rule{border-top:2px solid var(--up-ink);padding-top:12px}
+.up-rule h3{font-size:22px;margin:0 0 6px;color:var(--p)}
+.up-rule p{margin:0;font-size:17.5px;line-height:2.15;color:var(--up-ink)}
+html[lang=en] .up-rule p{direction:rtl;text-align:right}
+.up-yrs{display:grid;grid-template-columns:1fr 1fr;margin:26px 0 0;border-top:1.5px solid var(--up-ink)}
+.up-yrs div{padding:12px 4px 0}
+.up-yrs div+div{border-inline-start:1.5px solid var(--up-ink);padding-inline-start:14px}
+.up-yrs b{display:block;font-size:30px;font-weight:700;color:var(--up-ink);direction:ltr;text-align:start}
+html[lang=dv] .up-yrs b{text-align:right}
+.up-yrs span{display:block;line-height:1.8;color:#3A3A40;font-size:15px}
+.up-more{margin-top:16px}
+.up-more summary{cursor:pointer;color:var(--p);font-size:16px;padding:6px 0}
+.up-more ul{margin:6px 0 0;padding-inline-start:22px;display:grid;gap:8px}
+.up-more li{line-height:2;color:#3A3A40}
+.up button:focus-visible,.up-fig [data-upp]:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+@media(min-width:860px){.up-h{font-size:32px}.up-pick{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}.up-gd{grid-template-columns:1fr;}
+ .up-body{grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:28px;align-items:start}.up-board{position:sticky;top:90px}}
 </style>
 </head>
 <body>
@@ -1327,30 +1359,58 @@ const UPL={shirt:["ގަމީސް","Shirt"],top:["ގަމީސް ޓޮޕް","Shirt to
 const UPS=[
  {dv:"ފައުންޑޭޝަން ސްޓޭޖް އަދި ކީ ސްޓޭޖް 1",en:"Foundation Stage & Key Stage 1",sdv:"LKG، UKG، ގްރޭޑް 1، 2، 3",sen:"LKG, UKG, Grades 1–3",
   note:["ފައުންޑޭޝަން ސްޓޭޖް (LKG، UKG) ގެ ދަރިވަރުންވެސް ބޭނުންކުރާނީ ކީ ސްޓޭޖް 1 (ގްރޭޑް 1، 2، 3) ގެ ޔުނިފޯމެވެ.","Foundation Stage (LKG, UKG) students wear the same uniform as Key Stage 1 (Grades 1–3)."],
-  b:{img:["b13"],it:[["shirt",UPX.shirtB("1،2،3")],["badge",UPX.badge],["short","ގްރޭޑް 1،2،3ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ސޯޓު ނުވަތަ ފަޓުލޫނެވެ. ސޯޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުގެ ތިރިކައިރިއާއި ހަމައަށެވެ."],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.bootS],["tie",UPX.noTie("1،2،3")]]},
-  g:{img:["g13a","g13b"],it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topTail],["badge",UPX.badge],["skirt","ގްރޭޑް 1،2،3ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ސްކާޓް ނުވަތަ ފަޓުލޫނެވެ. ސްކަރޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުން ތިރިއަށް 2 އިންޗި ހުންނަވަރަށެވެ. ސްކާޓް ބޭނުންކުރާ ދަރިވަރުންނަށް ސްކާޓާއިއެކު ފަޓުލޫން ބޭނުންކުރެވޭނެއެވެ. ހަމައެކަނި ފަޓުލޫން ބޭނުންކުރާ އަންހެން ދަރިވަރުންނަށް ގަމީސް ދަށަކަށް ނުޖެހޭނެއެވެ. ނަމަވެސް ގަމީހާއިއެކު ސްކާރޓް ބޭނުންކުރާ ދަރިވަރުންނަށް، ދަރިވަރު ބޭނުންނަމަ، ގަމީސް ދަށަށް ޖެހިދާނެއެވެ."],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.noTie("1،2،3")]]}},
+  b:{it:[["shirt",UPX.shirtB("1،2،3")],["badge",UPX.badge],["short","ގްރޭޑް 1،2،3ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ސޯޓު ނުވަތަ ފަޓުލޫނެވެ. ސޯޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުގެ ތިރިކައިރިއާއި ހަމައަށެވެ."],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.bootS],["tie",UPX.noTie("1،2،3")]]},
+  g:{it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topTail],["badge",UPX.badge],["skirt","ގްރޭޑް 1،2،3ގެ ދަރިވަރުން ރަސްމީ ޔުނިފޯމާއިއެކު ބޭނުންކުރާނީ ސްކާޓް ނުވަތަ ފަޓުލޫނެވެ. ސްކަރޓުގެ ދިގުމިން ހުންނަންވާނީ ކަކުލުން ތިރިއަށް 2 އިންޗި ހުންނަވަރަށެވެ. ސްކާޓް ބޭނުންކުރާ ދަރިވަރުންނަށް ސްކާޓާއިއެކު ފަޓުލޫން ބޭނުންކުރެވޭނެއެވެ. ހަމައެކަނި ފަޓުލޫން ބޭނުންކުރާ އަންހެން ދަރިވަރުންނަށް ގަމީސް ދަށަކަށް ނުޖެހޭނެއެވެ. ނަމަވެސް ގަމީހާއިއެކު ސްކާރޓް ބޭނުންކުރާ ދަރިވަރުންނަށް، ދަރިވަރު ބޭނުންނަމަ، ގަމީސް ދަށަށް ޖެހިދާނެއެވެ."],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.noTie("1،2،3")]]}},
  {dv:"ގްރޭޑް 4، 5، 6",en:"Grades 4–6",sdv:"ކީ ސްޓޭޖް 2",sen:"Key Stage 2",
-  b:{img:["b46"],it:[["shirt",UPX.shirtB("4،5،6")],["badge",UPX.badge],["pants",UPX.pants("4،5،6")],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.bootS]]},
-  g:{img:["g46a","g46b"],it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topLen+" "+UPX.topTail],["badge",UPX.badge],["skirt",UPX.skirt("4،5،6")],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.noTie("4،5،6")]]}},
+  b:{it:[["shirt",UPX.shirtB("4،5،6")],["badge",UPX.badge],["pants",UPX.pants("4،5،6")],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.bootS]]},
+  g:{it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topLen+" "+UPX.topTail],["badge",UPX.badge],["skirt",UPX.skirt("4،5،6")],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.noTie("4،5،6")]]}},
  {dv:"ގްރޭޑް 7، 8، 9، 10",en:"Grades 7–10",sdv:"ކީ ސްޓޭޖް 3 އަދި 4",sen:"Key Stages 3 & 4",
-  b:{img:["b710"],it:[["shirt",UPX.shirtB("7،8،9،10")],["badge",UPX.badge],["pants",UPX.pants("7،8،9،10")],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.boot],["tie",UPX.tie]]},
-  g:{img:["g710a","g710b"],it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ ގައިން ދޫކޮށް ހުންނަ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topLen+" "+UPX.topTail],["badge","މިގްރޭޑްތަކުގެ ދަރިވަރުންގެ ގަމީހުގެ ޖީބެއް ނުހުންނާނެއެވެ. ބެޖު ހުންނާނީ ޓައީގައެވެ."],["skirt",UPX.skirt("7،8،9،10")],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.tie]]}}];
-let UPV={s:0,g:"b"};
-function upPanel(){const S=UPS[UPV.s],P=S[UPV.g];
-  return `${S.note?`<p class="up-fs">${bi(...S.note)}</p>`:""}
-  <div class="up-im n${P.img.length}">${P.img.map(k=>`<a href="/img/uniform-policy-${k}.jpg" target="_blank" rel="noopener"><img src="/img/uniform-policy-${k}.jpg" alt="" loading="lazy"></a>`).join("")}</div>
-  <p class="up-hint">${bi("ފޮޓޯ ބޮޑުކޮށް ބެއްލެވުމަށް ފޮޓޯގައި ފިތާލައްވާ. ތަފްސީލު ބެއްލެވުމަށް ތިރީގައިވާ ބައިތަކުގައި ފިތާލައްވާ.","Tap a picture to enlarge it. Tap an item below to read the rule.")}</p>
-  <div class="sr-l">${P.it.map(([k,t],i)=>`<details class="sr"${i==0?" open":""}><summary><span class="sr-n num">${i+1}</span><b class="h">${bi(...UPL[k])}</b><span class="sr-c"></span></summary><ul class="up-tx"><li>${numify(esc(t))}</li></ul></details>`).join("")}</div>`;}
-function upDraw(){const st=document.querySelector(".up-st"),gd=document.querySelector(".up-gd"),pn=document.getElementById("upPanel");if(!pn)return;
-  st.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===UPV.s));gd.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.upg===UPV.g));pn.innerHTML=upPanel();}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-ups]"),g=e.target.closest("[data-upg]");if(a){UPV.s=+a.dataset.ups;upDraw();}else if(g){UPV.g=g.dataset.upg;upDraw();}});
-function uniformPage(){return pageHead("ޔުނިފޯމް ޕޮލިސީ","Uniform policy")+`<div class="pb"><div class="wrap"><div class="panel">
-  <div class="sr-top"><span class="gp-ic">${IC.book||IC.cap}</span><div><h2 class="h">${bi("ކޮނޑޭ ސްކޫލުގެ ޔުނިފޯމް ޕޮލިސީ","Kondey School Uniform Policy")}</h2><small>${bi("ރަސްމީ ޔުނިފޯމުގެ ބައިތަކާއި މިންގަނޑުތައް","Parts and standards of the official uniform")}</small></div></div>
-  <details class="sr up-nt" open><summary><span class="sr-n">!</span><b class="h">${bi("މުހިންމު ބައެއް ކަންކަން","Important points")}</b><span class="sr-c"></span></summary><ul>${UPN.map(x=>`<li>${numify(esc(x))}</li>`).join("")}</ul></details>
-  <h3 class="h up-q">${bi("ދަރިވަރުގެ ގްރޭޑް ޚިޔާރުކުރައްވާ","Choose the student's grade")}</h3>
-  <div class="up-st">${UPS.map((s,i)=>`<button type="button" data-ups="${i}" class="${i===UPV.s?"on":""}"><b class="h">${bi(s.dv,s.en)}</b><small>${bi(s.sdv,s.sen)}</small></button>`).join("")}</div>
-  <div class="up-gd"><button type="button" data-upg="b" class="${UPV.g==="b"?"on":""}">${bi("ފިރިހެން ދަރިވަރުން","Boys")}</button><button type="button" data-upg="g" class="${UPV.g==="g"?"on":""}">${bi("އަންހެން ދަރިވަރުން","Girls")}</button></div>
-  <div id="upPanel">${upPanel()}</div>
+  b:{it:[["shirt",UPX.shirtB("7،8،9،10")],["badge",UPX.badge],["pants",UPX.pants("7،8،9،10")],["belt",UPX.belt],["socks",UPX.socks],["boot",UPX.boot],["tie",UPX.tie]]},
+  g:{it:[["top","އަންހެން ދަރިވަރުން ބޭނުންކުރާނީ ގައިން ދޫކޮށް ހުންނަ އަތްކުރު ނުވަތަ އަތްދިގު ގަމީސް ޓޮޕް އެވެ. "+UPX.topLen+" "+UPX.topTail],["badge","މިގްރޭޑްތަކުގެ ދަރިވަރުންގެ ގަމީހުގެ ޖީބެއް ނުހުންނާނެއެވެ. ބެޖު ހުންނާނީ ޓައީގައެވެ."],["skirt",UPX.skirt("7،8،9،10")],["belt",UPX.beltG],["socks",UPX.socks],["boot",UPX.boot],["burqa",UPX.burqa],["tie",UPX.tie]]}}];
+let UPV={s:0,g:"b",sl:"s",bt:"sh",bq:0,p:"shirt"};
+const upBot=()=>UPV.g==="b"?(UPV.s===0?[["sh","ސޯޓު","Shorts"],["t","ފަޓުލޫނު","Trousers"]]:[["t","ފަޓުލޫނު","Trousers"]]):(UPV.s===0?[["k","ސްކާޓް","Skirt"],["kt","ސްކާޓާއި ފަޓުލޫނު","Skirt and trousers"],["t","ފަޓުލޫނު","Trousers"]]:[["t","ފަޓުލޫނު","Trousers"],["kt","ސްކާޓާއި ފަޓުލޫނު","Skirt and trousers"]]);
+function upFix(){const P=UPS[UPV.s][UPV.g],B=upBot();if(!B.some(x=>x[0]===UPV.bt))UPV.bt=B[0][0];if(UPV.g==="b")UPV.bq=0;if(!P.it.some(x=>x[0]===UPV.p))UPV.p=P.it[0][0];return P;}
+function upFig(){const P=upFix(),girl=UPV.g==="g",tie=UPV.s===2,long=UPV.sl==="l",has=k=>P.it.some(x=>x[0]===k),on=k=>UPV.p===k?" on":"";
+  const pk=girl?"top":"shirt",bk=has("short")?"short":has("skirt")?"skirt":"pants",hem=girl?258:226,INK="#17171A",LN="#8B8B92";
+  const badge=(x,y,s)=>`<path d="M${x} ${y}h${s}v${s*.62}q0 ${s*.5}-${s/2} ${s*.72}q-${s/2}-${s*.22}-${s/2}-${s*.72}z" fill="#B5122B"/><path d="M${x+s*.28} ${y+s*.34}h${s*.44}M${x+s/2} ${y+s*.18}v${s*.6}" stroke="#fff" stroke-width="1.1"/>`;
+  const sleeve=long?`<path class="m" d="M97 74 60 214l24 7 22-96z"/><path class="m" d="M203 74l37 140-24 7-22-96z"/><path d="M62 205l24 7M238 205l-24 7" class="d"/>`:`<path class="m" d="M97 74 52 116l24 26 26-26z"/><path class="m" d="M203 74l45 42-24 26-26-26z"/>`;
+  const body=girl?`<path class="m" d="M97 74h106l4 160q0 24-24 24h-66q-24 0-24-24z"/>`:`<path class="m" d="M97 74h106l3 152H94z"/>`;
+  let btn="";for(let y=112;y<hem-12;y+=30)btn+=`<circle cx="150" cy="${y}" r="3" fill="#fff" fill-opacity=".75" stroke="#C98C89" stroke-width=".8"/>`;
+  const shirt=`<g data-upp="${pk}" class="sh${on(pk)}">${sleeve}${body}<path d="M150 92V${hem}" class="d"/>${tie?"":btn}<path class="c" d="M150 80 127 60l-9 26 22 13z"/><path class="c" d="M150 80l23-20 9 26-22 13z"/></g>`;
+  const pocket=!tie||!girl?`<g data-upp="badge" class="pk${on("badge")}"><path class="m" d="M164 116h28v22l-14 9-14-9z"/>${badge(172,121,12)}</g>`:"";
+  const tieG=tie?`<g data-upp="tie" class="ti${on("tie")}"><path class="m" d="M143 84h14l-3 13h-8z"/><path class="m" d="M146 97h8l7 106-11 16-11-16z"/>${girl?badge(144,176,12):""}</g>`:"";
+  const tieBadge=tie&&girl?`<g data-upp="badge" class="tb${on("badge")}"><circle class="m" cx="150" cy="184" r="13" fill="none"/></g>`:"";
+  const burqa=girl&&UPV.bq?`<g data-upp="burqa" class="bq${on("burqa")}"><path class="m" d="M150 4c-19 0-28 15-28 34 0 16-16 44-16 64 0 14 22 22 44 22s44-8 44-22c0-20-16-48-16-64 0-19-9-34-28-34z" fill="${INK}"/><ellipse cx="150" cy="38" rx="14" ry="18" fill="#FBF1EF"/></g>`:"";
+  let y=hem+18,bot="";const band=(x,w)=>`<g data-upp="belt" class="bl${on("belt")}"><rect class="m" x="${x}" y="0" width="${w}" height="13" rx="2" fill="${INK}"/><rect x="141" y="2.5" width="18" height="8" rx="1.5" fill="none" stroke="${LN}" stroke-width="1.4"/></g>`;
+  const piece=(k,h,inner)=>{bot+=`<g transform="translate(0 ${y})"><g data-upp="${bk}" class="bt${on(bk)}">${inner}</g>${band(k==="k"?111:104,k==="k"?78:92)}</g>`;y+=h+16;};
+  const skirt=`<path class="m" d="M111 12h78l24 108H87z" fill="${INK}"/><path d="M128 16l-14 100M142 16l-6 102M158 16l6 102M172 16l14 100" stroke="${LN}" stroke-width="1" fill="none"/>`;
+  const trs=`<path class="m" d="M104 12h92l6 216h-44l-8-150-8 150H98z" fill="${INK}"/><path d="M150 14v34M112 16q4 22 16 26M188 16q-4 22-16 26" stroke="${LN}" stroke-width="1" fill="none"/>`;
+  const shorts=`<path class="m" d="M104 12h92l8 98h-46l-8-48-8 48H96z" fill="${INK}"/><path d="M150 14v30M112 16q4 20 16 24M188 16q-4 20-16 24" stroke="${LN}" stroke-width="1" fill="none"/>`;
+  if(UPV.bt==="k"||UPV.bt==="kt")piece("k",120,skirt);if(UPV.bt==="t"||UPV.bt==="kt")piece("t",228,trs);if(UPV.bt==="sh")piece("sh",110,shorts);
+  const shoe=(x,f)=>`<g transform="translate(${x} ${y})${f?" scale(-1 1)":""}"><g data-upp="socks" class="so${on("socks")}"><path class="m" d="M4 0h18v26H4z" fill="#2B2B30"/></g><g data-upp="boot" class="bo${on("boot")}"><path class="m" d="M0 24h24l22 10q6 3 6 10v2H0z" fill="${INK}"/><path d="M0 42h52" stroke="${LN}" stroke-width="1.2"/></g></g>`;
+  const H=y+56;return `<svg class="up-fig" viewBox="0 0 300 ${H}" role="img" aria-label="${LANG_EN()?"Uniform illustration":"ޔުނިފޯމުގެ ކުރެހުން"}">${shirt}${pocket}${tieG}${tieBadge}${burqa}${bot}${shoe(84)}${shoe(216,1)}</svg>`;}
+const LANG_EN=()=>document.documentElement.lang==="en";
+function upSeg(key,cur,opts){return opts.length>1?`<div class="up-seg">${opts.map(o=>`<button type="button" data-upo="${key}:${o[0]}" class="${String(cur)===String(o[0])?"on":""}">${bi(o[1],o[2])}</button>`).join("")}</div>`:"";}
+function upBody(){const P=upFix(),S=UPS[UPV.s],cur=P.it.find(x=>x[0]===UPV.p);
+  return `<div class="up-board"><div class="up-figw">${upFig()}</div>
+    <div class="up-opt">${upSeg("sl",UPV.sl,[["s","އަތްކުރު","Short sleeve"],["l","އަތްދިގު","Long sleeve"]])}${upSeg("bt",UPV.bt,upBot())}${UPV.g==="g"?upSeg("bq",UPV.bq,[[0,"ބުރުގާ ނާޅާ","Without burqa"],[1,"ބުރުގާ އަޅާ","With burqa"]]):""}</div></div>
+   <div class="up-side">${S.note?`<p class="up-fs">${bi(...S.note)}</p>`:""}
+    <p class="up-hint">${bi("ކުރެހުމުގެ ބައެއްގައި ނުވަތަ ތިރީގައިވާ ނަމެއްގައި ފިތާލައްވާ.","Tap a part of the drawing, or a name below, to read its rule.")}</p>
+    <div class="up-chips">${P.it.map(([k])=>`<button type="button" data-upp="${k}" class="${k===UPV.p?"on":""}">${bi(...UPL[k])}</button>`).join("")}</div>
+    <div class="up-rule" aria-live="polite"><h3 class="h">${bi(...UPL[cur[0]])}</h3><p>${numify(esc(cur[1]))}</p></div></div>`;}
+function upDraw(){const el=document.getElementById("upBody");if(!el)return;document.querySelectorAll(".up-gr button").forEach((b,i)=>b.classList.toggle("on",i===UPV.s));document.querySelectorAll(".up-gd button").forEach(b=>b.classList.toggle("on",b.dataset.upg===UPV.g));el.innerHTML=upBody();}
+document.addEventListener("click",e=>{const t=e.target;let b;if(!document.getElementById("upBody"))return;
+  if(b=t.closest("[data-ups]")){UPV.s=+b.dataset.ups;upDraw();}
+  else if(b=t.closest("[data-upg]")){UPV.g=b.dataset.upg;upDraw();}
+  else if(b=t.closest("[data-upo]")){const [k,v]=b.dataset.upo.split(":");UPV[k]=k==="bq"?+v:v;if(k==="bq"&&+v){UPV.sl="l";UPV.p="burqa";}upDraw();}
+  else if(b=t.closest("[data-upp]")){UPV.p=b.dataset.upp;if(UPV.p==="burqa")UPV.bq=1;upDraw();}});
+function uniformPage(){upFix();return pageHead("ޔުނިފޯމް ޕޮލިސީ","Uniform policy")+`<div class="pb"><div class="wrap"><div class="panel up">
+  <h2 class="h up-h">${bi("ދަރިވަރު ސްކޫލަށް އަންނަންވީ ކޮން ހެދުމެއްގައި؟","What should your child wear to school?")}</h2>
+  <div class="up-pick"><div class="up-gr">${UPS.map((s,i)=>`<button type="button" data-ups="${i}" class="${i===UPV.s?"on":""}"><b class="num">${["LKG – 3","4 – 6","7 – 10"][i]}</b><small>${bi(s.dv,s.en)}</small></button>`).join("")}</div>
+   <div class="up-gd"><button type="button" data-upg="b" class="${UPV.g==="b"?"on":""}">${bi("ފިރިހެން ދަރިވަރުން","Boys")}</button><button type="button" data-upg="g" class="${UPV.g==="g"?"on":""}">${bi("އަންހެން ދަރިވަރުން","Girls")}</button></div></div>
+  <div class="up-body" id="upBody">${upBody()}</div>
+  <div class="up-yrs"><div><b class="num">2026</b><span>${bi("އައު ޔުނިފޯމް ބޭނުންކުރެވޭނެ؛ މަޖުބޫރެއް ނޫން","New uniform may be worn; not compulsory yet")}</span></div><div><b class="num">2027</b><span>${bi("ހުރިހާ ދަރިވަރުންވެސް އައު ޔުނިފޯމް","New uniform for every student")}</span></div></div>
+  <details class="up-more"><summary class="h">${bi("މުހިންމު ބައެއް ކަންކަން","Important points")}</summary><ul>${UPN.map(x=>`<li>${numify(esc(x))}</li>`).join("")}</ul></details>
   <a class="btn btn-p ac-pdf" href="/docs/kondey-school-uniform-policy.pdf" target="_blank" rel="noopener">${bi("ޔުނިފޯމް ޕޮލިސީ PDF ބައްލަވާ","Open the uniform policy (PDF)")}</a>
   </div></div></div>`;}
 let ATD=null,ATT_T=null;
