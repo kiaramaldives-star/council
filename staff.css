@@ -1976,3 +1976,14 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .afqfoot .afqnote{margin:8px 0 0;padding-top:5px;font-size:8.5px;line-height:1.5}
 .afqfoot .afqnote span{display:block}
 .afqpn{font-weight:700;color:#6B7280}
+.afqa4 .afqt td{padding:2px 3px}
+.afqa4 .afqt td.afql small{line-height:1.2}
+.afqa4 .afqt th{padding:6px 3px}
+.afqa4 .afqt.afqsm td{padding:3px}
+.afqfoot .afqsg{margin-top:18px}
+.afqa4 .afqt td{padding:1px 3px}
+.afqa4 .afqt.afqsm td{padding:2px 3px;line-height:1.25}
+.afqa4 .afqt.afqsm td.afqx{line-height:1.2}
+.afqa4 .afqt{margin-bottom:8px}
+.afqa4 h4{margin:10px 0 5px}
+.afqfoot .afqsg{margin-top:12px}

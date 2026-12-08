@@ -118,8 +118,10 @@ async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.le
     const el=document.createElement("div");el.className="afq afqa4";el.dir="ltr";el.lang="en";
     const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);
     const pages=[],newPage=(title,extra)=>{const p=document.createElement("div");p.className="afqp"+(pages.length?" afqbr":"");p.innerHTML=head+(extra||"")+`<h4><i></i>${title}</h4><div class="afqb"></div>`+foot;el.appendChild(p);pages.push(p);return p.querySelector(".afqb");};
-    const flow=(title,extra,GS)=>{let body=newPage(title,extra);GS.forEach(g=>{let t,tb;const open=()=>{t=document.createElement("table");t.className=g.cls;t.innerHTML=g.thead+"<tbody></tbody>";body.appendChild(t);tb=t.tBodies[0];};open();
-      g.rows.forEach(r=>{tb.insertAdjacentHTML("beforeend",r);if(body.parentNode.offsetHeight>A4H&&(tb.rows.length>1||body.children.length>1)){tb.lastElementChild.remove();if(!tb.rows.length)t.remove();body=newPage(title+" (continued)");open();tb.insertAdjacentHTML("beforeend",r);}});});};
+    /* a table is kept whole: if it does not fit in the space left it moves to the next page; only a table too long for one page is split, and its rows carry on to the next page */
+    const flow=(title,extra,GS)=>{let body=newPage(title,extra);const cont=title+" (continued)",over=()=>body.parentNode.offsetHeight>A4H;GS.forEach(g=>{let t,tb;const open=()=>{t=document.createElement("table");t.className=g.cls;t.innerHTML=g.thead+"<tbody></tbody>";body.appendChild(t);tb=t.tBodies[0];},fill=R=>R.forEach(r=>tb.insertAdjacentHTML("beforeend",r));
+      open();fill(g.rows);if(over()&&body.children.length>1){t.remove();body=newPage(cont);open();fill(g.rows);}
+      while(over()&&tb.rows.length>1){const mv=[];while(over()&&tb.rows.length>1){mv.unshift(tb.lastElementChild.outerHTML);tb.lastElementChild.remove();}body=newPage(cont);open();fill(mv);}});};
     flow("Student Results",cards,groups);flow("Class Summary","",sumG);
     pages.forEach((p,n)=>{p.querySelector(".afqpn").textContent=` · Page ${n+1} of ${pages.length}`;});
     window.scrollTo(0,0);await new Promise(r=>setTimeout(r,150));
