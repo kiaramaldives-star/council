@@ -1879,3 +1879,74 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .ctseg.afseg{grid-template-columns:repeat(2,1fr)}
 @media(min-width:700px){.ctseg.afseg{grid-template-columns:repeat(4,1fr)}}
 .ctseg.afseg.afterm{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+
+/* AFL outcome results: PDF report (redesign) */
+.afq{width:1120px;box-sizing:border-box;background:#fff;color:#111827;padding:26px 30px 18px;font:12px/1.35 "Exo 2",Arial,Faruma,sans-serif}
+.afq *{box-sizing:border-box}
+.afqh{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:3px solid #8E0B22}
+.afqh img{width:58px;height:58px}
+.afqhs{flex:1}
+.afqhs b{display:block;font:800 24px/1.1 "Exo 2",Arial,sans-serif;letter-spacing:.2px}
+.afqhs span{color:#6B7280;font-size:12px}
+.afqht{text-align:right}
+.afqht small{display:block;font:700 10.5px "Exo 2",Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#8E0B22}
+.afqht b{font:800 21px/1.2 "Exo 2",Arial,sans-serif}
+.afqm{display:flex;border:1px solid #E5E7EB;border-top:0;background:#F9FAFB}
+.afqm div{flex:1;padding:8px 12px;border-right:1px solid #E5E7EB}
+.afqm div:last-child{border-right:0}
+.afqm small,.afqk small{display:block;font:700 9.5px "Exo 2",Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#6B7280}
+.afqm b{font-size:13.5px;font-weight:700}
+.afqk{display:flex;gap:12px;margin-top:14px}
+.afqkc{width:200px;border:1px solid #E5E7EB;border-radius:10px;padding:10px 14px}
+.afqkc>b{display:block;font:800 28px/1.15 "Exo 2",Arial,sans-serif;margin:2px 0 5px}
+.afqkd{flex:1;border:1px solid #E5E7EB;border-radius:10px;padding:10px 14px}
+.afqbar{display:block;height:8px;border-radius:8px;background:#E5E7EB;overflow:hidden;margin-top:9px}
+.afqbar i{display:block;height:100%;background:#8E0B22;border-radius:8px}
+.afqds{display:flex;height:24px;border-radius:6px;overflow:hidden;margin:7px 0 7px;background:#F3F4F6}
+.afqds i{font-style:normal;font-weight:800;font-size:12px;line-height:24px;text-align:center;min-width:22px}
+.afqdl{display:flex;gap:16px;font-size:11px;color:#4B5563}
+.afqdl i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.afqdl b{color:#111827}
+.afq .f{background:#D1FAE0;color:#14532D}
+.afq .m{background:#FDECB5;color:#7A3E06}
+.afq .a{background:#FBD5D5;color:#8F1515}
+.afq .n{background:#E5E7EB;color:#4B5563}
+.afqs{display:inline-block;border-radius:5px;padding:2px 8px;font-weight:800;font-size:10.5px;white-space:nowrap}
+.afq h4{display:flex;align-items:center;gap:8px;margin:18px 0 7px;font:800 14px "Exo 2",Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase}
+.afq h4 i{width:4px;height:15px;background:#8E0B22;border-radius:2px}
+.afqt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;margin-bottom:8px}
+.afqt th{background:#1F2937;color:#fff;font:800 11px "Exo 2",Arial,sans-serif;padding:7px 3px;text-align:center;border:1px solid #1F2937;border-right-color:#374151}
+.afqt th small{display:block;font-weight:500;font-size:8.5px;color:#D1D5DB;margin-top:1px}
+.afqt td{border:1px solid #E5E7EB;padding:4px 3px;text-align:center;vertical-align:middle;background:#fff}
+.afqt tbody tr:nth-child(even) td{background:#F9FAFB}
+.afqt .afqn{width:236px;text-align:left;padding-left:9px;font-weight:700}
+.afqt td.afqn i{display:inline-block;width:20px;font-style:normal;font-weight:500;color:#9CA3AF}
+.afqt td.afql b{display:block;font-size:11.5px;line-height:1.2}
+.afqt td.afql small{display:block;font-size:9px;opacity:.85;font-weight:500}
+.afqt tbody tr td.afql.f{background:#DFF7E7;color:#14532D}
+.afqt tbody tr td.afql.m{background:#FDF1C7;color:#7A3E06}
+.afqt tbody tr td.afql.a{background:#FCE0E0;color:#8F1515}
+.afqt tbody tr td.afql.n{background:#F3F4F6;color:#9CA3AF}
+.afqt .afqo{width:84px}
+.afqt td.afqo{border-right:2px solid #1F2937}
+.afqt td.afqo b{font-size:13px}
+.afqt .afqc{width:36px;font-weight:800;font-size:12px}
+.afqt th.afqc.f{background:#166534;color:#fff;border-color:#166534}
+.afqt th.afqc.m{background:#B45309;color:#fff;border-color:#B45309}
+.afqt th.afqc.a{background:#B91C1C;color:#fff;border-color:#B91C1C}
+.afqt th.afqc.n{background:#6B7280;color:#fff;border-color:#6B7280}
+.afqt td u{text-decoration:none;color:#D1D5DB;font-weight:500}
+.afqt.afqsm .afqn{width:82px}
+.afqt.afqsm th.afqx{width:420px;text-align:left;padding-left:9px}
+.afqt.afqsm td.afqx{text-align:left;padding-left:9px;white-space:normal;line-height:1.3}
+.afqt.afqsm td.afqx.afdv{text-align:right;font-family:Faruma,sans-serif}
+.afqt.afqsm .afqc{width:40px}
+.afqt tr{page-break-inside:avoid}
+.afqf{display:flex;gap:30px;align-items:flex-end;margin-top:16px}
+.afqfk{flex:1;border:1px solid #E5E7EB;border-radius:8px;padding:8px 12px;font-size:10.5px;color:#4B5563}
+.afqfk b{display:block;font:800 9.5px "Exo 2",Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#111827;margin-bottom:2px}
+.afqfk span{display:block}
+.afqsg{display:flex;gap:26px}
+.afqsg div{width:150px;text-align:center;font-size:11px;color:#374151;font-weight:700}
+.afqsg i{display:block;border-top:1px solid #6B7280;margin-bottom:5px}
+.afqnote{margin:12px 0 0;padding-top:7px;border-top:1px solid #E5E7EB;font-size:9.5px;color:#9CA3AF;text-align:center}
