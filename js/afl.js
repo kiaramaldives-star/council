@@ -106,26 +106,28 @@ async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.le
     const sum=oc.map((x,j)=>{const R=M.map(m=>m.o[j]),a2=R.filter(r=>r.n),avg=a2.length?a2.reduce((a,r)=>a+r.pct,0)/a2.length:null,cov=R.reduce((a,r)=>a+r.cov,0)/R.length,k=l=>R.filter(r=>r.lv===l).length,st=!a2.length?["a","Not Yet Assessed"]:cov<100?["m","Partially Assessed"]:["f","Complete"],o=(G[x][0].outcome||"").replace(/^[A-Z]+\d+\s*:\s*/,""),al=aflLv(avg);
       return `<tr><td class="afqn"><b>${esc(x)}</b></td><td class="afqx${aflTh(o)}" dir="auto">${esc(o)}</td><td>${G[x].length}</td><td>${a2.length}/${S.length}</td><td class="afql ${al[1]}"><b>${aflPct(avg)}</b></td><td>${Math.round(cov)}%</td>${["FA","MA","A","NA"].map(l=>`<td class="afqc">${k(l)||'<u>0</u>'}</td>`).join("")}<td><span class="afqs ${st[0]}">${st[1]}</span></td></tr>`;}).join("");
     const el=document.createElement("div");el.className="afq";el.dir="ltr";el.lang="en";
-    el.innerHTML=`<div class="afqh"><img src="/logo.png" alt=""><div class="afqhs"><b>Kondey School</b><span>Ga. Kondey, Republic of Maldives</span></div><div class="afqht"><small>Assessment for Learning</small><b>Outcome Results Report</b></div></div>
-      <div class="afqm">${[["Class",cls],["Subject",sub],["Term",tm&&tm.en?tm.en:"All Terms"],["Students",S.length],["Outcomes",oc.length],["Indicators",I.length],["Generated",dd(now)]].map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join("")}</div>
+    const head=`<div class="afqh"><img src="/logo.png" alt=""><div class="afqhs"><b>Kondey School</b><span>Ga. Kondey, Republic of Maldives</span></div><div class="afqht"><small>Assessment for Learning</small><b>Outcome Results Report</b></div></div>
+      <div class="afqm">${[["Class",cls],["Subject",sub],["Term",tm&&tm.en?tm.en:"All Terms"],["Students",S.length],["Outcomes",oc.length],["Indicators",I.length],["Generated",dd(now)]].map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join("")}</div>`;
+    const key=`<div class="afqfk"><b>Key</b><span>Indicator marks: FA 3 · MA 2 · A 1 · NA excluded</span><span>Outcome level: FA 85% and above · MA 60% to below 85% · A below 60%</span><span>* Provisional: some indicators are not yet assessed</span><span>FA / MA / A / NA columns count outcomes at each level</span></div>`;
+    const foot=n=>`<div class="afqf">${key}<div class="afqsg">${["Subject Teacher","Leading Teacher","Head of School"].map(x=>`<div><i></i><span>${x}</span></div>`).join("")}</div></div>
+      <p class="afqnote">Kondey School · Indicator-based AfL assessment · Proposed internal scoring model; marks and thresholds are not official Ministry requirements.<span class="afqpn"> · Page ${n} of 2</span></p>`;
+    el.innerHTML=`<div class="afqp afqp1">${head}
       <div class="afqk"><div class="afqkc"><small>Class Average</small><b>${aflPct(cavg)}</b><span class="afqs ${cl[1]}">${LN[cl[0]]}</span></div><div class="afqkc"><small>Assessment Coverage</small><b>${Math.round(ccov)}%</b><span class="afqbar"><i style="width:${Math.round(ccov)}%"></i></span></div>
         <div class="afqkd"><small>Overall Level of Students</small><div class="afqds">${dist.filter(d=>d[2]).map(d=>`<i class="${d[1]}" style="flex:${d[2]}">${d[2]}</i>`).join("")}</div><div class="afqdl">${dist.map(d=>`<span><i class="${d[1]}"></i>${LN[d[0]]} <b>${d[2]}</b></span>`).join("")}</div></div></div>
-      <h4><i></i>Student Results</h4>${tabs}<h4 class="afpbrk"><i></i>Class Summary</h4>
-      <table class="afqt afqsm"><thead><tr><th class="afqn">Code</th><th class="afqx">Outcome</th><th>Indicators</th><th>Students Assessed</th><th>Class Average</th><th>Coverage</th>${AFTC.map(t=>`<th class="afqc ${t[1]}">${t[0]}</th>`).join("")}<th>Status</th></tr></thead><tbody>${sum}</tbody></table>
-      <div class="afqf"><div class="afqfk"><b>Key</b><span>Indicator marks: FA 3 · MA 2 · A 1 · NA excluded</span><span>Outcome level: FA 85% and above · MA 60% to below 85% · A below 60%</span><span>* Provisional: some indicators are not yet assessed</span><span>FA / MA / A / NA columns count outcomes at each level</span></div>
-        <div class="afqsg">${["Subject Teacher","Leading Teacher","Head of School"].map(x=>`<div><i></i><span>${x}</span></div>`).join("")}</div></div>
-      <p class="afqnote">Kondey School · Indicator-based AfL assessment · Proposed internal scoring model; marks and thresholds are not official Ministry requirements.</p>`;
+      <h4><i></i>Student Results</h4>${tabs}${foot(1)}</div>
+      <div class="afqp afqp2">${head}<h4><i></i>Class Summary</h4>
+      <table class="afqt afqsm"><thead><tr><th class="afqn">Code</th><th class="afqx">Outcome</th><th>Indicators</th><th>Students Assessed</th><th>Class Average</th><th>Coverage</th>${AFTC.map(t=>`<th class="afqc ${t[1]}">${t[0]}</th>`).join("")}<th>Status</th></tr></thead><tbody>${sum}</tbody></table>${foot(2)}</div>`;
     const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);
     window.scrollTo(0,0);await new Promise(r=>setTimeout(r,120));
     /* One page: the page keeps A4 proportions and is sized to hold everything, so it prints on a single A4 sheet with "fit to page".
        Only when that would shrink the text too far (a full class with every outcome) does it fall back to several A4 pages. */
-    const PX=25.4/96,MG=6,mp=MG/PX,w=el.offsetWidth,h=Math.ceil(el.offsetHeight*1.03)+8,R=Math.SQRT2,
+    const PX=25.4/96,MG=6,mp=MG/PX,w=el.offsetWidth,h=Math.ceil(Math.max(...[...el.querySelectorAll(".afqp")].map(x=>x.offsetHeight))*1.03)+8,R=Math.SQRT2,
       land=Math.max(w+2*mp,(h+2*mp)*R),port=Math.max((w+2*mp)*R,h+2*mp),ls=land<=port,long=ls?land:port,one=long<=2600;
     let opt;
     if(one){const iw=(ls?long:long/R)-2*mp;box.style.width=el.style.width="";el.style.margin="0 auto";const wrap=document.createElement("div");wrap.style.cssText=`width:${Math.floor(iw)}px;background:#fff`;box.appendChild(wrap);wrap.appendChild(el);
       el.querySelectorAll(".afpbrk").forEach(x=>x.classList.remove("afpbrk"));
-      opt={margin:MG,jsPDF:{unit:"mm",format:[long/R*PX,long*PX],orientation:ls?"landscape":"portrait"},pagebreak:{mode:[]},src:wrap};}
-    else{el.style.width="1076px";el.style.padding="14px 16px";opt={margin:[6,6,8,6],jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},pagebreak:{mode:["css","legacy"],before:".afpbrk",avoid:["tr",".afpav"]},src:el};}
+      opt={margin:MG,jsPDF:{unit:"mm",format:[long/R*PX,long*PX],orientation:ls?"landscape":"portrait"},pagebreak:{mode:[],before:".afqp2"},src:wrap};}
+    else{el.style.width="1076px";el.classList.add("afqmp");el.querySelectorAll(".afqpn").forEach(x=>x.remove());opt={margin:[6,6,8,6],jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},pagebreak:{mode:["css","legacy"],before:[".afpbrk",".afqp2"],avoid:["tr",".afpav",".afqf"]},src:el};}
     await new Promise(r=>setTimeout(r,60));
     await window.html2pdf().set({margin:opt.margin,filename:`Outcome-Results-${cls.replace(/[^\w]+/g,"-")}-${String(sub).replace(/[^\w]+/g,"-")}${tm&&tm.en?"-"+tm.en.replace(/[^\w]+/g,"-"):""}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:opt.jsPDF,pagebreak:opt.pagebreak}).from(opt.src).save();
     box.remove();}catch(e){alert(e.message||e);}finally{window.scrollTo(sx,sy);if(typeof pdfCover==="function")pdfCover(0);btn.disabled=false;btn.innerHTML=old;}}

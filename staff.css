@@ -1881,7 +1881,7 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .ctseg.afseg.afterm{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
 
 /* AFL outcome results: PDF report (redesign) */
-.afq{width:1120px;box-sizing:border-box;background:#fff;color:#111827;padding:26px 30px 18px;font:12px/1.35 "Exo 2",Arial,Faruma,sans-serif}
+.afq{width:1120px;box-sizing:border-box;background:#fff;color:#111827;padding:0 30px;font:12px/1.35 "Exo 2",Arial,Faruma,sans-serif}
 .afq *{box-sizing:border-box}
 .afqh{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:3px solid #8E0B22}
 .afqh img{width:58px;height:58px}
@@ -1950,3 +1950,7 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .afqsg div{width:150px;text-align:center;font-size:11px;color:#374151;font-weight:700}
 .afqsg i{display:block;border-top:1px solid #6B7280;margin-bottom:5px}
 .afqnote{margin:12px 0 0;padding-top:7px;border-top:1px solid #E5E7EB;font-size:9.5px;color:#9CA3AF;text-align:center}
+.afqp{padding:26px 0 18px}
+.afq.afqmp{padding:0 16px}
+.afq.afqmp .afqp{padding:14px 0}
+.afqp2 .afqm{margin-bottom:4px}
