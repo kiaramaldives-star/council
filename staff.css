@@ -1803,3 +1803,14 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .dash .hero::before{width:320px;height:320px;top:-150px;inset-inline-end:-60px}.dash .hero::after{width:240px;height:240px;bottom:-140px;inset-inline-end:34%}
 }
 @media(min-width:900px) and (max-width:1180px){.dash .hero{grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-areas:"top card" "lv card" "act card";grid-template-rows:auto auto auto}.dash .hero .hrtop{align-self:start}.dash .hero .hrx .dtlv b{font-size:26px}.dash .hero .hrx .dtlv{padding:12px 0}}
+/* desktop: no dropdown in the check card - break and overtime always shown as one row */
+@media(min-width:900px){
+.dash .hero .hcx{display:none}
+.dash .hero .hcxp,.dash .hero .hcxp[hidden]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));background:#FAFBFC}
+.dash .hero .hcxc{padding:9px 4px 10px;gap:2px;border-top:0!important;border-inline-start:0}
+.dash .hero .hcxc+.hcxc{border-inline-start:1px solid #EEF0F3}
+.dash .hero .hcxc small{font-size:11.5px;white-space:nowrap}html[lang=dv] .dash .hero .hcxc small{font-size:13px}
+.dash .hero .hcxc b{font-size:16px}
+.dash .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(360px,430px)}
+}
+@media(min-width:900px) and (max-width:1180px){.dash .hero{grid-template-columns:minmax(0,1fr) minmax(340px,380px)}}
