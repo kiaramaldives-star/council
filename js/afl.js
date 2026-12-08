@@ -94,8 +94,8 @@ function aflRes(D){const I=aflResI(D),S=D.students;
     <h4 class="h afrh">${LG("ކްލާސް ސަމަރީ","Class Summary")}</h4>
     <div class="aftw"><table class="aft afr"><thead><tr><th class="afst afcorner">Code</th><th>${LG("އައުޓްކަމް","Outcome")}</th><th>Indicators</th><th>Students Assessed</th><th>Class Average</th><th>Coverage</th><th>FA</th><th>MA</th><th>A</th><th>NA</th><th>Status</th></tr></thead><tbody>${sum}</tbody></table></div>
     <p class="pct afrn">${LANG==="en"?"Proposed internal scoring model. The marks and thresholds are not official Ministry requirements.":"Proposed internal scoring model."}</p></div>`;}
-async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.length||!D.students.length)return;const old=btn.innerHTML;btn.disabled=true;btn.innerHTML="…";
-  try{await h2pLoad();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.length||!D.students.length)return;const old=btn.innerHTML,sx=window.scrollX,sy=window.scrollY;btn.disabled=true;btn.innerHTML="…";
+  try{if(typeof pdfCover==="function")pdfCover(1);await h2pLoad();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     const I=aflResI(D);if(!I.length)return;const {oc,G,M}=aflResM(D),S=D.students,tm=aflTermCur(),now=new Date().toLocaleDateString("en-CA",{timeZone:"Indian/Maldives"}),dd=d=>d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4);
     const sub=(typeof RSUB!=="undefined"&&RSUB.find(x=>x[0]===c.subject)||[0,0,c.subject])[2],cls=String(clsName(c.grade));
     const nm=s=>esc(s.name_en||s.name_dv||""),pl=r=>`<i class="afp ${r.cl}">${r.lv}${r.n&&r.cov<100?"*":""}</i>`;
@@ -113,9 +113,19 @@ async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.le
       <table class="afpt afpsm"><thead><tr><th class="afpn">Code</th><th>Outcome</th><th>Indicators</th><th>Students Assessed</th><th>Class Average</th><th>Coverage</th><th>FA</th><th>MA</th><th>A</th><th>NA</th><th>Status</th></tr></thead><tbody>${sum}</tbody></table>
       <p class="afpk">Proposed internal scoring model. The marks and thresholds are not official Ministry requirements.</p>`;
     const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);
-    await new Promise(r=>setTimeout(r,120));
-    await window.html2pdf().set({margin:[6,6,8,6],filename:`Outcome-Results-${cls.replace(/[^\w]+/g,"-")}-${String(sub).replace(/[^\w]+/g,"-")}${tm&&tm.en?"-"+tm.en.replace(/[^\w]+/g,"-"):""}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},pagebreak:{mode:["css","legacy"],before:".afpbrk",avoid:["tr",".afpav"]}}).from(el).save();
-    box.remove();}catch(e){alert(e.message||e);}finally{btn.disabled=false;btn.innerHTML=old;}}
+    window.scrollTo(0,0);await new Promise(r=>setTimeout(r,120));
+    /* One page: the page keeps A4 proportions and is sized to hold everything, so it prints on a single A4 sheet with "fit to page".
+       Only when that would shrink the text too far (a full class with every outcome) does it fall back to several A4 pages. */
+    const PX=25.4/96,MG=6,mp=MG/PX,w=el.offsetWidth,h=Math.ceil(el.offsetHeight*1.03)+8,R=Math.SQRT2,
+      land=Math.max(w+2*mp,(h+2*mp)*R),port=Math.max((w+2*mp)*R,h+2*mp),ls=land<=port,long=ls?land:port,one=long<=2600;
+    let opt;
+    if(one){const iw=(ls?long:long/R)-2*mp;box.style.width=el.style.width="";el.style.margin="0 auto";const wrap=document.createElement("div");wrap.style.cssText=`width:${Math.floor(iw)}px;background:#fff`;box.appendChild(wrap);wrap.appendChild(el);
+      el.querySelectorAll(".afpbrk").forEach(x=>x.classList.remove("afpbrk"));
+      opt={margin:MG,jsPDF:{unit:"mm",format:[long/R*PX,long*PX],orientation:ls?"landscape":"portrait"},pagebreak:{mode:[]},src:wrap};}
+    else{el.style.width="1076px";el.style.padding="14px 16px";opt={margin:[6,6,8,6],jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},pagebreak:{mode:["css","legacy"],before:".afpbrk",avoid:["tr",".afpav"]},src:el};}
+    await new Promise(r=>setTimeout(r,60));
+    await window.html2pdf().set({margin:opt.margin,filename:`Outcome-Results-${cls.replace(/[^\w]+/g,"-")}-${String(sub).replace(/[^\w]+/g,"-")}${tm&&tm.en?"-"+tm.en.replace(/[^\w]+/g,"-"):""}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:opt.jsPDF,pagebreak:opt.pagebreak}).from(opt.src).save();
+    box.remove();}catch(e){alert(e.message||e);}finally{window.scrollTo(sx,sy);if(typeof pdfCover==="function")pdfCover(0);btn.disabled=false;btn.innerHTML=old;}}
 /* ---------- Outcomes & indicators ---------- */
 function aflInd(D){const I=D.indicators,g={};I.forEach(x=>{const s=x.strand||"—";(g[s]=g[s]||{});(g[s][x.code]=g[s][x.code]||[]).push(x);});
   const list=Object.keys(g).map(s=>`<div class="afstr"><h4 class="h">${esc(s)}</h4>${Object.keys(g[s]).map(c=>{const L=g[s][c];return `<div class="afout"><div class="afoh"><b>${esc(c)}</b><span dir="auto" class="${aflTh(L[0].outcome).trim()}">${esc((L[0].outcome||"").replace(/^[A-Z]+\d+\s*:\s*/,""))}</span></div>
