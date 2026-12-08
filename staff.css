@@ -1833,6 +1833,10 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 @media(min-width:900px){.dash .hero .hca .hcf{justify-content:center;gap:18px}}
 
 /* principal dashboard quote */
-.dash .pquote{background:#F3F3F0;border:1px solid #E5E5E0;border-radius:18px;padding:26px 22px;margin:0 0 12px;text-align:center;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-.dash .pquote p{margin:0;font-family:Waheed,Faruma,sans-serif!important;font-size:22px;line-height:2.1;color:#111;font-weight:400}
-@media(max-width:600px){.dash .pquote{padding:20px 14px}.dash .pquote p{font-size:18px}}
+.dash .pquote{background:#F3F3F0;border:1px solid #E5E5E0;border-radius:18px;padding:28px 18px 18px;margin:0 0 12px;text-align:center;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.dash .pquote p,.dash .pquote p *{font-family:"Exo 2",sans-serif!important}
+.dash .pquote p{margin:0;font-size:26px;line-height:1.5;color:#111;font-weight:300}
+.dash .pquote mark{background:#000;color:#fff;padding:2px 8px;font-weight:300}
+.dash .pquote p b{color:#E50000;font-weight:600!important}
+.dash .pquote small{display:block;margin-top:14px;font-size:11px;color:#9CA3AF;font-family:"Exo 2",sans-serif!important}
+@media(max-width:600px){.dash .pquote{padding:22px 12px 14px}.dash .pquote p{font-size:20px}}
