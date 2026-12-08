@@ -1814,3 +1814,19 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .dash .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(360px,430px)}
 }
 @media(min-width:900px) and (max-width:1180px){.dash .hero{grid-template-columns:minmax(0,1fr) minmax(340px,380px)}}
+/* ===== Home hero desktop v2: greeting + balances on top, one wide "today" bar below ===== */
+@media(min-width:900px){
+.dash .hero{grid-template-columns:minmax(0,1fr) minmax(340px,520px);grid-template-areas:"top lv" "act lv" "card card";grid-template-rows:auto auto auto;gap:14px 28px;padding:26px 30px 24px;align-items:center}
+.dash .hero .hrtop{align-self:end}
+.dash .hero .hrx .dtact{align-self:start}
+.dash .hero .hrx .dtlv{padding:14px 0;border-radius:18px}.dash .hero .hrx .dtlv b{font-size:30px}
+.dash .hero .hcbx{grid-area:card;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr);align-items:stretch;margin-top:6px;border-radius:20px}
+.dash .hero .hcbx .hca{grid-template-columns:1fr 1fr;height:100%;border-inline-end:1px solid #EEF0F3}
+.dash .hero .hca .hc{padding:16px 14px 12px;justify-content:center}.dash .hero .hca .hc b{font-size:30px}
+.dash .hero .hcxp,.dash .hero .hcxp[hidden]{background:#fff;border-top:0;height:100%}
+.dash .hero .hcxc{justify-content:center;gap:8px;padding:14px 8px}
+.dash .hero .hcxc small{font-size:13px}html[lang=dv] .dash .hero .hcxc small{font-size:15px}
+.dash .hero .hcxc b{font-size:24px}
+.dash .hero .hcxc:nth-child(n+3){background:#FAFBFC}
+}
+@media(min-width:900px) and (max-width:1180px){.dash .hero{grid-template-columns:minmax(0,1fr) minmax(300px,420px);grid-template-areas:"top lv" "act lv" "card card"}.dash .hero .hcbx{grid-template-columns:minmax(0,2.4fr) minmax(0,4fr)}.dash .hero .hcxc b{font-size:20px}.dash .hero .hca .hc b{font-size:26px}}
