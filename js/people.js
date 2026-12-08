@@ -128,6 +128,35 @@ async function dashLoad(){if(DB.loading)return;DB.loading=1;const td=todayMV();s
     rpc("staff_me").then(x=>{if(x&&x.staff){ME=x;if(TAB==="home")render();}}).catch(()=>{});const [pun,lv,day,dl]=await Promise.all(jobs);Object.assign(DB,{date:td,pun:pun||[],lv,day,dl,at:Date.now()});
     if(ME.lead)manPend();if(!RC.me)await rcLoad().catch(()=>{});if(RC.term&&!RC.ret)await rcRet();}
   finally{DB.loading=0;}if(TAB==="home")render();}
+/* ===== live refresh: keeps the home page (class attendance, staff today, leave, report cards) and the bell up to date
+   without leaving the page. Quietly re-reads the server every minute while the portal is on screen, and straight away
+   when the portal comes back to the front. Redraws once, and only when something actually changed. ===== */
+const LIVE={every:60000,min:15000};
+function liveBusy(){const a=document.activeElement,t=a&&a.tagName;return !!(a&&(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||a.isContentEditable))||!!document.querySelector(".mdl,.mdlc");}
+function liveSig(){return JSON.stringify([ME,DB.pun,DB.lv,DB.day,DB.dl,DB.lvt,DB.ss,DB.mr,typeof RCS!=="undefined"?RCS.d:null,SA.pend,SA.lpend]);}
+async function dashRefresh(){
+  if(DB.rf||DB.loading||!ME||!DB.at||!document.body.classList.contains("in"))return;
+  const td=todayMV();if(DB.date!==td){if(TAB==="home")render();return;}
+  DB.rf=1;DB.rt=Date.now();const before=liveSig(),q=(fn,b)=>rpc(fn,b).catch(()=>undefined),lead=!!ME.lead;
+  try{
+    const [me,pun,lv,lvt,ss,mr,day,dl,rcs,ml,ll]=await Promise.all([q("staff_me"),q("my_punch_history",{p_from:addDays(td,-13),p_to:td}),q("my_leaves"),q("leave_today"),q("school_stats"),q("my_manual_requests"),
+      lead?q("staff_att_day",{p_date:td}):undefined,lead?q("dash_lead"):undefined,typeof RCS!=="undefined"&&RCS.d&&!RCS.d.err?q("rc_status"):undefined,
+      lead?q("manual_list",{p_status:"pending"}):undefined,lead?q("leave_list",{p_status:"pending"}):undefined]);
+    if(!ME||todayMV()!==td)return;
+    if(me&&(me.staff||!ME.staff))ME=me;
+    if(Array.isArray(pun))DB.pun=pun;if(lv)DB.lv=lv;if(Array.isArray(lvt))DB.lvt=lvt;if(ss)DB.ss=ss;if(Array.isArray(mr))DB.mr=mr;
+    if(day)DB.day=day;if(dl)DB.dl=dl;if(rcs){RCS.d=rcs;RCS.t=Date.now();}
+    if(Array.isArray(ml))SA.pend=ml.filter(x=>!x.mine).length;if(ll&&Array.isArray(ll.requests))SA.lpend=ll.requests.filter(x=>!x.mine).length;
+    if(pun!==undefined||me!==undefined)DB.at=Date.now();
+    if(liveSig()!==before)DB.dirty=1;
+  }catch(e){}finally{DB.rf=0;}
+  liveDraw();}
+function liveDraw(){if(!DB.dirty)return;if(TAB==="home"){if(liveBusy())return;DB.dirty=0;render();}else{DB.dirty=0;try{bellSync();}catch(e){}}}
+function liveTick(force){if(document.hidden||!ME||!document.body.classList.contains("in"))return;if(navigator.onLine===false)return;
+  if(DB.dirty)liveDraw();if(Date.now()-(DB.rt||DB.at||0)<(force?LIVE.min:LIVE.every-2000))return;dashRefresh();}
+setInterval(()=>liveTick(false),LIVE.every);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)liveTick(true);});
+window.addEventListener("focus",()=>liveTick(true));window.addEventListener("pageshow",()=>liveTick(true));window.addEventListener("online",()=>liveTick(true));
 function dTile(n,label,cls,go,sub){return `<button type="button" class="dtile ${cls||""}" ${go?`data-dgo="${go}"`:""}><b class="num">${n}</b><span>${label}</span>${sub?`<small>${sub}</small>`:""}</button>`;}
 const GORD=["LKG","UKG","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"];
 /* ===== Meeting attendance sheet (downloads as image) ===== */
