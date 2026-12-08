@@ -1872,3 +1872,6 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .afpt.afpsm .afpo{white-space:normal;text-align:left;padding-left:6px}
 .afpt.afpsm .afpo.afdv{text-align:right;font-family:Faruma,sans-serif}
 .afpt tr{page-break-inside:avoid}
+.afr thead th.afrt{min-width:46px}
+.afr td.afrt{font-weight:800;font-size:15px}
+.afpt .afpc{width:40px;font-weight:800;font-size:12px}
