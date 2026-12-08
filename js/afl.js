@@ -63,20 +63,30 @@ const aflPct=p=>p==null?"—":(Math.round(p*10)/10)+"%";
 function aflCalc(L,sid){let e=0,n=0;L.forEach(x=>{const m=AFM[aflEff(x.id,sid)];if(m){e+=m;n++;}});const pct=n?e*100/(n*3):null,t=aflLv(pct);
   return {e,max:n*3,n,pct,cov:L.length?n*100/L.length:0,lv:t[0],cl:t[1]};}
 const aflLvP=(r)=>`<i class="afp ${r.cl}">${r.lv}${r.n&&r.cov<100?"*":""}</i>`;
-function aflResM(D){const I=D.indicators,S=D.students;
+/* term filter: terms come from the report-card terms (rc_terms); an indicator belongs to a term by its assessment date */
+function aflTerms(){let T=null;try{if(typeof RC!=="undefined"&&RC.me&&Array.isArray(RC.me.terms))T=RC.me.terms;}catch(e){}
+  if(!T)T=AFL.terms;if(!T){if(!AFL.tl){AFL.tl=1;rpc("rc_me").then(r=>{AFL.terms=(r&&r.terms)||[];render();}).catch(()=>{AFL.terms=[];});}return [];}
+  T=T.filter(t=>t.start_date).slice().sort((a,b)=>a.start_date<b.start_date?-1:1);const cur=T.find(t=>t.is_current)||T[T.length-1],y=cur?cur.start_date.slice(0,4):"";
+  return T.filter(t=>t.start_date.slice(0,4)===y).map((t,i,L)=>({id:t.id,name:NM(t.name_dv,t.name_en)||t.name_en||"",en:t.name_en||"",from:t.start_date,to:L[i+1]?L[i+1].start_date:"9999"}));}
+const aflTermCur=()=>aflTerms().find(t=>t.id===AFL.term)||null;
+function aflResI(D){const t=aflTermCur();return t?D.indicators.filter(x=>x.date&&x.date>=t.from&&x.date<t.to):D.indicators;}
+function aflTermBar(D){const T=aflTerms();if(!T.length)return "";const nd=D.indicators.filter(x=>!x.date).length;
+  return `<div class="ctseg afseg afterm">${[{id:"",name:LANG==="en"?"All":"ހުރިހާ"}].concat(T).map(t=>`<button type="button" class="${(AFL.term||"")===t.id?"on":""}" data-afterm="${esc(t.id)}">${esc(t.name)}</button>`).join("")}</div>${AFL.term&&aflTermCur()&&nd?`<p class="afwarn">${LG(`ތާރީޚެއް ނެތް އިންޑިކޭޓަރު ${nd}`,`${nd} indicator${nd===1?" has":"s have"} no date, so ${nd===1?"it is":"they are"} not counted in any term. Set the date on the Score Sheet.`)}</p>`:""}`;}
+function aflResM(D){const I=aflResI(D),S=D.students;
   const oc=[...new Set(I.map(x=>x.code))],G={};I.forEach(x=>{(G[x.code]=G[x.code]||[]).push(x);});
   const M=S.map(s=>{const o=oc.map(c=>aflCalc(G[c],s.id)),as=o.filter(r=>r.n),pct=as.length?as.reduce((a,r)=>a+r.pct,0)/as.length:null,n=o.reduce((a,r)=>a+r.n,0),t=aflLv(pct);
     const tot={FA:0,MA:0,A:0,NA:0};o.forEach(r=>{tot[r.lv]++;});return {s,o,tot,all:{pct,n,cov:n*100/I.length,lv:t[0],cl:t[1]}};});
   return {oc,G,M};}
-function aflRes(D){const I=D.indicators,S=D.students;
-  if(!I.length)return `<div class="card"><p class="pct">${LG("އިންޑިކޭޓަރު ނެތް","No indicators yet.")}</p></div>`;
+function aflRes(D){const I=aflResI(D),S=D.students;
+  if(!D.indicators.length)return `<div class="card"><p class="pct">${LG("އިންޑިކޭޓަރު ނެތް","No indicators yet.")}</p></div>`;
   if(!S.length)return `<div class="card"><p class="pct">${LG("ކްލާހުގައި ދަރިވަރުން ނެތް.","No students in this class.")}</p></div>`;
+  if(!I.length)return `<div class="card aftc">${aflTermBar(D)}<p class="pct">${LG("މި ޓާމްގައި އިންޑިކޭޓަރު ނެތް","No indicators are dated in this term.")}</p></div>`;
   const {oc,G,M}=aflResM(D);
   const rows=M.map((m,k)=>`<tr><th class="afst"><span class="num">${k+1}</span> ${esc(NM(m.s.name_dv,m.s.name_en))}</th><td class="afra">${aflLvP(m.all)}<small class="num">${aflPct(m.all.pct)} · ${Math.round(m.all.cov)}%</small></td>${AFTC.map(t=>`<td class="afrt num">${m.tot[t[0]]}</td>`).join("")}${m.o.map(r=>`<td>${aflLvP(r)}<small class="num">${r.n?`${r.e}/${r.max} · ${aflPct(r.pct)}`:"—"}</small></td>`).join("")}</tr>`).join("");
   const sum=oc.map((c,j)=>{const R=M.map(m=>m.o[j]),as=R.filter(r=>r.n),avg=as.length?as.reduce((a,r)=>a+r.pct,0)/as.length:null,cov=R.reduce((a,r)=>a+r.cov,0)/R.length,k=l=>R.filter(r=>r.lv===l).length,st=!as.length?["a","Not Yet Assessed"]:cov<100?["m","Partially Assessed"]:["f","Complete"];
     return `<tr><th class="afst">${esc(c)}</th><td class="afro" dir="auto">${esc((G[c][0].outcome||"").replace(/^[A-Z]+\d+\s*:\s*/,""))}</td><td class="num">${G[c].length}</td><td class="num">${as.length}</td><td class="num">${aflPct(avg)}</td><td class="num">${Math.round(cov)}%</td><td class="num">${k("FA")}</td><td class="num">${k("MA")}</td><td class="num">${k("A")}</td><td class="num">${k("NA")}</td><td><i class="afp ${st[0]}">${st[1]}</i></td></tr>`;}).join("");
   const as=M.filter(m=>m.all.pct!=null),cavg=as.length?as.reduce((a,m)=>a+m.all.pct,0)/as.length:null,ccov=M.reduce((a,m)=>a+m.all.cov,0)/M.length,st=(n,l)=>`<div class="afus"><b class="num">${n}</b><small>${l}</small></div>`;
-  return `<div class="card aftc"><div class="afpb afrb"><button type="button" class="btn" data-afrespdf>⬇ ${LG("PDF ޑައުންލޯޑް","Download PDF")}</button></div><div class="afuss afr4">${st(S.length,LG("ދަރިވަރުން","Students"))}${st(aflPct(cavg),"Class Average")}${st(Math.round(ccov)+"%","Coverage")}${st(oc.length,LG("އައުޓްކަމް","Outcomes"))}</div>
+  return `<div class="card aftc">${aflTermBar(D)}<div class="afpb afrb"><button type="button" class="btn" data-afrespdf>⬇ ${LG("PDF ޑައުންލޯޑް","Download PDF")}</button></div><div class="afuss afr4">${st(S.length,LG("ދަރިވަރުން","Students"))}${st(aflPct(cavg),"Class Average")}${st(Math.round(ccov)+"%","Coverage")}${st(oc.length,LG("އައުޓްކަމް","Outcomes"))}</div>
     <div class="aflg"><span>FA 3 · MA 2 · A 1 · NA ${LANG==="en"?"excluded":"—"}.</span><span>${AFT.map(t=>`<i class="afp ${t[2]}">${t[1]}</i> ${t[0]?"≥ "+t[0]+"%":"< 60%"}`).join(" ")}</span><span>* = ${LANG==="en"?"provisional (coverage below 100%)":"Provisional"}</span><span>${LANG==="en"?"Total = number of outcomes at each level":"Total = އައުޓްކަމް"}</span></div>
     ${Object.keys(AFL.pend).length?`<p class="afwarn">${LG("ސޭވްނުކުރެވޭ ބަދަލުތައް ހިމެނިފައި","Includes unsaved changes from the score sheet.")}</p>`:""}
     <h4 class="h afrh">${LG("ދަރިވަރުންގެ ނަތީޖާ","Student Results")}</h4>
@@ -86,7 +96,7 @@ function aflRes(D){const I=D.indicators,S=D.students;
     <p class="pct afrn">${LANG==="en"?"Proposed internal scoring model. The marks and thresholds are not official Ministry requirements.":"Proposed internal scoring model."}</p></div>`;}
 async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.length||!D.students.length)return;const old=btn.innerHTML;btn.disabled=true;btn.innerHTML="…";
   try{await h2pLoad();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-    const {oc,G,M}=aflResM(D),I=D.indicators,S=D.students,now=new Date().toLocaleDateString("en-CA",{timeZone:"Indian/Maldives"}),dd=d=>d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4);
+    const I=aflResI(D);if(!I.length)return;const {oc,G,M}=aflResM(D),S=D.students,tm=aflTermCur(),now=new Date().toLocaleDateString("en-CA",{timeZone:"Indian/Maldives"}),dd=d=>d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4);
     const sub=(typeof RSUB!=="undefined"&&RSUB.find(x=>x[0]===c.subject)||[0,0,c.subject])[2],cls=String(clsName(c.grade));
     const nm=s=>esc(s.name_en||s.name_dv||""),pl=r=>`<i class="afp ${r.cl}">${r.lv}${r.n&&r.cov<100?"*":""}</i>`;
     const as=M.filter(m=>m.all.pct!=null),cavg=as.length?as.reduce((a,m)=>a+m.all.pct,0)/as.length:null,ccov=M.reduce((a,m)=>a+m.all.cov,0)/M.length;
@@ -96,7 +106,7 @@ async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.le
       return `<tr><td class="afpn"><b>${esc(x)}</b></td><td class="afpo${aflTh(o)}" dir="auto">${esc(o)}</td><td>${G[x].length}</td><td>${a2.length}</td><td>${aflPct(avg)}</td><td>${Math.round(cov)}%</td><td>${k("FA")}</td><td>${k("MA")}</td><td>${k("A")}</td><td>${k("NA")}</td><td><i class="afp ${st[0]}">${st[1]}</i></td></tr>`;}).join("");
     const el=document.createElement("div");el.className="hrpdf afpdf";el.dir="ltr";el.lang="en";
     el.innerHTML=`<div class="hpH"><img src="/logo.png" alt=""><div class="hpS"><div class="hpEn" style="font-size:22px!important">Kondey School</div><small><span class="hpk">Ga. Kondey, Republic of Maldives</span></small></div>
-      <div class="hpT"><b>Outcome Results</b><div class="hpDt">${esc(cls)} · ${esc(sub)}</div><small>Generated on ${dd(now)}</small></div></div><div class="hpBar"></div>
+      <div class="hpT"><b>Outcome Results</b><div class="hpDt">${esc(cls)} · ${esc(sub)}${tm&&tm.en?" · "+esc(tm.en):""}</div><small>Generated on ${dd(now)}</small></div></div><div class="hpBar"></div>
       <div class="afps"><span><b>${S.length}</b> Students</span><span><b>${aflPct(cavg)}</b> Class Average</span><span><b>${Math.round(ccov)}%</b> Coverage</span><span><b>${oc.length}</b> Outcomes</span><span><b>${I.length}</b> Indicators</span></div>
       <p class="afpk">Marks: FA 3 · MA 2 · A 1 · NA excluded. &nbsp; Level: ${AFT.map(t=>`<i class="afp ${t[2]}">${t[1]}</i> ${t[0]?"≥ "+t[0]+"%":"&lt; 60%"}`).join(" &nbsp; ")} &nbsp; <i class="afp n">NA</i> not assessed &nbsp; * provisional (coverage below 100%) &nbsp; Total = number of outcomes at each level</p>
       <h4>Student Results</h4>${tabs}<h4 class="afpbrk">Class Summary</h4>
@@ -104,7 +114,7 @@ async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.le
       <p class="afpk">Proposed internal scoring model. The marks and thresholds are not official Ministry requirements.</p>`;
     const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);
     await new Promise(r=>setTimeout(r,120));
-    await window.html2pdf().set({margin:[6,6,8,6],filename:`Outcome-Results-${cls.replace(/[^\w]+/g,"-")}-${String(sub).replace(/[^\w]+/g,"-")}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},pagebreak:{mode:["css","legacy"],before:".afpbrk",avoid:["tr",".afpav"]}}).from(el).save();
+    await window.html2pdf().set({margin:[6,6,8,6],filename:`Outcome-Results-${cls.replace(/[^\w]+/g,"-")}-${String(sub).replace(/[^\w]+/g,"-")}${tm&&tm.en?"-"+tm.en.replace(/[^\w]+/g,"-"):""}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},pagebreak:{mode:["css","legacy"],before:".afpbrk",avoid:["tr",".afpav"]}}).from(el).save();
     box.remove();}catch(e){alert(e.message||e);}finally{btn.disabled=false;btn.innerHTML=old;}}
 /* ---------- Outcomes & indicators ---------- */
 function aflInd(D){const I=D.indicators,g={};I.forEach(x=>{const s=x.strand||"—";(g[s]=g[s]||{});(g[s][x.code]=g[s][x.code]||[]).push(x);});
@@ -241,6 +251,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("button[data-afsel]")){AFL.sel=b.dataset.afsel;document.querySelectorAll(".afth").forEach(h=>h.classList.toggle("sel",h.dataset.afsel===AFL.sel));const d=$("#afdet");if(d)d.innerHTML=aflDet(AFL.data);return;}
   if(b=t.closest("[data-afsave]")){aflSave(b);return;}
   if(b=t.closest("[data-afrespdf]")){aflResPdf(b);return;}
+  if(b=t.closest("[data-afterm]")){AFL.term=b.dataset.afterm;render();return;}
   if(b=t.closest("[data-afedit]")){aflForm(b.dataset.afedit);return;}
   if(b=t.closest("[data-afdel]")){if(!confirm(LANG==="en"?"Delete this indicator and all its scores?":"މި އިންޑިކޭޓަރާއި އޭގެ ހުރިހާ ސްކޯއެއް ފޮހެލަންވީ ހެއްޔެވެ؟"))return;
     try{await rpc("afl_indicator_delete",{p_id:b.dataset.afdel});AFL.data=null;AFL.busy=0;aflLoad();render();}catch(x){alert(x.message);}return;}

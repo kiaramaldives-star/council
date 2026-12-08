@@ -1875,3 +1875,4 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .afr thead th.afrt{min-width:46px}
 .afr td.afrt{font-weight:800;font-size:15px}
 .afpt .afpc{width:40px;font-weight:800;font-size:12px}
+.ctseg.afseg.afterm{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));margin:0 0 10px}
