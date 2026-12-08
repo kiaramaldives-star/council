@@ -1785,3 +1785,21 @@ html[lang=dv] .caba>small,html[lang=dv] .cabar b{font-family:Waheed,ExoL,Faruma,
 .armpv{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:14px;padding:10px 14px;max-width:420px}.armpv small{color:#15803D;font-weight:600;font-size:12px}.armpv p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#0F172A;white-space:pre-wrap;direction:ltr;text-align:left}
 .armt{margin-top:6px}.armt input{border:1px solid #CBD5E1;border-radius:10px;padding:6px 10px;width:120px;font:500 14px "Exo 2",sans-serif}
 html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}
+/* ===== Home hero: desktop layout (3 zones, no empty middle) ===== */
+@media(min-width:900px){
+.dash .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) minmax(320px,400px);grid-template-areas:"top lv card" "act lv card";grid-template-rows:1fr auto;gap:18px 28px;align-items:center;padding:26px 30px;border-radius:24px;min-height:0}
+.dash .hero .hrtop{grid-area:top;margin:0;align-self:end;display:block}
+.dash .hero .hrdt small{font-size:14.5px}.dash .hero .hrdt b{font-size:30px;line-height:1.3;margin-top:2px}html[lang=dv] .dash .hero .hrdt b{font-size:32px}
+.dash .hero .hroff{display:inline-block;margin-top:8px}
+.dash .hero .hcbx{grid-area:card;align-self:center;width:100%}
+.dash .hero .hrx{display:contents}
+.dash .hero .hrx .dtact{grid-area:act;align-self:start;display:flex;gap:10px;margin:0}
+.dash .hero .hrx .dtact .btn{flex:none;min-height:46px;padding-inline:24px;border-radius:14px;font-size:15px}
+.dash .hero .hrx .dtlv{grid-area:lv;align-self:center;max-width:none;width:100%;flex:none;padding:18px 0;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(2px)}
+.dash .hero .hrx .dtlv span,html[lang=dv] .dash .hero .hrx .dtlv span{font-size:14px;gap:4px;padding:0 12px}
+.dash .hero .hrx .dtlv span+span{border-inline-start:1px solid rgba(255,255,255,.2)}
+.dash .hero .hrx .dtlv b{font-size:34px;line-height:1.05;font-weight:800}
+.dash .hero .hca .hc{padding:18px 16px 16px}.dash .hero .hca .hc b{font-size:32px}
+.dash .hero::before{width:320px;height:320px;top:-150px;inset-inline-end:-60px}.dash .hero::after{width:240px;height:240px;bottom:-140px;inset-inline-end:34%}
+}
+@media(min-width:900px) and (max-width:1180px){.dash .hero{grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-areas:"top card" "lv card" "act card";grid-template-rows:auto auto auto}.dash .hero .hrtop{align-self:start}.dash .hero .hrx .dtlv b{font-size:26px}.dash .hero .hrx .dtlv{padding:12px 0}}
