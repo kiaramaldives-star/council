@@ -122,7 +122,9 @@ async function aflResPdf(btn){const D=AFL.data,c=AFL.cur;if(!D||!D.indicators.le
     const flow=(title,extra,GS)=>{let body=newPage(title,extra);const cont=title+" (continued)",over=()=>body.parentNode.offsetHeight>A4H;GS.forEach(g=>{let t,tb;const open=()=>{t=document.createElement("table");t.className=g.cls;t.innerHTML=g.thead+"<tbody></tbody>";body.appendChild(t);tb=t.tBodies[0];},fill=R=>R.forEach(r=>tb.insertAdjacentHTML("beforeend",r));
       open();fill(g.rows);if(over()&&body.children.length>1){t.remove();body=newPage(cont);open();fill(g.rows);}
       while(over()&&tb.rows.length>1){const mv=[];while(over()&&tb.rows.length>1){mv.unshift(tb.lastElementChild.outerHTML);tb.lastElementChild.remove();}body=newPage(cont);open();fill(mv);}});};
-    flow("Student Results",cards,groups);flow("Class Summary","",sumG);
+    /* lay out twice: the first pass makes the browser load the Dhivehi font, the second measures the pages with the real text heights */
+    const lay=()=>{pages.length=0;el.innerHTML="";flow("Student Results",cards,groups);flow("Class Summary","",sumG);};
+    lay();try{await Promise.all([document.fonts.load('13px FarumaReal',"ދިވެހި"),document.fonts.load('13px Faruma',"ދިވެހި"),document.fonts.load('800 12px "Exo 2"')]);}catch(e){}if(document.fonts&&document.fonts.ready)await document.fonts.ready;await new Promise(r=>setTimeout(r,250));lay();
     pages.forEach((p,n)=>{p.querySelector(".afqpn").textContent=` · Page ${n+1} of ${pages.length}`;});
     window.scrollTo(0,0);await new Promise(r=>setTimeout(r,150));
     await window.html2pdf().set({margin:6,filename:`Outcome-Results-${cls.replace(/[^\w]+/g,"-")}-${String(sub).replace(/[^\w]+/g,"-")}${tm&&tm.en?"-"+tm.en.replace(/[^\w]+/g,"-"):""}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},pagebreak:{mode:[],before:".afqbr"}}).from(el).save();
