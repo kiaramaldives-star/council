@@ -1840,3 +1840,14 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 /* AFL: Not Assessed */
 .afp.n,.afc.n{background:#E0E7FF;color:#3730A3}
 .afall.na{margin-top:3px;background:#E0E7FF;color:#3730A3;border-color:#C7D2FE}
+
+/* AFL outcome results */
+.afr td{text-align:center;white-space:nowrap}
+.afr small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:2px}
+.afr thead th{min-width:84px;vertical-align:middle}
+.afr .afra{background:#FFF7F8}
+.afr .afro{white-space:normal;text-align:start;min-width:220px;max-width:340px}
+.afuss.afr4{grid-template-columns:repeat(4,1fr);margin-bottom:10px}
+@media(max-width:560px){.afuss.afr4{grid-template-columns:repeat(2,1fr)}}
+.afrh{margin:14px 0 8px;font-size:17px}
+.afrn{margin-top:10px;font-size:12.5px}

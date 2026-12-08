@@ -28,11 +28,11 @@ function aflCards(){const G=[...new Set(AFL.me.map(x=>x.grade))];
   return `<div class="card"><button class="lnk u2" data-afgback>${LG("← ކްލާސްތަކަށް","← All Classes")}</button><h2 class="h" style="margin:6px 0 10px;font-size:20px">${esc(clsName(AFL.g))}</h2><div class="rccls">${L.map(([x,n])=>{const adm=ME&&ME.admin;return `<div class="afcw${adm&&!x.active?" off":""}">${aflCardH(n,esc(aflSubT(x.subject)),x,"",`data-afpick="${n}"`)}${adm?`<label class="afact"><input type="checkbox" data-afact="${n}"${x.active?" checked":""}> <span>${x.active?LG("ޓީޗަރުންނަށް ފެންނާނެ","Active for Teachers"):LG("ޓީޗަރުންނަށް ނުފެނޭ – އެކްޓިވް ކުރޭ","Off – tick to activate for teachers")}</span></label>`:""}</div>`;}).join("")}</div></div>`;}
 function aflView(){const c=AFL.cur,D=AFL.data;if(!c)return aflCards();
   const sel=`<button class="lnk u2" data-afback>${LG("← ސަބްޖެކްޓްތަކަށް","← Subjects")}</button><h3 class="h afh">${aflCls(c)}</h3>${ME&&ME.admin?`<div class="afimp"><button type="button" class="btn ghost" data-afimp>⬆ ${LG("އެކްސެލް އަޕްލޯޑް","Import Excel")}</button><input type="file" id="afimpf" accept=".xlsx,.xlsm" hidden></div>`:""}`;
-  const seg=`<div class="ctseg afseg">${[["sheet","ސްކޯ ޝީޓް","Score Sheet"],["ind","އައުޓްކަމް އަދި އިންޑިކޭޓަރ","Outcomes & Indicators"],["paper","ދަރިވަރުގެ ޕޭޕަރ","Student Paper"]].map(([k,dv,en])=>`<button type="button" class="${AFL.view===k?"on":""}" data-afv="${k}">${LG(dv,en)}</button>`).join("")}</div>`;
+  const seg=`<div class="ctseg afseg">${[["sheet","ސްކޯ ޝީޓް","Score Sheet"],["ind","އައުޓްކަމް އަދި އިންޑިކޭޓަރ","Outcomes & Indicators"],["res","އައުޓްކަމް ނަތީޖާ","Outcome Results"],["paper","ދަރިވަރުގެ ޕޭޕަރ","Student Paper"]].map(([k,dv,en])=>`<button type="button" class="${AFL.view===k?"on":""}" data-afv="${k}">${LG(dv,en)}</button>`).join("")}</div>`;
   let body;
   if(!D)body=`<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skl ub"></i><i class="skb"></i><i class="skb"></i></div>`;
   else if(D.err)body=`<div class="card"><p class="msg err">${esc(D.err)}</p></div>`;
-  else body=AFL.view==="ind"?aflInd(D):AFL.view==="paper"?aflPaper(D):aflSheet(D);
+  else body=AFL.view==="ind"?aflInd(D):AFL.view==="res"?aflRes(D):AFL.view==="paper"?aflPaper(D):aflSheet(D);
   return `<div class="card afhd">${sel}${D&&!D.err&&D.indicators.length?aflUse(D):""}${seg}</div>${body}`;}
 /* ---------- Score sheet ---------- */
 function aflSheet(D){const I=D.indicators,S=D.students;
@@ -55,6 +55,31 @@ function aflPc(){const n=Object.keys(AFL.pend).length;return n?(LANG==="en"?`${n
 function aflDet(D){const x=D.indicators.find(y=>y.id===AFL.sel);if(!x)return `<p class="pct">${LG("އިންޑިކޭޓަރެއްގެ ކޯޑު ޓެޕްކޮށް ތަފްސީލު ބައްލަވާ.","Tap an indicator code to read it.")}</p>`;
   const k=D.students.map(s=>AFL.sc[x.id+"|"+s.id]).filter(Boolean);
   return `<div class="afdt"><b>${esc(x.code)} ${esc(x.letter)}</b> <small>${esc(x.strand||"")}${x.sub?" · "+esc(x.sub):""}</small><p dir="auto" class="${aflTh(x.outcome).trim()}">${esc(x.outcome)}</p><p dir="auto" class="${aflTh(x.text).trim()}"><em>${esc(x.text)}</em></p></div>`;}
+/* ---------- Outcome results: indicator-based scoring (FA 3, MA 2, A 1; NA and blank excluded; FA from 85%, MA from 60%) ---------- */
+const AFM={"Fully Achieved":3,"Mostly Achieved":2,"Achieving":1},AFT=[[85,"FA","f"],[60,"MA","m"],[0,"A","a"]];
+const aflLv=p=>p==null?["NA","n"]:AFT.find(y=>p>=y[0]).slice(1);
+const aflPct=p=>p==null?"—":(Math.round(p*10)/10)+"%";
+function aflCalc(L,sid){let e=0,n=0;L.forEach(x=>{const m=AFM[aflEff(x.id,sid)];if(m){e+=m;n++;}});const pct=n?e*100/(n*3):null,t=aflLv(pct);
+  return {e,max:n*3,n,pct,cov:L.length?n*100/L.length:0,lv:t[0],cl:t[1]};}
+const aflLvP=(r)=>`<i class="afp ${r.cl}">${r.lv}${r.n&&r.cov<100?"*":""}</i>`;
+function aflRes(D){const I=D.indicators,S=D.students;
+  if(!I.length)return `<div class="card"><p class="pct">${LG("އިންޑިކޭޓަރު ނެތް","No indicators yet.")}</p></div>`;
+  if(!S.length)return `<div class="card"><p class="pct">${LG("ކްލާހުގައި ދަރިވަރުން ނެތް.","No students in this class.")}</p></div>`;
+  const oc=[...new Set(I.map(x=>x.code))],G={};I.forEach(x=>{(G[x.code]=G[x.code]||[]).push(x);});
+  const M=S.map(s=>{const o=oc.map(c=>aflCalc(G[c],s.id)),as=o.filter(r=>r.n),pct=as.length?as.reduce((a,r)=>a+r.pct,0)/as.length:null,n=o.reduce((a,r)=>a+r.n,0),t=aflLv(pct);
+    return {s,o,all:{pct,n,cov:n*100/I.length,lv:t[0],cl:t[1]}};});
+  const rows=M.map((m,k)=>`<tr><th class="afst"><span class="num">${k+1}</span> ${esc(NM(m.s.name_dv,m.s.name_en))}</th><td class="afra">${aflLvP(m.all)}<small class="num">${aflPct(m.all.pct)} · ${Math.round(m.all.cov)}%</small></td>${m.o.map(r=>`<td>${aflLvP(r)}<small class="num">${r.n?`${r.e}/${r.max} · ${aflPct(r.pct)}`:"—"}</small></td>`).join("")}</tr>`).join("");
+  const sum=oc.map((c,j)=>{const R=M.map(m=>m.o[j]),as=R.filter(r=>r.n),avg=as.length?as.reduce((a,r)=>a+r.pct,0)/as.length:null,cov=R.reduce((a,r)=>a+r.cov,0)/R.length,k=l=>R.filter(r=>r.lv===l).length,st=!as.length?["a","Not Yet Assessed"]:cov<100?["m","Partially Assessed"]:["f","Complete"];
+    return `<tr><th class="afst">${esc(c)}</th><td class="afro" dir="auto">${esc((G[c][0].outcome||"").replace(/^[A-Z]+\d+\s*:\s*/,""))}</td><td class="num">${G[c].length}</td><td class="num">${as.length}</td><td class="num">${aflPct(avg)}</td><td class="num">${Math.round(cov)}%</td><td class="num">${k("FA")}</td><td class="num">${k("MA")}</td><td class="num">${k("A")}</td><td class="num">${k("NA")}</td><td><i class="afp ${st[0]}">${st[1]}</i></td></tr>`;}).join("");
+  const as=M.filter(m=>m.all.pct!=null),cavg=as.length?as.reduce((a,m)=>a+m.all.pct,0)/as.length:null,ccov=M.reduce((a,m)=>a+m.all.cov,0)/M.length,st=(n,l)=>`<div class="afus"><b class="num">${n}</b><small>${l}</small></div>`;
+  return `<div class="card aftc"><div class="afuss afr4">${st(S.length,LG("ދަރިވަރުން","Students"))}${st(aflPct(cavg),"Class Average")}${st(Math.round(ccov)+"%","Coverage")}${st(oc.length,LG("އައުޓްކަމް","Outcomes"))}</div>
+    <div class="aflg"><span>FA 3 · MA 2 · A 1 · NA ${LANG==="en"?"excluded":"—"}.</span><span>${AFT.map(t=>`<i class="afp ${t[2]}">${t[1]}</i> ${t[0]?"≥ "+t[0]+"%":"< 60%"}`).join(" ")}</span><span>* = ${LANG==="en"?"provisional (coverage below 100%)":"Provisional"}</span></div>
+    ${Object.keys(AFL.pend).length?`<p class="afwarn">${LG("ސޭވްނުކުރެވޭ ބަދަލުތައް ހިމެނިފައި","Includes unsaved changes from the score sheet.")}</p>`:""}
+    <h4 class="h afrh">${LG("ދަރިވަރުންގެ ނަތީޖާ","Student Results")}</h4>
+    <div class="aftw"><table class="aft afr"><thead><tr><th class="afst afcorner">${LG("ދަރިވަރު","Student")}</th><th class="afra">Overall<small>Score · Coverage</small></th>${oc.map(c=>`<th title="${esc(G[c][0].outcome||"")}">${esc(c)}<small>Marks · Score</small></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    <h4 class="h afrh">${LG("ކްލާސް ސަމަރީ","Class Summary")}</h4>
+    <div class="aftw"><table class="aft afr"><thead><tr><th class="afst afcorner">Code</th><th>${LG("އައުޓްކަމް","Outcome")}</th><th>Indicators</th><th>Students Assessed</th><th>Class Average</th><th>Coverage</th><th>FA</th><th>MA</th><th>A</th><th>NA</th><th>Status</th></tr></thead><tbody>${sum}</tbody></table></div>
+    <p class="pct afrn">${LANG==="en"?"Proposed internal scoring model. The marks and thresholds are not official Ministry requirements.":"Proposed internal scoring model."}</p></div>`;}
 /* ---------- Outcomes & indicators ---------- */
 function aflInd(D){const I=D.indicators,g={};I.forEach(x=>{const s=x.strand||"—";(g[s]=g[s]||{});(g[s][x.code]=g[s][x.code]||[]).push(x);});
   const list=Object.keys(g).map(s=>`<div class="afstr"><h4 class="h">${esc(s)}</h4>${Object.keys(g[s]).map(c=>{const L=g[s][c];return `<div class="afout"><div class="afoh"><b>${esc(c)}</b><span dir="auto" class="${aflTh(L[0].outcome).trim()}">${esc((L[0].outcome||"").replace(/^[A-Z]+\d+\s*:\s*/,""))}</span></div>
