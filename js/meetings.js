@@ -405,7 +405,9 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   const dtx=`${B.length?`<div class="dtlv">${B.slice(0,3).map(b=>`<span><b class="num">${dnum(Math.max(0,b.allow-b.used))}</b> ${esc(b.short||NM(b.name_dv,b.name_en))}</span>`).join("")}</div>`:""}
     <div class="dtact"><button type="button" class="btn sm" data-tab="myleave">${LG("ޗުއްޓީއަށް އެދުން","Request Leave")}</button><button type="button" class="btn ghost sm" data-myman>${LG("މެނުއަލް ރިކުއެސްޓް","Manual Request")}</button></div>`;
   const T2=T.filter(x=>x.indexOf('data-tab="mark"')<0&&x.indexOf("dtask ok")<0);
-  return `${dashToday(dtx)}${T2.length?`<div class="card dcard dtop"><div class="dtasks">${T2.join("")}</div></div>`:""}${dashTT()}<div class="dhtod">${dtod}</div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
+  const ttl=((ME&&ME.staff&&ME.staff.title_en)||"").toLowerCase(),isPrin=((ME&&ME.staff&&ME.staff.role)||"").toLowerCase()==="principal"||(/principal|head of school/.test(ttl)&&!/deputy|vice|assistant/.test(ttl));
+  const pq=isPrin?`<div class="card pquote" dir="rtl" lang="dv"><p>މުހިންމު މީހަކަށް ނުވިޔަސް<br>ދިރިދެމިހުރިކަން ކަށަވަރުވާ ވަރުގެ ކަމެއް<br>ކޮންމެ ދުވަހަކުވެސް ކުރަން ވާނެއެވެ.</p></div>`:"";
+  return `${pq}${dashToday(dtx)}${T2.length?`<div class="card dcard dtop"><div class="dtasks">${T2.join("")}</div></div>`:""}${dashTT()}<div class="dhtod">${dtod}</div><div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
   const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard uz"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
