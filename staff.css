@@ -1832,11 +1832,8 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 @media(min-width:900px) and (max-width:1180px){.dash .hero{grid-template-columns:minmax(0,1fr) minmax(300px,420px);grid-template-areas:"top lv" "act lv" "card card"}.dash .hero .hcbx{grid-template-columns:minmax(0,2.4fr) minmax(0,4fr)}.dash .hero .hcxc b{font-size:20px}.dash .hero .hca .hc b{font-size:26px}}
 @media(min-width:900px){.dash .hero .hca .hcf{justify-content:center;gap:18px}}
 
-/* principal dashboard quote */
-.dash .pquote{background:#F3F3F0;border:1px solid #E5E5E0;border-radius:18px;padding:26px 18px;margin:0 0 12px;text-align:center;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-.dash .pquote p,.dash .pquote p *{font-family:"Exo 2",sans-serif!important}
-.dash .pquote p{margin:0;font-size:26px;line-height:1.5;color:#111;font-weight:300}
-.dash .pquote mark{background:#000;color:#fff;padding:2px 8px;font-weight:300}
-.dash .pquote p b{color:#E50000;font-weight:600!important}
-.dash .pquote small{display:block;margin-top:14px;font-size:11px;color:#9CA3AF;font-family:"Exo 2",sans-serif!important}
-@media(max-width:600px){.dash .pquote{padding:20px 12px}.dash .pquote p{font-size:20px}}
+/* principal dashboard quote (under the greeting) */
+.dash .hero .hrdt .pquote{margin:8px 0 0;font-size:15px;line-height:1.7;color:#fff;font-weight:400;text-align:start;unicode-bidi:plaintext}
+.dash .hero .hrdt .pquote,.dash .hero .hrdt .pquote *{font-family:"Exo 2",sans-serif!important}
+.dash .hero .hrdt .pquote mark{background:#fff;color:#7F1519;padding:1px 6px;border-radius:3px;font-weight:600}
+.dash .hero .hrdt .pquote b{color:#FFD166;font-weight:700!important;font-size:inherit;line-height:inherit;display:inline}
