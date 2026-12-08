@@ -1779,3 +1779,9 @@ html[lang=dv] .hcxc small{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:
 .caba{margin-top:12px;padding-top:10px;border-top:1px solid #E5E7EB;display:flex;flex-direction:column;gap:6px}.caba>small{font-size:13px;color:#64748B}
 .cabar{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:1.6;color:#111827}.cabar b{flex:none;font-size:12px;font-weight:700;background:#FEF3C7;color:#92400E;border-radius:8px;padding:1px 8px}.cabar span{min-width:0}
 html[lang=dv] .caba>small,html[lang=dv] .cabar b{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}html[lang=dv] .cabar span{font-family:Faruma,ExoL,sans-serif}
+.armm{margin-top:14px;display:flex;flex-direction:column;gap:6px}.armm>label{font-weight:600;font-size:14px}
+.armm textarea{width:100%;border:1px solid #CBD5E1;border-radius:12px;padding:10px 12px;font:500 14px/1.5 "Exo 2",Faruma,sans-serif;resize:vertical;background:#fff}
+.armm code{background:#F1F5F9;border-radius:6px;padding:1px 6px;font-size:12.5px;direction:ltr;display:inline-block}
+.armpv{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:14px;padding:10px 14px;max-width:420px}.armpv small{color:#15803D;font-weight:600;font-size:12px}.armpv p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#0F172A;white-space:pre-wrap;direction:ltr;text-align:left}
+.armt{margin-top:6px}.armt input{border:1px solid #CBD5E1;border-radius:10px;padding:6px 10px;width:120px;font:500 14px "Exo 2",sans-serif}
+html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400}
