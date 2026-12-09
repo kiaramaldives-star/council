@@ -2070,3 +2070,18 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .afro [data-afcell]{cursor:default}
 .afro input[data-afdate]{pointer-events:none;background:transparent}
 .afro .aflg>span:first-child{display:none}
+
+/* Remote check in (home) */
+.rci .rcih{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px}
+.rci .rcih h3{margin:0 0 2px;font-size:18px}
+.rci .rcih small{color:var(--muted);font-size:13px}
+.rci .rcia{display:flex;align-items:center;gap:10px}
+.rci .rcis{border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;background:var(--g100,#F3F4F6);color:var(--muted)}
+.rci .rcis.on{background:#DCFCE7;color:#166534}
+.rci .rcib{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rci .rcib .btn{width:100%;gap:8px}
+.rci .rcib .rciin{background:#15803D}
+.rci .rcit{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.rci .rcit .rm{color:#8E0B22;font-weight:700}
+.rci .rcin{margin:12px 0 0;color:var(--muted);font-size:14px}
+.rci .msg{margin-top:10px}
