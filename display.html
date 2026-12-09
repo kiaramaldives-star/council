@@ -15,7 +15,7 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--txt);font-family:"Exo 2",system-ui,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 body.idle{cursor:none}
 .num{font-variant-numeric:tabular-nums}
-.wrap{height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*.9)}
+.wrap{height:100vh;display:grid;grid-template-rows:auto 1fr auto auto;gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*.9)}
 /* header */
 header{display:flex;align-items:center;gap:calc(var(--u)*1.2);border-bottom:2px solid var(--maroon);padding-bottom:calc(var(--u)*1.1)}
 header img{width:calc(var(--u)*5.2);height:calc(var(--u)*5.2);object-fit:contain}
@@ -39,15 +39,15 @@ h2 i{margin-left:auto;font-style:normal;letter-spacing:0;text-transform:none;fon
 .cl{border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.9) calc(var(--u)*1);background:var(--panel2);border:2px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .cl h3{margin:0;font-size:calc(var(--u)*1.7);font-weight:800;line-height:1.1}
 .cl small{color:var(--mut);font-size:calc(var(--u)*.95);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cl .big{margin-top:auto;font-size:calc(var(--u)*3.4);font-weight:800;line-height:1}
+.cl .big{margin-top:auto;font-size:calc(var(--u)*3);font-weight:800;line-height:1}
 .cl .big em{font-style:normal;font-size:.5em;color:var(--mut);font-weight:700}
-.cl .st{font-size:calc(var(--u)*1.05);font-weight:700;margin-top:calc(var(--u)*.3)}
+.cl .st{font-size:calc(var(--u)*1.05);font-weight:700;margin-top:calc(var(--u)*.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cl .bar{height:calc(var(--u)*.5);border-radius:99px;background:#0003;margin-top:calc(var(--u)*.6);overflow:hidden}
 .cl .bar i{display:block;height:100%;border-radius:99px;background:currentColor}
 .cl.ok{background:var(--okbg);border-color:#1E7A45}.cl.ok .st,.cl.ok .bar{color:var(--ok)}
 .cl.warn{background:var(--warnbg);border-color:#9A6A0B}.cl.warn .st,.cl.warn .bar{color:var(--warn)}
-.cl.no{background:var(--badbg);border-color:#B4232F}.cl.no .st{color:var(--bad)}.cl.no .big{font-size:calc(var(--u)*2.1);color:var(--bad)}
-.cl.off .big{font-size:calc(var(--u)*2.1);color:var(--mut)}.cl.off .st{color:var(--mut)}
+.cl.no{background:var(--badbg);border-color:#B4232F}.cl.no .st{color:var(--bad)}.cl.no .big{font-size:calc(var(--u)*1.9);color:var(--bad)}
+.cl.off .big{font-size:calc(var(--u)*1.9);color:var(--mut)}.cl.off .st{color:var(--mut)}
 /* staff */
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.8);margin-bottom:calc(var(--u)*1)}
 .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.8) calc(var(--u)*1)}
@@ -80,12 +80,24 @@ h2 i{margin-left:auto;font-style:normal;letter-spacing:0;text-transform:none;fon
 .rc.new{animation:pop 2.4s ease-out}
 @keyframes pop{0%{background:#7A0A1E;border-color:var(--red);transform:scale(1.02)}100%{background:var(--panel2);border-color:var(--line);transform:none}}
 .empty{color:var(--mut);font-size:calc(var(--u)*1.2);margin:auto;text-align:center}
+/* last month's 100% attendance */
+.pf{display:flex;align-items:center;gap:calc(var(--u)*1.2);background:linear-gradient(90deg,#3A2A06,#1F1B10 55%,var(--panel));border:1px solid #8A6A12;border-radius:calc(var(--u)*1.3);padding:calc(var(--u)*.8) calc(var(--u)*1.2);min-width:0}
+.pf[hidden]{display:none}
+.pf .pft{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--u)*.9)}
+.pf .pft svg{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2);color:#FBBF24}
+.pf .pft b{display:block;font-size:calc(var(--u)*1.7);font-weight:800;color:#FDE68A;line-height:1.1;white-space:nowrap}
+.pf .pft small{display:block;color:#D6C48A;font-size:calc(var(--u)*1.05);font-weight:700;white-space:nowrap}
+.pf .pfl{flex:1;display:flex;gap:calc(var(--u)*.7);min-width:0}
+.pf .pp{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:calc(var(--u)*.5);background:#0006;border:1px solid #6B5310;border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*.7) calc(var(--u)*.3) calc(var(--u)*.3)}
+.pf .pp .av{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);background-color:#4A3A0C;color:#FDE68A}
+.pf .pp b{font-size:calc(var(--u)*.95);font-weight:700;line-height:1.12;min-width:0;flex:1}.pf .pp b i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf.many .pp b{display:none}.pf.many .pp{flex:0 0 auto;padding:calc(var(--u)*.3)}
 footer{display:flex;justify-content:space-between;color:var(--mut);font-size:calc(var(--u)*.95);font-weight:600}
 footer .bad{color:var(--bad)}
 /* gate */
 .gate{height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
 .gate div{max-width:560px}.gate img{width:96px}.gate h1{font-size:28px;margin:16px 0 8px}.gate p{color:var(--mut);font-size:17px;line-height:1.5}
-@media(max-width:900px){body{overflow:auto}.wrap{height:auto;min-height:100vh}main{grid-template-columns:1fr}.cls{grid-template-columns:repeat(2,1fr)}:root{--u:11px}.clock{font-size:44px}}
+@media(max-width:900px){.pf{flex-direction:column;align-items:flex-start}.pf .pfl{flex-wrap:wrap}.pf .pp{flex:0 0 auto}body{overflow:auto}.wrap{height:auto;min-height:100vh}main{grid-template-columns:1fr}.cls{grid-template-columns:repeat(2,1fr)}:root{--u:11px}.clock{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.rc.new{animation:none}}
 </style>
 </head>
@@ -119,6 +131,7 @@ function build(){BUILT=true;$("#app").innerHTML=`<div class="wrap"><header><img 
   <main><section><h2>Class Attendance <i id="clsN"></i></h2><div class="cls" id="cls"></div></section>
   <section><h2>Staff Today</h2><div class="kpis" id="kpis"></div><div class="stf" id="stf"></div></section>
   <section><h2>Recent Check-ins</h2><div class="rec" id="rec"></div></section></main>
+  <div class="pf" id="pf" hidden></div>
   <footer><span id="upd"></span><span>Kon'dey School Portal</span></footer></div>`;
   $("#fs").addEventListener("click",()=>{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);});tick();}
 function draw(){if(!BUILT)build();const wd=new Date(D.date+"T00:00:00").getDay(),weekend=wd===5||wd===6;
@@ -127,7 +140,7 @@ function draw(){if(!BUILT)build();const wd=new Date(D.date+"T00:00:00").getDay()
   $("#cls").innerHTML=C.map(c=>{const n=+c.marked||0,p=+c.present||0,tot=n||+c.total||0;
     if(!n)return `<div class="cl ${weekend?"off":"no"}"><h3>${esc(c.class_en)}</h3><small>${esc(c.teacher_en||"")}</small><div class="big">${weekend?"No school":"Not marked"}</div><div class="st">${+c.total||0} students</div></div>`;
     const pc=Math.round(p*100/n),full=p===n;
-    return `<div class="cl ${full?"ok":"warn"}"><h3>${esc(c.class_en)}</h3><small>${esc(c.teacher_en||"")}</small><div class="big num">${p}<em>/${tot}</em></div><div class="st">${pc}% present${+c.absent?` · ${c.absent} absent`:""}${+c.late?` · ${c.late} late`:""}</div><div class="bar"><i style="width:${pc}%"></i></div></div>`;}).join("")||`<p class="empty">No classes</p>`;
+    return `<div class="cl ${full?"ok":"warn"}"><h3>${esc(c.class_en)}</h3><small>${esc(c.teacher_en||"")}</small><div class="big num">${p}<em>/${tot}</em></div><div class="st">${pc}%${+c.absent||+c.late?"":" present"}${+c.absent?` · ${c.absent} absent`:""}${+c.late?` · ${c.late} late`:""}</div><div class="bar"><i style="width:${pc}%"></i></div></div>`;}).join("")||`<p class="empty">No classes</p>`;
   /* staff */
   const S=(D.staff||[]).slice(),T=S.filter(x=>x.teacher),inn=x=>!!x.first_in,k=(v,t,l,c)=>`<div class="kpi ${c||""}"><b class="num">${v}${t!=null?`<em>/${t}</em>`:""}</b><span>${l}</span></div>`;
   $("#kpis").innerHTML=k(T.filter(inn).length,T.length,"Teachers present","t")+k(S.filter(inn).length,S.length,"All staff present")+k(S.filter(x=>x.on_leave&&!inn(x)).length,null,"On leave");
@@ -137,7 +150,11 @@ function draw(){if(!BUILT)build();const wd=new Date(D.date+"T00:00:00").getDay()
     return `<div class="sp ${cls}">${av(x)}<div class="nm"><b>${esc(short(x.name_en))}</b><small>${out?`Checked out ${tm(x.last_out)}`:esc(x.title_en||"")}</small></div><span class="tm num">${t}</span></div>`;}).join("");
   /* recent check-ins, newest first; a new one flashes */
   const R=D.recent||[],ids=R.map(r=>r.name_en+"|"+r.t),fresh=SEEN?ids.filter(i=>!SEEN.has(i)):[];SEEN=new Set(ids);
-  $("#rec").innerHTML=R.slice(0,8).map(r=>`<div class="rc${fresh.includes(r.name_en+"|"+r.t)?" new":""}">${av(r)}<div class="nm"><b>${esc(short(r.name_en))}</b><small><span class="chip ${r.io==="out"?"out":"in"}">${r.io==="out"?"OUT":"IN"}</span>${esc(r.dev||"")}</small></div><span class="tm num">${tm(r.t)}</span></div>`).join("")||`<p class="empty">No check-ins yet today</p>`;
+  $("#rec").innerHTML=R.slice(0,7).map(r=>`<div class="rc${fresh.includes(r.name_en+"|"+r.t)?" new":""}">${av(r)}<div class="nm"><b>${esc(short(r.name_en))}</b><small><span class="chip ${r.io==="out"?"out":"in"}">${r.io==="out"?"OUT":"IN"}</span>${esc(r.dev||"")}</small></div><span class="tm num">${tm(r.t)}</span></div>`).join("")||`<p class="empty">No check-ins yet today</p>`;
+  /* last month's 100% attendance (the list the portal works out for the home page) */
+  const PF=D.perfect,pf=$("#pf"),PN=(PF&&PF.names)||[];
+  if(!PN.length){pf.hidden=true;pf.innerHTML="";}else{const d=new Date(+PF.month.slice(0,4),+PF.month.slice(5,7)-1,1),mn=d.toLocaleDateString("en-GB",{month:"long",year:"numeric"});pf.hidden=false;pf.className="pf"+(PN.length>10?" many":"");
+    pf.innerHTML=`<div class="pft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><div><b>100% Attendance</b><small>${esc(mn)} · ${PN.length} staff</small></div></div><div class="pfl">${PN.map(x=>`<span class="pp" title="${esc(x.name_en)}">${av(x)}<b>${short(x.name_en).split(" ").map(w=>`<i>${esc(w)}</i>`).join("")}</b></span>`).join("")}</div>`;}
   foot();}
 function foot(){const u=$("#upd");if(!u)return;u.innerHTML=ERR?`<span class="bad">Connection problem. Showing the last data from ${LAST?tm(LAST+OFF):"—"}. Retrying…</span>`:`Updated ${LAST?new Date(LAST+OFF).toLocaleTimeString("en-GB",{timeZone:TZ}):""} · refreshes every 30 seconds`;}
 function tick(){const c=$("#clock");if(!c)return;const n=now(),hm=n.toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}),s=n.toLocaleTimeString("en-GB",{timeZone:TZ,second:"2-digit"}).padStart(2,"0");
