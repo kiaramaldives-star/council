@@ -112,7 +112,7 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
     const ks=["quran","islam","dhivehi","english","maths","science","social","hpe","arts","business"].filter(k=>filled(k)||(k!=="quran"&&k!=="business"));
     const est=k=>{const c=String(d[k+"_comment"]||""),lines=Math.max(1,c.split("\n").reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/(/[\u0780-\u07BF]/.test(l)?105:125))),0));return 16+lines*6.3+(CMAP[k]?8:0);};
     const packs=[];let cur=[],h=0;ks.forEach(k=>{const e=est(k);if(cur.length&&h+e>(packs.length?228:218)){packs.push(cur);cur=[];h=0;}cur.push(k);h+=e;});if(cur.length)packs.push(cur);
-    const legend=`<div class="legend"><span><i class="fa"></i>FA · Fully achieved · ފުރިހަމައަށް ހާސިލްވި</span><span><i class="ma"></i>MA · Mostly achieved · ގިނަބައެއް ހާސިލްވި</span><span><i class="a"></i>A · Achieving · ހާސިލްވަމުން އަންނަ</span></div>`;
+    const legend=`<div class="legend"><span><i class="fa"></i>FA · Fully achieved · <span class="lv">ފުރިހަމައަށް ހާސިލްވި</span></span><span><i class="ma"></i>MA · Mostly achieved · <span class="lv">ގިނަބައެއް ހާސިލްވި</span></span><span><i class="a"></i>A · Achieving · <span class="lv">ހާސިލްވަމުން އަންނަ</span></span></div>`;
     const lkey=`<div class="lkey"><b>Competency levels:</b> <span class="l4">Exceeding</span><span class="l3">Proficient</span><span class="l2">Developing</span><span class="l1">Need Support</span></div>`;
     const subPages=packs.map((pk,i)=>`${sec(i?"Subject Teachers' Feedback (continued)":"Subject Teachers' Feedback","މާއްދާ ޓީޗަރުންގެ ބަޔާން")}${i?"":legend}${pk.map(subj).join("")}${i===packs.length-1?lkey:""}`);
     const ex=EXTRA.filter(([k])=>d[k]);
@@ -156,7 +156,7 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
   .tile{border:1px solid var(--ln);border-radius:8px;padding:9px 8px;text-align:center;background:var(--bg)}.tile b{display:block;font-size:19pt;font-weight:800;line-height:1.1}.tile span{display:block;font-size:8pt;color:var(--mu);font-weight:600}.tile .tn{font-size:8.5pt;font-weight:400}
   .tile.g b{color:#15803D}.tile.r b{color:#DC2626}.tile.a b{color:#D97706}
   .meter{margin-top:8px}.ml{display:flex;justify-content:space-between;font-size:9pt;color:var(--mu);font-weight:600}.ml .mlv{font-family:Waheed,Faruma,sans-serif;font-weight:400;font-size:10.5pt;direction:rtl;unicode-bidi:isolate}.ml b{color:#15803D;font-size:11pt}.mb{height:8px;border-radius:99px;background:#F3F4F6;overflow:hidden;margin-top:4px}.mb i{display:block;height:100%;background:linear-gradient(90deg,#16A34A,#22C55E)}
-  .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:8pt;color:var(--mu);margin:-1mm 0 3mm}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:8pt;color:var(--mu);margin:-1mm 0 3mm}.legend .lv{font-family:Waheed,Faruma,sans-serif;font-weight:400;font-size:9.5pt;direction:rtl;unicode-bidi:isolate}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
   i.fa,.bar3 .fa{background:#16A34A}i.ma,.bar3 .ma{background:#F59E0B}i.a,.bar3 .a{background:#94A3B8}
   .sj{border:1px solid var(--ln);border-radius:8px;margin-bottom:3mm;overflow:hidden;break-inside:avoid}
   .sjh{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);padding:6px 10px;border-bottom:1px solid var(--ln)}
