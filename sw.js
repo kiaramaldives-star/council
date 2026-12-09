@@ -1,5 +1,5 @@
 /* KS Portal service worker: push notifications + offline app shell */
-const CV="ksp-v187",IMG="kspimg-v1";
+const CV="ksp-v188",IMG="kspimg-v1";
 const SHELL=["/staff.html","/staff.css","/staff-utils.css","/staff.js","/js/uniform.js","/js/holidays.js","/js/payslips.js","/js/people.js","/js/meetings.js","/js/admin.js","/js/reports.js","/js/cdcbmi.js","/js/timetable.js","/js/attendance.js","/js/afl.js","/js/events.js","/js/a11y.js","/logo-white.png","/logo-black.png","/favicon.png","/icon-192.png","/Exo2-VariableFont_wght.woff2","/MV_A_Waheed_Bold.woff2"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CV).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))));});
 self.addEventListener("activate",e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(k=>Promise.all(k.filter(x=>x!==CV&&x.indexOf("ksp-")===0).map(x=>caches.delete(x))))])));
