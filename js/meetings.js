@@ -509,7 +509,8 @@ function arStuHTML(D,L,T){T=T||{};const O=location.origin,CT=g=>(T.class_teacher
     <div class="meter"><div class="ml"><span>Attendance rate · <span class="tn">ޙާޒިރީގެ މިންވަރު</span></span><b class="${rc}">${r==null?"—":r+"%"}</b></div><div class="mb"><i class="${rc}" style="width:${Math.min(100,r||0)}%"></i></div></div>
     <h3>Absences and late arrivals <span class="tn">ޣައިރުޙާޒިރީގެ ތަފްސީލު</span></h3>
     <table><thead><tr><th style="width:9mm">#</th><th style="width:40mm">Date · <span class="tn">ތާރީޚު</span></th><th style="width:32mm">Type · <span class="tn">ބާވަތް</span></th><th>Reason · <span class="tn">ސަބަބު</span></th></tr></thead><tbody>${A.length?A.map((a,k)=>{const t=KT(a);return `<tr><td>${k+1}</td><td>${fd(a.date)}</td><td><span class="pill ${t[1]}">${t[0]}</span></td><td dir="auto">${esc(a.reason||"")}</td></tr>`;}).join(""):`<tr><td colspan="4" class="none">No absences or late arrivals in this period ✓</td></tr>`}</tbody></table>
-    <div class="sigs">${[["Class Teacher",CT(x.grade)],["Head of School",HS]].map(([t,n])=>`<div><i></i><b>${esc(n)||"&nbsp;"}</b><span>${t}</span></div>`).join("")}</div></section>`;}).join("");
+    <div class="sigs">${[["Class Teacher",CT(x.grade)],["Head of School",HS]].map(([t,n])=>`<div><i></i><b>${esc(n)||"&nbsp;"}</b><span>${t}</span></div>`).join("")}</div>
+    <p class="note">Generated on ${f2(todayMV())}</p></section>`;}).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Student attendance report</title><style>
   @font-face{font-family:Waheed;src:url("${O}/MV_A_Waheed_Bold.woff2") format("woff2"),url("${O}/MV_A_Waheed_Bold.ttf")}
   @font-face{font-family:"Exo 2";src:url("${O}/Exo2-VariableFont_wght.woff2") format("woff2");font-weight:100 900}
