@@ -2007,3 +2007,4 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .arsri small{color:var(--muted);white-space:nowrap}
 .arsri b{width:58px;text-align:end;font-size:13.5px}
 .arsri b.ok{color:#15803D}.arsri b.warn{color:#B45309}.arsri b.bad{color:#B91C1C}
+.arf .arbtns .btn{white-space:nowrap}
