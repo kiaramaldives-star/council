@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B1220">
+<title>Kon'dey School · Display</title>
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:"Exo 2";src:url("/Exo2-VariableFont_wght.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0B1220;--panel:#121B2E;--panel2:#18233A;--line:#24314D;--txt:#F1F5F9;--mut:#94A3B8;--red:#C8102E;--maroon:#8E0B22;--ok:#22C55E;--okbg:#0F2E1F;--warn:#F59E0B;--warnbg:#33260A;--bad:#F87171;--badbg:#3A1418;--u:clamp(8px,.9vw,18px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:"Exo 2",system-ui,Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+body.idle{cursor:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*.9)}
+/* header */
+header{display:flex;align-items:center;gap:calc(var(--u)*1.2);border-bottom:2px solid var(--maroon);padding-bottom:calc(var(--u)*1.1)}
+header img{width:calc(var(--u)*5.2);height:calc(var(--u)*5.2);object-fit:contain}
+.sch b{display:block;font-size:calc(var(--u)*2.7);font-weight:800;letter-spacing:.3px;line-height:1.1}
+.sch span{color:var(--mut);font-size:calc(var(--u)*1.15);font-weight:600}
+.now{margin-left:auto;text-align:right}
+.clock{font-size:calc(var(--u)*5.6);font-weight:800;line-height:1;letter-spacing:1px}
+.clock small{font-size:.45em;color:var(--mut);font-weight:700;margin-left:.25em}
+.date{color:var(--mut);font-size:calc(var(--u)*1.35);font-weight:600;margin-top:calc(var(--u)*.3)}
+.fs{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*1.2);font:700 calc(var(--u)*1.05) "Exo 2",sans-serif;cursor:pointer}
+.fs:hover,.fs:focus-visible{border-color:var(--red);outline:0}
+:fullscreen .fs{display:none}
+/* layout */
+main{display:grid;grid-template-columns:1.3fr 1.15fr .95fr;gap:calc(var(--u)*1.2);min-height:0}
+section{background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*1.3);padding:calc(var(--u)*1.2);display:flex;flex-direction:column;min-height:0;min-width:0}
+h2{margin:0 0 calc(var(--u)*.9);font-size:calc(var(--u)*1.35);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:.6em}
+h2::before{content:"";width:.28em;height:1.05em;border-radius:2px;background:var(--red)}
+h2 i{margin-left:auto;font-style:normal;letter-spacing:0;text-transform:none;font-weight:700;font-size:.9em;color:var(--txt)}
+/* classes */
+.cls{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:calc(var(--u)*.9);flex:1;min-height:0}
+.cl{border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.9) calc(var(--u)*1);background:var(--panel2);border:2px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.cl h3{margin:0;font-size:calc(var(--u)*1.7);font-weight:800;line-height:1.1}
+.cl small{color:var(--mut);font-size:calc(var(--u)*.95);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl .big{margin-top:auto;font-size:calc(var(--u)*3.4);font-weight:800;line-height:1}
+.cl .big em{font-style:normal;font-size:.5em;color:var(--mut);font-weight:700}
+.cl .st{font-size:calc(var(--u)*1.05);font-weight:700;margin-top:calc(var(--u)*.3)}
+.cl .bar{height:calc(var(--u)*.5);border-radius:99px;background:#0003;margin-top:calc(var(--u)*.6);overflow:hidden}
+.cl .bar i{display:block;height:100%;border-radius:99px;background:currentColor}
+.cl.ok{background:var(--okbg);border-color:#1E7A45}.cl.ok .st,.cl.ok .bar{color:var(--ok)}
+.cl.warn{background:var(--warnbg);border-color:#9A6A0B}.cl.warn .st,.cl.warn .bar{color:var(--warn)}
+.cl.no{background:var(--badbg);border-color:#B4232F}.cl.no .st{color:var(--bad)}.cl.no .big{font-size:calc(var(--u)*2.1);color:var(--bad)}
+.cl.off .big{font-size:calc(var(--u)*2.1);color:var(--mut)}.cl.off .st{color:var(--mut)}
+/* staff */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*.8);margin-bottom:calc(var(--u)*1)}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.8) calc(var(--u)*1)}
+.kpi b{display:block;font-size:calc(var(--u)*3);font-weight:800;line-height:1.05}
+.kpi b em{font-style:normal;font-size:.5em;color:var(--mut)}
+.kpi span{color:var(--mut);font-size:calc(var(--u)*1);font-weight:700}
+.kpi.t b{color:var(--ok)}
+.stf{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:calc(var(--u)*.55);flex:1;min-height:0}
+.sp{display:flex;align-items:center;gap:calc(var(--u)*.7);background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.35) calc(var(--u)*.7);min-width:0;min-height:0}
+.av{flex:0 0 auto;width:calc(var(--u)*2.7);height:calc(var(--u)*2.7);border-radius:50%;background:#24314D center/cover no-repeat;display:grid;place-items:center;font-weight:800;font-size:calc(var(--u)*1.05);color:var(--mut);overflow:hidden;position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp .nm{flex:1;min-width:0}
+.sp .nm b{display:block;font-size:calc(var(--u)*1.12);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .nm small{display:block;color:var(--mut);font-size:calc(var(--u)*.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .tm{font-size:calc(var(--u)*1.15);font-weight:800;white-space:nowrap}
+.sp.in{border-color:#1E7A45}.sp.in .tm{color:var(--ok)}
+.sp.out .tm{color:var(--mut)}
+.sp.lv .tm{color:var(--warn)}
+.sp.abs{opacity:.62}.sp.abs .tm{color:var(--bad)}
+/* recent */
+.rec{display:flex;flex-direction:column;gap:calc(var(--u)*.6);flex:1;min-height:0;overflow:hidden}
+.rc{flex:1 1 0;max-height:calc(var(--u)*6.4);display:flex;align-items:center;gap:calc(var(--u)*.8);background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.6) calc(var(--u)*.8);min-width:0}
+.rc .av{width:calc(var(--u)*3.3);height:calc(var(--u)*3.3)}
+.rc .nm{flex:1;min-width:0}
+.rc .nm b{display:block;font-size:calc(var(--u)*1.25);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc .nm small{color:var(--mut);font-size:calc(var(--u)*.95);font-weight:600}
+.rc .tm{font-size:calc(var(--u)*1.7);font-weight:800}
+.chip{display:inline-block;border-radius:999px;padding:.05em .7em;font-size:calc(var(--u)*.9);font-weight:800;margin-right:.5em}
+.chip.in{background:var(--okbg);color:var(--ok)}.chip.out{background:#2A2238;color:#C4B5FD}
+.rc.new{animation:pop 2.4s ease-out}
+@keyframes pop{0%{background:#7A0A1E;border-color:var(--red);transform:scale(1.02)}100%{background:var(--panel2);border-color:var(--line);transform:none}}
+.empty{color:var(--mut);font-size:calc(var(--u)*1.2);margin:auto;text-align:center}
+footer{display:flex;justify-content:space-between;color:var(--mut);font-size:calc(var(--u)*.95);font-weight:600}
+footer .bad{color:var(--bad)}
+/* gate */
+.gate{height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+.gate div{max-width:560px}.gate img{width:96px}.gate h1{font-size:28px;margin:16px 0 8px}.gate p{color:var(--mut);font-size:17px;line-height:1.5}
+@media(max-width:900px){body{overflow:auto}.wrap{height:auto;min-height:100vh}main{grid-template-columns:1fr}.cls{grid-template-columns:repeat(2,1fr)}:root{--u:11px}.clock{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.rc.new{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="gate"><div><img src="/logo-white.png" alt=""><h1>Loading…</h1></div></div></div>
+<script>
+"use strict";
+const SB_URL="https://tmjjrhdwuoencmtmolvs.supabase.co",SB_KEY="sb_publishable_BG4KiDiwGlQUmMb9vDqG2g_KvrRmhdx",TZ="Indian/Maldives",EVERY=30000;
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* the secret key comes in the link (#k=...) and is remembered on this screen, so a reload does not need the full link again */
+let KEY=(()=>{const m=(location.hash||"").match(/k=([A-Za-z0-9]+)/)||(location.search||"").match(/[?&]k=([A-Za-z0-9]+)/);let k=m?m[1]:"";
+  try{if(k)localStorage.setItem("ksDisplayKey",k);else k=localStorage.getItem("ksDisplayKey")||"";}catch(e){}
+  if(m&&history.replaceState)history.replaceState(null,"",location.pathname);return k;})();
+let D=null,OFF=0,ERR="",LAST=0,SEEN=null,BUILT=false;
+const now=()=>new Date(Date.now()+OFF);
+const tm=t=>new Date(t).toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
+const ini=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase();
+const av=x=>`<span class="av">${esc(ini(x.name_en))}${x.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span>`;
+const short=n=>{const p=String(n||"").trim().split(/\s+/);return p.length>2?p.slice(0,2).join(" "):p.join(" ");};
+function gate(t,p){BUILT=false;$("#app").innerHTML=`<div class="gate"><div><img src="/logo-white.png" alt=""><h1>${esc(t)}</h1><p>${esc(p||"")}</p></div></div>`;}
+async function load(){
+  if(!KEY){gate("Display link needed","Open the full display link given by the school admin on this screen. It is remembered after the first time.");return;}
+  try{const r=await fetch(SB_URL+"/rest/v1/rpc/display_board",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_key:KEY})});
+    const j=await r.json();if(!r.ok)throw new Error(j&&j.message||"Could not load");
+    D=j;OFF=new Date(j.now).getTime()-Date.now();ERR="";LAST=Date.now();draw();}
+  catch(e){ERR=e.message||String(e);if(/not valid/i.test(ERR)){try{localStorage.removeItem("ksDisplayKey");}catch(x){}KEY="";gate("This display link is not valid","Ask the school admin for the current display link.");return;}
+    if(!D)gate("Connecting…","Trying again in a few seconds.");else foot();}
+}
+function build(){BUILT=true;$("#app").innerHTML=`<div class="wrap"><header><img src="/logo-white.png" alt=""><div class="sch"><b>Kon'dey School</b><span>Ministry of Education, Higher Education and Skills Development</span></div>
+  <button type="button" class="fs" id="fs">Full screen</button><div class="now"><div class="clock num" id="clock"></div><div class="date" id="date"></div></div></header>
+  <main><section><h2>Class Attendance <i id="clsN"></i></h2><div class="cls" id="cls"></div></section>
+  <section><h2>Staff Today</h2><div class="kpis" id="kpis"></div><div class="stf" id="stf"></div></section>
+  <section><h2>Recent Check-ins</h2><div class="rec" id="rec"></div></section></main>
+  <footer><span id="upd"></span><span>Kon'dey School Portal</span></footer></div>`;
+  $("#fs").addEventListener("click",()=>{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);});tick();}
+function draw(){if(!BUILT)build();const wd=new Date(D.date+"T00:00:00").getDay(),weekend=wd===5||wd===6;
+  /* classes: red until marked; once marked green at 100% present, amber below (same rule as the portal home page) */
+  const C=D.classes||[],mk=C.filter(c=>+c.marked>0).length;$("#clsN").textContent=`${mk} of ${C.length} marked`;
+  $("#cls").innerHTML=C.map(c=>{const n=+c.marked||0,p=+c.present||0,tot=n||+c.total||0;
+    if(!n)return `<div class="cl ${weekend?"off":"no"}"><h3>${esc(c.class_en)}</h3><small>${esc(c.teacher_en||"")}</small><div class="big">${weekend?"No school":"Not marked"}</div><div class="st">${+c.total||0} students</div></div>`;
+    const pc=Math.round(p*100/n),full=p===n;
+    return `<div class="cl ${full?"ok":"warn"}"><h3>${esc(c.class_en)}</h3><small>${esc(c.teacher_en||"")}</small><div class="big num">${p}<em>/${tot}</em></div><div class="st">${pc}% present${+c.absent?` · ${c.absent} absent`:""}${+c.late?` · ${c.late} late`:""}</div><div class="bar"><i style="width:${pc}%"></i></div></div>`;}).join("")||`<p class="empty">No classes</p>`;
+  /* staff */
+  const S=(D.staff||[]).slice(),T=S.filter(x=>x.teacher),inn=x=>!!x.first_in,k=(v,t,l,c)=>`<div class="kpi ${c||""}"><b class="num">${v}${t!=null?`<em>/${t}</em>`:""}</b><span>${l}</span></div>`;
+  $("#kpis").innerHTML=k(T.filter(inn).length,T.length,"Teachers present","t")+k(S.filter(inn).length,S.length,"All staff present")+k(S.filter(x=>x.on_leave&&!inn(x)).length,null,"On leave");
+  S.sort((a,b)=>(inn(b)-inn(a))||(a.first_in&&b.first_in?(a.first_in<b.first_in?-1:1):0)||String(a.name_en).localeCompare(String(b.name_en)));
+  $("#stf").style.gridTemplateRows=`repeat(${Math.ceil(S.length/2)||1},1fr)`;
+  $("#stf").innerHTML=S.map(x=>{const out=inn(x)&&+x.n>1&&+x.n%2===0,cls=inn(x)?(out?"out":"in"):x.on_leave?"lv":"abs",t=inn(x)?tm(x.first_in):x.on_leave?"Leave":"—";
+    return `<div class="sp ${cls}">${av(x)}<div class="nm"><b>${esc(short(x.name_en))}</b><small>${out?`Checked out ${tm(x.last_out)}`:esc(x.title_en||"")}</small></div><span class="tm num">${t}</span></div>`;}).join("");
+  /* recent check-ins, newest first; a new one flashes */
+  const R=D.recent||[],ids=R.map(r=>r.name_en+"|"+r.t),fresh=SEEN?ids.filter(i=>!SEEN.has(i)):[];SEEN=new Set(ids);
+  $("#rec").innerHTML=R.slice(0,8).map(r=>`<div class="rc${fresh.includes(r.name_en+"|"+r.t)?" new":""}">${av(r)}<div class="nm"><b>${esc(short(r.name_en))}</b><small><span class="chip ${r.io==="out"?"out":"in"}">${r.io==="out"?"OUT":"IN"}</span>${esc(r.dev||"")}</small></div><span class="tm num">${tm(r.t)}</span></div>`).join("")||`<p class="empty">No check-ins yet today</p>`;
+  foot();}
+function foot(){const u=$("#upd");if(!u)return;u.innerHTML=ERR?`<span class="bad">Connection problem. Showing the last data from ${LAST?tm(LAST+OFF):"—"}. Retrying…</span>`:`Updated ${LAST?new Date(LAST+OFF).toLocaleTimeString("en-GB",{timeZone:TZ}):""} · refreshes every 30 seconds`;}
+function tick(){const c=$("#clock");if(!c)return;const n=now(),hm=n.toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}),s=n.toLocaleTimeString("en-GB",{timeZone:TZ,second:"2-digit"}).padStart(2,"0");
+  c.innerHTML=`${hm}<small>${s}</small>`;$("#date").textContent=n.toLocaleDateString("en-GB",{timeZone:TZ,weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+setInterval(tick,1000);setInterval(load,EVERY);load();
+/* keep the TV awake, hide the mouse pointer when idle, and reload a few times a day to pick up portal updates */
+let wl=null;async function wake(){try{if("wakeLock" in navigator&&document.visibilityState==="visible")wl=await navigator.wakeLock.request("screen");}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){wake();load();}});wake();
+let idle;const poke=()=>{document.body.classList.remove("idle");clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add("idle"),4000);};["mousemove","keydown","touchstart"].forEach(e=>addEventListener(e,poke,{passive:true}));poke();
+addEventListener("keydown",e=>{if(e.key==="f"||e.key==="F"){const el=document.documentElement;if(!document.fullscreenElement)(el.requestFullscreen||function(){}).call(el);}});
+setTimeout(()=>location.reload(),6*3600*1000);
+</script>
+</body>
+</html>

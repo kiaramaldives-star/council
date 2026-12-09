@@ -178,6 +178,40 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/display.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/display",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -188,6 +222,10 @@
     {
       "source": "/student",
       "destination": "/student.html"
+    },
+    {
+      "source": "/display",
+      "destination": "/display.html"
     }
   ],
   "redirects": [
