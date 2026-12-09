@@ -1988,3 +1988,12 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .afqa4 h4{margin:10px 0 5px}
 .afqfoot .afqsg{margin-top:12px}
 .afqa4 .afqt.afqsm td.afqx.afdv{font-size:13px;line-height:1.55}
+
+/* Attendance report: student report card */
+.arsr .arsrh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.arsr .arsrh h3{margin:0}
+.arsr .arsrr{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.arsr .arsrr label{flex:1 1 240px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.arsr .arsrr select{width:100%}
+.arsr .arbtns{display:flex;gap:8px;flex-wrap:wrap}
+.arsr .arsrr select{padding:9px 11px;border:1px solid var(--g300,#D1D5DB);border-radius:10px;font:600 14px "Exo 2",sans-serif;background:#fff}
