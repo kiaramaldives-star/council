@@ -2044,3 +2044,21 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .asrtm button.on{background:#8E0B22;border-color:#8E0B22;color:#fff}
 .asrc select{padding:8px 11px;border:1px solid var(--g300,#D1D5DB);border-radius:10px;font:600 14px "Exo 2",sans-serif;background:#fff;width:100%;box-sizing:border-box;color:var(--text,#111827)}
 .asrl .sk{padding:10px 0}
+
+/* Admin: add check in / check out */
+.apf .apfh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.apf .apfh h3{margin:0;font-size:18px}
+.apf .apfh small{color:var(--muted);font-size:13px}
+.apfr{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.apfr label,.apfr .apfk{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#64748B;flex:0 0 150px}
+.apfr label.apfs{flex:1 1 220px}
+.apfr label.apfn{flex:1 1 220px}
+.apfr .apfk{flex:0 0 230px}
+.apfr .apfk .ctseg{margin:0}
+.apfr .apfk .ctseg button{padding:8px 10px;font-size:14px}
+.apfr select,.apfr input{padding:9px 11px;border:1px solid var(--g300,#D1D5DB);border-radius:10px;font:600 14px "Exo 2",sans-serif;background:#fff;width:100%;box-sizing:border-box;color:var(--text,#111827)}
+.apfr .btn{white-space:nowrap}
+.apf .msg{margin-top:12px}
+.apq{border:1px solid var(--g300,#D1D5DB);background:#fff;color:var(--muted);border-radius:999px;padding:2px 10px;font:600 12px "Exo 2",sans-serif;cursor:pointer}
+.apq:hover{border-color:#8E0B22;color:#8E0B22}
+@media(max-width:560px){.apfr label,.apfr .apfk{flex:1 1 130px}.apfr label.apfs,.apfr label.apfn,.apfr .apfk{flex-basis:100%}.apfr .btn{width:100%}}
