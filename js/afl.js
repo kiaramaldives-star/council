@@ -161,14 +161,14 @@ function aflPaperHTML(D,ids){const O=location.origin,c=AFL.cur,col={"Fully Achie
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Student performance report</title><style>
   @font-face{font-family:Faruma;src:url("${O}/Faruma%20V2.0%20(official%20release).ttf")}
   .afdv{font-family:Faruma,sans-serif;direction:rtl;text-align:right;font-size:12pt;line-height:1.9}
-  @page{size:A4;margin:0}html,body{margin:0;background:#E5E7EB;font:10pt Arial,sans-serif;color:#111827}
+  @page{size:A4;margin:12mm 14mm}html,body{margin:0;background:#E5E7EB;font:10pt Arial,sans-serif;color:#111827}
   .bar{position:sticky;top:0;background:#8E0B22;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:600}.bar button{background:#fff;color:#8E0B22;border:0;border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer}
   .pg{background:#fff;width:210mm;min-height:297mm;box-sizing:border-box;margin:14px auto;padding:14mm 14mm 10mm;box-shadow:0 4px 20px rgba(0,0,0,.12)}
   header{display:flex;align-items:center;gap:12px;border-bottom:2px solid #8E0B22;padding-bottom:8px;margin-bottom:10px}header img{width:48px;height:48px}header div b{display:block;font-size:15pt}header div span{color:#6b7280}.rt{margin-inline-start:auto;font-weight:700;color:#8E0B22;text-transform:uppercase;letter-spacing:.06em;font-size:11pt}
   table{width:100%;border-collapse:collapse}.in td{padding:4px 8px;border:1px solid #E5E7EB}.in td:nth-child(odd){background:#F9FAFB;color:#6b7280;width:22mm}.dv{display:block;font-family:Faruma,sans-serif;font-style:normal;direction:rtl;text-align:left;font-size:12pt}
   .rs{margin-top:10px}.rs th{background:#F3F4F6;text-align:left;font-size:8.5pt;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:6px 8px;border:1px solid #E5E7EB}.rs td{padding:5px 8px;border:1px solid #E5E7EB;vertical-align:top;font-size:9pt}.rs tr{break-inside:avoid}
   .sc{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:700;font-size:8.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.key{margin-top:8px;color:#6b7280;font-size:8.5pt}
-  @media print{html,body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none;break-after:page}}
+  @media print{html,body{background:#fff}.bar{display:none}.pg{margin:0;padding:0;width:auto;min-height:0;box-shadow:none;break-after:page}.pg:last-child{break-after:auto}.rs thead{display:table-header-group}}
   </style></head><body><div class="bar"><span>${ids.length} report${ids.length===1?"":"s"}</span><button onclick="print()">Print / Save as PDF</button></div>${pages}</body></html>`;}
 function aflPrint(all){const D=AFL.data;if(!D||!D.students.length)return;const ids=all?D.students.map(s=>s.id):[AFL.stu||D.students[0].id],w=window.open("","_blank"),html=aflPaperHTML(D,ids);
   if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
