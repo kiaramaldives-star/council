@@ -33,7 +33,9 @@ function aflView(){const c=AFL.cur,D=AFL.data;if(!c)return aflCards();
   if(!D)body=`<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skl ub"></i><i class="skb"></i><i class="skb"></i></div>`;
   else if(D.err)body=`<div class="card"><p class="msg err">${esc(D.err)}</p></div>`;
   else body=AFL.view==="ind"?aflInd(D):AFL.view==="res"?aflRes(D):AFL.view==="paper"?aflPaper(D):aflSheet(D);
-  return `<div class="card afhd">${sel}${D&&!D.err&&D.indicators.length?aflUse(D):""}${seg}</div>${body}`;}
+  /* a leading teacher who is not the assigned teacher sees the sheet but cannot change it (the server refuses edits too) */
+  const ro=!!c.ro;
+  return `<div class="card afhd">${sel}${D&&!D.err&&D.indicators.length?aflUse(D):""}${seg}</div>${ro?`<div class="card afron"><b>${LG("ބެލުމަށް އެކަނި","View only")}</b> ${LANG==="en"?"You are viewing this sheet as a Leading Teacher. Only the assigned teacher can change it.":"ލީޑިންގ ޓީޗަރެއްގެ ހައިސިއްޔަތުން ބައްލަވަނީ. ބަދަލުކުރެވޭނީ ހަވާލުކުރެވިފައިވާ ޓީޗަރަށް."}</div>`:""}<div class="${ro?"afro":""}">${body}</div>`;}
 /* ---------- Score sheet ---------- */
 function aflSheet(D){const I=D.indicators,S=D.students;
   if(!I.length)return `<div class="card"><p class="pct">${LG("އިންޑިކޭޓަރުތައް އިތުރުކުރައްވާ – 'އައުޓްކަމް އަދި އިންޑިކޭޓަރ' ތެރެއިން.","Add the outcomes and indicators first (Outcomes & indicators tab).")}</p></div>`;
@@ -246,6 +248,7 @@ async function aflSave(btn){const D=AFL.data,ch=Object.keys(AFL.pend).map(k=>{co
   try{await rpc("afl_scores_save",{p:ch});ch.forEach(c=>{const k=c.i+"|"+c.s;if(c.r)AFL.sc[k]=c.r;else delete AFL.sc[k];});AFL.pend={};AFL.msg=`<span class="ok">${LANG==="en"?`Saved (${ch.length} change${ch.length===1?"":"s"}).`:`ރައްކާކުރެވިއްޖެ (${ch.length}).`}</span>`;aflKeep(()=>{});}
   catch(e){btn.disabled=false;if(m){m.className="msg err";m.textContent=e.message;}}}
 document.addEventListener("click",async e=>{const t=e.target;let b;
+  if(AFL.cur&&AFL.cur.ro&&t.closest("[data-afcell],[data-affill],[data-afsave],[data-afedit],[data-afdel],[data-afformsave]"))return;
   if(b=t.closest("[data-afoi]")){const f=$("#afoif");if(f){f.value="";f.click();}return;}
   if(b=t.closest("[data-afoigo]")){const fm=$("#afFm");b.disabled=true;if(fm){fm.className="msg";fm.textContent="...";}
     try{const r=await rpc("afl_outcomes_import",{p:AFL.oi.p});rgClose();AFL.oi=null;AFL.data=null;AFL.busy=0;AFL.init=0;aflInit();alert(LANG==="en"?`Added ${r.added}, updated ${r.updated}.`:`އިތުރުކުރެވުނު ${r.added}، އަދާހަމަވި ${r.updated}.`);render();}
@@ -281,6 +284,7 @@ document.addEventListener("change",async e=>{const t=e.target;
   if(t.matches("[data-afcls]")){AFL.cur=AFL.me[+t.value]||AFL.cur;AFL.data=null;AFL.busy=0;AFL.pend={};render();return;}
   if(t.matches("[data-afstu]")){AFL.stu=t.value;render();return;}
   if(t.matches("[data-afrng]")){AFL[t.dataset.afrng]=t.value;render();return;}
+  if(t.matches("[data-afdate]")&&AFL.cur&&AFL.cur.ro){render();return;}
   if(t.matches("[data-afdate]")){const id=t.dataset.afdate,x=AFL.data.indicators.find(y=>y.id===id),m=$("#afmsg");
     try{await rpc("afl_date_set",{p_indicator:id,p_date:t.value||null});x.date=t.value||null;t.closest("th").classList.toggle("nodate",!t.value);if(m){m.className="msg ok";m.textContent=LANG==="en"?"Date saved.":"ތާރީޚު ރައްކާކުރެވިއްޖެ.";}}
     catch(err){t.value=x.date||"";if(m){m.className="msg err";m.textContent=err.message;}}return;}
