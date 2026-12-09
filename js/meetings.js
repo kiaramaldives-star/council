@@ -499,7 +499,7 @@ function arStuCard(S){const L=arStuList(S);if(!L.length)return "";
     <div class="arsrr"><label><span>${LG("ފެށޭ ތާރީޚު","From")}</span><input type="date" id="arsFrom" value="${AR.from}"></label><label><span>${LG("ނިމޭ ތާރީޚު","To")}</span><input type="date" id="arsTo" value="${AR.to}"></label>
     <div class="arbtns"><button type="button" class="btn" data-arstu="all">${LG("ހުރިހާ ދަރިވަރުން ޕްރިންޓް","Print All")} (<span class="num">${L.length}</span>)</button></div></div>
     <div class="arsrl">${L.map((x,k)=>{const r=arPct((+x.p||0)+(+x.l||0),+x.days||0);return `<div class="arsri"><span class="num arsrn">${k+1}</span><span class="arsrm ${LANG==="en"?"":"wh"}">${esc(NM(x.name_dv,x.name_en))}</span><small>${esc(LANG==="en"?x.grade:clsNm(x.grade))}</small><b class="num ${rateCls(r)}">${r==null?"—":r+"%"}</b><button type="button" class="btn ghost sm" data-arstu="${esc(x.id)}">${LG("ޕްރިންޓް","Print")}</button></div>`;}).join("")}</div></div>`;}
-function arStuHTML(D,L){const O=location.origin,fd=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}),f2=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),
+function arStuHTML(D,L,T){T=T||{};const O=location.origin,CT=g=>(T.class_teachers||{})[g]||((ME.all_classes||[]).find(c=>c.class_en===g)||{}).teacher_en||"",HS=T.head_of_school||"",fd=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}),f2=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),
   KT=x=>x.status==="l"?["Late","l"]:x.kind==="mc"?["Sick (MC)","s"]:x.kind==="sick"?["Sick","s"]:["Absent","a"],by={};(D.absences||[]).forEach(a=>{(by[a.id]=by[a.id]||[]).push(a);});
   const tile=(en,dv,v,c)=>`<div class="tile ${c||""}"><b>${v}</b><span>${en}</span><span class="tn">${dv}</span></div>`;
   const pages=L.map(x=>{const A=(by[x.id]||[]).slice().sort((a,b)=>a.date<b.date?-1:1),n=+x.days||0,pr=(+x.p||0)+(+x.l||0),r=arPct(pr,n),rc=rateCls(r)||"ok";
@@ -509,7 +509,7 @@ function arStuHTML(D,L){const O=location.origin,fd=d=>new Date(d+"T00:00:00").to
     <div class="meter"><div class="ml"><span>Attendance rate · <span class="tn">ޙާޒިރީގެ މިންވަރު</span></span><b class="${rc}">${r==null?"—":r+"%"}</b></div><div class="mb"><i class="${rc}" style="width:${Math.min(100,r||0)}%"></i></div></div>
     <h3>Absences and late arrivals <span class="tn">ޣައިރުޙާޒިރީގެ ތަފްސީލު</span></h3>
     <table><thead><tr><th style="width:9mm">#</th><th style="width:40mm">Date · <span class="tn">ތާރީޚު</span></th><th style="width:32mm">Type · <span class="tn">ބާވަތް</span></th><th>Reason · <span class="tn">ސަބަބު</span></th></tr></thead><tbody>${A.length?A.map((a,k)=>{const t=KT(a);return `<tr><td>${k+1}</td><td>${fd(a.date)}</td><td><span class="pill ${t[1]}">${t[0]}</span></td><td dir="auto">${esc(a.reason||"")}</td></tr>`;}).join(""):`<tr><td colspan="4" class="none">No absences or late arrivals in this period ✓</td></tr>`}</tbody></table>
-    <div class="sigs"><div><i></i>Class Teacher</div><div><i></i>Head of School</div><div><i></i>Parent / Guardian</div></div>
+    <div class="sigs">${[["Class Teacher",CT(x.grade)],["Head of School",HS],["Parent / Guardian",""]].map(([t,n])=>`<div><i></i><b>${esc(n)||"&nbsp;"}</b><span>${t}</span></div>`).join("")}</div>
     <p class="note">Attendance rate = days attended (present or late) out of the days attendance was recorded for this student. Generated on ${f2(todayMV())}.</p></section>`;}).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Student attendance report</title><style>
   @font-face{font-family:Waheed;src:url("${O}/MV_A_Waheed_Bold.woff2") format("woff2"),url("${O}/MV_A_Waheed_Bold.ttf")}
@@ -530,12 +530,17 @@ function arStuHTML(D,L){const O=location.origin,fd=d=>new Date(d+"T00:00:00").to
   table{width:100%;border-collapse:collapse}thead{display:table-header-group}th{background:#F3F4F6;text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#6B7280;padding:6px 8px;border:1px solid #E5E7EB}th .tn{font-size:9.5pt}
   td{padding:5px 8px;border:1px solid #E5E7EB;font-size:9.5pt;vertical-align:middle;text-align:center}th{text-align:center}tr{break-inside:avoid}td.none{text-align:center;color:#15803D;font-weight:600;padding:10px}
   .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-weight:700;font-size:8.5pt}.pill.a{background:#FEE2E2;color:#B91C1C}.pill.s{background:#DBEAFE;color:#1E40AF}.pill.l{background:#FEF3C7;color:#92400E}
-  .sigs{display:flex;gap:10mm;margin-top:16mm;break-inside:avoid}.sigs div{flex:1;text-align:center;font-size:9pt;font-weight:600;color:#374151}.sigs i{display:block;border-top:1px solid #6B7280;margin-bottom:4px}
+  .sigs{display:flex;gap:10mm;margin-top:16mm;break-inside:avoid}.sigs div{flex:1;text-align:center;font-size:9pt;color:#6B7280}.sigs i{display:block;border-top:1px solid #6B7280;margin-bottom:4px}.sigs b{display:block;font-size:10pt;font-weight:700;color:#111827}.sigs span{display:block;font-weight:600}
   .note{margin:5mm 0 0;font-size:8pt;color:#9CA3AF;text-align:center}
   @media print{html,body{background:#fff}.bar{display:none}.pg{margin:0;padding:0;width:auto;min-height:0;box-shadow:none;break-after:page}.pg:last-child{break-after:auto}}
   </style></head><body><div class="bar"><span>${L.length} report${L.length===1?"":"s"}</span><button onclick="print()">Print / Save as PDF</button></div>${pages}</body></html>`;}
-function arStuPrint(id){const D=AR.data;if(!D)return;const L=arStuList(D.students),P=id==="all"?L:L.filter(x=>String(x.id)===String(id));if(!P.length)return;
-  const w=window.open("","_blank"),html=arStuHTML(D,P);if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
+/* names for the signature lines: Head of School and class teachers come from the report-card term that covers the report's end date (else the current term); the class teacher falls back to the class record */
+async function arStuTerm(){let T=null;try{if(typeof RC!=="undefined"&&RC.me&&Array.isArray(RC.me.terms))T=RC.me.terms;}catch(e){}
+  if(!T){if(!AR.terms){try{AR.terms=((await rpc("rc_me"))||{}).terms||[];}catch(e){AR.terms=[];}}T=AR.terms;}
+  return T.find(t=>t.start_date&&t.end_date&&AR.to>=t.start_date&&AR.to<=t.end_date)||T.find(t=>t.is_current)||T[0]||{};}
+async function arStuPrint(id){const D=AR.data;if(!D)return;const L=arStuList(D.students),P=id==="all"?L:L.filter(x=>String(x.id)===String(id));if(!P.length)return;
+  const w=window.open("","_blank");if(w){try{w.document.write("<p style='font:14px sans-serif;padding:20px'>Preparing report…</p>");}catch(e){}}
+  const html=arStuHTML(D,P,await arStuTerm());if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-arstu]");if(b)arStuPrint(b.dataset.arstu);});
 /* the card's own dates are the same dates as the filter bar: changing them reloads the report */
 document.addEventListener("change",e=>{const t=e.target;if(!t||(t.id!=="arsFrom"&&t.id!=="arsTo"))return;const f=document.getElementById("arsFrom").value||AR.from,o=document.getElementById("arsTo").value||AR.to;AR.from=f;AR.to=o<f?f:o;AR.preset=null;AR.all=0;arLoad();});
