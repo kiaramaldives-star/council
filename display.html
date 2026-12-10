@@ -18,6 +18,8 @@ body.idle{cursor:none}
 .wrap{height:100vh;display:grid;grid-template-rows:auto 1fr auto auto;gap:calc(var(--u)*1.1);padding:calc(var(--u)*1.4) calc(var(--u)*1.8) calc(var(--u)*.9)}
 /* header */
 header{display:flex;align-items:center;gap:calc(var(--u)*1.2);border-bottom:2px solid var(--maroon);padding-bottom:calc(var(--u)*1.1)}
+@media (pointer:coarse){:fullscreen header{padding-left:76px}}
+@media (pointer:coarse){:-webkit-full-screen header{padding-left:76px}}
 header img{width:calc(var(--u)*5.2);height:calc(var(--u)*5.2);object-fit:contain}
 .sch b{display:block;font-size:calc(var(--u)*2.7);font-weight:800;letter-spacing:.3px;line-height:1.1}
 .sch span{color:var(--mut);font-size:calc(var(--u)*1.15);font-weight:600}
