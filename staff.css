@@ -2102,3 +2102,34 @@ html[lang=dv] .armm>label,html[lang=dv] .armm .pct,html[lang=dv] .armpv small{fo
 .rcq .rcqc.in .rcqok{background:#15803D}
 .rcq .btn:focus-visible{outline:3px solid #11182733;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.rcq .rcqc{animation:none}}
+
+/* ===== Home hero, phone layout v3: date + day-off pill on one row, greeting on its own line, leave balances as tiles ===== */
+.hrx .dtlv .dtlh{display:none}
+@media(max-width:899px){
+.dash .hero{padding:18px 14px 14px;border-radius:26px;background:radial-gradient(130% 70% at 50% -10%,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 60%),linear-gradient(165deg,#6A1014 0%,#9E1B24 52%,#C8102E 100%);box-shadow:0 14px 30px rgba(127,21,25,.3)}
+.dash .hero::before,.dash .hero::after{display:none}
+.dash .hero .hrtop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding-inline:6px;margin-bottom:16px}
+.dash .hero .hrdt{display:contents}
+.dash .hero .hrdt small{grid-area:1/1;margin:0;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.78)}
+.dash .hero .hrdt b{grid-area:2/1/3/3;font-size:25px;line-height:1.35;overflow-wrap:anywhere}
+html[lang=dv] .dash .hero .hrdt b{font-size:26px;line-height:1.5}
+.dash .hero .hrdt .pquote{grid-column:1/-1}
+.dash .hero .hroff{grid-area:1/2;display:block;max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;padding:4px 12px;font-size:12.5px;line-height:1.5;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);border-radius:99px}
+.dash .hero .hroff::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#FFD166;margin-inline-end:7px;vertical-align:middle;position:relative;top:-1px}
+.dash .hero .hcbx{border-radius:20px;box-shadow:0 10px 24px rgba(60,6,10,.28)}
+.dash .hero .hca .hc{padding:16px 12px 15px;gap:10px}
+.dash .hero .hca .hcl i{width:32px;height:32px;border-radius:11px}
+.dash .hero .hrx{gap:12px;margin-top:14px}
+.dash .hero .hrx .dtlv{display:flex;flex-wrap:wrap;gap:8px;padding:0;background:none;border:0;border-radius:0}
+.dash .hero .hrx .dtlv .dtlh{display:flex;flex:0 0 100%;align-items:center;gap:10px;padding-inline:6px;font-style:normal;font-size:12.5px;font-weight:600;line-height:1.5;color:rgba(255,255,255,.78)}
+.dash .hero .hrx .dtlv .dtlh::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.2)}
+html[lang=dv] .dash .hero .hrx .dtlv .dtlh{font-family:Waheed,ExoL,Faruma,sans-serif;font-weight:400;font-size:14px}
+.dash .hero .hrx .dtlv>span,html[lang=dv] .dash .hero .hrx .dtlv>span{flex:1 1 0;min-width:0;gap:3px;padding:11px 6px 10px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.9);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.17);border-radius:16px}
+html[lang=dv] .dash .hero .hrx .dtlv>span{font-size:13.5px;line-height:1.55}
+.dash .hero .hrx .dtlv>span>b,html[lang=dv] .dash .hero .hrx .dtlv>span>b{font-size:26px}
+.dash .hero .hrx .dtact{gap:10px}
+.dash .hero .hrx .dtact .btn{min-height:48px;border-radius:16px}
+.dash .hero .hrx .dtact .btn:not(.ghost){box-shadow:0 6px 14px rgba(60,6,10,.22)}
+.dash .hero .hrx .dtact .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.5)}
+}
+.hrx .dtlv span span,.hrx .dtlv .dtlh span{border:0!important;padding:0!important}

@@ -428,7 +428,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   const dtop=`<div class="card dcard dtop"><div class="dtst ${dtCls}"><i></i><b>${dtTxt}</b>${tq&&tlate>0&&!onLv?`<small>${LG("ލަސްވި","Late")} · <span class="num">${tlate}</span></small>`:""}</div>
     ${T.length?`<div class="dtasks">${T.join("")}</div>`:""}
     </div>`;
-  const dtx=`${B.length?`<div class="dtlv">${B.slice(0,3).map(b=>`<span><b class="num">${dnum(Math.max(0,b.allow-b.used))}</b> ${esc(b.short||NM(b.name_dv,b.name_en))}</span>`).join("")}</div>`:""}
+  const dtx=`${B.length?`<div class="dtlv"><em class="dtlh">${LG("ބާކީ ޗުއްޓީ","Leave Balance")}</em>${B.slice(0,3).map(b=>`<span><b class="num">${dnum(Math.max(0,b.allow-b.used))}</b> ${esc(b.short||NM(b.name_dv,b.name_en))}</span>`).join("")}</div>`:""}
     <div class="dtact"><button type="button" class="btn sm" data-tab="myleave">${LG("ޗުއްޓީއަށް އެދުން","Request Leave")}</button><button type="button" class="btn ghost sm" data-myman>${LG("މެނުއަލް ރިކުއެސްޓް","Manual Request")}</button></div>`;
   const T2=T.filter(x=>x.indexOf('data-tab="mark"')<0&&x.indexOf("dtask ok")<0);
   return `${dashToday(dtx)}${T2.length?`<div class="card dcard dtop"><div class="dtasks">${T2.join("")}</div></div>`:""}${dashTT()}<div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
