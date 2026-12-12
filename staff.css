@@ -2133,3 +2133,6 @@ html[lang=dv] .dash .hero .hrx .dtlv>span{font-size:13.5px;line-height:1.55}
 .dash .hero .hrx .dtact .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.5)}
 }
 .hrx .dtlv span span,.hrx .dtlv .dtlh span{border:0!important;padding:0!important}
+/* report card review: verified by a leading teacher, waiting for the principal */
+.rvc.verified{border-color:#BFDBFE;background:#FBFDFF}
+.rvt.ver{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 14px;word-spacing:.3em;background:#EFF6FF;color:#1D4ED8}

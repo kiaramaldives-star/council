@@ -659,12 +659,13 @@ async function rcRet(){if(!RC.term)return;try{RC.ret=await rpc("rc_returned",{p_
 const fieldName=f=>f==="key_comment"?LG("މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން","Key Competencies Comment"):f==="general_comment"?LG("ކްލާސް ޓީޗަރުގެ ބަޔާން","Class Teacher's Comment"):subName(f.replace("_comment",""));
 const fieldText=f=>{if(f==="key_comment")return LANG==="en"?"Key Competencies Comment":"މައިގަނޑު ޤާބިލިއްޔަތުގެ ބަޔާން";if(f==="general_comment")return LANG==="en"?"Class Teacher's Comment":"ކްލާސް ޓީޗަރުގެ ބަޔާން";const x=RSUB.find(y=>y[0]+"_comment"===f);return x?(LANG==="en"?x[2]:x[1]):f;};
 function rvDT(t){try{return new Date(t).toLocaleString("en-GB",{timeZone:"Indian/Maldives",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true});}catch(e){return "";}}
-const rcAdm=()=>!!(RC.me&&RC.me.admin);
+const rcAdm=()=>!!(RC.me&&RC.me.admin);const rcPrin=()=>!!(RC.me&&(RC.me.principal||RC.me.admin));
 const rcLk=(r,f)=>((r.rev||{})[f]||{}).status==="approved";
 function revTag(r,f){const v=(r.rev||{})[f];if(!v)return (r.data[f]?`<div class="rvt pend">${LG("ރިވިއު ކުރަން ބާކީ","Waiting for Review")}</div>`:"");
   const sub=((r.data||{})._t||{})[f];
   const tl=(a,b,t)=>t?`<span class="rvtl"><em>${LG(a,b)}</em> <bdi dir="ltr" class="num">${esc(rvDT(t))}</bdi></span>`:"";
-  if(v.status==="approved")return `<div class="rvt ok"><div class="rvt1"><span>${LG("އެޕްރޫވް ކުރެވިފައި","Approved")}</span><i class="rvdot">·</i><span>${esc(NM(v.by_dv,v.by)||"")}</span></div>${tl("ފޮނުވި ތާރީޚު","Submitted",sub)}${tl("އެޕްރޫވް ކުރި ތާރީޚު","Approved",v.at)}<div class="rvlk">🔒 ${LG("ލޮކްކުރެވިފައި – އެޑްމިނަށް ބެލުމަށްފަހު ޓީޗަރަށް ބަދަލުކުރެވޭނެ","Locked – only an admin can send it back for changes")}</div></div>`;
+  if(v.status==="approved")return `<div class="rvt ok"><div class="rvt1"><span>${LG("އެޕްރޫވް ކުރެވިފައި","Approved")}</span><i class="rvdot">·</i><span>${esc(NM(v.by_dv,v.by)||"")}</span></div>${tl("ފޮނުވި ތާރީޚު","Submitted",sub)}${tl("އެޕްރޫވް ކުރި ތާރީޚު","Approved",v.at)}<div class="rvlk">🔒 ${LG("ލޮކްކުރެވިފައި – އެޑްމިނަށް ބެލުމަށްފަހު ޓީޗަރަށް ބަދަލުކުރެވޭނެ","Locked – only the principal can send it back for changes")}</div></div>`;
+  if(v.status==="verified")return `<div class="rvt ver"><div class="rvt1"><span>✓ ${LG("ވެރިފައި ކުރެވިފައި","Verified")}</span><i class="rvdot">·</i><span>${esc(NM(v.by_dv,v.by)||"")}</span></div>${tl("ފޮނުވި ތާރީޚު","Submitted",sub)}${tl("ވެރިފައި ކުރި ތާރީޚު","Verified",v.at)}<div class="rvlk">${LG("ޕްރިންސިޕަލްގެ އެޕްރޫވަލަށް ބާކީ","Waiting for the principal's approval")}</div></div>`;
   return `<div class="rvt back"><b>↩ ${LG("އިސްލާހަށް ފޮނުވާލެވިފައި","Sent Back for Editing")}</b> · ${esc(NM(v.by_dv,v.by)||"")}<p>${esc(v.note||"")}</p></div>`;}
 const clsName=en=>{const c=((RC.me&&RC.me.classes)||[]).find(y=>y.class_en===en);return c?NM(c.class_dv,c.class_en):en;};
 function rcNotice(){const R=RC.ret||[];if(!R.length)return "";
@@ -766,11 +767,12 @@ function rcClassForm(L){const T=rcTerm(),TD=T.teaching_days||"",sub=RC.ct||"att"
     ${pvBox((pvD(r)||{})[ck])}${revTag(r,ck)}<textarea dir="auto" rows="3" data-k="${ck}"${rcLk(r,ck)?" disabled":""}>${esc(d[ck]||"")}</textarea></div>`;}).join("")}
   ${msgb}</div>`;}
 function rvItems(L){const out=[];const fs=[...RSUB.map(x=>x[0]+"_comment"),"key_comment","general_comment"];L.forEach(r=>fs.forEach(f=>{if((r.data[f]||"").trim())out.push({r,f});}));return out;}
-function rcReview(L){const all=rvItems(L),st=RC.rs||"pending",ff=RC.rf||"";
+function rcReview(L){const all=rvItems(L),ff=RC.rf||"",PR=rcPrin();
+  const cnt=k=>all.filter(x=>k==="pending"?!(x.r.rev||{})[x.f]:((x.r.rev||{})[x.f]||{}).status===k).length;
+  const st=RC.rs||(PR&&!cnt("pending")&&cnt("verified")?"verified":"pending");
   const fs=[...new Set(all.map(x=>x.f))];
   const sel=all.filter(x=>(!ff||x.f===ff)&&(st==="all"||(st==="pending"?!(x.r.rev||{})[x.f]:((x.r.rev||{})[x.f]||{}).status===st)));
-  const cnt=k=>all.filter(x=>k==="pending"?!(x.r.rev||{})[x.f]:((x.r.rev||{})[x.f]||{}).status===k).length;
-  return `<div class="card"><div class="rvf"><div class="ctseg rvs">${[["pending","ބާކީ","Pending"],["returned","ފޮނުވާލި","Sent back"],["approved","އެޕްރޫވްކުރި","Approved"],["all","ހުރިހާ","All"]].map(([k,dv,en])=>`<button type="button" class="${st===k?"on":""}" data-rvs="${k}">${LG(dv,en)} <span class="num">${k==="all"?all.length:cnt(k)}</span></button>`).join("")}</div>
+  return `<div class="card"><div class="rvf"><div class="ctseg rvs">${[["pending","ބާކީ","Pending"],["verified","ވެރިފައިކުރި","Verified"],["returned","ފޮނުވާލި","Sent back"],["approved","އެޕްރޫވްކުރި","Approved"],["all","ހުރިހާ","All"]].map(([k,dv,en])=>`<button type="button" class="${st===k?"on":""}" data-rvs="${k}">${LG(dv,en)} <span class="num">${k==="all"?all.length:cnt(k)}</span></button>`).join("")}</div>
    <div class="rvdd"><button type="button" class="rvddb" data-rvdd="1" aria-haspopup="listbox" aria-expanded="${RC.rvdd?"true":"false"}"><span>${ff?esc(fieldText(ff)):(LANG==="en"?"All Comments":"ހުރިހާ ބަޔާނެއް")}</span><i>▾</i></button>${RC.rvdd?`<div class="rvddl" role="listbox">${[["",LANG==="en"?"All Comments":"ހުރިހާ ބަޔާނެއް"],...fs.map(f=>[f,fieldText(f)])].map(([v,t])=>`<button type="button" role="option" class="${v===ff?"on":""}" data-rvddv="${esc(v)}">${esc(t)}</button>`).join("")}</div>`:""}</div></div>
    ${sel.length?"":`<div class="empty">${LG("ރިވިއު ކުރަން ބާކީ ބަޔާނެއް ނެތް ✓","Nothing Here ✓")}</div>`}
    <div class="rvl">${sel.map(({r,f})=>{const v=(r.rev||{})[f],key=r.id+"|"+f;return `<div class="rvc ${v?v.status:""}"><div class="rvch"><b>${esc(NM(r.name_dv,r.name_en))}</b><span class="rvsub">${fieldName(f)}</span></div>
@@ -781,7 +783,7 @@ function rcReview(L){const all=rvItems(L),st=RC.rs||"pending",ff=RC.rf||"";
        return `<div class="rvpv"><div class="rvpvh">${pvName()}</div><div class="rvpvt" dir="auto">${esc(p[f]).replace(/\n/g,"<br>")}</div>${sc?`<div class="rvsc">${sc}</div>`:""}</div>`;})()}
      ${v?revTag(r,f):""}
      ${RC.rvNote===key?`<textarea id="rvN" dir="auto" rows="2" placeholder="${LANG==="en"?"What needs to change?":"ބަދަލުކުރަންޖެހޭ ކަމެއް ލިޔުއްވާ"}"></textarea><div class="rvbtns"><button class="btn sm" data-rvsend="${key}">${LG("ޓީޗަރަށް ފޮނުވާ","Send to Teacher")}</button><button class="btn sm ghost" data-rvcancel>${LG("ކެންސަލް","Cancel")}</button></div>`
-      :`<div class="rvbtns">${v&&v.status==="approved"?"":`<button class="btn sm okb" data-rvok="${key}">✓ ${LG("އެޕްރޫވް","Approve")}</button>`}${v&&(v.status==="returned"||(v.status==="approved"&&!rcAdm()))?"":`<button class="btn sm ghost backb" data-rvback="${key}">↩ ${LG("އިސްލާހަށް ފޮނުވާ","Send Back")}</button>`}${v&&!(v.status==="approved"&&!rcAdm())?`<button class="btn sm ghost" data-rvundo="${key}">${LG("ބާޠިލު","Undo")}</button>`:""}</div>`}
+      :`<div class="rvbtns">${PR?(v&&v.status==="approved"?"":`<button class="btn sm okb" data-rvok="${key}">✓ ${LG("އެޕްރޫވް","Approve")}</button>`):(v&&(v.status==="approved"||v.status==="verified")?"":`<button class="btn sm okb" data-rvver="${key}">✓ ${LG("ވެރިފައި","Verify")}</button>`)}${v&&(v.status==="returned"||(v.status==="approved"&&!PR))?"":`<button class="btn sm ghost backb" data-rvback="${key}">↩ ${LG("އިސްލާހަށް ފޮނުވާ","Send Back")}</button>`}${v&&!(v.status==="approved"&&!PR)?`<button class="btn sm ghost" data-rvundo="${key}">${LG("ބާޠިލު","Undo")}</button>`:""}</div>`}
      <div class="msg" role="status" aria-live="polite" id="rvm-${mid(key)}"></div></div>`;}).join("")}</div></div>`;}
 async function rcRev(key,status,note){const [sid,f]=key.split("|"),r=RC.rows.find(x=>x.id===sid);
   try{const v=await rpc("rc_review",{p_term:RC.term,p_student:sid,p_field:f,p_status:status,p_note:note||null});r.rev=r.rev||{};if(v)r.rev[f]={status:v.status,note:v.note,by:v.reviewed_by,by_dv:v.by_dv,at:v.reviewed_at};else delete r.rev[f];RC.rvNote="";await rcRet();render();rcWait();}

@@ -9,6 +9,7 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(b=t.closest("[data-rcdraft]")){rcDraftSave(b);return;}
   if(b=t.closest("[data-rcsave]")){rcSave(b);return;}
   if(b=t.closest("[data-rvok]")){rcRev(b.dataset.rvok,"approved");return;}
+  if(b=t.closest("[data-rvver]")){rcRev(b.dataset.rvver,"verified");return;}
   if(b=t.closest("[data-rvback]")){RC.rvNote=b.dataset.rvback;render();const n=$("#rvN");if(n)n.focus();return;}
   if(t.closest("[data-rvcancel]")){RC.rvNote="";render();return;}
   if(b=t.closest("[data-rvsend]")){rcRev(b.dataset.rvsend,"returned",($("#rvN")||{}).value);return;}

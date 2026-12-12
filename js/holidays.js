@@ -7,7 +7,7 @@ const PERMUI=[
  ["leave","setup","[data-lsedit],[data-lssave],[data-ltedit],[data-ltsave],[data-ltdel],[data-ltmv],[data-ltmodal]",""],
  ["staffatt","approve","[data-mlok],[data-mlno]",""],
  ["registry","edit","[data-rcssave],[data-rcedit='']",""],
- ["reports","review","[data-rvok],[data-rvsend],[data-rvundo]",""],
+ ["reports","review","[data-rvok],[data-rvver],[data-rvsend],[data-rvundo]",""],
  ["reports","setup","[data-rcadmin],[data-rctsave]",""],
  ["po","create","[data-ponew],[data-posave],[data-poadd],[data-porm],[data-pocfg],[data-pocfgsave],[data-povdnew]",""],
  ["po","pay","[data-popay],[data-popaysave]",""],
