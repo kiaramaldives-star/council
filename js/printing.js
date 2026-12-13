@@ -31,8 +31,8 @@ function prView(){if(!PRQ.loaded){PRQ.loaded=1;prLoad();}
   if(!D)return `<div class="card">${PRQ.err?`<div class="msg err">${esc(PRQ.err)}</div><button type="button" class="btn ghost" data-prrefresh>${LG("އަލުން ބަލާ","Try Again")}</button>`:`<div class="dbig muted">${LG("ލޯޑުކުރަނީ…","Loading…")}</div>`}</div>`;
   const R=D.rows,live=R.filter(r=>r.status!=="cancelled"),n=k=>R.filter(r=>r.status===k).length,cp=live.filter(r=>r.status!=="rejected").reduce((a,r)=>a+(+r.copies||0),0),L=prRows();
   const st=(v,l,c)=>`<div class="prqst ${c||""}"><small>${l}</small><b class="num">${v}</b></div>`;
-  const tabs=[["all","ހުރިހާ","All Requests"],["today","މިއަދުގެ ޕްރިންޓިންގ","Today's Printing"],["tomorrow","މާދަމާގެ ޕްރިންޓިންގ","Tomorrow's Printing"],["pending","ބަލަމުން","Pending"],["mine","އަހަރެންގެ","My Requests"]];
-  return `<div class="card prq"><div class="prqh"><div><h2>${LG("ޕްރިންޓިންގ ރިކުއެސްޓް","Printing Requests")}</h2><small>${LG("ހުރިހާ މުވައްޒަފުންނަށް ރިކުއެސްޓްތައް ފެންނާނެ. PDF ފެންނާނީ ފޮނުވި ފަރާތަށާއި ޕްރިންޓްކުރާ ފަރާތްތަކަށް.","All staff can view requests. PDFs open for the requester and for those who approve or print.")}</small></div>
+  const tabs=[["all","ހުރިހާ","All Requests"],["today","މިއަދުގެ ޕްރިންޓިންގ","Today's Printing"],["tomorrow","މާދަމާގެ ޕްރިންޓިންގ","Tomorrow's Printing"],["pending","ބަލަމުން","Pending"],["mine","އަހަރެންގެ","My Requests"]].filter(t=>t[0]!=="mine"||D.me.approve||D.me.print||D.me.admin);
+  return `<div class="card prq"><div class="prqh"><div><h2>${LG("ޕްރިންޓިންގ ރިކުއެސްޓް","Printing Requests")}</h2><small>${D.me.approve||D.me.print||D.me.admin?LG("ހުރިހާ ރިކުއެސްޓްތައް ތިޔަ ފަރާތަށް ފެންނާނެ. ޓީޗަރުންނަށް ފެންނާނީ އަމިއްލަ ރިކުއެސްޓްތައް އެކަނި.","You see all requests. Teachers see only their own requests."):LG("މިތަނުން ފެންނާނީ ތިޔަ ފަރާތުގެ ރިކުއެސްޓްތައް އެކަނި.","Only your own printing requests are shown here.")}</small></div>
       <div class="prqb">${D.me.admin?`<button type="button" class="btn ghost" data-prcfg>⚙ ${LG("ސެޓިންގސް","Settings")}</button>`:""}<button type="button" class="btn" data-prnew>+ ${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New Printing Request")}</button></div></div>
     ${PRQ.err?`<div class="msg err">${esc(PRQ.err)}</div>`:""}${PRQ.msg?`<div class="msg ok">${esc(PRQ.msg)}</div>`:""}
     <div class="prqsts">${st(live.length,LG("ޖުމްލަ","Total"))}${st(n("pending"),LG("ބަލަމުން","Pending"),"pd")}${st(n("approved"),LG("ޕްރިންޓަށް ތައްޔާރު","To Print"),"ap")}${st(n("printed"),LG("ޕްރިންޓްކުރި","Printed"),"ok")}${st(cp,LG("ކޮޕީ","Copies"))}</div>
@@ -89,14 +89,14 @@ async function prUpload(file){if(file.size>10485760)throw new Error(LANG==="en"?
   return path;}
 async function prPdf(path){const w=window.open("","_blank");try{const r=await fetch(`${SB_URL}/storage/v1/object/sign/print-docs/${path}`,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+await token(),"Content-Type":"application/json"},body:JSON.stringify({expiresIn:600})});
   const j=await r.json();if(!r.ok||!j.signedURL)throw new Error(j.message||"not found");const u=`${SB_URL}/storage/v1${j.signedURL}`;if(w)w.location=u;else location.href=u;}catch(e){if(w)w.close();alert((LANG==="en"?"Could not open the PDF: ":"PDF ހުޅުވޭނެ ނުވި: ")+e.message);}}
-async function prSend(btn){const msg=$("#prMsg"),v=id=>($("#"+id)||{}).value||"",file=($("#prF").files||[])[0],er=t=>{msg.className="msg err";msg.textContent=t;};
+async function prSend(btn){const D0=PRQ.d,msg=$("#prMsg"),v=id=>($("#"+id)||{}).value||"",file=($("#prF").files||[])[0],er=t=>{msg.className="msg err";msg.textContent=t;};
   if(!v("prG"))return er(LANG==="en"?"Choose the grade.":"ގްރޭޑް ހޮވާ.");if(!v("prD"))return er(LANG==="en"?"Choose the date needed.":"ބޭނުންވާ ތާރީޚު ހޮވާ.");
   if(!v("prS"))return er(LANG==="en"?"Choose the subject.":"މާއްދާ ހޮވާ.");if(!(+v("prC")>=1))return er(LANG==="en"?"Enter the number of copies needed.":"ކޮޕީގެ އަދަދު ލިޔޭ.");
   if(!file)return er(LANG==="en"?"Please upload the PDF to print.":"ޕްރިންޓްކުރާ PDF އަޕްލޯޑް ކުރައްވާ.");if(!v("prK"))return er(LANG==="en"?"Choose the printing type.":"ޕްރިންޓިންގގެ ބާވަތް ހޮވާ.");
   const old=btn.innerHTML;btn.disabled=true;btn.innerHTML="…";msg.className="msg";msg.textContent=LANG==="en"?"Uploading…":"އަޕްލޯޑް ކުރަނީ…";
   try{const path=await prUpload(file);const r=await rpc("print_request",{p:{grade:v("prG"),subject:v("prS"),date_needed:v("prD"),copies:+v("prC"),paper:v("prP"),color:v("prK"),file:path,file_name:file.name,comment:v("prM")}});
     PRQ.msg=(LANG==="en"?"Printing request sent for approval.":"ޕްރިންޓިންގ ރިކުއެސްޓް އެޕްރޫވަލަށް ފޮނުވިއްޖެ.")+(r&&r.late?(LANG==="en"?" It is marked as a late submission.":" މިއީ ލަސްވެފައިވާ ރިކުއެސްޓެއް."):"");
-    rgClose();PRQ.tab="mine";await prLoad();render();}
+    rgClose();PRQ.tab=D0.me.approve||D0.me.print||D0.me.admin?"mine":"all";await prLoad();render();}
   catch(e){er(e.message);btn.disabled=false;btn.innerHTML=old;}}
 async function prAct(btn){const a=btn.dataset.pract,id=+btn.dataset.prid;let note=null;
   if(a==="reject"){note=prompt(LANG==="en"?"Why is this request rejected?":"ރިޖެކްޓް ކުރާ ސަބަބު؟");if(note===null)return;if(!note.trim())return alert(LANG==="en"?"Please write the reason.":"ސަބަބު ލިޔުއްވާ.");}
