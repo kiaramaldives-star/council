@@ -2174,3 +2174,11 @@ html[lang=dv] .dash .hero .hrx .dtlv>span{font-size:13.5px;line-height:1.55}
 .prqg input[type=file]{padding:8px}
 .prqlate{margin-top:12px;background:#FFE4E6;color:#BE123C;border-radius:10px;padding:8px 12px;font-size:13.5px}
 @media(max-width:640px){.prqg{grid-template-columns:1fr}.prqm{grid-template-columns:minmax(0,1fr) auto}.prqd{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline}.prqb .btn{flex:1}}
+.prqs4{margin:16px 0 8px;font-size:15px}.prqhint{display:block;color:#64748B;margin:-4px 0 8px}
+.prqg.two{grid-template-columns:repeat(2,minmax(0,1fr))}.prqg label.w2{grid-column:span 2}
+.prqg label.prqck{flex-direction:row;align-items:center;gap:8px;align-self:end;min-height:44px}.prqg label.prqck input{width:20px;min-height:20px;height:20px}
+.prqpk{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.prqpk>b{display:block;font-size:13.5px;margin-bottom:6px}
+.prqpk>div{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.prqpk label{flex-direction:row!important;align-items:center;gap:8px;padding:5px 2px;font-size:14px;cursor:pointer}
+.prqpk label input{width:18px;min-height:18px;height:18px;flex:0 0 auto}.prqpk label span{font-weight:400;font-size:14px}
+@media(max-width:640px){.prqg.two{grid-template-columns:1fr}.prqg label.w2{grid-column:auto}}
