@@ -77,7 +77,7 @@ function dashToday(extra){if(!ME||!ME.staff)return "";const td=todayMV(),w=new D
   let out="";
   /* class attendance: one block per class for every teacher; only the class teacher's own blocks open marking */
   let cab="";const AC=ME.all_classes||[],mineC=ME.classes||[],isT=/teacher/i.test(String(ME.staff.title_en||""))||mineC.length>0||!!ME.lead||!!ME.admin;
-  if(AC.length&&school&&isT){const B=AC.map(c=>{const mk=marked(c,td),ok=!!mk,mp=mk?+mk.present:NaN,mt=mk?mp+(+mk.absent||0):0,cnt=ok&&mp>=0&&mt>0,mine=mineC.some(x=>x.class_en===c.class_en),tg=mine?"button":"div";
+  if(AC.length&&school&&!(typeof noAtt==="function"&&noAtt(td))&&isT){const B=AC.map(c=>{const mk=marked(c,td),ok=!!mk,mp=mk?+mk.present:NaN,mt=mk?mp+(+mk.absent||0):0,cnt=ok&&mp>=0&&mt>0,mine=mineC.some(x=>x.class_en===c.class_en),tg=mine?"button":"div";
       return {ok,h:`<${tg} ${mine?'type="button" data-tab="mark" ':""}class="cabc ${!ok?"bad":cnt&&mp<mt?"mid":"ok"}${mine?" mine":""}"><b>${esc(NM(c.class_dv,c.class_en))}</b><small>${cnt?`<span class="num" dir="ltr">${mp}/${mt}</span> ${LG("ހާޒިރު","Present")}`:ok?LG("ނަގައިފި ✓","Marked ✓"):LG("ނުނަގާ","Not Marked")}</small></${tg}>`};});
     /* absent students today, grouped by class (server sends names to leads/admins for every class, to class teachers for their own) */
     const abT=(ME.absentees||[]).filter(x=>x.date===td&&x.status==="a"),cabAb=AC.map(c=>{const L=abT.filter(x=>x.class_en===c.class_en);return L.length&&marked(c,td)?`<div class="cabar"><b>${esc(NM(c.class_dv,c.class_en))}</b><span>${L.map(x=>esc(NM(x.name,x.name_en))).join(LANG==="en"?", ":"، ")}</span></div>`:"";}).join("");

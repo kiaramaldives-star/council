@@ -318,7 +318,7 @@ function dashStudents(td,school){const A=ME.all_classes||[];if(!A.length)return 
   const rows=A.map(c=>({c,m:(ME.marked||[]).find(x=>x.class_en===c.class_en&&x.date===td),ab:(ME.absentees||[]).filter(x=>x.date===td&&x.class_en===c.class_en)}));
   const mk=rows.filter(r=>r.m),pr=mk.reduce((t,r)=>t+(+r.m.present||0),0),tot=mk.reduce((t,r)=>t+(+r.m.present||0)+(+r.m.absent||0),0),lt=mk.reduce((t,r)=>t+(+r.m.late||0),0),pc=tot?Math.round(pr/tot*100):null;
   return `<h4 class="dsub">${LG("ދަރިވަރުން","Students")}</h4>
-   ${!school&&!mk.length?`<div class="dbig muted">${LG("ބަންދު ދުވަސް","No School Today")}</div>`:`<div class="dtiles">${dTile(`${mk.length}<small>/${A.length}</small>`,LG("ކްލާސް ނަގައިފި","Classes Marked"),mk.length<A.length?"warn":"ok","all")}${dTile(`${pr}<small>/${tot}</small>`,LG("ހާޒިރު ދަރިވަރުން","Students Present"),"ok","all")}${dTile(pc==null?"—":pc+"%",LG("ހާޒިރީ","Attendance"),pc==null?"":pc>=95?"ok":pc>=90?"warn":"bad","all")}${dTile(tot-pr,LG("ނެތް","Absent"),tot-pr?"bad":"","all")}${dTile(lt,LG("ލަސް","Late"),lt?"lv":"","all")}</div>
+   ${!school&&!mk.length?`<div class="dbig muted">${noAtt(td)?noAttMsg():LG("ބަންދު ދުވަސް","No School Today")}</div>`:`<div class="dtiles">${dTile(`${mk.length}<small>/${A.length}</small>`,LG("ކްލާސް ނަގައިފި","Classes Marked"),mk.length<A.length?"warn":"ok","all")}${dTile(`${pr}<small>/${tot}</small>`,LG("ހާޒިރު ދަރިވަރުން","Students Present"),"ok","all")}${dTile(pc==null?"—":pc+"%",LG("ހާޒިރީ","Attendance"),pc==null?"":pc>=95?"ok":pc>=90?"warn":"bad","all")}${dTile(tot-pr,LG("ނެތް","Absent"),tot-pr?"bad":"","all")}${dTile(lt,LG("ލަސް","Late"),lt?"lv":"","all")}</div>
    <div class="dcls">${rows.map(({c,m,ab})=>{const t=m?(+m.present||0)+(+m.absent||0):0,q=m&&t?Math.round(m.present/t*100):null;
      return `<button type="button" class="dcl ${m?"ok":"no"}" data-tab="all"><div class="dclh"><b>${esc(NM(c.class_dv,c.class_en))}</b>${m?`<span class="num ${q>=95?"ok":q>=90?"warn":"bad"}">${q}%</span>`:`<span class="nm">${LG("ނުނަގާ","Not Marked")}</span>`}</div>
        ${m?`<div class="dcln"><span class="p num">${m.present}</span><span class="a num">${m.absent}</span>${+m.late?`<span class="l num">${m.late}</span>`:""}</div>`:""}
@@ -401,7 +401,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
   const COL=["#A43BC0","#22A7E0","#F0386B","#14A3A3","#F59E0B","#6366F1"];
   const mld=`<div class="card dcard lvb"><div class="lvbh"><h3 class="h">${LG("ބާކީ ޗުއްޓީ","Leave Balance")}</h3>${L.period_from?`<small>${dvDate(L.period_from)} – ${dvDate(L.period_to)}</small>`:""}</div>${B.length?`<div class="lvbl">${B.map((b,i)=>{const used=+b.used||0,al=+b.allow||0,lf=Math.max(0,al-used),p=al>0?Math.min(100,lf/al*100):0,c=COL[i%6];return `<div class="lvbr" style="--c:${c}"><div class="lvbt"><span class="lvbn"><i></i>${b.short?`<b>${esc(b.short)}</b>`:""}${esc(NM(b.name_dv,b.name_en))}</span><span class="lvbv"><b class="num">${dnum(lf)}</b><small class="num">/ ${dnum(al)}</small></span></div><div class="lvbb"><i style="width:${p.toFixed(0)}%"></i></div><small class="lvbu">${LG("ނަގާފައި","Used")} <span class="num">${dnum(used)}</span> · ${LG("ބާކީ","Left")} <span class="num">${dnum(lf)}</span></small></div>`;}).join("")}</div>`:`<div class="dbig muted">${L.linked===false?LG("ފިންގަރޕްރިންޓް އައިޑީ ގުޅާފައެއް ނެތް","Fingerprint ID Not Linked"):"—"}</div>`}</div>`;
   // ---- my tasks
-  const T=[],C=ME.classes||[],notMarked=school?C.filter(c=>!marked(c,td)):[],myPend=(L.requests||[]).filter(r=>r.status==="pending");
+  const T=[],C=ME.classes||[],notMarked=school&&!noAtt(td)?C.filter(c=>!marked(c,td)):[],myPend=(L.requests||[]).filter(r=>r.status==="pending");
   if(notMarked.length)T.push(`<button type="button" class="dtask bad" data-tab="mark"><b>${LG("ހާޒިރީ ނަގަންޖެހޭ","Mark Attendance")}</b><small>${notMarked.map(c=>esc(NM(c.class_dv,c.class_en))).join("، ")}</small></button>`);
   else if(C.length&&school)T.push(`<div class="dtask ok"><b>${LG("ހާޒިރީ ނަގައިފި ✓","Attendance Marked ✓")}</b><small>${C.map(c=>esc(NM(c.class_dv,c.class_en))).join("، ")}</small></div>`);
   if(RC.ret&&RC.ret.length)T.push(`<button type="button" class="dtask bad" data-tab="report"><b><span class="num">${RC.ret.length}</span> ${LG("ބަޔާން އަނބުރާ ފޮނުވާފައި","comments sent back to fix")}</b><small>${LG("ރިޕޯޓް ކާޑު","Report Cards")}</small></button>`);
@@ -432,7 +432,7 @@ function dashView0(){const td=todayMV();if((DB.date!==td||Date.now()-(DB.at||0)>
     <div class="dtact"><button type="button" class="btn sm" data-tab="myleave">${LG("ޗުއްޓީއަށް އެދުން","Request Leave")}</button><button type="button" class="btn ghost sm" data-myman>${LG("މެނުއަލް ރިކުއެސްޓް","Manual Request")}</button></div>`;
   const T2=T.filter(x=>x.indexOf('data-tab="mark"')<0&&x.indexOf("dtask ok")<0);
   return `${dashToday(dtx)}${T2.length?`<div class="card dcard dtop"><div class="dtasks">${T2.join("")}</div></div>`:""}${dashTT()}<div class="dhdesk"><div class="dhc">${dashCal()}</div><div class="dhs">${mld}</div></div>`;
-  const st=dashStudents(td,school),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard uz"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
+  const st=dashStudents(td,school&&!noAtt(td)),sf=dashStaff(school);let h=dashRecent()+`<div class="dgrid3">${my}${ml}${tk}</div>`+(st||sf?`<div class="card dcard uz"><h3 class="h">${LG("ހާޒިރީ","Attendance")}</h3>${sf}${sf&&st?`<hr class="dsep">`:""}${st}</div>`:"")+dashPerfect()+dashCal()+dashSchool();
   if(!ME.lead)return h;
   // ---- supervisors
   const D=DB.day||{},S=(D.staff||[]).filter(x=>x.emp_code),inn=S.filter(x=>x.first_in),lt=inn.filter(x=>lateBy(x.first_in,x.shift)>0),lvS=S.filter(x=>!x.first_in&&x.leave),abs=school?S.filter(x=>!x.first_in&&!x.leave&&x.shift):[];
@@ -464,12 +464,16 @@ function arPreset(k){const t=todayMV(),y=+t.slice(0,4),m=+t.slice(5,7);const p=n
   else if(k==="year"){AR.from=`${y}-01-01`;AR.to=t;}
   AR.preset=k;arLoad();}
 /* Academic Calendar 2026 (Ministry of Education, final 18/1/26): terms and days students are off */
-const ACAL={terms:[["2026-01-27","2026-07-16"],["2026-08-02","2026-12-17"]],off:[["2026-02-05","2026-02-05"],["2026-03-01","2026-03-08"],["2026-03-21","2026-03-22"],["2026-05-24","2026-05-30"],["2026-09-13","2026-09-19"],["2026-11-12","2026-11-12"]]};
+const ACAL={terms:[["2026-01-27","2026-07-16"],["2026-08-02","2026-12-17"]],off:[["2026-02-05","2026-02-05"],["2026-03-01","2026-03-08"],["2026-03-21","2026-03-22"],["2026-05-24","2026-05-30"],["2026-09-13","2026-09-19"],["2026-11-12","2026-11-12"]],noatt:[["2026-12-13","2026-12-17"]]};
+/* days when school is on but student attendance is not taken */
+function noAtt(d){return ACAL.noatt.some(o=>d>=o[0]&&d<=o[1]);}
+function attDay(d){return schoolDay(d)&&!noAtt(d);}
+const noAttMsg=()=>LG("މި ދުވަހު ދަރިވަރުންގެ ހާޒިރީ ނަގާކަށް ނުޖެހޭ","Student attendance is not needed on this day");
 function schoolDay(d){const w=new Date(d+"T00:00:00").getDay();if(w===5||w===6)return false;if(!ACAL.terms.some(t=>d>=t[0]&&d<=t[1]))return false;if(ACAL.off.some(o=>d>=o[0]&&d<=o[1]))return false;const h=typeof holOf==="function"?holOf(d):null;return !(h&&!h.fri);}
 function arTermRange(){const t=todayMV(),T=ACAL.terms.filter(x=>x[0]<=t).pop()||ACAL.terms[0];return [T[0],T[1]<t?T[1]:t,ACAL.terms.indexOf(T)+1];}
 function arMsLoad(){const [f,t]=arTermRange(),k=f+t+(AR.cls||"");if(AR.ms&&AR.ms.key===k)return;if(AR.msBusy===k)return;AR.msBusy=k;rpc("att_report",{p_from:f,p_to:t,p_class:AR.cls||null}).then(r=>{AR.ms={key:k,data:r};}).catch(e=>{AR.ms={key:k,err:e.message};}).finally(()=>{AR.msBusy=null;if(typeof TAB!=="undefined"&&TAB==="attrep")render();});}
 function arMissing(D,from,to,cls){const td=todayMV(),end=to<td?to:td,C=(D.classes||[]).filter(g=>!cls||g===cls),have={};(D.days||[]).forEach(x=>{have[x.date+"|"+x.grade]=1;});const out=[];
-  for(let d=from;d<=end;d=addDays(d,1)){if(!schoolDay(d))continue;const m=C.filter(g=>!have[d+"|"+g]);if(m.length)out.push({d,m});}return out.reverse();}
+  for(let d=from;d<=end;d=addDays(d,1)){if(!attDay(d))continue;const m=C.filter(g=>!have[d+"|"+g]);if(m.length)out.push({d,m});}return out.reverse();}
 /* ===== Attendance dashboard (layout from "Student Attendance Dashboard" concept) ===== */
 const AKS=[["FS",["LKG","UKG"]],["KS1",["Grade 1","Grade 2"]],["KS2",["Grade 3","Grade 4","Grade 5","Grade 6"]],["KS3",["Grade 7","Grade 8","Grade 9"]],["KS4",["Grade 10"]]],ALATE=3,ATGT=95;
 const ksOf=g=>{const k=AKS.find(x=>x[1].includes(g));return k?k[0]:"";};
@@ -477,12 +481,12 @@ function arPrevLoad(){const n=Math.round((new Date(AR.to)-new Date(AR.from))/864
 function arDash(D,MD,PV){
  const all=D.students||[],ks=AR.ks||"",sx=AR.sx||"",inK=g=>!ks||ksOf(g)===ks,S=all.filter(x=>inK(x.grade)&&(!sx||x.sex===sx)),ids={};S.forEach(x=>ids[x.id]=x);
  const f=(k,Q)=>(Q||S).reduce((t,x)=>t+(+x[k]||0),0),N=f("days"),P=f("p"),Lt=f("l"),A=f("a"),SK=f("sick")+f("mc"),PR=P+Lt,act=S.filter(x=>x.active).length;
- const td=todayMV(),end=AR.to<td?AR.to:td;let sd=0;for(let d=AR.from;d<=end;d=addDays(d,1))if(schoolDay(d))sd++;
+ const td=todayMV(),end=AR.to<td?AR.to:td;let sd=0;for(let d=AR.from;d<=end;d=addDays(d,1))if(attDay(d))sd++;
  const NMK=Math.max(0,act*sd-N),R=arPct(PR,N),prov=NMK>0,rc=rateCls(R)||"ok";
  let dl="";const pn=Math.round((new Date(AR.to)-new Date(AR.from))/864e5)+1;if(PV&&PV.data&&PV.key===addDays(AR.from,-pn)+addDays(AR.from,-1)+(AR.cls||"")){const Q=(PV.data.students||[]).filter(x=>inK(x.grade)&&(!sx||x.sex===sx)),pr=arPct(f("p",Q)+f("l",Q),f("days",Q));if(pr!=null&&R!=null){const d=Math.round((R-pr)*10)/10;dl=`<div class="addl ${d>0?"up":d<0?"dn":""}">${d>0?"▲":d<0?"▼":"●"} <b class="num">${Math.abs(d)}</b> ${LG("ޕޮއިންޓް – ކުރީގެ މުއްދަތާ އަޅާބަލާއިރު","pts vs previous period")} (<span class="num">${pr}%</span>)</div>`;}}
  /* submissions */
  const gAct={};all.filter(x=>x.active).forEach(x=>{gAct[x.grade]=(gAct[x.grade]||0)+1;});const grs=Object.keys(gAct).filter(inK),have={};(D.days||[]).forEach(x=>{have[x.date+"|"+x.grade]=+x.n;});
- let sOk=0,sPt=0,sNo=0,sOd=0,sT=0;for(let d=AR.from;d<=end;d=addDays(d,1)){if(!schoolDay(d))continue;grs.forEach(g=>{sT++;const n=have[d+"|"+g]||0;if(!n){sNo++;if(d<td)sOd++;}else if(n<gAct[g])sPt++;else sOk++;});}
+ let sOk=0,sPt=0,sNo=0,sOd=0,sT=0;for(let d=AR.from;d<=end;d=addDays(d,1)){if(!attDay(d))continue;grs.forEach(g=>{sT++;const n=have[d+"|"+g]||0;if(!n){sNo++;if(d<td)sOd++;}else if(n<gAct[g])sPt++;else sOk++;});}
  /* weekly trend Sun-Thu */
  const ws=addDays(AR.to,-new Date(AR.to+"T00:00:00").getDay()),wk=[],map={};[(MD&&MD.days)||[],D.days||[]].forEach((arr,i)=>arr.forEach(x=>{if(!inK(x.grade))return;const k=x.date;if(i===1&&map[k]&&map[k].src===0)return;const o=map[k]&&map[k].src===i?map[k]:(map[k]={src:i,n:0,pr:0,lt:0,ab:0,sk:0});o.n+=+x.n;o.pr+=+x.pr;o.lt+=+x.lt;o.ab+=+x.ab;o.sk+=+x.sk||0;}));
  const WD=LANG==="en"?["Sun","Mon","Tue","Wed","Thu"]:["އާދީއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި"];let mx=1;for(let i=0;i<5;i++){const o=map[addDays(ws,i)];if(o&&o.n>mx)mx=o.n;wk.push(o);}

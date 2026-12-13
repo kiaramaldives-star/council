@@ -2136,3 +2136,6 @@ html[lang=dv] .dash .hero .hrx .dtlv>span{font-size:13.5px;line-height:1.55}
 /* report card review: verified by a leading teacher, waiting for the principal */
 .rvc.verified{border-color:#BFDBFE;background:#FBFDFF}
 .rvt.ver{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 14px;word-spacing:.3em;background:#EFF6FF;color:#1D4ED8}
+/* leave: document (MC) can follow the request, approval waits for it */
+.lvdocadd{margin-top:8px;align-self:flex-start}
+.lvneed{display:block;margin-top:6px;color:#B45309;font-size:12.5px;line-height:1.5}

@@ -28,13 +28,14 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(t.closest("[data-scall]")){const v=$("#scAll").value;if(!v)return;if(!confirm(LANG==="en"?"Set this shift Sunday–Thursday for every staff member?":"ހުރިހާ މުވައްޒަފުންނަށް އާދިއްތަ–ބުރާސްފަތި މި ޝިފްޓް ލާންތޯ؟"))return;for(const p of (SA.sc.staff||[])){await rpc("sched_set",{p_emp:p.emp_code,p_days:{0:v,1:v,2:v,3:v,4:v}});}SA.sc=null;SA.data=null;SA.hdata=null;render();return;}
   if(t.closest("[data-mylv]")){lvModal();return;}
   if(t.closest("[data-lvsend]")){const msg=$("#lvMsg"),p=lvRead();if(!p.p_reason){msg.className="msg err";msg.textContent=LANG==="en"?"Please write a reason.":"ސަބަބު ލިޔުއްވާ.";return;}
-    const opt=$("#lvT").selectedOptions[0],fi=$("#lvDoc"),file=fi&&fi.files[0];if(opt&&opt.dataset.doc&&!file){msg.className="msg err";msg.textContent=LANG==="en"?"Please choose the document to upload for this leave.":"މި ޗުއްޓީއަށް ޑޮކިއުމަންޓް އަޕްލޯޑް ކުރައްވާ.";return;}
+    const opt=$("#lvT").selectedOptions[0],fi=$("#lvDoc"),file=fi&&fi.files[0];if(opt&&opt.dataset.doc&&!opt.dataset.later&&!file){msg.className="msg err";msg.textContent=LANG==="en"?"Please choose the document to upload for this leave.":"މި ޗުއްޓީއަށް ޑޮކިއުމަންޓް އަޕްލޯޑް ކުރައްވާ.";return;}
     const sb=t.closest("[data-lvsend]");sb.disabled=true;try{if(file&&opt&&opt.dataset.doc){msg.className="msg";msg.textContent=LANG==="en"?"Uploading…":"އަޕްލޯޑް ކުރަނީ…";p.p_doc=await lvUpload(file);}
-    const r=await rpc("leave_request",p);msg.className="msg ok";msg.textContent=(LANG==="en"?"Request Sent for ":"ފޮނުވިއްޖެ: ")+dnum(r.days)+(LANG==="en"?" day(s). A supervisor will review it.":" ދުވަސް");if($("#lvBody"))setTimeout(lvMine,900);else{DB.lv=null;setTimeout(()=>{rgClose();render();},1200);}}catch(er){msg.className="msg err";msg.textContent=er.message;}sb.disabled=false;return;}
+    const r=await rpc("leave_request",p);msg.className="msg ok";msg.textContent=(LANG==="en"?"Request Sent for ":"ފޮނުވިއްޖެ: ")+dnum(r.days)+(LANG==="en"?" day(s). A supervisor will review it.":" ދުވަސް")+(opt&&opt.dataset.later&&!file?(LANG==="en"?" Upload the MC from My Leave Requests: it can be approved only after that.":" · އެމްސީ އަޕްލޯޑް ކުރުމަށްފަހު ނޫނީ އެޕްރޫވް ނުކުރެވޭނެ."):"");if($("#lvBody"))setTimeout(lvMine,900);else{DB.lv=null;setTimeout(()=>{rgClose();render();},1200);}}catch(er){msg.className="msg err";msg.textContent=er.message;}sb.disabled=false;return;}
   if(b=t.closest("[data-lvcancel]")){try{await rpc("leave_cancel",{p_id:+b.dataset.lvcancel});lvMine();}catch(er){alert(er.message);}return;}
   if(b=t.closest("[data-lvf]")){SA.lvf=b.dataset.lvf;SA.lv=null;render();return;}
   if(t.closest("[data-lvadd]")){lvAddModal();return;}
   if(b=t.closest("[data-lvdoc]")){lvDocOpen(b.dataset.lvdoc);return;}
+  if(b=t.closest("[data-lvdocadd]")){lvDocAdd(+b.dataset.lvdocadd);return;}
   if(b=t.closest("[data-lvedit]")){lvEditModal(b.dataset.lvedit);return;}
   if(b=t.closest("[data-lvedsave]")){const msg=$("#lvMsg"),p=lvRead(),fi=$("#lvDocE"),file=fi&&fi.files[0];b.disabled=true;
     try{let doc=null;if(file){msg.className="msg";msg.textContent=LANG==="en"?"Uploading…":"އަޕްލޯޑް ކުރަނީ…";doc=await lvUpload(file);}
@@ -105,7 +106,7 @@ document.addEventListener("change",async e=>{const t=e.target;
   if(t.id==="arFrom"||t.id==="arTo"||t.id==="arCls"){AR.from=$("#arFrom").value||AR.from;AR.to=$("#arTo").value||AR.to;AR.cls=$("#arCls").value;AR.preset=null;AR.all=0;arLoad();return;}
   if(t.id==="arKs"||t.id==="arSx"){AR.ks=$("#arKs").value;AR.sx=$("#arSx").value;AR.open="";render();return;}
   if(t.id==="shBk"){const f=$("#shBkF");if(f)f.hidden=!t.checked;return;}
-  if(t.id==="lvT"){const l=$("#lvDocL");if(l)l.hidden=!(t.selectedOptions[0]&&t.selectedOptions[0].dataset.doc);return;}
+  if(t.id==="lvT"){lvDocSync();return;}
   if(t.dataset&&t.dataset.aaset!=null){const m=$("#salMsg"),v=t.value===""?null:+t.value;try{await rpc("aa_set",{p_emp:t.dataset.aaset,p_amount:v});if(v==null)delete OT.aa[t.dataset.aaset];else OT.aa[t.dataset.aaset]=v;const x=(OT.slist||[]).find(y=>y.emp_code===t.dataset.aaset);if(x)x.aa_day=v;if(m){m.className="msg ok";m.textContent=LANG==="en"?"Saved ✓":"ރައްކާވެއްޖެ ✓";}render();}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}return;}
   if(t.dataset&&t.dataset.salset!=null){const m=$("#salMsg"),v=t.value===""?null:+t.value;try{await rpc("salary_set",{p_emp:t.dataset.salset,p_basic:v});if(v==null)delete OT.sal[t.dataset.salset];else OT.sal[t.dataset.salset]=v;const x=(OT.slist||[]).find(y=>y.emp_code===t.dataset.salset);if(x)x.basic=v;if(m){m.className="msg ok";m.textContent=LANG==="en"?"Saved ✓":"ރައްކާވެއްޖެ ✓";}render();}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}return;}
   if(t.dataset&&t.dataset.jobmore){const m=$("#jobMsg");try{await rpc("job_set_more",{p_emp:t.dataset.emp,p_field:t.dataset.jobmore,p_value:t.value});if(m){m.className="msg ok";m.textContent=LANG==="en"?"Saved ✓":"ރައްކާވެއްޖެ ✓";}SA.lvb=null;SA.lv=null;PPL.d=null;}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}return;}
