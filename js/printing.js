@@ -10,6 +10,7 @@ const prT=t=>{try{return new Date(t).toLocaleString("en-GB",{day:"numeric",month
 async function prLoad(){if(PRQ.busy)return;PRQ.busy=1;PRQ.err="";try{PRQ.d=await rpc("print_list");}catch(e){PRQ.err=e.message;}PRQ.busy=0;if(TAB==="print")render();}
 function prRows(){const D=PRQ.d,R=(D&&D.rows)||[],q=PRQ.q.trim().toLowerCase();
   let L=R;if(PRQ.tab==="today")L=R.filter(r=>r.date_needed===D.today&&r.status!=="cancelled"&&r.status!=="rejected");
+  else if(PRQ.tab==="tomorrow"){const x=new Date(D.today+"T00:00:00Z");x.setUTCDate(x.getUTCDate()+1);const tm=x.toISOString().slice(0,10);L=R.filter(r=>r.date_needed===tm&&r.status!=="cancelled"&&r.status!=="rejected");}
   else if(PRQ.tab==="mine")L=R.filter(r=>r.mine);else if(PRQ.tab==="pending")L=R.filter(r=>r.status==="pending");
   if(q)L=L.filter(r=>[r.teacher,r.grade,r.subject,r.date_needed,r.comment,r.status,r.paper].join(" ").toLowerCase().includes(q));
   return L;}
@@ -30,7 +31,7 @@ function prView(){if(!PRQ.loaded){PRQ.loaded=1;prLoad();}
   if(!D)return `<div class="card">${PRQ.err?`<div class="msg err">${esc(PRQ.err)}</div><button type="button" class="btn ghost" data-prrefresh>${LG("އަލުން ބަލާ","Try Again")}</button>`:`<div class="dbig muted">${LG("ލޯޑުކުރަނީ…","Loading…")}</div>`}</div>`;
   const R=D.rows,live=R.filter(r=>r.status!=="cancelled"),n=k=>R.filter(r=>r.status===k).length,cp=live.filter(r=>r.status!=="rejected").reduce((a,r)=>a+(+r.copies||0),0),L=prRows();
   const st=(v,l,c)=>`<div class="prqst ${c||""}"><small>${l}</small><b class="num">${v}</b></div>`;
-  const tabs=[["all","ހުރިހާ","All Requests"],["today","މިއަދުގެ ޕްރިންޓިންގ","Today's Printing"],["pending","ބަލަމުން","Pending"],["mine","އަހަރެންގެ","My Requests"]];
+  const tabs=[["all","ހުރިހާ","All Requests"],["today","މިއަދުގެ ޕްރިންޓިންގ","Today's Printing"],["tomorrow","މާދަމާގެ ޕްރިންޓިންގ","Tomorrow's Printing"],["pending","ބަލަމުން","Pending"],["mine","އަހަރެންގެ","My Requests"]];
   return `<div class="card prq"><div class="prqh"><div><h2>${LG("ޕްރިންޓިންގ ރިކުއެސްޓް","Printing Requests")}</h2><small>${LG("ހުރިހާ މުވައްޒަފުންނަށް ރިކުއެސްޓްތައް ފެންނާނެ. PDF ފެންނާނީ ފޮނުވި ފަރާތަށާއި ޕްރިންޓްކުރާ ފަރާތްތަކަށް.","All staff can view requests. PDFs open for the requester and for those who approve or print.")}</small></div>
       <div class="prqb"><button type="button" class="btn" data-prnew>+ ${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New Printing Request")}</button></div></div>
     ${PRQ.err?`<div class="msg err">${esc(PRQ.err)}</div>`:""}${PRQ.msg?`<div class="msg ok">${esc(PRQ.msg)}</div>`:""}
