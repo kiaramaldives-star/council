@@ -3,7 +3,7 @@ const PRQ={loaded:0,busy:0,err:"",d:null,tab:"all",q:"",msg:""};
 const PRG=["LKG","UKG","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10","Grade 2&3"];
 const PRS=["Business Studies","Creative Art","Dhivehi","English","Health & PE","Islam","Mathematics","Preschool","Quran","Science","Social Studies"];
 const PRP=["A4","A3","A5","Legal","Letter"];
-const PRST={pending:["ބަލަމުން","Pending approval","pd"],approved:["އެޕްރޫވްކުރެވިފައި","Approved","ap"],printed:["ޕްރިންޓްކުރެވިފައި","Printed","ok"],rejected:["ރިޖެކްޓްކުރެވިފައި","Rejected","no"],cancelled:["ކެންސަލްކުރެވިފައި","Cancelled","cx"]};
+const PRST={pending:["ބަލަމުން","Pending Approval","pd"],approved:["އެޕްރޫވްކުރެވިފައި","Approved","ap"],printed:["ޕްރިންޓްކުރެވިފައި","Printed","ok"],rejected:["ރިޖެކްޓްކުރެވިފައި","Rejected","no"],cancelled:["ކެންސަލްކުރެވިފައި","Cancelled","cx"]};
 const prCol=c=>c==="colour"?LG("ކުލަ","Colour"):LG("ކަޅު / ހުދު","Black & White");
 const prD=d=>{try{return new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});}catch(e){return d;}};
 const prT=t=>{try{return new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Indian/Maldives"});}catch(e){return "";}};
@@ -18,30 +18,30 @@ function prCard(r){const D=PRQ.d,me=D.me,s=PRST[r.status]||PRST.pending;
     r.status==="pending"&&me.approve?`<button type="button" class="btn sm okb" data-pract="approve" data-prid="${r.id}">✓ ${LG("އެޕްރޫވް","Approve")}</button><button type="button" class="btn sm ghost backb" data-pract="reject" data-prid="${r.id}">${LG("ރިޖެކްޓް","Reject")}</button>`:"",
     r.status==="approved"&&me.print?`<button type="button" class="btn sm okb" data-pract="printed" data-prid="${r.id}">🖨 ${LG("ޕްރިންޓްކުރެވިއްޖެ","Mark Printed")}</button>`:"",
     r.status==="pending"&&r.mine?`<button type="button" class="btn sm ghost" data-pract="cancel" data-prid="${r.id}">${LG("ކެންސަލް","Cancel")}</button>`:""].join("");
-  return `<div class="prqc ${s[2]}"><div class="prqm"><div class="prqd"><small>${LG("ބޭނުންވާ ތާރީޚު","Date needed")}</small><b class="num">${prD(r.date_needed)}</b></div>
+  return `<div class="prqc ${s[2]}"><div class="prqm"><div class="prqd"><small>${LG("ބޭނުންވާ ތާރީޚު","Date Needed")}</small><b class="num">${prD(r.date_needed)}</b></div>
     <div class="prqi"><b>${esc(r.grade)} · ${esc(r.subject)}</b><small>${esc(NM(r.teacher_dv,r.teacher)||"")}</small>
-      <small class="prqs"><span class="num">${r.copies}</span> ${LG("ކޮޕީ","copies")} · ${esc(r.paper)} · ${prCol(r.color)}</small>
+      <small class="prqs"><span class="num">${r.copies}</span> ${LG("ކޮޕީ","Copies")} · ${esc(r.paper)} · ${prCol(r.color)}</small>
       ${r.comment?`<p>${esc(r.comment)}</p>`:""}${r.note?`<p class="prqn">${LG("ނޯޓް","Note")}: ${esc(r.note)}</p>`:""}
-      <small class="prqt">${LG("ފޮނުވީ","Submitted")} ${prT(r.created_at)}${r.reviewed_by?` · ${r.status==="rejected"?LG("ރިޖެކްޓްކުރީ","Rejected by"):LG("އެޕްރޫވްކުރީ","Approved by")} ${esc(r.reviewed_by)}`:""}${r.printed_by?` · ${LG("ޕްރިންޓްކުރީ","Printed by")} ${esc(r.printed_by)}`:""}</small></div>
-    <div class="prqx"><span class="prqch ${s[2]}">${LG(s[0],s[1])}</span>${r.late?`<span class="prqch late">${LG("ލަސްވެފައި","Late submission")}</span>`:""}</div></div>
+      <small class="prqt">${LG("ފޮނުވީ","Submitted")} ${prT(r.created_at)}${r.reviewed_by?` · ${r.status==="rejected"?LG("ރިޖެކްޓްކުރީ","Rejected By"):LG("އެޕްރޫވްކުރީ","Approved By")} ${esc(r.reviewed_by)}`:""}${r.printed_by?` · ${LG("ޕްރިންޓްކުރީ","Printed By")} ${esc(r.printed_by)}`:""}</small></div>
+    <div class="prqx"><span class="prqch ${s[2]}">${LG(s[0],s[1])}</span>${r.late?`<span class="prqch late">${LG("ލަސްވެފައި","Late Submission")}</span>`:""}</div></div>
     ${acts?`<div class="prqa">${acts}</div>`:""}</div>`;}
 function prView(){if(!PRQ.loaded){PRQ.loaded=1;prLoad();}
   const D=PRQ.d;
   if(!D)return `<div class="card">${PRQ.err?`<div class="msg err">${esc(PRQ.err)}</div><button type="button" class="btn ghost" data-prrefresh>${LG("އަލުން ބަލާ","Try Again")}</button>`:`<div class="dbig muted">${LG("ލޯޑުކުރަނީ…","Loading…")}</div>`}</div>`;
   const R=D.rows,live=R.filter(r=>r.status!=="cancelled"),n=k=>R.filter(r=>r.status===k).length,cp=live.filter(r=>r.status!=="rejected").reduce((a,r)=>a+(+r.copies||0),0),L=prRows();
   const st=(v,l,c)=>`<div class="prqst ${c||""}"><small>${l}</small><b class="num">${v}</b></div>`;
-  const tabs=[["all","ހުރިހާ","All requests"],["today","މިއަދުގެ ޕްރިންޓިންގ","Today's Printing"],["pending","ބަލަމުން","Pending"],["mine","އަހަރެންގެ","My requests"]];
+  const tabs=[["all","ހުރިހާ","All Requests"],["today","މިއަދުގެ ޕްރިންޓިންގ","Today's Printing"],["pending","ބަލަމުން","Pending"],["mine","އަހަރެންގެ","My Requests"]];
   return `<div class="card prq"><div class="prqh"><div><h2>${LG("ޕްރިންޓިންގ ރިކުއެސްޓް","Printing Requests")}</h2><small>${LG("ހުރިހާ މުވައްޒަފުންނަށް ރިކުއެސްޓްތައް ފެންނާނެ. PDF ފެންނާނީ ފޮނުވި ފަރާތަށާއި ޕްރިންޓްކުރާ ފަރާތްތަކަށް.","All staff can view requests. PDFs open for the requester and for those who approve or print.")}</small></div>
-      <div class="prqb"><button type="button" class="btn ghost" data-prrefresh ${PRQ.busy?"disabled":""}>${PRQ.busy?"…":LG("ރިފްރެޝް","Refresh")}</button><button type="button" class="btn" data-prnew>+ ${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New printing request")}</button></div></div>
+      <div class="prqb"><button type="button" class="btn" data-prnew>+ ${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New Printing Request")}</button></div></div>
     ${PRQ.err?`<div class="msg err">${esc(PRQ.err)}</div>`:""}${PRQ.msg?`<div class="msg ok">${esc(PRQ.msg)}</div>`:""}
-    <div class="prqsts">${st(live.length,LG("ޖުމްލަ","Total"))}${st(n("pending"),LG("ބަލަމުން","Pending"),"pd")}${st(n("approved"),LG("ޕްރިންޓަށް ތައްޔާރު","To print"),"ap")}${st(n("printed"),LG("ޕްރިންޓްކުރި","Printed"),"ok")}${st(cp,LG("ކޮޕީ","Copies"))}</div>
+    <div class="prqsts">${st(live.length,LG("ޖުމްލަ","Total"))}${st(n("pending"),LG("ބަލަމުން","Pending"),"pd")}${st(n("approved"),LG("ޕްރިންޓަށް ތައްޔާރު","To Print"),"ap")}${st(n("printed"),LG("ޕްރިންޓްކުރި","Printed"),"ok")}${st(cp,LG("ކޮޕީ","Copies"))}</div>
     <div class="prqtabs">${tabs.map(t=>`<button type="button" data-prtab="${t[0]}" class="${PRQ.tab===t[0]?"on":""}">${LG(t[1],t[2])}</button>`).join("")}</div>
-    <input type="search" id="prQ" class="prqq" value="${esc(PRQ.q)}" placeholder="${LANG==="en"?"Search by teacher, grade, subject or date":"ޓީޗަރު، ގްރޭޑް، މާއްދާ ނުވަތަ ތާރީޚުން ހޯދާ"}">
-    <small class="prqcnt"><span class="num">${L.length}</span> ${LG("ރިކުއެސްޓް","printing requests")}</small>
-    <div class="prql">${L.map(prCard).join("")||`<div class="empty">${LG("ރިކުއެސްޓެއް ނެތް","No printing requests here")}</div>`}</div></div>`;}
+    <input type="search" id="prQ" class="prqq" value="${esc(PRQ.q)}" placeholder="${LANG==="en"?"Search by Teacher, Grade, Subject or Date":"ޓީޗަރު، ގްރޭޑް، މާއްދާ ނުވަތަ ތާރީޚުން ހޯދާ"}">
+    <small class="prqcnt"><span class="num">${L.length}</span> ${LG("ރިކުއެސްޓް","Printing Requests")}</small>
+    <div class="prql">${L.map(prCard).join("")||`<div class="empty">${LG("ރިކުއެސްޓެއް ނެތް","No Printing Requests Here")}</div>`}</div></div>`;}
 function prModal(){const D=PRQ.d;if(!D)return;const t=D.today,o=(a,ph)=>`<option value="">${ph}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join(""),sel=LANG==="en"?"Select…":"ހޮވާ…",X=(d,e)=>LANG==="en"?e:d;
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
-  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New printing request")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New Printing Request")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
    <div class="mdlbd"><div class="prqw">${LG("ބޭނުންވާ ތާރީޚު ފެށުމުގެ (00:00) މަދުވެގެން 24 ގަޑިއިރު ކުރިން ފޮނުވާ. އާދީއްތަ ދުވަހުގެ ޕްރިންޓިންގއަށް ސުންގަޑިއަކީ ހޮނިހިރު 00:00. ފަހުން ފޮނުވާ ރިކުއެސްޓްތައް \"ލަސްވެފައި\" ގޮތުގައި އެޕްރޫވަލަށް ފޮނުވޭނެ.","Submit at least 24 hours before the start of Date Needed (00:00 Maldives time). For Sunday printing, the deadline is Saturday 00:00. Later requests are marked Late submission and still sent for approval.")}</div>
     <div class="prqg">
      <label><span>${LG("މިއަދުގެ ތާރީޚު","Today's Date")}</span><input type="text" value="${prD(t)}" readonly></label>
@@ -49,13 +49,13 @@ function prModal(){const D=PRQ.d;if(!D)return;const t=D.today,o=(a,ph)=>`<option
      <label><span>${LG("ބޭނުންވާ ތާރީޚު","Date Needed")}</span><input type="date" id="prD" min="${t}"></label>
      <label><span>${LG("މާއްދާ","Subject")}</span><select id="prS">${o(PRS,sel)}</select></label>
      <label><span>${LG("ޓީޗަރު","Teacher")}</span><input type="text" value="${esc(D.me.name||"")}" readonly></label>
-     <label><span>${LG("ބޭނުންވާ ކޮޕީގެ އަދަދު","No of Copies needed")}</span><input type="number" id="prC" min="1" max="5000" inputmode="numeric"></label>
+     <label><span>${LG("ބޭނުންވާ ކޮޕީގެ އަދަދު","No of Copies Needed")}</span><input type="number" id="prC" min="1" max="5000" inputmode="numeric"></label>
      <label><span>${LG("ކަރުދާހުގެ ސައިޒް","Paper Size")}</span><select id="prP">${PRP.map(x=>`<option>${x}</option>`).join("")}</select></label>
      <label><span>${LG("PDF އަޕްލޯޑް","Upload PDF")}</span><input type="file" id="prF" accept="application/pdf"><small>${LG("ހަމައެކަނި PDF · އެންމެ ބޮޑުވެގެން 10 MB","PDF only · Maximum 10 MB")}</small></label>
-     <label><span>${LG("ބާވަތް","Type")}</span><select id="prK"><option value="">${X("ޕްރިންޓިންގގެ ބާވަތް ހޮވާ","Choose printing type")}</option><option value="bw">${X("ކަޅު / ހުދު","Black & White")}</option><option value="colour">${X("ކުލަ","Colour")}</option></select></label>
+     <label><span>${LG("ބާވަތް","Type")}</span><select id="prK"><option value="">${X("ޕްރިންޓިންގގެ ބާވަތް ހޮވާ","Choose Printing Type")}</option><option value="bw">${X("ކަޅު / ހުދު","Black & White")}</option><option value="colour">${X("ކުލަ","Colour")}</option></select></label>
      <label class="w"><span>${LG("ކޮމެންޓް","Comment")}</span><textarea id="prM" rows="4" maxlength="1000"></textarea></label>
     </div><div class="prqlate" id="prLate" hidden>${LG("މި ރިކުއެސްޓް ފޮނުވޭނީ \"ލަސްވެފައި\" ގޮތުގައި.","This will be sent as a Late submission.")}</div></div>
-   <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="prMsg"></div><button type="button" class="btn" data-prsend>${LG("ޕްރިންޓިންގ ރިކުއެސްޓް ފޮނުވާ","Submit printing request")}</button></div></div>`;
+   <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="prMsg"></div><button type="button" class="btn" data-prsend>${LG("ޕްރިންޓިންގ ރިކުއެސްޓް ފޮނުވާ","Submit Printing Request")}</button></div></div>`;
   document.body.appendChild(m);document.body.classList.add("mdl-open");}
 const prIsLate=d=>{const D=PRQ.d;if(!D||!d)return false;return (new Date(d+"T00:00:00")-new Date(D.today+"T00:00:00"))/864e5<2;};
 async function prUpload(file){if(file.size>10485760)throw new Error(LANG==="en"?"The file is too big (max 10 MB).":"ފައިލް ވަރަށް ބޮޑު (އެންމެ ގިނަވެގެން 10 MB).");
@@ -80,6 +80,7 @@ async function prAct(btn){const a=btn.dataset.pract,id=+btn.dataset.prid;let not
   if(a==="cancel"&&!confirm(LANG==="en"?"Cancel this printing request?":"މި ރިކުއެސްޓް ކެންސަލް ކުރަންވީތަ؟"))return;
   btn.disabled=true;PRQ.msg="";try{await rpc("print_review",{p_id:id,p_action:a,p_note:note});await prLoad();}catch(e){alert(e.message);btn.disabled=false;}render();}
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let b;
+  if(t.closest('[data-tab="print"]')&&PRQ.loaded){PRQ.msg="";prLoad();}
   if(b=t.closest("[data-prnew]")){prModal();return;}
   if(b=t.closest("[data-prrefresh]")){PRQ.msg="";prLoad();render();return;}
   if(b=t.closest("[data-prtab]")){PRQ.tab=b.dataset.prtab;render();return;}
