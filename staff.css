@@ -2302,3 +2302,34 @@ html[lang="dv"] .hbh{letter-spacing:0;font-size:14px}
 .qkb svg{color:var(--p)}.qkb:hover{border-color:var(--p)}
 @media(min-width:900px){.hbgr{grid-template-columns:repeat(4,minmax(0,1fr))}.qkr{display:none}}
 @media(prefers-reduced-motion:reduce){.hbt{transition:none}}
+
+/* Redesign stage 2: warm ground, back bar on phone module pages, record cards */
+:root{--bg:#F6F4F2}
+.hback{display:none}
+@media(max-width:899px){
+ body.modpg #appView .card.me{display:none}
+ .hback{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:10px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+ html[lang=dv] .hback{padding:0 8px 0 14px}html[lang=dv] .hback svg{transform:scaleX(-1)}
+ .hback:active{background:var(--ps)}
+ .prq .prqh{flex-direction:column;align-items:stretch;gap:12px}.prq .prqb{display:flex;flex-direction:column;gap:8px}.prq .prqb .btn{width:100%;min-height:48px;justify-content:center}
+}
+@media(max-width:720px){
+ .crt.bmk tr,.crt.crd tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:14px;border-radius:16px}
+ .crt.bmk td[data-l]::before{content:none}
+ .crt.bmk td,.crt.crd td{font-size:13px;color:var(--muted)}
+ .crt.bmk td:nth-child(2){order:1;font-size:15.5px;color:var(--text)}
+ .crt.bmk td:nth-child(3){order:2;flex:1;font-size:15.5px;font-weight:700;color:var(--text)}
+ .crt.bmk td:nth-child(6){order:3}
+ .crt.bmk td:nth-child(5){order:4;flex-basis:100%}
+ .crt.bmk td:nth-child(4){order:5;flex:1}
+ .crt.bmk td:nth-child(1){order:6}
+ .crt.bmk td.crgo,.crt.crd td.crgo{display:none}
+ .crt.crd td[data-l]::before{content:none}
+ .crt.crd td:nth-child(1){order:1;font-size:15.5px;color:var(--text)}
+ .crt.crd td:nth-child(3){order:2;flex:1;font-size:15.5px;font-weight:700;color:var(--text)}
+ .crt.crd td:nth-child(3)::before,.crt.crd td:nth-child(5)::before{content:attr(data-l) " ";display:inline;font-size:inherit;color:inherit;font-weight:inherit}
+ .crt.crd td:nth-child(6){order:3}
+ .crt.crd td:nth-child(4){order:4;flex-basis:100%}
+ .crt.crd td:nth-child(5){order:5;flex:1}
+ .crt.crd td:nth-child(2){order:6}
+}
