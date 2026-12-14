@@ -2280,3 +2280,25 @@ html[lang=dv] .exdt small{letter-spacing:0;font-size:13px}
 @media(max-width:720px){.prqg.bm2{grid-template-columns:1fr}.bmcl{grid-template-columns:1fr}.bmr{grid-template-columns:1fr;align-items:stretch}.bmrg{grid-template-columns:1fr 1fr}
  .crt.bmst tr{grid-template-columns:1fr 1fr}.crt.bmst td.bmsn,.crt.bmst td.bmsc{grid-column:1/-1}.crt.bmst td.bmsc:empty{display:none}}
 @media(max-width:720px){.mdlf [data-bmact],.mdlf [data-cract]{padding-inline:10px;font-size:14px;line-height:1.25}}
+
+/* Navigation hubs and home "Needs You" */
+.hub{margin-top:14px;display:flex;flex-direction:column;gap:18px}
+.hubt{margin:0;font-size:22px}
+.hbg{display:flex;flex-direction:column;gap:10px}
+.hbh{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+html[lang="dv"] .hbh{letter-spacing:0;font-size:14px}
+.hbgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hbt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:16px;font:inherit;font-size:15px;font-weight:700;color:var(--text);text-align:start;cursor:pointer;transition:border-color .15s,background .15s}
+.hbt:hover{border-color:var(--p)}.hbt:active{background:var(--ps)}
+.hbi{width:38px;height:38px;border-radius:11px;background:var(--ps);color:var(--p);display:flex;align-items:center;justify-content:center;flex:none}
+.hbi svg{width:21px;height:21px}
+.hbl{line-height:1.35;overflow-wrap:anywhere}
+.hbt .bdg{position:absolute;top:12px;inset-inline-end:12px}
+.hbme{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px}.hbme b{font-size:17px}.hbme small{color:var(--muted)}
+.hbacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.needs .ndh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.needs .ndh h3{margin:0}
+.qkr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.qkb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;min-height:72px;background:#fff;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:12.5px;font-weight:700;color:var(--text);text-align:center;cursor:pointer}
+.qkb svg{color:var(--p)}.qkb:hover{border-color:var(--p)}
+@media(min-width:900px){.hbgr{grid-template-columns:repeat(4,minmax(0,1fr))}.qkr{display:none}}
+@media(prefers-reduced-motion:reduce){.hbt{transition:none}}
