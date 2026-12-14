@@ -2333,3 +2333,17 @@ html[lang="dv"] .hbh{letter-spacing:0;font-size:14px}
  .crt.crd td:nth-child(5){order:5;flex:1}
  .crt.crd td:nth-child(2){order:6}
 }
+
+/* Redesign stage 3: timetable day list on phone, small consistency fixes */
+.ttdl{display:none}
+@media(max-width:720px){
+ .ttdl{display:block;margin-top:6px}
+ .ttfull:not(.ed){display:none}
+ .ttdp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ .ttdp button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--text);cursor:pointer}
+ .ttdp button.on{background:var(--p);border-color:var(--p);color:#fff}
+ .ttdl .empty{padding:18px;text-align:center;color:var(--muted)}
+ .ttfb{margin-top:12px;width:100%;min-height:44px}
+ .upl .ac .btn,.upc .ac .btn{min-height:44px}
+}
+@media print{.ttdl{display:none!important}.ttfull{display:block!important}}

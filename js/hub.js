@@ -47,3 +47,6 @@ function quickRow(){const q=(k,p,dv,en)=>`<button type="button" class="qkb" data
 function hubBack(){const v=$("#appView"),sub=!!(ME&&ME.staff)&&!extUser()&&TAB!=="home"&&!(TAB in HUBN);document.body.classList.toggle("modpg",sub);
   if(!v||!sub)return;const hk=hubOf(TAB),b=document.createElement("button");b.type="button";b.className="hback";b.dataset.tab=hk;
   b.innerHTML=`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>${LG(HUBN[hk][0],HUBN[hk][1])}`;v.prepend(b);}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let b;
+  if(b=t.closest("[data-ttday]")){TT.day=+b.dataset.ttday;render();return;}
+  if(t.closest("[data-ttfull]")){TT.full=!TT.full;render();}});
