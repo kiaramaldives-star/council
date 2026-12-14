@@ -41,12 +41,12 @@ function bhPrint(what){const D=BH.d;if(!D)return;const G=D.grades||[],g=bhGrade(
   else if(g){const s=((g.students||{}).rows||[])[+what];if(s)P.push([g,s]);}
   if(!P.length)return alert(bhX("ޕްރިންޓްކުރާނެ ދަރިވަރުން ނެތް.","There are no students to print for."));
   if(Object.keys(BH.rc).length&&!confirm(bhX("ރައްކާނުކުރާ ބަދަލުތައް ޝީޓުގައި ނުހިމެނޭނެ. ކުރިއަށް ދާންވީތަ؟","Unsaved received counts will not be on the sheets. Print anyway?")))return;
-  const css=`@page{size:A4;margin:14mm 15mm}*{box-sizing:border-box}body{margin:0;font:10pt/1.35 Arial,Helvetica,sans-serif;color:#111827}section{page-break-after:always;break-after:page}section:last-child{page-break-after:auto;break-after:auto}
-   header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #C8102E;padding-bottom:6px;margin-bottom:14px}h1{margin:0;font-size:17pt}header p{margin:2px 0 0;color:#4B5563;font-size:9pt}.r{text-align:right}.r b{color:#C8102E;font-size:11pt}
-   table{width:100%;border-collapse:collapse}.det{margin-bottom:14px}.det td{border:1px solid #9CA3AF;padding:5px 8px;background:#FAF7F5;vertical-align:top}.det td:first-child{width:52%}.det small{display:block;font-size:7.5pt;color:#4B5563}.det b{font-size:11.5pt}
-   .bk th{background:#C8102E;color:#fff;font-size:8.5pt;text-align:left;padding:6px}.bk td{border:1px solid #9CA3AF;padding:6px;font-size:9.5pt}.bk td.c{text-align:center}.bk th:nth-child(1){width:5%}.bk th:nth-child(2){width:19%}.bk th:nth-child(4){width:16%}.bk th:nth-child(5),.bk th:nth-child(6){width:11%}
-   .bk td.ok{color:#14532D;font-weight:700}.bk td.pd{color:#7A4A00;font-weight:700}.bk tbody tr:nth-child(even) td{background:#F9FAFB}
-   .note{font-size:8.5pt;color:#4B5563;margin:8px 0 26px}.sig{display:flex;gap:30px}.sig div{flex:1}.sig p{margin:16px 0 0}
+  const css=`@page{size:A4;margin:14mm 15mm}*{box-sizing:border-box}body{margin:0;font:10pt/1.35 Arial,Helvetica,sans-serif;color:#000}section{page-break-after:always;break-after:page}section:last-child{page-break-after:auto;break-after:auto}
+   header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:14px}h1{margin:0;font-size:17pt}header p{margin:2px 0 0;color:#000;font-size:9pt}.r{text-align:right}.r b{color:#000;font-size:11pt}
+   table{width:calc(100% - 2px);margin-left:1px;border-collapse:collapse}.det{margin-bottom:14px}.det td{border:1px solid #000;padding:5px 8px;vertical-align:top}.det td:first-child{width:52%}.det small{display:block;font-size:7.5pt;color:#000}.det b{font-size:11.5pt}
+   .bk th{background:#fff;color:#000;font-size:8.5pt;text-align:left;padding:6px;border:1px solid #000;border-bottom:2px solid #000}.bk td{border:1px solid #000;padding:6px;font-size:9.5pt}.bk td.c{text-align:center}.bk th:nth-child(1){width:5%}.bk th:nth-child(2){width:19%}.bk th:nth-child(4){width:16%}.bk th:nth-child(5),.bk th:nth-child(6){width:11%}
+   .bk td.ok{font-weight:700}.bk td.pd{font-style:italic}
+   .note{font-size:8.5pt;color:#000;margin:8px 0 26px}.sig{display:flex;gap:30px}.sig div{flex:1}.sig p{margin:16px 0 0}
    @media print{.bk th,.det td,.bk td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
   const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Book Handover Sheets ${esc(D.year)}</title><style>${css}</style></head><body>${P.map(([x,s])=>bhSheet(x,s,D.year)).join("")}</body></html>`;
   let f=document.getElementById("bhFrame");if(f)f.remove();f=document.createElement("iframe");f.id="bhFrame";f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;width:0;height:0;border:0;opacity:0;pointer-events:none";
