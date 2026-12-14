@@ -44,7 +44,7 @@ function bhPrint(what){const D=BH.d;if(!D)return;const G=D.grades||[],g=bhGrade(
    header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:14px}h1{margin:0;font-size:17pt;line-height:1.1}header p{margin:2px 0 0;color:#000;font-size:9pt}header p.min{font-size:10pt;font-weight:700}.r{text-align:right}.r b{display:block;color:#000;font-size:11pt}.r b.sh{font-size:14pt;line-height:1.3}
    table{width:calc(100% - 2px);margin-left:1px;border-collapse:collapse}.det{margin-bottom:14px}.det td{border:1px solid #000;padding:5px 8px;vertical-align:top}.det td:first-child{width:43%}.det small{display:block;font-size:7.5pt;color:#000}.det b{font-size:11.5pt}
    .bk th{background:#fff;color:#000;font-size:8.5pt;text-align:center;vertical-align:middle;padding:6px;border:1px solid #000;border-bottom:2px solid #000}.bk td{border:1px solid #000;padding:6px;font-size:9.5pt}.bk td.c{text-align:center}.bk th:nth-child(1){width:5%}.bk th:nth-child(2){width:19%}.bk th:nth-child(4){width:16%}.bk th:nth-child(5),.bk th:nth-child(6){width:11%}
-   .bk td.ok{font-weight:700}.bk td.pd{font-style:italic}
+   .bk td.ok{font-weight:700;text-align:center}.bk td.pd{font-style:italic;text-align:center}
    .note{font-size:8.5pt;color:#000;margin:8px 0 26px}.sig{display:flex;gap:30px;margin-top:30px}.sig div{flex:1}.sig p{margin:16px 0 0}
    @media print{.bk th,.det td,.bk td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
   const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Book Handover Sheets ${esc(D.year)}</title><style>${css}</style></head><body>${P.map(([x,s])=>bhSheet(x,s,D.year)).join("")}</body></html>`;
