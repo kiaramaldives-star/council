@@ -234,7 +234,7 @@ document.addEventListener("input",e=>{if(e.target.id==="blQ"){BL.q=e.target.valu
 /* outside teachers (role "External teacher"): report cards only */
 function extUser(){return !!(ME&&!ME.admin&&ME.role&&ME.role.sys==="external");}
 function extTabs(){return `<div class="tabs"><button type="button" data-tab="report" class="on"><svg class="ti" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg>${LG("ރިޕޯޓް ކާޑު","Report Cards")}${RC.ret&&RC.ret.length?`<i class="bdg num">${RC.ret.length}</i>`:""}</button></div>`;}
-const TGRP={home:0,myatt:0,myleave:0,mypay:0,meet:0,otw:0,hol:0,all:1,report:1,afl:1,unit:1,print:1,extra:1,coord:1,hrep:2,staff:2};
+const TGRP={home:0,myatt:0,myleave:0,mypay:0,meet:0,otw:0,hol:0,all:1,report:1,afl:1,unit:1,print:1,extra:1,coord:1,bookmark:1,hrep:2,staff:2};
 const TGN=[LG("އަހަރެންގެ މަސައްކަތް","My Work"),LG("ކްލާސްތައް","Classes"),LG("އޮފީސް","Office")];
 const tabGroup=k=>k in TGRP?TGRP[k]:2;
 function groupTabs(t){if(!t||t.dataset.g)return;const it=[];
