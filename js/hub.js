@@ -1,5 +1,5 @@
 /* ===== Navigation hubs (Classes / Requests / Me) and the home "Needs You" list ===== */
-const HUBR=["myleave","print","otw"],HUBM=["myatt","mypay","meet","hol"],HUBT=["all","mark","attrep","stuatt","tt","unit","extra"],HUBRC=["report","afl","bookmark","coord"];
+const HUBR=["myleave","print","otw"],HUBM=["myatt","mypay","meet","hol"],HUBT=["all","mark","attrep","stuatt","tt","unit","extra"],HUBRC=["report","afl","bookmark","coord","bookhand"];
 const HUBN={hubc:["ކްލާސްތައް","Classes"],hubr:["ރިކުއެސްޓް","Requests"],hubm:["އަހަރެން","Me"]};
 const HN={d:null,at:0,busy:0};
 function hubOf(t){return t==="home"?"home":t==="hubr"||HUBR.includes(t)?"hubr":t==="hubm"||HUBM.includes(t)?"hubm":"hubc";}
