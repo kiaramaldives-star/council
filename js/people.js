@@ -35,7 +35,22 @@ function pplPro(x,pre){const d=x?x.data:(pre||{}),f=(k,dv,en,o)=>`<label class="
    ${f("email","އީމެއިލް","Email",{type:"email"})}${f("phone","ފޯނު","Phone",{type:"tel"})}${f("subject_en","މާއްދާ (އިނގިރޭސިން)","Subject (English)")}${f("subject_dv","މާއްދާ (ދިވެހިން)","Subject (Dhivehi)",{dv:1})}${f("grades_en","ގްރޭޑް (އިނގިރޭސިން)","Grades (English)")}${f("grades_dv","ގްރޭޑް (ދިވެހިން)","Grades (Dhivehi)",{dv:1})}${f("duty_en","ޒިންމާ (އިނގިރޭސިން)","Duties (English)")}${f("duty_dv","ޒިންމާ (ދިވެހިން)","Duties (Dhivehi)",{dv:1})}
    <label class="chk full"><input type="checkbox" data-pf="smt" ${d.smt&&d.smt!=="0"?"checked":""}> ${LG("ސީނިއަރ މެނޭޖްމަންޓް ޓީމު","Senior Management Team")}</label>
    <label class="chk full"><input type="checkbox" id="pplPub" ${!x||x.published?"checked":""}> ${LG("ވެބްސައިޓުގެ މުވައްޒަފުންގެ ލިސްޓުގައި ދައްކާ","Show on the website's staff list")}</label></div>
-   <p class="pct u7">${LG("ފޮޓޯ ބަދަލުކުރަނީ ވެބްސައިޓުގެ އެޑްމިން ޕޭޖުން.","Photos are changed in the website admin page.")}</p>`;}
+   <p class="pct u7">${LG("ފޮޓޯ ބަދަލުކުރަނީ ވެބްސައިޓުގެ އެޑްމިން ޕޭޖުން.","Photos are changed in the website admin page.")}</p>${pplLoginBox(x)}`;}
+/* admin creates a portal login (or sets a new password) for this staff member */
+function pplLoginBox(x){const em=x&&x.data&&x.data.email;if(!em||!ME||!ME.admin)return "";
+  return `<div class="pplogin"><b class="h">${LG("ޕޯޓަލް ލޮގިން","Portal Login")}</b><small>${LG("މި މުވައްޒަފަށް ލޮގިންވެވޭނެ ޕާސްވޯޑެއް ހައްދަވާ. ކުރިން އެކައުންޓެއް ހުރިނަމަ ޕާސްވޯޑް ބަދަލުވާނެ.","Set a password this person can sign in with. If they already have an account, this replaces their password.")}</small>
+    <div class="pplrow"><span class="pplem" dir="ltr">${esc(em)}</span><input type="text" id="pplPw" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="72" placeholder="${LANG==="en"?"Password (at least 8 characters)":"ޕާސްވޯޑް (މަދުވެގެން 8 އަކުރު)"}"><button type="button" class="btn sm" data-ppllogin="${esc(em)}">${LG("ލޮގިން ހައްދަވާ","Create Login")}</button></div>
+    <div class="msg" id="pplLgMsg" role="status" aria-live="polite"></div></div>`;}
+async function pplLogin(btn){const m=$("#pplLgMsg"),pw=($("#pplPw")||{}).value||"",say=(c,t)=>{m.className="msg "+c;m.textContent=t;};
+  if(pw.length<8)return say("err",LANG==="en"?"The password must be at least 8 characters.":"ޕާސްވޯޑުގައި މަދުވެގެން 8 އަކުރު ހުންނަން ޖެހޭ.");
+  const old=btn.innerHTML;btn.disabled=true;btn.innerHTML="…";say("","");
+  try{const r=await fetch(`${SB_URL}/functions/v1/staff-login`,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+await token(),"Content-Type":"application/json"},body:JSON.stringify({email:btn.dataset.ppllogin,password:pw})});
+    let j={};try{j=await r.json();}catch(e){}
+    if(!r.ok)throw new Error(j.message||j.error||(LANG==="en"?"Could not create the login. Please try again.":"ލޮގިން ނުހެދުނު. އަލުން މަސައްކަތް ކުރައްވާ."));
+    say("ok",j.created?(LANG==="en"?"Login created. Give them this email and password to sign in.":"ލޮގިން ހެދިއްޖެ. ލޮގިންވުމަށް މި އީމެއިލާއި ޕާސްވޯޑް ދެއްވާ."):(LANG==="en"?"Password changed. Give them the new password.":"ޕާސްވޯޑް ބަދަލުކުރެވިއްޖެ. އާ ޕާސްވޯޑް ދެއްވާ."));}
+  catch(e){say("err",e.message);}
+  btn.disabled=false;btn.innerHTML=old;}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ppllogin]");if(b)pplLogin(b);});
 function pplNew(pre){PPL.cur=null;rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
   m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc uf" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${LG("އާ މުވައްޒަފެއް","New Staff Member")}</b><small>${LG("ސޭވްކުރުމަށްފަހު ވަޒީފާ، މުސާރަ އަދި ޑިއުޓީ ވަގުތު ކަނޑައަޅާލެވޭނެ","After saving you can set job, pay and schedule")}</small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
    <div class="mdlbd">${pplPro(null,pre)}</div><div class="mdlf"><div class="msg" role="status" aria-live="polite" id="pplMsg"></div><button class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button class="btn" data-pplsave="">${LG("ސޭވްކުރައްވާ","Save")}</button></div></div>`;

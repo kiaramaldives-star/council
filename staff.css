@@ -2241,3 +2241,10 @@ html[lang=dv] .exdt small{letter-spacing:0;font-size:13px}
 .exinf .exwl{unicode-bidi:plaintext;text-align:start}
 .excnt{justify-self:end;min-width:158px;justify-content:flex-end}
 @media(max-width:760px){.excnt{justify-self:start;min-width:0;justify-content:flex-start}}
+/* staff record: admin creates a portal login */
+.pplogin{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#FAFBFC;display:flex;flex-direction:column;gap:8px}
+.pplogin>b{font-size:15px}.pplogin>small{color:#64748B;line-height:1.5}
+.pplrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pplem{flex:1 1 100%;font-size:14px;font-weight:600;color:#0F172A;overflow-wrap:anywhere}
+.pplrow input{flex:1 1 200px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:#fff;min-height:44px}
+.pplrow .btn{min-height:44px}
