@@ -49,7 +49,8 @@ function bhPrint(what){const D=BH.d;if(!D)return;const G=D.grades||[],g=bhGrade(
    @media print{.bk th,.det td,.bk td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
   const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Book Handover Sheets ${esc(D.year)}</title><style>${css}</style></head><body>${P.map(([x,s])=>bhSheet(x,s,D.year)).join("")}</body></html>`;
   let f=document.getElementById("bhFrame");if(f)f.remove();f=document.createElement("iframe");f.id="bhFrame";f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;width:0;height:0;border:0;opacity:0;pointer-events:none";
-  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){alert(e.message);}};document.body.appendChild(f);f.srcdoc=html;}
+  /* the frame loads twice (first an empty page, then the sheets): print once, and only when the sheets are there */
+  f.onload=()=>{try{const d=f.contentDocument;if(f.dataset.done||!d||!d.querySelector("section"))return;f.dataset.done="1";f.contentWindow.focus();f.contentWindow.print();}catch(e){alert(e.message);}};f.srcdoc=html;document.body.appendChild(f);}
 function bhAddForm(){const D=BH.d;if(!D)return;rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
   m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${LG("ފޮތެއް އިތުރުކުރުން","Add Book")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
    <div class="mdlbd"><div class="prqg" style="margin-top:12px">
