@@ -33,7 +33,6 @@ function bhSheet(g,s,year){const n=((g.students||{}).rows||[]).length,IT=g.items
    <table class="det"><tr><td><small>STUDENT NAME</small><b>${e(s.name)}</b></td><td><small>INDEX NO.</small><b>${e(s.index)}</b></td><td><small>GRADE (${e(year)})</small><b>${e(g.grade)}</b></td></tr>
     <tr><td><small>PARENT / GUARDIAN</small><b>${e(s.guardian)||"&nbsp;"}</b></td><td><small>CONTACT NO.</small><b>${e(s.phone)||"&nbsp;"}</b></td><td><small>CLASS TEACHER</small><b>&nbsp;</b></td></tr></table>
    <table class="bk"><thead><tr><th>#</th><th>Code</th><th>Book Title</th><th>Status</th><th>Given (Tick)</th><th>Date Given</th></tr></thead><tbody>${rows}</tbody></table>
-   <p class="note">${IT.length} books on the ${e(g.grade)} booklist: ${got} received at school, ${pend} pending. Pending books have not yet arrived and will be handed over when they arrive; tick and date each book when it is given.${cc?" A class copy is a book approved in a small number for the class to share, so it is not given to each student.":""}</p>
    <div class="sig"><div><b>Handed Over By (School)</b><p>Name: ...............................................</p><p>Signature: .........................................</p><p>Date: ................................................</p></div><div><b>Received By (Parent / Guardian)</b><p>Name: ...............................................</p><p>Signature: .........................................</p><p>Date: ................................................</p></div></div></section>`;}
 function bhPrint(what){const D=BH.d;if(!D)return;const G=D.grades||[],g=bhGrade(),P=[];
   if(what==="all")G.forEach(x=>((x.students||{}).rows||[]).forEach(s=>P.push([x,s])));
@@ -46,7 +45,7 @@ function bhPrint(what){const D=BH.d;if(!D)return;const G=D.grades||[],g=bhGrade(
    table{width:calc(100% - 2px);margin-left:1px;border-collapse:collapse}.det{margin-bottom:14px}.det td{border:1px solid #000;padding:5px 8px;vertical-align:top}.det td:first-child{width:52%}.det small{display:block;font-size:7.5pt;color:#000}.det b{font-size:11.5pt}
    .bk th{background:#fff;color:#000;font-size:8.5pt;text-align:center;vertical-align:middle;padding:6px;border:1px solid #000;border-bottom:2px solid #000}.bk td{border:1px solid #000;padding:6px;font-size:9.5pt}.bk td.c{text-align:center}.bk th:nth-child(1){width:5%}.bk th:nth-child(2){width:19%}.bk th:nth-child(4){width:16%}.bk th:nth-child(5),.bk th:nth-child(6){width:11%}
    .bk td.ok{font-weight:700}.bk td.pd{font-style:italic}
-   .note{font-size:8.5pt;color:#000;margin:8px 0 26px}.sig{display:flex;gap:30px}.sig div{flex:1}.sig p{margin:16px 0 0}
+   .note{font-size:8.5pt;color:#000;margin:8px 0 26px}.sig{display:flex;gap:30px;margin-top:30px}.sig div{flex:1}.sig p{margin:16px 0 0}
    @media print{.bk th,.det td,.bk td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
   const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Book Handover Sheets ${esc(D.year)}</title><style>${css}</style></head><body>${P.map(([x,s])=>bhSheet(x,s,D.year)).join("")}</body></html>`;
   let f=document.getElementById("bhFrame");if(f)f.remove();f=document.createElement("iframe");f.id="bhFrame";f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;width:0;height:0;border:0;opacity:0;pointer-events:none";
