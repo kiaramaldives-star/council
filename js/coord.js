@@ -43,7 +43,7 @@ function crDetails(id){const D=CRD.d,r=D&&D.rows.find(x=>x.id===id);if(!r)return
     ${r.status==="pending"&&D.me.approve?`<button type="button" class="btn ghost backb" data-cract="return" data-crid="${r.id}">${LG("މުރާޖަޢާއަށް ރައްދުކުރޭ","Return for Review")}</button><button type="button" class="btn okb" data-cract="approve" data-crid="${r.id}">✓ ${LG("އެޕްރޫވް","Approve")}</button>`:""}
     ${!canEdit&&!(r.status==="pending"&&D.me.approve)?`<button type="button" class="btn ghost" data-rcecancel>${LG("ލައްޕާ","Close")}</button>`:""}</div></div>`;
   document.body.appendChild(m);document.body.classList.add("mdl-open");}
-function crTopicsHtml(){return CRD.tp.map((t,i)=>`<div class="crtb"><label><span>${LG("މާއްދާ","Subject")} *</span><input type="text" data-crts="${i}" value="${esc(t.subject)}" maxlength="120" placeholder="${LANG==="en"?"Subject name":"މާއްދާގެ ނަން"}"></label>
+function crTopicsHtml(){return CRD.tp.map((t,i)=>`<div class="crtb"><label><span>${LG("މާއްދާ","Subject")} *</span><select data-crts="${i}"><option value="">${LANG==="en"?"Select Subject…":"މާއްދާ ހޮވާ…"}</option>${[...new Set(((CRD.d&&CRD.d.subjects)||[]).concat(t.subject?[t.subject]:[]))].map(x=>`<option value="${esc(x)}"${t.subject===x?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
     <label><span>${LG("މަޝްވަރާކުރެވުނު ކަންކަން / ދިމާވި މައްސަލަތައް","Topics Discussed / Problems Raised")} *</span><textarea data-crtt="${i}" rows="4" maxlength="4000" dir="auto">${esc(t.text)}</textarea></label>
     ${CRD.tp.length>1?`<button type="button" class="lnk crrm" data-crtrm="${i}">${LG("މާއްދާ ނަގާ","Remove Subject")}</button>`:""}</div>`).join("");}
 function crSum(){const P=[],A=[];document.querySelectorAll("[data-crat]").forEach(s=>{if(s.value==="present")P.push(s.dataset.crat);else if(s.value==="absent")A.push(s.dataset.crat);});
@@ -95,7 +95,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let 
   if(b=t.closest("[data-crmore]")){CRD.lim+=60;render();return;}
   if(b=t.closest("[data-cract]")){crAct(b);return;}
   if(b=t.closest("[data-credit]")){crForm(+b.dataset.credit);return;}
-  if(b=t.closest("[data-crtadd]")){CRD.tp.push({subject:"",text:""});$("#crTp").innerHTML=crTopicsHtml();const i=document.querySelector(`[data-crts="${CRD.tp.length-1}"]`);if(i)i.focus();return;}
+  if(b=t.closest("[data-crtadd]")){CRD.tp.push({subject:"",text:""});$("#crTp").innerHTML=crTopicsHtml();return;}
   if(b=t.closest("[data-crtrm]")){CRD.tp.splice(+b.dataset.crtrm,1);$("#crTp").innerHTML=crTopicsHtml();return;}
   if(b=t.closest("[data-crsave]")){crSave(b);return;}
   if(b=t.closest("[data-cropen]")){crDetails(+b.dataset.cropen);return;}});
