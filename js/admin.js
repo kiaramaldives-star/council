@@ -126,19 +126,22 @@ async function hgPdf(btn){const t=$("#hgTable");if(!t||!SA.hdata)return;const ol
       const ks=Object.keys(LC).sort();if(ks.length){const lk=document.createElement("div");lk.className="hgl";lk.innerHTML=`<b>${TX("ޗުއްޓީގެ ކޯޑުތައް","Leave codes")}</b>${ks.map(k=>`<span class="hgli"><i class="lvk2">${esc(k)}</i> ${esc(LC[k])}</span>`).join("")}<span class="hgli"><i class="lvk2">½</i> ${TX("ބައިގަޑި ޗުއްޓީ","Half-day leave")}</span>`;el.appendChild(lk);}}
     const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),tn=[];while(tw.nextNode()){const n=tw.currentNode;if(/\S\s+\S/.test(n.nodeValue)&&/[\u0780-\u07BF]/.test(n.nodeValue)&&!n.parentNode.closest(".hpk"))tn.push(n);}
     tn.forEach(n=>{const fr=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))fr.appendChild(document.createTextNode(" "));else{const sp=document.createElement("span");sp.className="hpw";sp.textContent=p;fr.appendChild(sp);}});n.parentNode.replaceChild(fr,n);});
+    /* the sheet is at least a full A3 page wide; when the table needs more, the page grows with it (same A3 shape) so nothing is cut off */
+    const PXMM=25.4/96,MINW=Math.floor(408/PXMM);el.style.minWidth=(MINW-52)+"px";
     const box=document.createElement("div");box.style.cssText="position:fixed;left:-20000px;top:0";box.appendChild(el);document.body.appendChild(box);
     await new Promise(r=>setTimeout(r,150));
+    let pw=420,ph=297;{const need=Math.ceil((el.offsetWidth+52)*PXMM-0.05)+12;/* +52: each page adds 26px side padding */if(need>pw){pw=need+1;ph=Math.round(pw*297/420);}}
     {const tbl=el.querySelector("table"),lg=el.querySelector(".hgl"),top=[...el.children].filter(k=>k!==tbl&&k!==lg),th=tbl.tHead,rows=[...tbl.tBodies[0].rows];
      const topH=tbl.getBoundingClientRect().top-el.getBoundingClientRect().top,thH=th.getBoundingClientRect().height,lgH=lg?lg.getBoundingClientRect().height+14:0,hs=rows.map(r=>r.getBoundingClientRect().height);
-     const pageH=283/(408/el.offsetWidth)*0.95,budget=pageH-topH-thH-20,pages=[];let cur=[],used=0;
+     const pageH=((pw-12)/PXMM)*((ph-14)/(pw-12))*0.93,budget=pageH-topH-thH-20,pages=[];let cur=[],used=0;
      hs.forEach((h,i)=>{if(cur.length&&used+h>budget){pages.push(cur);cur=[];used=0;}cur.push(i);used+=h;});if(cur.length)pages.push(cur);
      if(lg&&pages.length&&hs.slice(...[pages[pages.length-1][0],undefined]).reduce((a,b)=>a+b,0)+lgH>budget)pages.push([]);
-     const wrap=el.cloneNode(false);
+     const wrap=el.cloneNode(false);wrap.style.minWidth=Math.floor((pw-12)/PXMM)+"px";
      pages.forEach((pg,pi)=>{const d=document.createElement("div");d.className="hgpage"+(pi<pages.length-1?" hgbrk":"");top.forEach(k=>d.appendChild(k.cloneNode(true)));
        const t2=tbl.cloneNode(false),tb=document.createElement("tbody");t2.appendChild(th.cloneNode(true));pg.forEach(i=>tb.appendChild(rows[i].cloneNode(true)));t2.appendChild(tb);d.appendChild(t2);
        if(lg&&pi===pages.length-1)d.appendChild(lg.cloneNode(true));wrap.appendChild(d);});
      box.replaceChild(wrap,el);el=wrap;await new Promise(r=>setTimeout(r,150));}
-    await window.html2pdf().set({margin:[6,6,8,6],filename:`Staff-Attendance-${SA.month}${bw?"-BW":""}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:{unit:"mm",format:"a3",orientation:"landscape"},pagebreak:{mode:["css"],after:".hgbrk"}}).from(el).save();
+    await window.html2pdf().set({margin:[6,6,8,6],filename:`Staff-Attendance-${SA.month}${bw?"-BW":""}.pdf`,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},jsPDF:{unit:"mm",format:[pw,ph],orientation:"landscape"},pagebreak:{mode:["css"],after:".hgbrk"}}).from(el).save();
     box.remove();}catch(er){alert(er.message||er);}finally{btn.disabled=false;btn.innerHTML=old;}}
 function shDetail(code){const p=(SA.hdata||[]).find(x=>x.emp_code===code);if(!p)return;const D=p.days||{},ks=Object.keys(D).sort().reverse();rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
   m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc u9" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${esc(p.onlist?NM(p.name_dv,p.name_en):p.name_en)}</b><small>${esc(SA.month)} · ${ks.length} ${LG("ދުވަސް","days")}</small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
