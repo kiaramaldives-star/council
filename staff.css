@@ -2381,15 +2381,15 @@ html[lang="dv"] .hbh{letter-spacing:0;font-size:14px}
 .hgpdf.bw .hg td.ok span.late,.hgpdf.bw .hkey .num.late,.hgpdf.bw .hkey .late,.hgpdf.bw .hg .ltt .ltp{color:#fff!important}
 
 /* Staff attendance PDF heading, same as the book handover sheet */
-.hgpdf .bhH{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;color:#000;font-family:Arial,Helvetica,sans-serif}
-.hgpdf .bhS{display:block;font-size:24px;line-height:1.1;font-weight:700}
-.hgpdf .bhM{font-size:13.5px;font-weight:700;margin-top:3px}
-.hgpdf .bhR{text-align:right}
-.hgpdf .bhT{display:block;font-size:19px;line-height:1.3;font-weight:700}
-.hgpdf[lang=dv] .bhT{font-family:Waheed,Faruma,sans-serif;font-weight:400;font-size:22px}
-.hgpdf .bhP{display:block;font-size:14px;font-weight:700}
-.hgpdf .bhR small{display:block;font-size:12px;margin-top:2px}
-.hgpdf .bhL{display:flex;align-items:center;gap:12px}.hgpdf .bhL img{width:52px;height:52px;object-fit:contain;flex:none}
+.hrpdf .bhH{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;color:#000;font-family:Arial,Helvetica,sans-serif}
+.hrpdf .bhS{display:block;font-size:24px;line-height:1.1;font-weight:700}
+.hrpdf .bhM{font-size:13.5px;font-weight:700;margin-top:3px}
+.hrpdf .bhR{text-align:right}
+.hrpdf .bhT{display:block;font-size:19px;line-height:1.3;font-weight:700}
+.hrpdf[lang=dv] .bhT{font-family:Waheed,Faruma,sans-serif;font-weight:400;font-size:22px}
+.hrpdf .bhP{display:block;font-size:14px;font-weight:700}
+.hrpdf .bhR small{display:block;font-size:12px;margin-top:2px}
+.hrpdf .bhL{display:flex;align-items:center;gap:12px}.hrpdf .bhL img{width:52px;height:52px;object-fit:contain;flex:none}
 /* PDF: the page is as wide as the table, so the heading and its line always span the whole table */
 .hrpdf.hgpdf{width:max-content;min-width:1120px}
 .hgpdf .hg .tot.ltt{min-width:56px}
@@ -2404,3 +2404,13 @@ html[lang="dv"] .hbh{letter-spacing:0;font-size:14px}
 .hrrg .btn{min-height:42px}.hrrg .msg{flex-basis:100%;margin:0;padding:0;background:none;border:0;min-height:0}.hrrg .msg:empty{display:none}
 @media(max-width:720px){.hrrg label{flex:1 1 130px}.hrrg input[type=date]{width:100%}}
 .hrt .hrz{color:#9CA3AF;font-weight:400}
+
+/* Haaziree report PDF: black and white */
+.hrpdf.hrbw,.hrpdf.hrbw *{color:#000!important}
+.hrpdf.hrbw .hrt{border:0;border-top:1px solid #000;border-left:1px solid #000;border-collapse:separate;border-spacing:0}
+.hrpdf.hrbw .hrt th{background:#fff!important;border:0!important;border-right:1px solid #000!important;border-bottom:2px solid #000!important;font-weight:700;vertical-align:middle}
+.hrpdf.hrbw .hrt td{border:0!important;border-right:1px solid #000!important;border-bottom:1px solid #000!important;background:#fff!important}
+.hrpdf.hrbw .hrt td.b,.hrpdf.hrbw .hrt td.bad,.hrpdf.hrbw .hrt td.warn{font-weight:700}
+.hrpdf.hrbw .hrt td small{font-weight:400}
+.hrpdf.hrbw .hrt tfoot td{background:#fff!important;border-top:1px solid #000!important;font-weight:700}
+.hrpdf.hrbw .hpSig i{border-top:1px solid #000}
