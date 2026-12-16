@@ -2389,3 +2389,4 @@ html[lang="dv"] .hbh{letter-spacing:0;font-size:14px}
 .hgpdf[lang=dv] .bhT{font-family:Waheed,Faruma,sans-serif;font-weight:400;font-size:22px}
 .hgpdf .bhP{display:block;font-size:14px;font-weight:700}
 .hgpdf .bhR small{display:block;font-size:12px;margin-top:2px}
+.hgpdf .bhL{display:flex;align-items:center;gap:12px}.hgpdf .bhL img{width:52px;height:52px;object-fit:contain;flex:none}
