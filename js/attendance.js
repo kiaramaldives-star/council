@@ -84,7 +84,7 @@ const pct=(a,t)=>t?(Math.round(a/t*1000)/10).toFixed(a/t*100%1?1:0):"-";
 function gradeOf(p){if(p==null)return "MC";return p>=85?"A+":p>=75?"A":p>=64?"B":p>=50?"C":p>=40?"D":p>=35?"E":p>=1?"F":"MC";}
 function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(T.report_date||T.end_date);
   const L2=(en,dv)=>`<span class="en">${en}</span><span class="tn">${dv}</span>`;
-  const head=(s)=>`<header class="hd"><img src="${O}/logo-white.png" alt=""><div class="ht"><div class="sn">KONDEY SCHOOL</div><div class="sd">ކޮނޑޭ ސްކޫލް · ގއ. ކޮނޑޭ</div></div><div class="hr"><div class="rt">Student Progress Report</div><div class="rtd">ދަރިވަރުގެ ރިޕޯޓް ކާޑު</div><div class="tm">${esc(T.name_en||"")}</div></div></header>`;
+  const head=(s)=>`<header class="hd"><img class="lgc" src="${O}/logo-white.png" alt=""><img class="lgb" src="${O}/logo-black.png" alt=""><div class="ht"><div class="sn">Kon'dey School</div><div class="mn">Ministry of Education, Higher Education and Skills Development</div></div><div class="hr"><div class="rt">Student Progress Report</div><div class="rtd">ދަރިވަރުގެ ރިޕޯޓް ކާޑު</div><div class="tm">${esc(T.name_en||"")}</div></div></header>`;
   const strip=(s,cls)=>`<div class="strip"><div><small>Student · <span class="tn">ދަރިވަރު</span></small><b>${esc(s.name_en)}</b>${s.name_dv?`<i class="tn">${esc(s.name_dv)}</i>`:""}</div><div><small>Class · <span class="tn">ކުލާސް</span></small><b>${esc(cls)}</b></div><div><small>Index No.</small><b>${esc(s.index_no||"—")}</b></div><div><small>ID Card</small><b>${esc(s.id_no||"—")}</b></div></div>`;
   const out=R.students.map(({s,data:d})=>{const ct=(T.class_teachers||{})[s.grade]||C.teacher_en||"",ld=(T.leads||{})[s.grade]||"",cls=[s.grade,s.section].filter(Boolean).join(" ");
     const foot=(n,tot)=>`<footer class="ft"><span>${esc(s.name_en)} · ${esc(cls)}</span><span>${esc(T.name_en||"")}</span><span>Page ${n} of ${tot}</span></footer>`;
@@ -129,7 +129,7 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
       <tfoot><tr><td><b>Total</b></td><td class="c" style="white-space:nowrap"><b style="display:inline">${cnt?tot:"—"}</b><small> / ${cnt*out60||"—"}</small></td><td><span class="pv"><b>${avg==null?"—":(Math.round(avg*10)/10)+"%"}</b></span></td><td class="c">${avg==null?"":`<span class="gd ${gcl(gradeOf(avg))}">${gradeOf(avg)}</span>`}</td></tr></tfoot></table>
       <div class="gkey">${[["A+","85–100","g1"],["A","75–84","g1"],["B","64–74","g2"],["C","50–63","g3"],["D","40–49","g4"],["E","35–39","g4"],["F","1–34","g5"],["MC","Missed","g6"]].map(([g,r,c])=>`<span><i class="gd ${c}">${g}</i>${r}</span>`).join("")}</div>`:"";
     const pages=[page1,...subPages,page4,page5].filter(Boolean),n=pages.length;
-    return pages.map((p,i)=>`<section class="pg">${i===0?head(s):`<div class="mini"><img src="${O}/logo.png" alt=""><span>KONDEY SCHOOL · Student Progress Report · ${esc(T.name_en||"")}</span></div>`}${strip(s,cls)}<div class="body">${p}</div>${foot(i+1,n)}</section>`).join("");}).join("");
+    return pages.map((p,i)=>`<section class="pg">${i===0?head(s):`<div class="mini"><img class="lgc" src="${O}/logo.png" alt=""><img class="lgb" src="${O}/logo-black.png" alt=""><span>KON'DEY SCHOOL · Student Progress Report · ${esc(T.name_en||"")}</span></div>`}${strip(s,cls)}<div class="body">${p}</div>${foot(i+1,n)}</section>`).join("");}).join("");
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Report cards · ${esc(C.class_en||"")} · ${esc(T.name_en||"")}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><style>
   @font-face{font-family:Faruma;src:url("${O}/Faruma%20V2.0%20(official%20release).ttf")}@font-face{font-family:Waheed;src:url(${O}/MV_A_Waheed_Bold.ttf) format("truetype")}
@@ -188,8 +188,60 @@ function rcHTML(R){const T=R.term||{},C=R.class||{},O=location.origin,rd=enDate(
   .g1{background:#166534;color:#fff}.g2{background:#22C55E;color:#fff}.g3{background:#FEF3C7;color:#92400E}.g4{background:#FED7AA;color:#9A3412}.g5{background:#FEE2E2;color:#991B1B}.g6{background:#E5E7EB;color:#374151}
   .gkey{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4mm;font-size:8.5pt;color:var(--mu)}.gkey span{display:flex;align-items:center;gap:5px}.gkey .gd{height:18px;min-width:26px;font-size:8pt}
   .ft{display:flex;justify-content:space-between;margin:0 14mm;padding:4mm 0 7mm;border-top:1px solid var(--ln);font-size:8pt;color:var(--mu);font-weight:600}
+  .mn{font-weight:700;font-size:8.6pt;line-height:1.3;margin-top:3px}.hr{flex:none}.rt{white-space:nowrap}.sn{letter-spacing:.01em}.bar .bb{display:flex;gap:8px}.bar button.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+  body.bw{--r:#000;--rd:#000;--ink:#000;--mu:#4B4B4B;--ln:#8C8C8C;--bg:#F3F3F3}
+  body.bw{color:#000}
+  body.bw .hd{background:#fff;color:#000;border-bottom:3px double #000;margin:0 14mm;padding:10mm 0 5mm}
+  body.bw .sd,body.bw .rtd{opacity:1;color:#222}
+  body.bw .tm{background:#000;border-color:#000;color:#fff}
+  body.bw .sec{color:#000;border-bottom:2px solid #000}
+  body.bw .strip,body.bw .tile,body.bw .sjh,body.bw th,body.bw .mk tfoot td{background:#F3F3F3}
+  body.bw .strip i,body.bw .fld .sub{color:#222}
+  body.bw .dates>div{border-top:3px solid #000}
+  body.bw .dates small .tn,body.bw .sjh .sjd{color:#000}
+  body.bw .tile.g b,body.bw .tile.r b,body.bw .tile.a b,body.bw .ml b{color:#000}
+  body.bw .mb{background:#fff;border:1px solid #000;height:9px}
+  body.bw .mb i{background:#000}
+  body.bw i.fa,body.bw .bar3 .fa,body.bw .ocn .fa i{background:#000}
+  body.bw i.ma,body.bw .bar3 .ma,body.bw .ocn .ma i{background:repeating-linear-gradient(135deg,#000 0 1.6px,#fff 1.6px 3.4px);box-shadow:inset 0 0 0 1px #000}
+  body.bw i.a,body.bw .bar3 .a,body.bw .ocn .a i{background:#fff;box-shadow:inset 0 0 0 1px #000}
+  body.bw .bar3{height:9px}
+  body.bw .legend i{width:16px;height:9px}
+  body.bw .ocn>span{border-color:#000}
+  body.bw .ocn>span i{width:8px;height:8px;margin-top:-4px;inset-inline-start:6px}
+  body.bw .ocn>span{padding-inline-start:19px}
+  body.bw .ocn .fa b,body.bw .ocn .ma b,body.bw .ocn .a b{color:#000}
+  body.bw .ocn small{color:#333}
+  body.bw .ocn .tt{background:#000;border-color:#000;padding-inline-start:10px}
+  body.bw .ocn .tt small{color:#fff}
+  body.bw .lv span{background:#fff;color:#000;border:1px solid #8C8C8C}
+  body.bw .l4{background:#000!important;color:#fff!important;border:1px solid #000!important}
+  body.bw .l3{background:#595959!important;color:#fff!important;border:1px solid #595959!important}
+  body.bw .l2{background:#DADADA!important;color:#000!important;border:1px solid #8C8C8C!important}
+  body.bw .l1{background:#fff!important;color:#000!important;border:1px dashed #000!important}
+  body.bw .ck .cr.c0{background:#000;color:#fff}
+  body.bw .ck .cr.c1{background:#DADADA;color:#000;box-shadow:inset 0 0 0 1px #8C8C8C}
+  body.bw .ck .cr.c2{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000}
+  body.bw .c0{background:#000}
+  body.bw .c1{background:#595959}
+  body.bw .c2{background:#fff;color:#000!important;box-shadow:inset 0 0 0 1.5px #000}
+  body.bw td .tn,body.bw .sigs span,body.bw .sigs small,body.bw .ft,body.bw .legend,body.bw .lkey{color:#333}
+  body.bw .note{border-inline-start:4px solid #000}
+  body.bw .sl{border-bottom:1.5px solid #000}
+  body.bw .pb{background:#fff;box-shadow:inset 0 0 0 1px #000}
+  body.bw .pb i{background:#000}
+  body.bw .g1{background:#000;color:#fff}
+  body.bw .g2{background:#595959;color:#fff}
+  body.bw .g3{background:#BFBFBF;color:#000}
+  body.bw .g4{background:#E6E6E6;color:#000}
+  body.bw .g5{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000}
+  body.bw .g6{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #8C8C8C}
+  body.bw .none{color:#666}
+  body.bw .pg [style*="color"]{color:#000!important}
+  body.bw .hd img.lgc,body.bw .mini img.lgc,body:not(.bw) .hd img.lgb,body:not(.bw) .mini img.lgb{display:none}
+  body.bw .bar{background:#111}body.bw .bar button{color:#111}body.bw .bar button.alt{color:#fff}
   @media print{body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none;break-after:page}}
-  </style></head><body><div class="bar"><span>${esc(C.class_en||"")} · ${R.students.length} report card${R.students.length===1?"":"s"}</span><button onclick="print()">Print / Save as PDF</button></div>${out||'<p style="padding:20px">No students.</p>'}</body></html>`;}
+  </style></head><body class="bw"><div class="bar"><span>${esc(C.class_en||"")} · ${R.students.length} report card${R.students.length===1?"":"s"}</span><span class="bb"><button class="alt" id="bwT" onclick="var b=document.body.classList.toggle('bw');this.textContent=b?'Switch to Colour':'Switch to Black and White';try{localStorage.setItem('ksp_rc_bw',b?'1':'0')}catch(e){}">Switch to Colour</button><button onclick="print()">Print / Save as PDF</button></span></div><script>try{if(localStorage.getItem("ksp_rc_bw")==="0"){document.body.classList.remove("bw");document.getElementById("bwT").textContent="Switch to Black and White";}}catch(e){}<\/script>${out||'<p style="padding:20px">No students.</p>'}</body></html>`;}
 async function rcPrint(sid){const w=window.open("","_blank");if(w)w.document.write('<p style="font:16px Arial;padding:20px">Loading…</p>');
   try{const R=await rpc("rc_report",{p_term:RC.term,p_class:RC.cls,p_student:sid||null});const html=rcHTML(R);if(w){w.document.open();w.document.write(html);w.document.close();}else{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));location.href=u;}}
   catch(e){if(w)w.close();alert(e.message);}}
