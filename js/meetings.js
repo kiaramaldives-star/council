@@ -735,7 +735,7 @@ function rcProgress(L,subs,c){const M=RC.me,canPrint=M.lead||c.gl||c.teacher,all
     ${canPrint?`<button class="btn uq" data-rcprint="">${LG("މުޅި ކްލާހުގެ ރިޕޯޓް ކާޑު ޕްރިންޓް","Print All Report Cards")}</button>`:""}</div>`;}
 const CSUB={english:"comp_en",dhivehi:"comp_dv",maths:"comp_ma"};
 function rcSubject(s,L){const mk=hasMarks(RC.cls,s);
-  return `<div class="card"><h3 class="h ut">${subName(s)}</h3><p class="pct u12">${LG("FA = ފުރިހަމައަށް ހާސިލްވި، MA = ބައެއް ހާސިލްވި، A = ހާސިލްވަމުން އަންނަ އައުޓްކަމްތަކުގެ އަދަދު","FA = fully achieved, MA = mostly achieved, A = achieving: number of outcomes")}${mk?` · ${LG("މާކްސް","Marks")} / ${rcTerm().marks_out_of||60}`:""}</p>
+  return `<div class="card"><h3 class="h ut">${subName(s)}</h3><p class="pct u12">${LG("FA = ފުރިހަމައަށް ހާސިލްވެފައި، MA = ބޮޑުބައި ހާސިލްވެފައި، A = ހާސިލްވަމުންދަނީ (އައުޓްކަމްތަކުގެ އަދަދު)","FA = fully achieved, MA = mostly achieved, A = achieving: number of outcomes")}${mk?` · ${LG("މާކްސް","Marks")} / ${rcTerm().marks_out_of||60}`:""}</p>
   ${L.map((r,i)=>{const d=r.data;return `<div class="rcs" data-sid="${r.id}"><div class="rcsn"><span class="no num">${i+1}</span><b>${esc(NM(r.name_dv,r.name_en))}</b></div>
     ${pvSubj(r,s,mk)}${revTag(r,s+"_comment")}<textarea dir="auto" rows="3" data-k="${s}_comment"${rcLk(r,s+"_comment")?" disabled":""} placeholder="${LANG==="en"?"Comment":"ބަޔާން"}">${esc(d[s+"_comment"]||"")}</textarea>
     ${CSUB[s]?`<div class="lvl us">${COMP.filter(c=>c[0].startsWith(CSUB[s])).map(([k,a,b])=>`<div class="lvr"><span class="lvn"><b>${b}</b>${(pvD(r)||{})[k]?`<small class="pvc">${pvName()}: <b>${esc(pvD(r)[k])}</b></small>`:""}</span>${rcChips(k,COMPV,d[k],rcLk(r,s+"_comment"))}</div>`).join("")}</div>`:""}
