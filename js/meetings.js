@@ -465,12 +465,12 @@ function arPreset(k){const t=todayMV(),y=+t.slice(0,4),m=+t.slice(5,7);const p=n
   else if(k==="year"){AR.from=`${y}-01-01`;AR.to=t;}
   AR.preset=k;arLoad();}
 /* Academic Calendar 2026 (Ministry of Education, final 18/1/26): terms and days students are off */
-const ACAL={terms:[["2026-01-27","2026-07-16"],["2026-08-02","2026-12-17"]],off:[["2026-02-05","2026-02-05"],["2026-03-01","2026-03-08"],["2026-03-21","2026-03-22"],["2026-05-24","2026-05-30"],["2026-09-13","2026-09-19"],["2026-11-12","2026-11-12"]],noatt:[["2026-12-13","2026-12-17"]]};
+const ACAL={terms:[["2026-01-27","2026-07-16"],["2026-08-02","2026-12-17"]],off:[["2026-02-05","2026-02-05"],["2026-03-01","2026-03-08"],["2026-03-21","2026-03-22"],["2026-05-24","2026-05-30"],["2026-09-13","2026-09-19"],["2026-11-12","2026-11-12"]],noatt:[["2026-12-13","2026-12-17"]],next:[["2027-01-17","2027-07-15"]]};
 /* days when school is on but student attendance is not taken */
 function noAtt(d){return ACAL.noatt.some(o=>d>=o[0]&&d<=o[1]);}
 function attDay(d){return schoolDay(d)&&!noAtt(d);}
 const noAttMsg=()=>LG("މި ދުވަހު ދަރިވަރުންގެ ހާޒިރީ ނަގާކަށް ނުޖެހޭ","Student attendance is not needed on this day");
-function schoolDay(d){const w=new Date(d+"T00:00:00").getDay();if(w===5||w===6)return false;if(!ACAL.terms.some(t=>d>=t[0]&&d<=t[1]))return false;if(ACAL.off.some(o=>d>=o[0]&&d<=o[1]))return false;const h=typeof holOf==="function"?holOf(d):null;return !(h&&!h.fri);}
+function schoolDay(d){const w=new Date(d+"T00:00:00").getDay();if(w===5||w===6)return false;if(!ACAL.terms.concat(ACAL.next||[]).some(t=>d>=t[0]&&d<=t[1]))return false;if(ACAL.off.some(o=>d>=o[0]&&d<=o[1]))return false;const h=typeof holOf==="function"?holOf(d):null;return !(h&&!h.fri);}
 function arTermRange(){const t=todayMV(),T=ACAL.terms.filter(x=>x[0]<=t).pop()||ACAL.terms[0];return [T[0],T[1]<t?T[1]:t,ACAL.terms.indexOf(T)+1];}
 function arMsLoad(){const [f,t]=arTermRange(),k=f+t+(AR.cls||"");if(AR.ms&&AR.ms.key===k)return;if(AR.msBusy===k)return;AR.msBusy=k;rpc("att_report",{p_from:f,p_to:t,p_class:AR.cls||null}).then(r=>{AR.ms={key:k,data:r};}).catch(e=>{AR.ms={key:k,err:e.message};}).finally(()=>{AR.msBusy=null;if(typeof TAB!=="undefined"&&TAB==="attrep")render();});}
 function arMissing(D,from,to,cls){const td=todayMV(),end=to<td?to:td,C=(D.classes||[]).filter(g=>!cls||g===cls),have={};(D.days||[]).forEach(x=>{have[x.date+"|"+x.grade]=1;});const out=[];
