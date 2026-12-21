@@ -65,8 +65,8 @@ function unVendData(){const P=(UN.list||[]).filter(o=>o.status==="paid"),M={};
   const rows=Object.entries(M).map(([k,q])=>{const [item,grp,sl,size]=k.split("|");return {item,grp,sl,size,q};}).sort((a,b)=>(a.item.localeCompare(b.item))||(a.grp===b.grp?0:a.grp==="adult"?-1:1)||(a.sl===b.sl?0:a.sl==="short"?-1:1)||(UN_SZ.indexOf(a.size)-UN_SZ.indexOf(b.size)));
   return {P,rows,tot:rows.reduce((n,r)=>n+r.q,0)};}
 const unVL=r=>`${r.grp==="kids"?"Kids":"Adult"} · ${r.sl==="long"?"Long Sleeve":"Short Sleeve"}`;
-/* a page scrollbar (it sits on the left in Dhivehi) pushes the PDF capture sideways and cuts its right edge, so hide it while the PDF is made */
-async function unNoBar(fn){const H=document.documentElement,o=H.style.overflow;H.style.overflow="hidden";try{return await fn();}finally{H.style.overflow=o;}}
+/* a page scrollbar (it sits on the left in Dhivehi) pushes the PDF capture sideways and cuts its right edge, so hide it (and the space the portal keeps for it) while the PDF is made */
+async function unNoBar(fn){const H=document.documentElement,o=H.style.cssText;H.style.setProperty("overflow","hidden","important");H.style.setProperty("scrollbar-gutter","auto","important");try{return await fn();}finally{H.style.cssText=o;}}
 function unVendHtml(D,logo){const day=new Date().toLocaleDateString("en-GB",{timeZone:"Indian/Maldives"}),bw=!!logo;
   const B=`${bw?"border:0;border-right:.5px solid #000;border-bottom:.5px solid #000":"border:1px solid #C9CDD3"};padding:${bw?"6px 8px":"7px 9px"};vertical-align:middle;word-wrap:break-word;overflow-wrap:anywhere`;
   const th=(w,al)=>`style="${B};${bw?"background:#fff;color:#000":"background:#C8102E;color:#fff"};font-weight:700;text-align:${al||"left"};width:${w}"`,td=(al,bg)=>`style="${B};text-align:${al||"left"}${bg&&!bw?";background:"+bg:""}"`;
