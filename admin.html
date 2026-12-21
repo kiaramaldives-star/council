@@ -67,15 +67,22 @@ button,input,select,textarea{font:inherit}
 /* editor */
 .ov{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;justify-content:flex-start;z-index:20}
 .ov[hidden]{display:none}
-.ed{background:#fff;width:min(640px,100%);height:100%;overflow:auto;padding:24px 24px 0;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
-.ed h3{color:var(--navy);font-size:23px;margin:0 0 18px}
+.ed{background:#fff;width:min(640px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.ed h3{color:var(--navy);font-size:23px;margin:0}
+.edbody{flex:1;min-height:0;overflow:auto;padding:20px 24px 8px}
+.ed>.msg{margin:0;padding:0 24px;min-height:0}.ed>.msg:not(:empty){padding:10px 24px;border-top:1px solid var(--line);word-break:break-word;max-height:120px;overflow:auto}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .imgbox{display:flex;align-items:center;gap:12px}
 .imgbox img{width:110px;height:76px;object-fit:cover;border-radius:10px;background:#F3F4F6}
 .filebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .filebox a{font-size:13px;direction:ltr;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gold)}
 .chk{display:flex;gap:8px;align-items:center;margin:4px 0 16px}
-.edfoot{position:sticky;bottom:0;margin:0 -24px;background:#fff;border-top:1px solid var(--line);padding:14px 24px;display:flex;gap:10px}
+.edfoot{flex:none;background:#FAFAFC;border-top:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.edfoot .chk{margin:0;cursor:pointer}.edsp{flex:1}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:#D1D5DB;position:relative;cursor:pointer;margin:0;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .15s}
+.sw input:checked{background:#16A34A}.sw input:checked::after{inset-inline-start:21px}
+.sw input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .note{background:#FDF2F4;border-radius:14px;padding:16px 18px;margin-bottom:16px;line-height:1.8}
 .note .btn{margin-top:8px}
 .hint{font-size:12px;color:var(--muted);font-family:system-ui;direction:ltr;text-align:right}
@@ -142,9 +149,17 @@ button,input,select,textarea{font:inherit}
  .row .acts .btn.danger{background:transparent}
  .row .acts .btn.danger:hover{background:#FEE2E2;filter:none}
  .empty{border:1px dashed #D5D8DF;border-radius:18px;padding:64px 40px}
- .ed{width:min(760px,100%);padding:28px 32px 0}
- .edfoot{margin:0 -32px;padding:14px 32px}
- .etabs{top:-28px}
+ .ed{width:min(860px,100%)}
+ .edhead{padding:20px 32px}.edt h3{font-size:26px}
+ .edbody{padding:26px 32px 12px}.etabs{top:-26px}
+ .ed>.msg,.ed>.msg:not(:empty){padding-inline:32px}
+ .edfoot{padding:16px 32px}.edfoot .btn{padding:11px 26px}
+ .pane{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.pane[hidden]{display:none}
+ .pane>*{grid-column:1/-1;min-width:0}.pane>.half{grid-column:auto;justify-content:flex-end}
+ .fld{margin-bottom:18px}.fld label{font-size:14.5px}
+ .fld input,.fld select,.fld textarea{padding:12px 14px;background:#FCFCFD}
+ .fld input:focus,.fld select:focus,.fld textarea:focus{background:#fff}
+ .imgbox{gap:16px}.imgbox img{width:104px;height:104px;border-radius:16px}
  #adList .row{grid-template-columns:minmax(0,1fr) auto}
  #adList .row .tt div{font-family:system-ui,"Segoe UI",sans-serif;font-size:14.5px}
  .bar~.bar{position:static;margin:0 0 14px;padding:0;background:none;backdrop-filter:none}
@@ -153,7 +168,7 @@ button,input,select,textarea{font:inherit}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px}.side button{white-space:nowrap;width:auto}.side hr{display:none}.grid2{grid-template-columns:1fr}.row .th{display:none}}
 .reqs{display:grid;gap:6px;margin-bottom:8px}.reqs .chk{display:flex;align-items:center;gap:10px;direction:rtl;text-align:right;cursor:pointer;margin:0;padding:8px 10px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:10px}
 .reqs .chk input{width:18px;height:18px;flex:none;margin:0;accent-color:#C8102E}
-.etabs{display:flex;gap:6px;flex-wrap:wrap;background:#F1F2F4;border-radius:14px;padding:5px;margin:4px 0 16px;position:sticky;top:-24px;z-index:2}
+.etabs{display:flex;gap:6px;flex-wrap:wrap;background:#F1F2F4;border-radius:14px;padding:5px;margin:0 0 16px;position:sticky;top:-20px;z-index:2}
 .etab{flex:1;min-width:64px;border:0;background:none;border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;color:#4B5563;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
 .etab .en{font-size:11px;color:#9CA3AF}
 .etab.on{background:#fff;color:#C8102E;box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -164,7 +179,15 @@ button,input,select,textarea{font:inherit}
 .mchip.ok{border:1px solid #BBF7D0;background:#F0FDF4;color:#15803D}
 .mchip:hover{border-color:#C8102E;color:#C8102E}
 @media (max-width:700px){.mchips{order:3;width:100%;margin:6px 0 0}.row{flex-wrap:wrap}}
-.edhead{display:flex;align-items:center;gap:10px;justify-content:space-between}.edhead h3{margin:0}
+.edhead{flex:none;display:flex;align-items:center;gap:10px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.edt{flex:1;min-width:0}.edt small{display:block;font-size:13px;color:var(--gold)}.edt small .en{color:var(--muted)}
+.edt h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.edx{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:#F3F4F6;color:#374151;cursor:pointer;font-size:14px}.edx:hover{background:#FEE2E2;color:#B91C1C}
+.fld>label .en,.chk .en{text-transform:capitalize}
+.fld input[type=file]{border:1.5px dashed #D5D8DF;background:#FAFAFC;padding:9px;cursor:pointer;font-family:system-ui,"Segoe UI",sans-serif;font-size:13px;color:var(--muted);direction:ltr}
+.fld input[type=file]:hover{border-color:var(--gold)}
+.fld input[type=file]::file-selector-button{border:0;background:#111827;color:#fff;border-radius:8px;padding:7px 14px;margin-right:12px;cursor:pointer;font:inherit}
+.imgbox img{border:1px solid var(--line)}.imgbox input{flex:1;min-width:0}
 .kbtog{flex:none;border:1px solid #E5E7EB;background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;color:#6B7280;cursor:pointer}
 .kbtog.on{border-color:#C8102E;color:#C8102E;background:#FDF2F4}
 .tb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:#F8F9FB;border:1px solid #E5E7EB;border-bottom:0;border-radius:12px 12px 0 0;padding:6px}
@@ -417,7 +440,7 @@ function reqSync(box){const L=[...box.querySelectorAll("[data-req]:checked")].ma
 document.addEventListener("input",e=>{const b=e.target.closest(".reqbox");if(b)reqSync(b);});
 document.addEventListener("change",e=>{const b=e.target.closest(".reqbox");if(b)reqSync(b);});
 function fieldHTML(f,v){
-  const lab=`<label>${f.dv} <span class="en">${f.en}</span></label>`, ltr=f.ltr?' class="ltr"':'';
+  const lab=`<label>${f.dv} <span class="en">${String(f.en||"").replace(/\be\.g\.\s*/g,"Example: ")}</span></label>`, ltr=f.ltr?' class="ltr"':'';
   if(f.type==="hiddenid"||f.type==="hiddenfixed") return "";
   if(f.type==="reqlist"){const cur=(v==="none"?"":(v||"")).split("\n").map(x=>x.trim()).filter(Boolean), useStd=!cur.length&&v!=="none";
     const extra=cur.filter(x=>!STD_REQ.includes(x));
@@ -438,7 +461,7 @@ function fieldHTML(f,v){
       <button type="button" data-cmd="undo" title="Undo">↶</button><button type="button" data-cmd="redo" title="Redo">↷</button>
       <button type="button" data-cmd="prev" class="tb-prev" title="Preview">ޕްރިވިއު</button>
     </div>`:""}<textarea data-k="${f.k}" rows="${f.rows||4}" dir="${f.ltr?"ltr":"rtl"}"${f.mono?' style="white-space:pre;overflow-x:auto;font-family:monospace;font-size:12px;tab-size:12"':f.ltr?' style="font-family:system-ui"':""} ${rich?`data-rich="${agk?"ag":"mn"}"`:""}>${esc(v)}</textarea>${rich?`<div class="pv" data-pv="${f.k}" hidden></div><div class="tb-foot"><span data-cnt="${f.k}"></span></div>`:""}${f.help?`<span class="hint">${f.help}</span>`:""}</div>`;}
-  if(f.type==="select") return `<div class="fld">${lab}<select data-k="${f.k}">${f.opts.map(([k,t])=>`<option value="${k}" ${String(v??"")===k?"selected":""}>${t}</option>`).join("")}</select></div>`;
+  if(f.type==="select") return `<div class="fld half">${lab}<select data-k="${f.k}">${f.opts.map(([k,t])=>`<option value="${k}" ${String(v??"")===k?"selected":""}>${t}</option>`).join("")}</select></div>`;
   if(f.type==="gallery"){const L=Array.isArray(v)?v:[];return `<div class="fld gal" data-gal="${f.k}">${lab}<div class="gal-grid">${L.map(u=>`<div class="gal-it" data-url="${esc(u)}"><img src="${esc(u)}" alt=""><button type="button" class="gal-x" data-galrm title="Remove">✕</button></div>`).join("")}<label class="gal-add"><input type="file" accept="image/*" multiple data-galin="${f.k}" hidden><span>+</span><small>ފޮޓޯ އިތުރުކުރޭ<br>Add photos</small></label></div><input type="hidden" data-k="${f.k}" value="${esc(JSON.stringify(L))}"></div>`;}
   if(f.type==="attendance"){
     const term=+($("#ed [data-k=term]")?.value||EDIT?.data?.term||5);
@@ -450,7 +473,7 @@ function fieldHTML(f,v){
       <div class="att-list">${L.map(attRow).join("")}</div>
       <button type="button" class="att-add" data-attadd>+ އެހެން ނަމެއް އިތުރުކުރޭ <span class="en">Add another name</span></button>
       <input type="hidden" data-k="${f.k}" value="${esc(JSON.stringify(saved))}"></div>`;}
-  if(f.type==="month") return `<div class="fld">${lab}<input data-k="${f.k}" type="month" class="ltr" value="${esc(v)}"></div>`;
+  if(f.type==="month") return `<div class="fld half">${lab}<input data-k="${f.k}" type="month" class="ltr" value="${esc(v)}"></div>`;
   if(f.type==="awlist"){
     let L=Array.isArray(v)?v:[];
     if(!L.length&&EDIT?.data?.rows) L=String(EDIT.data.rows).split(/\r?\n/).map(l=>l.split("\t").map(x=>x.trim())).filter(c=>c.length>=5&&c[0]).map(c=>{if(/^\d+$/.test(c[0])&&c.length>=8)c=c.slice(1);
@@ -459,13 +482,13 @@ function fieldHTML(f,v){
     if(!L.length) L=[{}];
     return `<div class="fld awl" data-awl="${f.k}">${lab}<div class="awl-list">${L.map(awItem).join("")}</div>
       <button type="button" class="att-add" data-awadd>+ އިތުރު އެވޯޑެއް <span class="en">Add another award</span></button></div>`;}
-  if(f.type==="date") return `<div class="fld">${lab}<input data-k="${f.k}" type="date" value="${esc(v)}"></div>`;
-  if(f.type==="datetime") return `<div class="fld">${lab}<input data-k="${f.k}" type="datetime-local" value="${esc((v||"").replace(" ","T"))}"></div>`;
-  if(f.type==="number") return `<div class="fld">${lab}<input data-k="${f.k}" type="number" class="ltr" value="${v??""}"></div>`;
-  if(f.type==="url") return `<div class="fld">${lab}<input data-k="${f.k}" type="url" class="ltr" value="${esc(v)}" placeholder="https://"></div>`;
-  if(f.type==="image") return `<div class="fld">${lab}<div class="imgbox"><img data-prev="${f.k}" src="${esc(v||"")}" alt="" onerror="this.removeAttribute('src')"><input type="file" accept="image/*" data-file="${f.k}" data-img="1"></div><input data-k="${f.k}" type="hidden" value="${esc(v)}"></div>`;
+  if(f.type==="date") return `<div class="fld half">${lab}<input data-k="${f.k}" type="date" value="${esc(v)}"></div>`;
+  if(f.type==="datetime") return `<div class="fld half">${lab}<input data-k="${f.k}" type="datetime-local" value="${esc((v||"").replace(" ","T"))}"></div>`;
+  if(f.type==="number") return `<div class="fld half">${lab}<input data-k="${f.k}" type="number" class="ltr" value="${v??""}"></div>`;
+  if(f.type==="url") return `<div class="fld half">${lab}<input data-k="${f.k}" type="url" class="ltr" value="${esc(v)}" placeholder="https://"></div>`;
+  if(f.type==="image") return `<div class="fld">${lab}<div class="imgbox"><img data-prev="${f.k}" ${v?`src="${esc(v)}"`:""} alt="" onerror="this.removeAttribute('src')"><input type="file" accept="image/*" data-file="${f.k}" data-img="1"></div><input data-k="${f.k}" type="hidden" value="${esc(v)}"></div>`;
   if(f.type==="file") return `<div class="fld">${lab}<div class="filebox">${v?`<a href="${esc(v)}" target="_blank" data-cur="${f.k}">${esc(decodeURIComponent(v.split("/").pop()))}</a><button type="button" class="btn ghost sm" data-clear="${f.k}">✕</button>`:""}<input type="file" accept="application/pdf,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/*" data-file="${f.k}"></div><input data-k="${f.k}" type="hidden" value="${esc(v)}"></div>`;
-  return `<div class="fld">${lab}<input data-k="${f.k}" type="text"${ltr} value="${esc(v)}" ${f.ph?`placeholder="${esc(f.ph)}"`:""}></div>`;
+  return `<div class="fld half">${lab}<input data-k="${f.k}" type="text"${ltr} value="${esc(v)}" ${f.ph?`placeholder="${esc(f.ph)}"`:""}></div>`;
 }
 let TAB0=null, PENDG={};
 const ATT=[["p","ހާޒިރުވި","Present"],["l","ޗުއްޓީގައި","Leave"],["a","ހާޒިރުނުވޭ","Absent"]];
@@ -553,13 +576,14 @@ function openEditor(r){
   const has=k=>sec.fields.some(f=>(f.tab||"main")===k&&f.tab&&(Array.isArray(d[f.k])?d[f.k].length:d[f.k]));
   const body=sec.tabs?`<div class="etabs">${sec.tabs.map(([k,dv,en],i)=>`<button type="button" class="etab${k===(TAB0||"main")?" on":""}" data-tab="${k}">${dv}<span class="en">${en}</span>${k!=="main"?`<i class="dot${has(k)?" ok":""}"></i>`:""}</button>`).join("")}</div>
      ${sec.tabs.map(([k])=>`<div class="pane" data-pane="${k}" ${k===(TAB0||"main")?"":"hidden"}>${sec.fields.filter(f=>(f.tab||"main")===k).map(f=>fieldHTML(f,d[f.k])).join("")}</div>`).join("")}`
-    :sec.fields.map(f=>fieldHTML(f,d[f.k])).join("");
+    :`<div class="pane">${sec.fields.map(f=>fieldHTML(f,d[f.k])).join("")}</div>`;
   TAB0=null;
-  $("#ed").innerHTML=`<div class="edhead"><h3>${r?"ބަދަލު ގެންނަ":"އަލަށް އިތުރުކުރޭ"} — ${sec.title&&r?esc(sec.title(d)):sec.dv}</h3><button type="button" id="kbTog" class="kbtog${THAANA?" on":""}" title="Thaana phonetic keyboard (type English letters to get Thaana)">⌨ <b>${THAANA?"ތާނަ":"ABC"}</b></button></div>${body}
-    <label class="chk"><input type="checkbox" id="pub" ${!r||r.published?"checked":""}> ވެބްސައިޓުގައި ދައްކާ <span class="en">Show on website</span></label>
+  $("#ed").innerHTML=`<div class="edhead"><div class="edt"><small>${r?"ބަދަލު ގެންނަ":"އަލަށް އިތުރުކުރޭ"} <span class="en">${r?"Edit":"Add New"} · ${sec.en}</span></small><h3>${(sec.title&&r&&esc(sec.title(d)))||sec.dv}</h3></div><button type="button" id="kbTog" class="kbtog${THAANA?" on":""}" title="Thaana phonetic keyboard (type English letters to get Thaana)">⌨ <b>${THAANA?"ތާނަ":"ABC"}</b></button><button type="button" id="edx" class="edx" title="Close (Esc)" aria-label="Close">✕</button></div>
+    <div class="edbody">${body}</div>
     <div class="msg" id="edMsg"></div>
-    <div class="edfoot"><button class="btn" id="save">ސޭވް ކުރޭ <span class="en" style="color:#fff">Save</span></button><button class="btn ghost" id="cancel">ކެންސަލް</button></div>`;
-  $("#ov").hidden=false;
+    <div class="edfoot"><label class="chk sw"><input type="checkbox" id="pub" ${!r||r.published?"checked":""}><span>ވެބްސައިޓުގައި ދައްކާ <span class="en">Show On Website</span></span></label><span class="edsp"></span><button class="btn ghost" id="cancel">ކެންސަލް <span class="en">Cancel</span></button><button class="btn" id="save">ސޭވް ކުރޭ <span class="en" style="color:#fff">Save</span></button></div>`;
+  $$("#ed .pane").forEach(pn=>{let run=[];const flush=()=>{if(run.length%2)run[run.length-1].classList.remove("half");run=[];};[...pn.children].forEach(c=>{if(c.classList.contains("half")&&!c.hidden)run.push(c);else flush();});flush();});
+  $("#ov").hidden=false; $("#edx").onclick=()=>{$("#ov").hidden=true;};
   $$("#ed textarea[data-rich]").forEach(edCount);
   $("#cancel").onclick=()=>{$("#ov").hidden=true;};
   PENDG={};
@@ -575,6 +599,7 @@ function openEditor(r){
   $("#save").onclick=saveEdit;
 }
 $("#ov").onclick=e=>{if(e.target.id==="ov")$("#ov").hidden=true;};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#ov").hidden)$("#ov").hidden=true;});
 async function shrink(file,max=1400){ // resize big photos before upload
   if(!file.type.startsWith("image/")||file.type==="image/gif") return file;
   const img=await createImageBitmap(file).catch(()=>null); if(!img) return file;
