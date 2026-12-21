@@ -25,6 +25,12 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(t.closest("[data-shlist]")){shListModal();return;}
   if(t.closest("[data-shcancel]")){SA.scEdit=null;render();return;}
   if(b=t.closest("[data-shdel]")){if(!confirm(LANG==="en"?"Delete this shift? Staff on it will have no schedule on those days.":"މި ޝިފްޓް ފޮހެލަންތޯ؟"))return;try{await rpc("sched_shift_delete",{p_id:+b.dataset.shdel});SA.data=null;SA.hdata=null;SA.sc=await rpc("sched_get");render();shListModal();}catch(er){alert(er.message);}return;}
+  if(b=t.closest("[data-scp]")){SA.scp=b.dataset.scp||null;render();return;}
+  if(t.closest("[data-scpnew]")){scpModal({});return;}
+  if(b=t.closest("[data-scpedit]")){scpModal(scpCur()||{});return;}
+  if(b=t.closest("[data-scpsave]")){const m=$("#shMsg");try{const r=await rpc("sched_period_save",{p:{id:b.dataset.scpsave||null,name:$("#scpN").value,from:$("#scpF").value||null,to:$("#scpT").value||null}});SA.data=null;SA.hdata=null;SA.sc=await rpc("sched_get");SA.scp=r&&r.id?r.id:SA.scp;rgClose();render();}catch(er){if(m){m.className="msg err";m.textContent=er.message;}}return;}
+  if(b=t.closest("[data-scpdel]")){if(!confirm(LANG==="en"?"Delete this dated schedule? Staff go back to the regular schedule for these dates.":"މި ޝެޑިއުލް ފޮހެލަންތޯ؟ މި ތާރީޚުތަކަށް އާންމު ޝެޑިއުލް ހިނގާނެ."))return;try{await rpc("sched_period_delete",{p_id:+b.dataset.scpdel});SA.scp=null;SA.data=null;SA.hdata=null;SA.sc=await rpc("sched_get");render();}catch(er){alert(er.message);}return;}
+  if(t.closest("[data-scall]")&&scpCur()){const v=$("#scAll").value;if(!confirm(LANG==="en"?"Set this for Sunday–Thursday for every staff member, for these dates only?":"ހުރިހާ މުވައްޒަފުންނަށް، މި ތާރީޚުތަކަށް އެކަނި، އާދިއްތަ–ބުރާސްފަތި މިގޮތަށް ލާންތޯ؟"))return;await scpSet((SA.sc.staff||[]).map(p=>p.emp_code),{0:v,1:v,2:v,3:v,4:v});return;}
   if(t.closest("[data-scall]")){const v=$("#scAll").value;if(!v)return;if(!confirm(LANG==="en"?"Set this shift Sunday–Thursday for every staff member?":"ހުރިހާ މުވައްޒަފުންނަށް އާދިއްތަ–ބުރާސްފަތި މި ޝިފްޓް ލާންތޯ؟"))return;for(const p of (SA.sc.staff||[])){await rpc("sched_set",{p_emp:p.emp_code,p_days:{0:v,1:v,2:v,3:v,4:v}});}SA.sc=null;SA.data=null;SA.hdata=null;render();return;}
   if(t.closest("[data-mylv]")){lvModal();return;}
   if(t.closest("[data-lvsend]")){const msg=$("#lvMsg"),p=lvRead();if(!p.p_reason){msg.className="msg err";msg.textContent=LANG==="en"?"Please write a reason.":"ސަބަބު ލިޔުއްވާ.";return;}
@@ -100,6 +106,8 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="rgQ"){RC.rq=t.value;clearTimeout(RC.rqT);RC.rqT=setTimeout(()=>{render();const q=$("#rgQ");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}},300);return;}if(t.dataset&&t.dataset.abs!=null){const tr=t.closest("tr"),TD=+(rcTerm().teaching_days||0),v=t.value.trim(),a=v!==""&&TD?String(TD-(+v)):"";tr.querySelector(".atd").textContent=a;tr.querySelector('[data-k="att_days"]').value=a;}});
 document.addEventListener("change",async e=>{const t=e.target;
   if(t.id==="rcTerm"){RC.term=t.value;RC.ret=null;rcRet().then(render);if(RC.cls)rcOpen(RC.cls,RC.view);else render();return;}
+  if(t.dataset&&t.dataset.scpday){const [emp,wd]=t.dataset.scpday.split("|");scpSet([emp],{[wd]:t.value});return;}
+  if(t.dataset&&t.dataset.scprow){if(t.value==="-")return;const v=t.value;scpSet([t.dataset.scprow],{0:v,1:v,2:v,3:v,4:v});return;}
   if(t.dataset&&t.dataset.scday){const [emp,wd]=t.dataset.scday.split("|");scSet(emp,{[wd]:t.value||null});return;}
   if(t.dataset&&t.dataset.scrow){const v=t.value||null;scSet(t.dataset.scrow,{0:v,1:v,2:v,3:v,4:v});return;}
   if(t.id==="otFrom"||t.id==="otTo"){OT.from=$("#otFrom").value||OT.from;OT.to=$("#otTo").value||OT.to;if(OT.to<OT.from)OT.to=OT.from;OT.preset=null;OT.err=null;otLoad();return;}

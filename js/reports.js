@@ -7,8 +7,8 @@ async function hrLoad(){const m=hrMonth(),td=todayMV(),rng=!!(HR.rf&&HR.rt),from
   catch(e){HR.err=e.message;}HR.loading=0;if(HR.key===m)render();}
 function hrCalc(A,S,from,to){const C=(S&&S.ot)||{},aaMin=(+C.aa_min_h||4)*60,by={};(A||[]).forEach(a=>by[a.emp_code]=a);
   const staff=(S.staff||[]).filter(x=>x.emp_code&&by[x.emp_code]);let f0=null;(A||[]).forEach(a=>Object.keys(a.days||{}).forEach(d=>{if(!f0||d<f0)f0=d;}));if(!f0)f0=addDays(to,1);if(f0>from){from=f0;HR.f0=f0;}else HR.f0=null;
-  return staff.map(x=>{const a=by[x.emp_code],D=a.days||{},LV=a.leaves||{},sc=a.sched||null,r={x,req:0,att:0,abs:0,late:0,aa:0,lv:{}};HRC.forEach(c=>r.lv[c[0]]=0);
-    for(let d=from;d<=to;d=addDays(d,1)){const w=new Date(d+"T00:00:00").getDay(),sh=sc?sc[w]:null,work=sc?!!sh:(w!==5&&w!==6),hol=holOf(d),p=D[d],l=LV[d];
+  return staff.map(x=>{const a=by[x.emp_code],D=a.days||{},LV=a.leaves||{},sc=a.sched||(a.sched_ov?{}:null),r={x,req:0,att:0,abs:0,late:0,aa:0,lv:{}};HRC.forEach(c=>r.lv[c[0]]=0);
+    for(let d=from;d<=to;d=addDays(d,1)){const w=new Date(d+"T00:00:00").getDay(),sh=schOn(a,d),work=sc?!!sh:(w!==5&&w!==6),hol=holOf(d),p=D[d],l=LV[d];
       let aaGot=false;if(p&&w!==5&&!(hol&&!hol.fri)&&x.type==="permanent"){const wm=workMin(p.ts||(p.n>1?[p.in,p.out]:[p.in]),sh);if(wm!=null&&wm>=aaMin){r.aa++;aaGot=true;}}
       if(!aaGot&&l&&aaOff(l)&&w!==5&&!hol&&work&&x.type==="permanent")r.aa++;
       if(!work||hol)continue;r.req++;

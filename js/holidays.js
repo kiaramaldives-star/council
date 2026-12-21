@@ -1,7 +1,7 @@
 const PERMUI=[
  ["people","edit","[data-ppledit],[data-ppladd],[data-pplsave]","[data-pf],[data-pj=gender],[data-pj=type],[data-pj=start],[data-pj=origin],[data-jobgender],[data-jobtype],[data-jobset],[data-jobmore=origin],#pplPub"],
  ["pay","edit","[data-otcfg],[data-ocsave]","[data-pj=basic],[data-pj=aa],[data-salset],[data-aaset]"],
- ["schedule","edit","[data-shnew],[data-shedit],[data-shsave],[data-shdel],[data-scall]","[data-pplsc],[data-scrow],[data-scday],#scAll"],
+ ["schedule","edit","[data-shnew],[data-shedit],[data-shsave],[data-shdel],[data-scall],[data-scpnew],[data-scpedit],[data-scpsave],[data-scpdel]","[data-pplsc],[data-scrow],[data-scday],[data-scprow],[data-scpday],#scAll"],
  ["leave","approve","[data-lvok],[data-lvno]",""],
  ["leave","add","[data-lvadd],[data-lvaddsave],[data-lvedsave],[data-lvwd],[data-lvwdask]",""],
  ["leave","setup","[data-lsedit],[data-lssave],[data-ltedit],[data-ltsave],[data-ltdel],[data-ltmv],[data-ltmodal]",""],
