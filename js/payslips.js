@@ -37,7 +37,7 @@ const SSTCSS=`.sgcard{margin:0 0 12px;padding:12px;border:1px solid var(--line);
 async function psInit(){if(PS.loading||PS.staff)return;PS.loading=true;try{PS.staff=await rpc("payslip_staff");}catch(e){PS.err=e.message;}PS.loading=false;if(!PS.period)PS.period=todayMV().slice(0,7);await psLoadList();}
 async function psLoadList(){PS.loading=true;try{PS.list=await rpc("payslip_admin_list",{p_period:PS.period});PS.err="";}catch(e){PS.err=e.message;}PS.loading=false;render();}
 function psView(){if(!PS.staff&&!PS.loading&&!PS.err)psInit();
-  if(PS.err&&!PS.list)return `<div class="card"><div class="msg err">${esc(PS.err)}</div></div>`;if(!PS.staff||!PS.list)return `<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skb"></i><i class="skb"></i></div>`;
+  if(PS.err&&!PS.list)return `<div class="card"><div class="msg err">${esc(PS.err)}</div></div>`;if(!PS.staff||!PS.list)return `${SKEL}`;
   const D=PS.draft,rows=PS.list.rows||[],pub=rows.filter(x=>x.status==="published").length,unm=rows.filter(x=>!x.email).length,pers=[...new Set([PS.period].concat(PS.list.periods||[]))].sort().reverse();
   const up=`<div class="card"><h3 class="h u4">${LG("މުސާރަ ޝީޓް އަޕްލޯޑް","Upload Salary Sheet")}</h3><p class="pct u3">${LG("މަހުގެ މުސާރަ ޝީޓް (Excel) އަޕްލޯޑް ކުރައްވާ. ދެން \"ޕޭސްލިޕް ތައްޔާރުކުރޭ\" ފިއްތާ.","Upload the month's salary sheet (Excel), check the names, then press Generate. Slips stay hidden from staff until you publish.")}</p>
    <input type="file" id="psFile" accept=".xlsx,.xlsm" class="spfile">${PS.busy==="read"?`<p class="pct">…</p>`:""}${PS.msg?`<div class="msg ${PS.msgErr?"err":"ok"}" style="margin-top:10px">${esc(PS.msg)}</div>`:""}
@@ -263,7 +263,7 @@ const MPCSS=`.pslw{display:flex;flex-direction:column;gap:12px}
 @media(min-width:900px){.pslw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.psl-it.open{grid-column:1/-1}.psl-h{min-height:96px;padding:18px 16px}.psl-n b{font-size:18px}}
 @media(max-width:480px){.psl-h{min-height:96px;padding:20px 14px;gap:10px}.psl-d{width:56px;height:62px;border-radius:14px}.psl-d i{font-size:12px;letter-spacing:.8px}.psl-d b{font-size:19px}.psl-n b{font-size:17px}.psl-n small{font-size:12px;line-height:1.25}.psl-v small{font-size:8.5px}html[lang=dv] .psl-v small{font-size:13px}.psl-v b{font-size:17px}.psl-c{width:24px;height:24px}.psl-c svg{width:15px;height:15px}.psl-dl{width:100%}.psl-b{padding:14px 8px 16px}.psl-paper{padding:12px 8px}}`;
 function mpView(){if(!MP.list&&!MP.loading&&!MP.err)mpLoad();
-  if(MP.err)return `<div class="card"><div class="msg err">${esc(MP.err)}</div></div>`;if(!MP.list)return `<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skb"></i><i class="skb"></i></div>`;
+  if(MP.err)return `<div class="card"><div class="msg err">${esc(MP.err)}</div></div>`;if(!MP.list)return `${SKEL}`;
   if(!MP.list.length)return `<div class="card"><div class="empty">${LG("ޕޭސްލިޕެއް ޕަބްލިޝް ކުރެވިފައެއް ނެތް","No payslip has been published for you yet.")}</div></div>`;
   MP.cur=MP.list.find(y=>y.period===MP.sel)||null;
   const MO=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
@@ -393,7 +393,7 @@ function overview(){const A=ME.all_classes||[],wd=new Date(DATE+"T00:00:00").get
   const rows=A.map(c=>{const m=(ME.marked||[]).find(x=>x.class_en===c.class_en&&x.date===DATE);return {c,m};}),done=rows.filter(r=>r.m),P=done.reduce((t,r)=>t+(+r.m.present||0),0),T=done.reduce((t,r)=>t+(+r.m.present||0)+(+r.m.absent||0),0),pc=T?Math.round(P/T*100):0;
   const ab=(ME.absentees||[]).filter(x=>x.date===DATE);
   return `<div class="card ov"><h2 class="h"><span class="dv">ހުރިހާ ކްލާހެއްގެ ހާޒިރީ</span><span class="en">All Classes</span></h2>
-    <div class="ovs"><div class="ovring" style="--v:${pc}"><span><b class="num" dir="ltr">${pc}%</b><small>${LG("ހާޒިރީ","Present")}</small></span></div><div class="ovm"><b class="num">${done.length}<em>/${A.length}</em></b><small>${LG("ނަގައިފި","Marked")}</small><i class="ovpb"><u style="width:${A.length?Math.round(done.length/A.length*100):0}%"></u></i></div><div class="ovm ${A.length-done.length?"bad":""}"><b class="num">${A.length-done.length}</b><small>${LG("ނުނަގާ","Not Marked")}</small></div><div class="ovm"><b class="num">${ab.filter(x=>x.status==="a").length}</b><small>${LG("ނެތް","Absent")}</small></div><div class="ovm lt"><b class="num">${ab.filter(x=>x.status==="l").length}</b><small>${LG("ލަސް","Late")}</small></div></div>
+    <div class="ovs"><div class="ovm"><b class="num" dir="ltr">${pc}%</b><small>${LG("ހާޒިރީ","Present")}</small></div><div class="ovm"><b class="num">${done.length}<em>/${A.length}</em></b><small>${LG("ނަގައިފި","Marked")}</small><i class="ovpb"><u style="width:${A.length?Math.round(done.length/A.length*100):0}%"></u></i></div><div class="ovm ${A.length-done.length?"bad":""}"><b class="num">${A.length-done.length}</b><small>${LG("ނުނަގާ","Not Marked")}</small></div><div class="ovm"><b class="num">${ab.filter(x=>x.status==="a").length}</b><small>${LG("ނެތް","Absent")}</small></div><div class="ovm lt"><b class="num">${ab.filter(x=>x.status==="l").length}</b><small>${LG("ލަސް","Late")}</small></div></div>
     ${off&&!done.length?`<div class="empty u17"><span class="dv">ބަންދު ދުވަހެއް</span><span class="en">Weekend</span></div>`:""}
     <div class="ovl">${rows.map(({c,m})=>{const t=m?(+m.present||0)+(+m.absent||0):c.students||0,q=m&&t?Math.round(m.present/t*100):0,a=ab.filter(x=>x.class_en===c.class_en);
       const mine=(ME.classes||[]).some(x=>x.class_en===c.class_en)&&!ME.admin;return `<div class="ovr ${m?"ok":"no"}${mine?" mine":""}"><div class="ovt"><b class="h">${esc(NM(c.class_dv,c.class_en))}${mine?`<span class="mine-t">${LG("މަގޭ ކްލާސް","My Class")}</span>`:""}</b><small>${esc(NM(c.teacher_dv,c.teacher_en)||"")}</small></div>
@@ -560,8 +560,8 @@ async function maLoad(){const [f,t]=maRange(),k=f;MA.loading=1;MA.err="";try{awa
 function maView(){const td=todayMV();if(!MA.m)MA.m=maCycle(td);const [f,t]=maRange();if(MA.key!==f&&!MA.loading&&!MA.err)maLoad();
   const nav=d=>{const [y,m]=MA.m.split("-").map(Number),x=new Date(y,m-1+d,1);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");};
   const MN=["January","February","March","April","May","June","July","August","September","October","November","December"],[yy,mm]=MA.m.split("-").map(Number),mName=LANG==="en"?`${MN[mm-1]} ${yy}`:`${dvMonthShort(new Date(yy,mm-1,1))} ${yy}`;
-  if(MA.err)return `<div class="card"><div class="msg err">${esc(MA.err)}</div><button type="button" class="btn sm u6" data-maretry>↻ ${LG("އަލުން މަސައްކަތްކުރޭ","Try Again")}</button></div>`;
-  if(MA.key!==f)return `<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skl ub"></i><i class="skb"></i><i class="skb"></i><i class="skb"></i></div>`;
+  if(MA.err)return `<div class="card"><div class="msg err">${esc(MA.err)}</div><button type="button" class="btn sm u6" data-maretry>${LG("އަލުން މަސައްކަތްކުރޭ","Try Again")}</button></div>`;
+  if(MA.key!==f)return `${SKEL}`;
   const L=(DB.lv&&DB.lv.requests)||[],lvOn=d=>L.find(r=>r.status==="approved"&&r.from<=d&&r.to>=d),end=t<td?t:td,days=[];
   for(let d=end;d>=f;d=addDays(d,-1))days.push(d);
   const R=days.map(d=>{const x=MA.data.find(y=>y.day===d),w=new Date(d+"T00:00:00").getDay(),lv=lvOn(d);let st;
@@ -569,7 +569,7 @@ function maView(){const td=todayMV();if(!MA.m)MA.m=maCycle(td);const [f,t]=maRan
     if(lv)return {d,w,st:"lv",lv};if(holOf(d))return {d,w,st:"off",hl:holOf(d)};if(w===5||w===6)return {d,w,st:"off"};if(d===td)return {d,w,st:"wait"};return {d,w,st:"abs"};});
   const n=k=>R.filter(r=>k.includes(r.st)).length,P=n(["ok","late","early","conf"]),O=n(["off","offw"]),LV=n(["lv"]),A=n(["abs","noout"]),TT=Math.max(1,P+O+LV+A),pc=v=>Math.round(v/TT*100);
   const stat=(v,l,c)=>`<div class="mas"><div><b class="num">${v}</b><small class="num">${pc(v)}%</small></div><span><i style="background:${c}"></i>${l}</span></div>`;
-  const chip={ok:["ވަގުތުގައި","Attended Normal","n"],late:["ލަސްވި","Late","w"],early:["ކުރިން ދިޔަ","Left early","w"],lv:["ޗުއްޓީ","Leave","l"],off:["ބަންދު","Off / holiday","o"],offw:["ބަންދު – މަސައްކަތްކުރި","Holiday – worked","o"],abs:["ހާޟިރުނުވާ","Absent","a"],noout:["ހާޟިރުނުވާ – ޗެކް އައުޓެއް ނެތް","Absent - No Check-Out","a"],conf:["ހާޟިރު – ޗެކް އައުޓް ނުޖެހޭ (ކަށަވަރުކޮށްފައި)","Present – no check-out (confirmed)","n"],wait:["އަދި ނުވަދެ","Not in yet","o"]};
+  const chip={ok:["ވަގުތުގައި","On Time","n"],late:["ލަސްވި","Late","w"],early:["ކުރިން ދިޔަ","Left early","w"],lv:["ޗުއްޓީ","Leave","l"],off:["ބަންދު","Off / holiday","o"],offw:["ބަންދު – މަސައްކަތްކުރި","Holiday – worked","o"],abs:["ހާޟިރުނުވާ","Absent","a"],noout:["ހާޟިރުނުވާ – ޗެކް އައުޓެއް ނެތް","Absent - No Check-Out","a"],conf:["ހާޟިރު – ޗެކް އައުޓް ނުޖެހޭ (ކަށަވަރުކޮށްފައި)","Present – no check-out (confirmed)","n"],wait:["އަދި ނުވަދެ","Not in yet","o"]};
   const DW=["SUN","MON","TUE","WED","THU","FRI","SAT"],longD=d=>LANG==="en"?new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}):dvDate(d);
   const box=(v,l,c)=>`<div class="mab"><b class="num">${v}</b><span><i class="${c}"></i>${l}</span></div>`;
   /* per-day punch log, opened from the dropdown button on each record */

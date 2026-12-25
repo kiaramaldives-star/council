@@ -11,7 +11,7 @@ function exRows(){const R=(EXC.d&&EXC.d.rows)||[],q=EXC.q.trim().toLowerCase();l
   if(q)L=L.filter(r=>[r.teacher,r.grade,r.date,exD(r.date),r.work,(r.present||[]).concat(r.absent||[]).map(s=>s.name_en).join(" ")].join(" ").toLowerCase().includes(q));
   return L;}
 function exRow(r){const me=EXC.d.me,ck=!!r.checked_by,np=(r.present||[]).length,na=(r.absent||[]).length;
-  const acts=[!ck&&me.check&&!r.mine?`<button type="button" class="exb go" data-excheck="${r.id}">✓ ${LG("ޗެކް","Check")}</button>`:"",
+  const acts=[!ck&&me.check&&!r.mine?`<button type="button" class="exb go" data-excheck="${r.id}">${LG("ޗެކް","Check")}</button>`:"",
     r.mine?`<button type="button" class="exb" data-exedit="${r.id}">${LG("ބަދަލުކުރޭ","Edit")}</button>`:"",
     (r.mine&&!ck)||me.admin?`<button type="button" class="exb del" data-exdel="${r.id}" title="${LANG==="en"?"Delete":"ފޮހެލާ"}" aria-label="${LANG==="en"?"Delete":"ފޮހެލާ"}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button>`:""].join("");
   return `<div class="exrow ${ck?"ok":"pd"}"><button type="button" class="exmain" data-exopen="${r.id}">
@@ -22,13 +22,13 @@ function exRow(r){const me=EXC.d.me,ck=!!r.checked_by,np=(r.present||[]).length,
     ${acts?`<span class="exacts">${acts}</span>`:""}</div>`;}
 function exView(){if(!EXC.loaded){EXC.loaded=1;exLoad();}
   const D=EXC.d;
-  if(!D)return `<div class="card">${EXC.err?`<div class="msg err">${esc(EXC.err)}</div><button type="button" class="btn ghost" data-exretry>${LG("އަލުން ބަލާ","Try Again")}</button>`:`<div class="dbig muted">${LG("ލޯޑުކުރަނީ…","Loading…")}</div>`}</div>`;
+  if(!D)return `<div class="card">${EXC.err?`<div class="msg err">${esc(EXC.err)}</div><button type="button" class="btn ghost" data-exretry>${LG("އަލުން ބަލާ","Try Again")}</button>`:`${SKELI}`}</div>`;
   const all=D.me.check||D.me.admin,F=exRows(),nT=F.filter(r=>!r.checked_by).length,nD=F.length-nT;
   const L=EXC.tab==="todo"?F.filter(r=>!r.checked_by):EXC.tab==="done"?F.filter(r=>r.checked_by):F,lim=EXC.lim||40,S=L.slice(0,lim);
   const seg=(k,l,n,c)=>`<button type="button" data-extab="${k}" class="exseg ${c} ${EXC.tab===k?"on":""}" aria-pressed="${EXC.tab===k}"><small>${l}</small><b class="num">${n}</b></button>`;
   const gs=[...new Set(D.rows.map(r=>r.grade))],go=D.classes.map(c=>c.en),ts=[...new Set(D.rows.map(r=>r.teacher))].sort();gs.sort((a,b)=>(go.indexOf(a)<0?99:go.indexOf(a))-(go.indexOf(b)<0?99:go.indexOf(b)));
   let h="",cur="";S.forEach(r=>{if(r.date!==cur){if(cur)h+="</div>";cur=r.date;const n=L.filter(x=>x.date===cur).length;h+=`<div class="exday"><div class="exdh"><b class="num">${exD(cur)}</b><span><span class="num">${n}</span> ${n===1?LG("ކްލާސް","Class"):LG("ކްލާސް","Classes")}</span></div>`;}h+=exRow(r);});if(cur)h+="</div>";
-  return `<div class="card prq exl"><div class="prqh"><div><h2>${LG("އިތުރު ކްލާސް","Extra Class")}</h2><small>${all?LG("ހުރިހާ އިތުރު ކްލާސްތައް ތިޔަ ފަރާތަށް ފެންނާނެ. ޓީޗަރުންނަށް ފެންނާނީ އަމިއްލަ ކްލާސްތައް އެކަނި.","You see all extra classes. Teachers see only their own."):LG("މިތަނުން ފެންނާނީ ތިޔަ ފަރާތުން ނެގި އިތުރު ކްލާސްތައް އެކަނި.","Only the extra classes you entered are shown here.")}</small></div>
+  return `<div class="card prq exl"><div class="prqh"><div><h2 class="srh">${LG("އިތުރު ކްލާސް","Extra Class")}</h2></div>
       <div class="prqb"><button type="button" class="btn" data-exnew>+ ${LG("އާ އިތުރު ކްލާހެއް","New Extra Class")}</button></div></div>
     ${EXC.err?`<div class="msg err">${esc(EXC.err)}</div>`:""}${EXC.msg?`<div class="msg ok">${esc(EXC.msg)}</div>`:""}
     <div class="exsegs" role="group">${seg("all",LG("ހުރިހާ","All"),F.length,"")}${seg("todo",LG("ޗެކްނުކުރެވޭ","Not Checked"),nT,"pd")}${seg("done",LG("ޗެކްކުރެވިފައި","Checked"),nD,"ok")}</div>
@@ -47,7 +47,7 @@ function exDetails(id){const D=EXC.d,r=D&&D.rows.find(x=>x.id===id);if(!r)return
      ${f(LG("ކުރިން ޗެކްކުރީ","Previous Checked By"),r.prev_checked_by?esc(r.prev_checked_by):exNP(),1)}</div></div>
    <div class="mdlf"><div class="msg" role="status" aria-live="polite"></div>${!r.checked_by&&D.me.check&&!r.mine?`<button type="button" class="btn" data-excheck="${r.id}">${LG("ޗެކްކުރެވިއްޖެ","Mark Checked")}</button>`:`<button type="button" class="btn ghost" data-rcecancel>${LG("ލައްޕާ","Close")}</button>`}</div></div>`;
   document.body.appendChild(m);document.body.classList.add("mdl-open");}
-function exRosHtml(){const R=EXC.ros;if(EXC.rosBusy)return `<div class="exrh">${LG("ލޯޑުކުރަނީ…","Loading…")}</div>`;
+function exRosHtml(){const R=EXC.ros;if(EXC.rosBusy)return `${SKELI}`;
   if(!R.length)return `<div class="exrh">${$("#exG")&&$("#exG").value?LG("މި ގްރޭޑްގައި ދަރިވަރުން ނެތް","No students in this grade"):LG("ފުރަތަމަ ގްރޭޑް ހޮވާ","Choose the grade first")}</div>`;
   const b=(id,k,l)=>`<button type="button" data-exmk="${id}|${k}" class="${EXC.mk[id]===k?"on "+k:""}">${l}</button>`;
   return `<div class="exrt"><button type="button" class="btn sm ghost" data-exallp>✓ ${LG("ހުރިހާ ހާޒިރު","All Present")}</button><button type="button" class="btn sm ghost" data-exclr>${LG("ސާފުކުރޭ","Clear")}</button></div>`+

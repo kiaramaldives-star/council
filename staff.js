@@ -35,3 +35,5 @@ async function blDocOpen(path){const w=window.open("","_blank");try{const r=awai
   const j=await r.json();if(!r.ok||!j.signedURL)throw new Error(j.message||"not found");const u=`${SB_URL}/storage/v1${j.signedURL}`;if(w)w.location=u;else location.href=u;}catch(e){if(w)w.close();alert(TX("ޑޮކިއުމަންޓް ހުޅުވޭނެ ނުވި: ","Could not open the document: ")+e.message);}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bldoc]");if(b){e.stopPropagation();e.preventDefault();blDocOpen(b.dataset.bldoc);}},true);
 /* ---------- uniform orders (public order portal management) ---------- */
+/* the one loading placeholder used on every page */
+const SKELI=`<div class="sk" aria-busy="true">${`<i class="skr"><b></b><b></b></i>`.repeat(5)}</div>`,SKEL=`<div class="card">${SKELI}</div>`;

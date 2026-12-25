@@ -25,7 +25,7 @@ function hubView(hub,tabsHtml){const IT=hubItems(tabsHtml),by=k=>IT.find(x=>x.ke
     body=grp("",pick(HUBM))+`<div class="hbacts"><button type="button" class="btn ghost" data-slang>${LG("English","ދިވެހި")}</button><button type="button" class="btn ghost" data-sout>${LG("ނުކުމޭ","Sign Out")}</button></div>`;}
   else{const used=HUBR.concat(HUBM,HUBT,HUBRC);
     body=grp(LG("ކިޔަވައިދިނުން","Teaching"),pick(HUBT))+grp(LG("ރެކޯޑުތައް","Records"),pick(HUBRC))+grp(LG("އޮފީސް","Office"),IT.filter(x=>!used.includes(x.key)));}
-  return `<div class="hub"><h2 class="h hubt">${LG(HUBN[hub][0],HUBN[hub][1])}</h2>${body||`<div class="card empty">—</div>`}</div>`;}
+  return `<div class="hub"><h2 class="h hubt srh">${LG(HUBN[hub][0],HUBN[hub][1])}</h2>${body||`<div class="card empty">—</div>`}</div>`;}
 /* home: everything waiting on this person, in one list */
 function needsCard(tasks){const n=hnGet(),R=[],num=v=>`<span class="num">${v}</span>`;
   const row=(cls,attr,t,s)=>R.push(`<button type="button" class="dtask ${cls}" ${attr}><b>${t}</b>${s?`<small>${s}</small>`:""}</button>`);

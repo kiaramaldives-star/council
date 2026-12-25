@@ -41,7 +41,7 @@ async function scLoad(){SA.scl=true;render();try{SA.sc=await rpc("sched_get");}c
 function schOn(p,d){const O=p&&p.sched_ov;if(O&&Object.prototype.hasOwnProperty.call(O,d))return O[d]||null;const S=p&&p.sched;return S?S[new Date(d+"T00:00:00").getDay()]||null:null;}
 const scpD=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 const scpCur=()=>((SA.sc&&SA.sc.periods)||[]).find(x=>String(x.id)===String(SA.scp))||null;
-function scView(){if(!SA.sc&&!SA.scl)scLoad();const C=SA.sc;if(!C||SA.scl)return stSeg()+`<div class="card sk" aria-busy="true"><i class="skl ua"></i><i class="skl ub"></i><i class="skb"></i><i class="skb"></i><i class="skb"></i></div>`;if(C.err)return stSeg()+`<div class="card"><div class="msg err">${esc(C.err)}</div></div>`;
+function scView(){if(!SA.sc&&!SA.scl)scLoad();const C=SA.sc;if(!C||SA.scl)return stSeg()+`${SKEL}`;if(C.err)return stSeg()+`<div class="card"><div class="msg err">${esc(C.err)}</div></div>`;
   const SH=C.shifts||[],PR=C.periods||[],P=scpCur(),shN=id=>{const x=SH.find(y=>String(y.id)===String(id));return x?x.name:"";};if(SA.scp&&!P)SA.scp=null;
   const shOpts=v=>SH.map(x=>`<option value="${x.id}"${String(v)===String(x.id)?" selected":""}>${esc(x.name)} (${x.start}–${x.end})</option>`).join("");
   const opt=v=>`<option value="">—</option>${shOpts(v)}`;
