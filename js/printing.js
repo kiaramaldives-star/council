@@ -33,7 +33,7 @@ function prView(){if(!PRQ.loaded){PRQ.loaded=1;prLoad();}
   const cn=k=>{const o=PRQ.tab,q=PRQ.q;PRQ.tab=k;PRQ.q="";const c=prRows().length;PRQ.tab=o;PRQ.q=q;return c;};
   const tabs=[["all","ހުރިހާ","All Requests"],["today","މިއަދުގެ ޕްރިންޓިންގ","Today's Printing"],["tomorrow","މާދަމާގެ ޕްރިންޓިންގ","Tomorrow's Printing"],["pending","ބަލަމުން","Pending"],["approved","ޕްރިންޓަށް ތައްޔާރު","To Print"],["mine","އަހަރެންގެ","My Requests"]].filter(t=>t[0]!=="mine"||D.me.approve||D.me.print||D.me.admin);
   return `<div class="card prq"><div class="prqh"><div><h2 class="srh">${LG("ޕްރިންޓިންގ ރިކުއެސްޓް","Printing Requests")}</h2></div>
-      <div class="prqb">${D.me.admin?`<button type="button" class="btn ghost" data-prcfg>${LG("ސެޓިންގސް","Settings")}</button>`:""}<button type="button" class="btn" data-prnew>+ ${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New Printing Request")}</button></div></div>
+      <div class="prqb">${D.me.admin?`<button type="button" class="btn ghost" data-prcfg>${LG("ސެޓިންގސް","Settings")}</button>`:""}<button type="button" class="btn" data-prnew>${IC("plus")} ${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New Printing Request")}</button></div></div>
     ${PRQ.err?`<div class="msg err">${esc(PRQ.err)}</div>`:""}${PRQ.msg?`<div class="msg ok">${esc(PRQ.msg)}</div>`:""}
     <div class="prqtabs">${tabs.map(t=>`<button type="button" data-prtab="${t[0]}" class="${PRQ.tab===t[0]?"on":""}">${LG(t[1],t[2])} <span class="num">${cn(t[0])}</span></button>`).join("")}</div>
     <input type="search" id="prQ" class="prqq" value="${esc(PRQ.q)}" placeholder="${LANG==="en"?"Search by Teacher, Grade, Subject or Date":"ޓީޗަރު، ގްރޭޑް، މާއްދާ ނުވަތަ ތާރީޚުން ހޯދާ"}">
@@ -41,9 +41,9 @@ function prView(){if(!PRQ.loaded){PRQ.loaded=1;prLoad();}
 const prCfg=()=>{const c=(PRQ.d&&PRQ.d.cfg)||{};return {grades:c.grades||PRG,subjects:c.subjects||PRS,papers:c.papers||PRP,hours:c.hours==null?24:+c.hours,max:+c.max_copies||5000,colour:c.colour!==false,notice_en:c.notice_en||"",notice_dv:c.notice_dv||"",approvers:c.approvers||[],printers:c.printers||[]};};
 const prNotice=C=>{const h=C.hours;if(LANG==="en")return C.notice_en||`Submit at least ${h} hours before the start of Date Needed (00:00 Maldives time).${h===24?" For Sunday printing, the deadline is Saturday 00:00.":""} Later requests are marked Late Submission and still sent for approval.`;
   return C.notice_dv||`ބޭނުންވާ ތާރީޚު ފެށުމުގެ (00:00) މަދުވެގެން ${h} ގަޑިއިރު ކުރިން ފޮނުވާ.${h===24?" އާދީއްތަ ދުވަހުގެ ޕްރިންޓިންގއަށް ސުންގަޑިއަކީ ހޮނިހިރު 00:00.":""} ފަހުން ފޮނުވާ ރިކުއެސްޓްތައް "ލަސްވެފައި" ގޮތުގައި އެޕްރޫވަލަށް ފޮނުވޭނެ.`;};
-function prModal(){const D=PRQ.d;if(!D)return;const C=prCfg(),t=D.today,o=(a,ph)=>`<option value="">${ph}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join(""),sel=LANG==="en"?"Select…":"ހޮވާ…",X=(d,e)=>LANG==="en"?e:d;
+function prModal(){const D=PRQ.d;if(!D)return;const C=prCfg(),t=D.today,o=(a,ph)=>`<option value="">${ph}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join(""),sel=LANG==="en"?"Select":"ހޮވާ",X=(d,e)=>LANG==="en"?e:d;
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
-  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New Printing Request")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${LG("އާ ޕްރިންޓިންގ ރިކުއެސްޓް","New Printing Request")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">${IC("x")}</button></div>
    <div class="mdlbd"><div class="prqw">${esc(prNotice(C))}</div>
     <div class="prqg">
      <label><span>${LG("މިއަދުގެ ތާރީޚު","Today's Date")}</span><input type="text" value="${prD(t)}" readonly></label>
@@ -63,7 +63,7 @@ const prIsLate=d=>{const D=PRQ.d;if(!D||!d)return false;return (new Date(d+"T00:
 function prSettings(){const D=PRQ.d;if(!D||!D.me.admin)return;const C=prCfg(),S=D.staff||[],ta=(id,l,a)=>`<label><span>${l}</span><textarea id="${id}" rows="7" dir="ltr">${esc(a.join("\n"))}</textarea><small>${LG("ކޮންމެ ފޮޅުވަތެއްގައި އެއް އައިޓަމް","One item per line")}</small></label>`;
   const pick=(k,l,sel)=>`<div class="prqpk"><b>${l}</b><div>${S.map(x=>`<label><input type="checkbox" data-prpk="${k}" value="${esc(x.email)}"${sel.includes(x.email)?" checked":""}> <span>${esc(x.name||x.email)}</span></label>`).join("")}</div></div>`;
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
-  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${LG("ޕްރިންޓިންގ ސެޓިންގސް","Printing Settings")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${LG("ޕްރިންޓިންގ ސެޓިންގސް","Printing Settings")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">${IC("x")}</button></div>
    <div class="mdlbd"><h4 class="prqs4">${LG("ފޯމުގެ ލިސްޓްތައް","Lists in the Form")}</h4><div class="prqg">${ta("pcG",LG("ގްރޭޑްތައް","Grades"),C.grades)}${ta("pcS",LG("މާއްދާތައް","Subjects"),C.subjects)}${ta("pcP",LG("ކަރުދާހުގެ ސައިޒް","Paper Sizes"),C.papers)}</div>
     <h4 class="prqs4">${LG("ސުންގަޑީގެ އުސޫލު","Deadline Rule")}</h4><div class="prqg"><label><span>${LG("ބޭނުންވާ ތާރީޚުގެ 00:00 ގެ ކުރިން (ގަޑިއިރު)","Hours Before 00:00 of Date Needed")}</span><input type="number" id="pcH" min="0" max="336" value="${C.hours}"></label>
      <label class="w2"><span>${LG("ފޯމުގައި ދައްކާ ނޯޓިސް (އިނގިރޭސި)","Notice Shown in the Form (English)")}</span><textarea id="pcNe" rows="3" dir="ltr" placeholder="${esc(prNotice({...C,notice_en:"",notice_dv:""}))}">${esc(C.notice_en)}</textarea><small>${LG("ހުސްކޮށް ބާއްވައިފިނަމަ ގަޑިއިރާ އެއްގޮތަށް އަމިއްލައަށް ލިޔެވޭނެ","Leave empty to use the standard notice, which follows the hours above")}</small></label>
@@ -72,10 +72,10 @@ function prSettings(){const D=PRQ.d;if(!D||!D.me.admin)return;const C=prCfg(),S=
      <label class="prqck"><input type="checkbox" id="pcC"${C.colour?" checked":""}> <span>${LG("ކުލަ ޕްރިންޓިންގ ހުއްދަ","Allow Colour Printing")}</span></label></div>
     <h4 class="prqs4">${LG("އެޕްރޫވްކުރާ / ޕްރިންޓްކުރާ ފަރާތްތައް","Who Approves / Prints")}</h4><small class="prqhint">${LG("އެޑްމިނުންނާއި ރޯލުން ހުއްދަ ލިބިފައިވާ ފަރާތްތަކުގެ އިތުރުން","In addition to admins and anyone given the right through their role")}</small>
     <div class="prqg two">${pick("a",LG("ރިކުއެސްޓް އެޕްރޫވްކުރާ","Approve Requests"),C.approvers)}${pick("p",LG("ޕްރިންޓްކުރި ކަމަށް ފާހަގަކުރާ","Mark as Printed"),C.printers)}</div></div>
-   <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="pcMsg"></div><button type="button" class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button type="button" class="btn" data-prcfgsave>${LG("ސޭވްކުރައްވާ","Save")}</button></div></div>`;
+   <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="pcMsg"></div><button type="button" class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button><button type="button" class="btn" data-prcfgsave>${LG("ސެޓިންގްސް ސޭވްކުރައްވާ","Save Settings")}</button></div></div>`;
   document.body.appendChild(m);document.body.classList.add("mdl-open");}
 async function prCfgSave(btn){const msg=$("#pcMsg"),ln=id=>$("#"+id).value.split("\n").map(x=>x.trim()).filter(Boolean),pk=k=>[...document.querySelectorAll(`[data-prpk="${k}"]:checked`)].map(x=>x.value);
-  const old=btn.innerHTML;btn.disabled=true;btn.innerHTML="…";
+  const old=btn.innerHTML;btn.disabled=true;btn.innerHTML=BUSY;
   try{await rpc("print_settings_set",{p:{grades:ln("pcG"),subjects:ln("pcS"),papers:ln("pcP"),hours:+$("#pcH").value,max_copies:+$("#pcM").value,colour:$("#pcC").checked,notice_en:$("#pcNe").value,notice_dv:$("#pcNd").value,approvers:pk("a"),printers:pk("p")}});
     rgClose();PRQ.msg=LANG==="en"?"Printing settings saved.":"ޕްރިންޓިންގ ސެޓިންގސް ސޭވްކުރެވިއްޖެ.";await prLoad();render();}
   catch(e){msg.className="msg err";msg.textContent=e.message;btn.disabled=false;btn.innerHTML=old;}}
@@ -91,16 +91,16 @@ async function prSend(btn){const D0=PRQ.d,msg=$("#prMsg"),v=id=>($("#"+id)||{}).
   if(!v("prG"))return er(LANG==="en"?"Choose the grade.":"ގްރޭޑް ހޮވާ.");if(!v("prD"))return er(LANG==="en"?"Choose the date needed.":"ބޭނުންވާ ތާރީޚު ހޮވާ.");
   if(!v("prS"))return er(LANG==="en"?"Choose the subject.":"މާއްދާ ހޮވާ.");if(!(+v("prC")>=1))return er(LANG==="en"?"Enter the number of copies needed.":"ކޮޕީގެ އަދަދު ލިޔޭ.");
   if(!file)return er(LANG==="en"?"Please upload the PDF to print.":"ޕްރިންޓްކުރާ PDF އަޕްލޯޑް ކުރައްވާ.");if(!v("prK"))return er(LANG==="en"?"Choose the printing type.":"ޕްރިންޓިންގގެ ބާވަތް ހޮވާ.");
-  const old=btn.innerHTML;btn.disabled=true;btn.innerHTML="…";msg.className="msg";msg.textContent=LANG==="en"?"Uploading…":"އަޕްލޯޑް ކުރަނީ…";
+  const old=btn.innerHTML;btn.disabled=true;btn.innerHTML=BUSY;msg.className="msg";msg.textContent=LANG==="en"?"Uploading":"އަޕްލޯޑް ކުރަނީ";
   try{const path=await prUpload(file);const r=await rpc("print_request",{p:{grade:v("prG"),subject:v("prS"),date_needed:v("prD"),copies:+v("prC"),paper:v("prP"),color:v("prK"),file:path,file_name:file.name,comment:v("prM")}});
     PRQ.msg=(LANG==="en"?"Printing request sent for approval.":"ޕްރިންޓިންގ ރިކުއެސްޓް އެޕްރޫވަލަށް ފޮނުވިއްޖެ.")+(r&&r.late?(LANG==="en"?" It is marked as a late submission.":" މިއީ ލަސްވެފައިވާ ރިކުއެސްޓެއް."):"");
     rgClose();PRQ.tab=D0.me.approve||D0.me.print||D0.me.admin?"mine":"all";await prLoad();render();}
   catch(e){er(e.message);btn.disabled=false;btn.innerHTML=old;}}
 async function prAct(btn){const a=btn.dataset.pract,id=+btn.dataset.prid;let note=null;
-  if(a==="reject"){note=prompt(LANG==="en"?"Why is this request rejected?":"ރިޖެކްޓް ކުރާ ސަބަބު؟");if(note===null)return;if(!note.trim())return alert(LANG==="en"?"Please write the reason.":"ސަބަބު ލިޔުއްވާ.");}
-  if(a==="cancel"&&!confirm(LANG==="en"?"Cancel this printing request?":"މި ރިކުއެސްޓް ކެންސަލް ކުރަންވީތަ؟"))return;
+  if(a==="reject"){note=await uiNote(LANG==="en"?"Why is this request rejected?":"ރިޖެކްޓް ކުރާ ސަބަބު؟",TX("ރިޖެކްޓްކުރޭ","Reject Request"));if(!note)return;}
+  if(a==="cancel"&&!(await uiAsk(LANG==="en"?"Cancel this printing request?":"މި ރިކުއެސްޓް ކެންސަލް ކުރަންވީތަ؟",TX("ރިކުއެސްޓް ކެންސަލްކުރޭ","Cancel Request"))))return;
   btn.disabled=true;PRQ.msg="";try{await rpc("print_review",{p_id:id,p_action:a,p_note:note});await prLoad();}catch(e){alert(e.message);btn.disabled=false;}render();}
-document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let b;
+document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;let b;
   if(t.closest('[data-tab="print"]')&&PRQ.loaded){PRQ.msg="";prLoad();}
   if(b=t.closest("[data-prnew]")){prModal();return;}
   if(b=t.closest("[data-prcfg]")){prSettings();return;}

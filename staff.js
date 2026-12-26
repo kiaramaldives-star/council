@@ -37,3 +37,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-bldoc]");i
 /* ---------- uniform orders (public order portal management) ---------- */
 /* the one loading placeholder used on every page */
 const SKELI=`<div class="sk" aria-busy="true">${`<i class="skr"><b></b><b></b></i>`.repeat(5)}</div>`,SKEL=`<div class="card">${SKELI}</div>`;
+
+/* one icon set for the whole portal (no emoji or typed symbols as icons); drawn in the text colour at the text size */
+const ICP={check:"M5 12.5l4.5 4.5L19 7.5",x:"M6 6l12 12M18 6L6 18",plus:"M12 5v14M5 12h14",minus:"M5 12h14",down:"M12 4v11M7 10.5l5 5 5-5M5 20h14",print:"M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z",edit:"M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",up:"M12 19V6M6 11.5L12 5.5l6 6",dn:"M12 5v13M6 12.5l6 6 6-6",left:"M15 5l-7 7 7 7",right:"M9 5l7 7-7 7",chev:"M6 9l6 6 6-6",back:"M9 7l-5 5 5 5M4 12h11a5 5 0 0 1 0 10h-2",lock:"M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",sync:"M20 11a8 8 0 0 0-14.5-3.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 3.5L20 15M20 20v-5h-5",cal:"M4 6h16v15H4zM4 10h16M8 3v4M16 3v4",ring:"M12 5a7 7 0 1 0 0 14a7 7 0 0 0 0-14",bang:"M12 6v8M12 18v.01"};
+const IC=n=>`<svg class="ei" width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICP[n]}"/></svg>`;
+/* back / forward arrows follow the reading direction (Dhivehi runs right to left) */
+const ICB=()=>IC(LANG==="en"?"left":"right"),ICF=()=>IC(LANG==="en"?"right":"left");
+const BUSY=`<span class="bsy" role="status" aria-label="Please wait"></span>`;

@@ -6,8 +6,8 @@ const BMSC=[["submitted","ފޮތް ހުށަހެޅި","Book Submitted"],["parent"
 const bmD=d=>{try{return new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});}catch(e){return d;}};
 const bmT=t=>{try{return new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Indian/Maldives"});}catch(e){return "";}};
 const bmX=(d,e)=>LANG==="en"?e:d;
-const bmYN=v=>v===true?`<span class="bmy">${LG("އާނ","Yes")}</span>`:v===false?`<span class="bmn">${LG("ނޫން","No")}</span>`:"—";
-const bmOpt=v=>`<option value="">${bmX("ހޮވާ…","Select…")}</option><option value="y"${v===true?" selected":""}>${bmX("އާނ","Yes")}</option><option value="n"${v===false?" selected":""}>${bmX("ނޫން","No")}</option>`;
+const bmYN=v=>v===true?`<span class="bmy">${LG("އާނ","Yes")}</span>`:v===false?`<span class="bmn">${LG("ނޫން","No")}</span>`:"-";
+const bmOpt=v=>`<option value="">${bmX("ހޮވާ","Select")}</option><option value="y"${v===true?" selected":""}>${bmX("އާނ","Yes")}</option><option value="n"${v===false?" selected":""}>${bmX("ނޫން","No")}</option>`;
 const bmB=v=>v==="y"?true:v==="n"?false:null;
 async function bmLoad(){if(BMK.busy)return;BMK.busy=1;BMK.err="";try{BMK.d=await rpc("book_list");}catch(e){BMK.err=e.message;}BMK.busy=0;if(TAB==="bookmark")render();}
 function bmBase(){const R=(BMK.d&&BMK.d.rows)||[],q=BMK.q.trim().toLowerCase();let L=R;
@@ -22,7 +22,7 @@ function bmView(){if(!BMK.loaded){BMK.loaded=1;bmLoad();}
   const names=[...new Set(D.rows.map(r=>r.teacher).concat(D.teachers||[]))].sort();
   const row=r=>{const s=BMST[r.status]||BMST.pending;return `<tr data-bmopen="${r.id}" tabindex="0"><td data-l="${bmX("ޗެކްކުރި ތާރީޚު","Checked Date")}" class="num">${bmD(r.date)}</td><td data-l="${bmX("ގްރޭޑް","Grade")}"><b>${esc(r.grade)}</b></td><td data-l="${bmX("މާއްދާ","Subject")}">${esc(r.subject)}</td><td data-l="${bmX("ފޮތުގެ ބާވަތް","Book Type")}">${esc(r.book_type)}</td><td data-l="${bmX("ޓީޗަރު","Teacher")}">${esc(r.teacher)}</td><td data-l="${bmX("ޕްރިންސިޕަލްގެ ރިވިއު","Principal Review")}"><span class="prqch ${s[2]}">${LG(s[0],s[1])}</span></td></tr>`;};
   return `<div class="card prq exl"><div class="prqh"><div><h2 class="srh">${LG("ފޮތް މާކުކުރުން","Book Marking")}</h2></div>
-      ${D.me.add?`<div class="prqb"><button type="button" class="btn" data-bmnew>+ ${LG("ފޮތް ޗެކެއް އިތުރުކުރޭ","Add Book Check")}</button></div>`:""}</div>
+      ${D.me.add?`<div class="prqb"><button type="button" class="btn" data-bmnew>${IC("plus")} ${LG("ފޮތް ޗެކެއް އިތުރުކުރޭ","Add Book Check")}</button></div>`:""}</div>
     ${BMK.err?`<div class="msg err">${esc(BMK.err)}</div>`:""}${BMK.msg?`<div class="msg ok">${esc(BMK.msg)}</div>`:""}
     <div class="exsegs cr4" role="group">${seg("all",LG("ޖުމްލަ","Total"),F.length,"")}${seg("pending",LG("ޗެކްކުރުމަށް","Pending Checking"),n("pending"),"pd")}${seg("checked",LG("ޗެކްކުރި","Checked"),n("checked"),"ok")}${seg("returned",LG("ރައްދުކުރި","Returned for Recheck"),n("returned"),"rt")}</div>
     <div class="exfl"><input type="search" id="bmQ" class="prqq" value="${esc(BMK.q)}" placeholder="${bmX("ޓީޗަރު، ގްރޭޑް، މާއްދާ ނުވަތަ ފޮތުގެ ބާވަތް ހޯދާ","Search Teacher, Grade, Subject or Book Type")}">
@@ -33,7 +33,7 @@ function bmDetails(id){const D=BMK.d,r=D&&D.rows.find(x=>x.id===id);if(!r)return
   const f=(l,v,w)=>`<div class="${w?"w":""}"><small>${l}</small><div>${v}</div></div>`;
   const canEdit=r.status==="returned"&&(r.mine||D.me.admin),canDel=D.me.admin||(r.mine&&r.status==="returned"),canRev=r.status==="pending"&&D.me.approve;
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
-  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf bmw" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${LG("ފޮތް މާކުކުރުން","Book Marking")}</b><small><span class="prqch ${s[2]}">${LG(s[0],s[1])}</span></small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf bmw" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${LG("ފޮތް މާކުކުރުން","Book Marking")}</b><small><span class="prqch ${s[2]}">${LG(s[0],s[1])}</span></small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">${IC("x")}</button></div>
    <div class="mdlbd">${r.status==="returned"&&r.note?`<div class="prqw crret"><b>${LG("ޕްރިންސިޕަލްގެ ނޯޓް","Principal's note")}:</b> ${esc(r.note)}</div>`:""}
     <div class="exdt cr3">${f(LG("ޗެކްކުރި ތާރީޚު","Checked Date"),`<span class="num">${bmD(r.date)}</span>`)}${f(LG("ގްރޭޑް","Grade"),esc(r.grade))}${f(LG("މާއްދާ","Subject"),esc(r.subject))}
      ${f(LG("ފޮތުގެ ބާވަތް","Book Type"),esc(r.book_type))}${f(LG("ޓީޗަރު","Teacher"),esc(r.teacher))}${f(LG("ހުށަހެޅީ","Submitted By"),esc(r.by||""))}</div>
@@ -43,7 +43,7 @@ function bmDetails(id){const D=BMK.d,r=D&&D.rows.find(x=>x.id===id);if(!r)return
     ${ST.length?`<div class="crtw"><table class="crt bmst"><thead><tr><th>${LG("ދަރިވަރު / އިންޑެކްސް","Student Name / Index #")}</th>${BMSC.map(c=>`<th>${LG(c[1],c[2])}</th>`).join("")}<th>${LG("ކޮމެންޓް","Comment")}</th></tr></thead><tbody>${ST.map(x=>`<tr><td class="bmsn"><b>${esc(x.name)}</b>${x.index?`<small class="num">Index # ${esc(x.index)}</small>`:""}</td>${BMSC.map(c=>`<td data-l="${bmX(c[1],c[2])}">${bmYN(x[c[0]])}</td>`).join("")}<td class="bmsc" dir="auto">${esc(x.comment||"")}</td></tr>`).join("")}</tbody></table></div>`:`<small class="prqhint" style="margin:0">${LG("ދަރިވަރެއް ޗެކެއް ނުކުރޭ","No students were checked individually.")}</small>`}
     ${r.reviewed_by?`<small class="prqhint" style="margin:12px 0 0">${LG("ރިވިއުކުރީ","Reviewed by")} ${esc(r.reviewed_by)}${r.reviewed_at?` · <span class="num">${bmT(r.reviewed_at)}</span>`:""}</small>`:""}</div>
    <div class="mdlf"><div class="msg" role="status" aria-live="polite"></div>
-    ${canDel?`<button type="button" class="btn ghost backb" data-bmact="delete" data-bmid="${r.id}">${LG("ފޮހެލާ","Delete")}</button>`:""}
+    ${canDel?`<button type="button" class="btn ghost backb" data-bmact="delete" data-bmid="${r.id}">${LG("ފޮތް ޗެކް ފޮހެލާ","Delete Book Check")}</button>`:""}
     ${canEdit?`<button type="button" class="btn" data-bmedit="${r.id}">${LG("ބަދަލުކޮށް އަލުން ހުށަހަޅާ","Edit and Resubmit")}</button>`:""}
     ${canRev?`<button type="button" class="btn ghost backb" data-bmact="return" data-bmid="${r.id}">${LG("އަލުން ޗެކްކުރުމަށް ރައްދުކުރޭ","Return for Recheck")}</button><button type="button" class="btn okb" data-bmact="check" data-bmid="${r.id}">${LG("ޗެކްކުރެވިއްޖެ","Mark as Checked")}</button>`:""}
     ${!canEdit&&!canRev?`<button type="button" class="btn ghost" data-rcecancel>${LG("ލައްޕާ","Close")}</button>`:""}</div></div>`;
@@ -62,12 +62,12 @@ async function bmRosLoad(g,keep){BMK.grade=g;BMK.ros=[];if(!keep)BMK.st={};if(!g
   BMK.ros=(R||[]).map(s=>({key:"s"+s.id,id:s.id,name:s.name_en||s.name_dv||"",index:s.index||""}));
   Object.keys(BMK.st).forEach(k=>{if(!BMK.ros.some(s=>s.key===k)){const v=BMK.st[k];BMK.ros.push({key:k,id:v.id||null,name:v.name||"",index:v.index||""});}});
   BMK.rosBusy=0;bmRosDraw();}
-function bmForm(id){const D=BMK.d;if(!D)return;const r=id?D.rows.find(x=>x.id===id):null,sel=bmX("ހޮވާ…","Select…"),C=(r&&r.checks)||{};
+function bmForm(id){const D=BMK.d;if(!D)return;const r=id?D.rows.find(x=>x.id===id):null,sel=bmX("ހޮވާ","Select"),C=(r&&r.checks)||{};
   BMK.st={};BMK.ros=[];BMK.grade="";
   if(r)(r.students||[]).forEach((x,i)=>{BMK.st[x.id!=null?"s"+x.id:"x"+i]={id:x.id,name:x.name,index:x.index,submitted:x.submitted,parent:x.parent,teacher:x.teacher,incomplete:x.incomplete,comment:x.comment||""};});
   const T=[...new Set((D.teachers||[]).concat(r?[r.teacher]:[]))].sort(),SJ=[...new Set((D.subjects||[]).concat(r?[r.subject]:[]))],BT=[...new Set(D.rows.map(x=>x.book_type).concat(["Exercise Book","Text Book","Workbook","Notebook"]))];
   rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
-  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf bmw" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${r?LG("ފޮތް ޗެކް ބަދަލުކުރުން","Edit Book Marking"):LG("ފޮތް ޗެކެއް އިތުރުކުރުން","Add Book Marking")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">✕</button></div>
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf bmw" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${r?LG("ފޮތް ޗެކް ބަދަލުކުރުން","Edit Book Marking"):LG("ފޮތް ޗެކެއް އިތުރުކުރުން","Add Book Marking")}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">${IC("x")}</button></div>
    <div class="mdlbd">${r&&r.note?`<div class="prqw crret"><b>${LG("ޕްރިންސިޕަލްގެ ނޯޓް","Principal's note")}:</b> ${esc(r.note)}</div>`:""}
     <div class="prqg bm2" style="margin-top:12px">
      <label><span>${LG("ޗެކްކުރި ތާރީޚު","Checked Date")} *</span><input type="date" id="bmDt" max="${D.today}" value="${r?r.date:D.today}"></label>
@@ -97,15 +97,15 @@ async function bmSave(btn){const msg=$("#bmMsg"),er=t=>{msg.className="msg err";
     if(!n&&!(x.comment||"").trim())return;if(n<4){bad=bad||s.name;return;}
     students.push({id:s.id,name:s.name,index:s.index,submitted:x.submitted,parent:x.parent,teacher:x.teacher,incomplete:x.incomplete,comment:(x.comment||"").trim()});});
   if(bad)return er(bmX("ހަތަރު ސުވާލުވެސް ފުރިހަމަކުރޭ: ","Complete all four Yes/No checks for ")+bad+".");
-  const old=btn.innerHTML;btn.disabled=true;btn.innerHTML="…";
+  const old=btn.innerHTML;btn.disabled=true;btn.innerHTML=BUSY;
   try{await rpc("book_save",{p:{id:btn.dataset.bmsave||null,date:v("bmDt"),grade:v("bmG"),subject:v("bmSj"),book_type:v("bmBt").trim(),teacher:v("bmTc"),checks,comment:v("bmCm").trim(),students}});
     rgClose();BMK.msg=bmX("ފޮތް ޗެކް ޕްރިންސިޕަލް ޗެކްކުރުމަށް ހުށަހެޅިއްޖެ.","Book check submitted for the principal's checking.");BMK.tab="all";await bmLoad();render();}
   catch(e){er(e.message);btn.disabled=false;btn.innerHTML=old;}}
 async function bmAct(btn){const a=btn.dataset.bmact,id=+btn.dataset.bmid;let note=null;
-  if(a==="return"){note=prompt(bmX("އަލުން ޗެކްކުރަންޖެހޭ ކަންކަން؟","What needs to be rechecked?"));if(note===null)return;if(!note.trim())return alert(bmX("އަލުން ޗެކްކުރަންޖެހޭ ކަންކަން ލިޔުއްވާ.","Please write what needs to be rechecked."));}
-  if(a==="delete"&&!confirm(bmX("މި ރެކޯޑު ފޮހެލަންވީތަ؟","Delete this book check?")))return;
+  if(a==="return"){note=await uiNote(bmX("އަލުން ޗެކްކުރަންޖެހޭ ކަންކަން؟","What needs to be rechecked?"),TX("ރައްދުކުރޭ","Return Book Check"));if(!note)return;}
+  if(a==="delete"&&!(await uiAsk(bmX("މި ރެކޯޑު ފޮހެލަންވީތަ؟","Delete this book check?"),TX("ފޮތް ޗެކް ފޮހެލާ","Delete Book Check"))))return;
   btn.disabled=true;BMK.msg="";try{await rpc("book_review",{p_id:id,p_action:a,p_note:note});rgClose();await bmLoad();}catch(e){alert(e.message);btn.disabled=false;}render();}
-document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;let b;
+document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;let b;
   if(t.closest('[data-tab="bookmark"]')&&BMK.loaded){BMK.msg="";bmLoad();}
   if(b=t.closest("[data-bmnew]")){bmForm(null);return;}
   if(b=t.closest("[data-bmretry]")){bmLoad();render();return;}
