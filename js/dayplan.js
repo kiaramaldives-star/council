@@ -9,16 +9,15 @@ async function dpLoad(d){DP.date=d||DP.date||todayMV();const want=DP.date;DP.bus
 function dpGo(d){if(!d||d===DP.date)return;DP.msg="";DP.d=null;dpLoad(d);render();}
 function dpView(){if(!DP.date)dpLoad(todayMV());
   const D=DP.d,R=(D&&D.rows)||[],nav=(n,l,ic)=>`<button type="button" class="exb dpnv" data-dpday="${n}" aria-label="${l}">${ic}</button>`;
-  const row=r=>`<div class="dprow"><button type="button" class="dpmain" data-dpedit="${r.id}"><span class="dptm">${dpT(r.start)}<i>–</i>${dpT(r.end)}</span><span class="dpinf"><b>${esc(NM(r.activity_dv,r.activity_en))}</b><small>${[NM(r.grade_dv,r.grade_en),NM(r.staff_dv,r.staff_en),NM(r.venue_dv,r.venue_en)].filter(Boolean).map(esc).join(" · ")}</small></span></button>
+  const row=r=>`<div class="dprow"><button type="button" class="dpmain" data-dpedit="${r.id}"><span class="dptm">${dpT(r.start)}<i>–</i>${dpT(r.end)}</span><span class="dpinf"><b>${esc(NM(r.activity_dv,r.activity_en))}</b><small>${["grade","staff","venue"].map(k=>`<span>${esc(NM(r[k+"_dv"],r[k+"_en"])||"")}</span>`).join("")}</small></span></button>
     <button type="button" class="exb del" data-dpdel="${r.id}" aria-label="${TX("ފޮހެލާ","Delete")} ${esc(NM(r.activity_dv,r.activity_en))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div>`;
   const body=!D?(DP.err?`<div class="msg err">${esc(DP.err)}</div><button type="button" class="btn ghost" data-dpretry>${LG("އަލުން ބަލާ","Try Again")}</button>`:SKELI)
-    :R.length?`<div class="exday">${R.map(row).join("")}</div>`
-    :`<div class="empty">${LG("މި ދުވަހަށް ތާވަލެއް ނެތް","No schedule for this day")}${D.prev?`<br><button type="button" class="btn ghost dpcp" data-dpprev="${esc(D.prev)}">${LG("ކޮޕީކުރޭ:","Copy From")} ${dvDate(D.prev)}</button>`:""}</div>`;
-  return `<div class="card prq dpc"><div class="dpnav">${nav(-1,TX("ކުރީ ދުވަސް","Previous day"),ICB())}<label class="dpick"><span>${fullDate(DP.date)}</span>${IC("cal")}<input type="date" id="dpDate" value="${DP.date}" aria-label="${TX("ތާރީޚު","Date")}"></label>${nav(1,TX("ދެން އޮތް ދުވަސް","Next day"),ICF())}</div>
-    <div class="dpbar"><button type="button" class="btn" data-dpnew ${D?"":"disabled"}>${IC("plus")} ${LG("ހަރަކާތެއް އިތުރުކުރޭ","Add Activity")}</button>${R.length?`<button type="button" class="btn ghost" data-dpcopy>${LG("މި ދުވަސް ކޮޕީކުރޭ","Copy This Day")}</button>`:""}<a class="btn ghost" href="/#schedule" target="_blank" rel="noopener">${LG("ވެބްސައިޓުން ބަލާ","View On Website")}</a></div>
+    :`<div class="exday dptb"><div class="dphd" aria-hidden="true"><span>${LG("ގަޑި","Time")}</span>${DPF.map(([,dv,en])=>`<span>${LG(dv,en)}</span>`).join("")}</div>${R.length?R.map(row).join(""):`<div class="empty">${LG("މި ދުވަހަށް ތާވަލެއް ނެތް","No schedule for this day")}${D.prev?`<br><button type="button" class="btn ghost dpcp" data-dpprev="${esc(D.prev)}">${LG("ކޮޕީކުރޭ:","Copy From")} ${dvDate(D.prev)}</button>`:""}</div>`}</div>`;
+  return `<div class="card prq dpc"><div class="dptop"><div class="dpnav">${nav(-1,TX("ކުރީ ދުވަސް","Previous day"),ICB())}<label class="dpick"><span>${fullDate(DP.date)}</span>${IC("cal")}<input type="date" id="dpDate" value="${DP.date}" aria-label="${TX("ތާރީޚު","Date")}"></label>${nav(1,TX("ދެން އޮތް ދުވަސް","Next day"),ICF())}</div>
+    <div class="dpbar"><button type="button" class="btn" data-dpnew ${D?"":"disabled"}>${IC("plus")} ${LG("ހަރަކާތެއް އިތުރުކުރޭ","Add Activity")}</button>${R.length?`<button type="button" class="btn ghost" data-dpcopy>${LG("މި ދުވަސް ކޮޕީކުރޭ","Copy This Day")}</button>`:""}<a class="btn ghost" href="/#schedule" target="_blank" rel="noopener">${LG("ވެބްސައިޓުން ބަލާ","View On Website")}</a></div></div>
     <div class="msg ${DP.msg?"ok":""}" role="status" aria-live="polite">${esc(DP.msg)}</div>${body}</div>`;}
-function dpModal(title,body,foot){rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
-  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${title}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">${IC("x")}</button></div><div class="mdlbd">${body}</div>
+function dpModal(title,body,foot,wide){rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";
+  m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc prqf ${wide?"dpw":""}" role="dialog" aria-modal="true"><div class="mdlh"><b class="h">${title}</b><button type="button" class="mdlx" data-rcecancel aria-label="Close">${IC("x")}</button></div><div class="mdlbd">${body}</div>
    <div class="mdlf"><div class="msg" role="status" aria-live="polite" id="dpMsg"></div><button type="button" class="btn ghost" data-rcecancel>${LG("ކެންސަލް","Cancel")}</button>${foot}</div></div>`;
   document.body.appendChild(m);document.body.classList.add("mdl-open");}
 function dpForm(id){const D=DP.d;if(!D)return;const r=id?D.rows.find(x=>x.id===id):{},last=D.rows[D.rows.length-1];if(!r)return;
@@ -26,10 +25,10 @@ function dpForm(id){const D=DP.d;if(!D)return;const r=id?D.rows.find(x=>x.id===i
   const f=([k,dv,en])=>`<label><span>${LG(dv+" (ދިވެހިން)",en+" (Dhivehi)")}</span><input type="text" dir="rtl" lang="dv" maxlength="300" data-dp="${k}_dv" list="dpl_${k}" value="${esc(r[k+"_dv"]||"")}"></label><label><span>${LG(dv+" (އިނގިރޭސިން)",en+" (English)")}</span><input type="text" dir="ltr" lang="en" maxlength="300" data-dp="${k}_en" value="${esc(r[k+"_en"]||"")}"></label>`;
   dpModal(id?LG("ހަރަކާތް ބަދަލުކުރުން","Edit Activity"):LG("އާ ހަރަކާތެއް","New Activity"),
    `<div class="dpkb"><button type="button" class="exb" data-dpkb>${LG("ދިވެހި ކީބޯޑް:","Dhivehi Keyboard:")} <b>${dpKbL()}</b></button></div>
-    <div class="prqg two dpg"><label class="w"><span>${LG("ތާރީޚު","Date")}</span><input type="date" id="dpFd" value="${r.date||DP.date}"></label>
+    <div class="prqg two dpg"><label class="w dpd"><span>${LG("ތާރީޚު","Date")}</span><input type="date" id="dpFd" value="${r.date||DP.date}"></label>
     <div class="dptf"><span>${LG("ފަށާ ގަޑި","Starts")}</span>${tSel("dpS",s,5)}</div><div class="dptf"><span>${LG("ނިމޭ ގަޑި","Ends")}</span>${tSel("dpE",e,5)}</div>${DPF.map(f).join("")}</div>
     ${DPF.map(([k])=>`<datalist id="dpl_${k}">${((D.lists||{})[k]||[]).map(x=>`<option value="${esc(x.dv)}">${esc(x.en||"")}</option>`).join("")}</datalist>`).join("")}`,
-   `<button type="button" class="btn" data-dpsave="${id||""}">${LG("ސޭވްކުރޭ","Save Activity")}</button>`);}
+   `<button type="button" class="btn" data-dpsave="${id||""}">${LG("ސޭވްކުރޭ","Save Activity")}</button>`,1);}
 function dpCopyForm(){dpModal(LG("މި ދުވަސް ކޮޕީކުރުން","Copy This Day"),
    `<p class="dpp">${fullDate(DP.date)}</p><div class="prqg two"><label class="w"><span>${LG("ކޮޕީކުރާ ތާރީޚު","Copy To")}</span><input type="date" id="dpTo" value="${dpAdd(DP.date,1)}"></label></div>`,
    `<button type="button" class="btn" data-dpcopygo>${LG("ކޮޕީކުރޭ","Copy Day")}</button>`);}

@@ -2509,3 +2509,15 @@ body.in #mtab{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;
 .dptf{display:flex;flex-direction:column;gap:5px}.dptf>span:first-child{font-size:14px;font-weight:600;color:#1E293B}.dptf .tsel{display:flex;align-items:center;gap:6px}.dptf .tsel select{flex:1;min-width:0}
 @media(max-width:640px){.dpmain{grid-template-columns:1fr;gap:4px}.dpbar .btn{flex:1 1 auto}}
 .dpg input[data-dp$="_dv"]{text-align:right!important;direction:rtl!important}.dpg input[data-dp$="_en"]{text-align:left!important;direction:ltr!important}
+/* daily schedule: computer layout */
+.dptop{display:flex;flex-direction:column;gap:14px}.dphd{display:none}.dpinf small span:empty{display:none}.dpinf small span:not(:empty)~span:not(:empty)::before{content:" · "}
+@media(min-width:1000px){
+.dptop{flex-direction:row;align-items:center;justify-content:space-between}.dptop .dpnav{justify-content:flex-start;gap:8px}.dptop .dpnav .dpick{flex:none;width:320px;max-width:none;min-height:44px;padding:8px 14px}
+.dptop .dpbar{flex-wrap:nowrap}.dptop .dpbar .btn{min-height:44px}
+.dphd,.dpmain{display:grid;grid-template-columns:180px minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:18px;align-items:center}
+.dphd{padding:11px 16px;padding-inline-end:62px;background:#F8FAFC;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:#475569}
+.dpmain{padding:13px 16px}.dpinf,.dpinf small{display:contents}.dpinf b,.dpinf small span{min-width:0;overflow-wrap:anywhere}.dpinf small span{font-size:15px;color:#334155}
+.dpinf small span:empty{display:block}.dpinf small span:not(:empty)~span:not(:empty)::before{content:none}.dptb .empty{padding:44px 16px}
+.mdlc.prqf.dpw{width:min(1000px,94vw)}.dpw .dpkb{margin:4px 0 10px}.dpw .dpg{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 18px}.dpw .dpg>*{grid-column:span 3}.dpw .dpg>.dpd,.dpw .dpg>.dptf{grid-column:span 2}
+}
+@media(min-width:1000px){.dpw .dpg>.dpd,.dpw .dpg>.dptf{align-self:end;margin:0}.dpw .dpg>.dptf{justify-content:flex-end}.dpw .dptf .tsel{flex:none;height:44px}}
