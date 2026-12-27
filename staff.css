@@ -2521,3 +2521,13 @@ body.in #mtab{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;
 .mdlc.prqf.dpw{width:min(1000px,94vw)}.dpw .dpkb{margin:4px 0 10px}.dpw .dpg{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 18px}.dpw .dpg>*{grid-column:span 3}.dpw .dpg>.dpd,.dpw .dpg>.dptf{grid-column:span 2}
 }
 @media(min-width:1000px){.dpw .dpg>.dpd,.dpw .dpg>.dptf{align-self:end;margin:0}.dpw .dpg>.dptf{justify-content:flex-end}.dpw .dptf .tsel{flex:none;height:44px}}
+
+/* activity calendar */
+.acyr{display:flex;align-items:center;gap:10px;margin:0}.acyr span{font-size:14px;font-weight:600}.acyr select{width:120px;min-height:44px;font-size:16px}
+.acmh{margin:0;padding:10px 16px;background:#FBF6F6;color:var(--p);font-size:16px;border-bottom:1px solid var(--line)}
+div.dpmain{cursor:default}.acmain .acs{justify-self:start}.acty{font-style:normal;font-size:13px;font-weight:600;color:var(--p);margin-inline-start:6px}
+.acact{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none}
+@media(max-width:999px){.acmain{grid-template-columns:1fr!important;gap:4px!important}.aced .dprow{align-items:flex-end;flex-wrap:wrap;padding-bottom:10px}.aced .acmain{flex-basis:100%;padding-bottom:4px}.aced .acact{margin-inline-start:auto}}
+@media(min-width:1000px){.achd,.acmain{grid-template-columns:200px minmax(0,2fr) minmax(0,1.5fr) minmax(0,1.2fr) 150px!important}.aced .achd{padding-inline-end:196px}.aced .acact{width:170px}}
+.dpw .dpg>.acck{grid-column:1/-1!important}
+@media(min-width:1000px){.dphd{padding-inline-end:68px}.achd{padding-inline-end:26px}.aced .achd{padding-inline-end:202px}}
