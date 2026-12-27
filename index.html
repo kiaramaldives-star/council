@@ -1708,8 +1708,14 @@ function acClick(e){
   const c=e.target.closest("[data-act]");if(c){AC.off[c.dataset.act]=!AC.off[c.dataset.act];c.classList.toggle("off",!!AC.off[c.dataset.act]);acRefresh();return true;}
   return false;}
 
-/* Daily schedule: one record per activity {date,start,end,activity_dv/en,staff_dv/en,venue_dv/en}; edited in admin.html (section "schedule"). */
-const SCHEDULE=[{"date": "2026-11-16", "start": "06:43", "end": "10:00", "activity_dv": "ޔޫ.ކޭ.ޖީ ސެޝަން ވަގުތު", "activity_en": "UKG Session Time", "staff_dv": "ސީނިއަރ މެނޭޖްމަންޓް ޓީމް", "staff_en": "SMT", "venue_dv": "ކްލާސްރޫމް", "venue_en": "Classroom"}, {"date": "2026-11-16", "start": "06:43", "end": "11:20", "activity_dv": "ކީ ސްޓޭޖް 1 އަދި 2 ގެ ސެޝަން ވަގުތު", "activity_en": "KS1 and KS2 Session Time", "staff_dv": "ސީނިއަރ މެނޭޖްމަންޓް ޓީމް", "staff_en": "SMT", "venue_dv": "ކްލާސްރޫމް", "venue_en": "Classroom"}, {"date": "2026-11-16", "start": "06:43", "end": "12:00", "activity_dv": "ކީ ސްޓޭޖް 3 އަދި ގްރޭޑް 9", "activity_en": "KS3 and Grade 9", "staff_dv": "ސީނިއަރ މެނޭޖްމަންޓް ޓީމް", "staff_en": "SMT", "venue_dv": "ކްލާސްރޫމް", "venue_en": "Classroom"}, {"date": "2026-11-16", "start": "06:43", "end": "10:40", "activity_dv": "ކީ ސްޓޭޖް 5 ގެ ސެޝަން ވަގުތު", "activity_en": "KS5 Session Time", "staff_dv": "ސީނިއަރ މެނޭޖްމަންޓް ޓީމް", "staff_en": "SMT", "venue_dv": "ކްލާސްރޫމް", "venue_en": "Classroom"}, {"date": "2026-11-16", "start": "10:15", "end": "13:20", "activity_dv": "އެލް.ކޭ.ޖީ ސެޝަން ވަގުތު", "activity_en": "LKG Session Time", "staff_dv": "ސީނިއަރ މެނޭޖްމަންޓް ޓީމް", "staff_en": "SMT", "venue_dv": "ކްލާސްރޫމް", "venue_en": "Classroom"}, {"date": "2026-11-16", "start": "11:20", "end": "12:15", "activity_dv": "ޕްރައިޒް ޑޭގެ ހާއްސަ އައިޓަމުގެ ޕްރެކްޓިސް (ބްރޭކާއެކު)", "activity_en": "Prizeday Special Item practice (with break)", "staff_dv": "ޢާއިޝަތު ޝުޒީ", "staff_en": "Aishath Shuzee", "venue_dv": "ހޯލު", "venue_en": "Hall"}, {"date": "2026-11-16", "start": "11:20", "end": "12:00", "activity_dv": "ކީ ސްޓޭޖް 1 އަދި 2 ގެ ތާވަލުކުރެވިފައިވާ ފޯކަސް އެކްސްޓްރާ", "activity_en": "KS1 and KS2 Scheduled Focus Extra", "staff_dv": "ގްރޭޑް ލީޑިންގ ޓީޗަރ", "staff_en": "Grade LT", "venue_dv": "ކްލާސްރޫމް", "venue_en": "Classroom"}, {"date": "2026-11-16", "start": "13:00", "end": "13:45", "activity_dv": "ޕްރެކްޓިސް (ޕްރައިޒް ޓޭބަލް)", "activity_en": "Practice (Prize table)", "staff_dv": "ޝިޔާނާ، ޝަރަފިއްޔާ", "staff_en": "Shiyana, Sharafiyya", "venue_dv": "ހޯލު", "venue_en": "Hall"}, {"date": "2026-11-16", "start": "13:30", "end": "15:00", "activity_dv": "ގްރޭޑް 6 ގެ އެކްސްޓްރާ ކްލާސް (ތާވަލާ އެއްގޮތަށް)", "activity_en": "Grade 6 Extra Class as scheduled", "staff_dv": "ގްރޭޑް ލީޑިންގ ޓީޗަރ", "staff_en": "Grade LT", "venue_dv": "ކްލާސްރޫމް", "venue_en": "Classroom"}, {"date": "2026-11-16", "start": "14:15", "end": "15:00", "activity_dv": "އައްތަރުތީލު ހިފްޡު ކްލާސް", "activity_en": "Ah'Thartheel Hifz Class", "staff_dv": "ޢާއިޝަތު ޝުޒީ", "staff_en": "Aishath Shuzee", "venue_dv": "ކްލާސްރޫމް", "venue_en": "Classroom"}, {"date": "2026-11-16", "start": "16:30", "end": "17:30", "activity_dv": "ޔޫ.ކޭ.ޖީ އެސެމްބްލީ ޕްރެކްޓިސް", "activity_en": "UKG Assembly practice", "staff_dv": "ހައްވާ ހުބައިބާ، ޢަފީފާ އަޙްމަދު", "staff_en": "Hawwa Hubaiba, Afiya Ahmed", "venue_dv": "ހޯލު", "venue_en": "Hall"}];
+/* Daily schedule: one record per activity {date,start,end,activity_dv/en,grade_dv/en,staff_dv/en,venue_dv/en}; edited in the staff portal (Daily Schedule) or admin.html. Read one day at a time, so it is always current. */
+const SCD_ROWS={};let SCF="";
+async function scFetch(d){
+  try{const r=await fetch(`${SB_URL}/rest/v1/school_content?select=id,data&section=eq.schedule&published=eq.true&data-%3E%3Edate=eq.${d}&limit=500`,{headers:{apikey:SB_KEY},cache:"no-store"});if(!r.ok)throw 0;
+    const L=(await r.json()).map(x=>({...dbClean(x.data),id:x.id})),same=JSON.stringify(L)===JSON.stringify(SCD_ROWS[d]);SCD_ROWS[d]=L;SCF="";if(!same&&d===SCD)scDraw();
+  }catch(e){if(d===SCD&&!SCD_ROWS[d]){SCF=d;scDraw();}}}
+/* redraw without closing the activities the visitor has opened */
+function scDraw(){const b=document.getElementById("scBody");if(!b)return;const o=[...b.querySelectorAll(".sc2.open")].map(x=>x.dataset.id);b.innerHTML=scBody();b.querySelectorAll(".sc2").forEach(x=>{if(o.includes(x.dataset.id))x.classList.add("open");});}
 const DV_DAYS=["އާދިއްތަ","ހޯމަ","އަންގާރަ","ބުދަ","ބުރާސްފަތި","ހުކުރު","ހޮނިހިރު"],EN_DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 let SCD="",SCV="all",SCT=null;
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -1717,13 +1723,13 @@ const toMin=t=>{const m=String(t||"").match(/(\d{1,2}):(\d{2})/);return m?(+m[1]
 function tRange(a,b){const p=t=>toMin(t)>=720,f=t=>{let h=Math.floor(toMin(t)/60)%12||12;return `${String(h).padStart(2,"0")}:${String(toMin(t)%60).padStart(2,"0")}`;},w=t=>p(t)?"މެންދުރުފަހު":"ހެނދުނު",same=p(a)===p(b);
   return bi(`<span class="tdv">${w(a)}</span> <span class="num">${f(a)}</span> <span class="tdv">އިން</span> ${same?"":`<span class="tdv">${w(b)}</span> `}<span class="num">${f(b)}</span> <span class="tdv">އަށް</span>`,`${f(a)}${same?"":(p(a)?" PM":" AM")} – ${f(b)} ${p(b)?"PM":"AM"}`);}
 function t12(t,sf){let m=toMin(t),h=Math.floor(m/60),mm=String(m%60).padStart(2,"0"),pm=h>=12;h=h%12||12;const hh=String(h).padStart(2,"0");return bi(`<span class="tdv">${pm?"މެންދުރުފަހު":"ހެނދުނު"}</span> <span class="num">${hh}:${mm}</span>${sf==="f"?` <span class="tdv">އިން</span>`:sf==="t"?` <span class="tdv">އަށް</span>`:""}`,`${sf==="f"?"from ":sf==="t"?"to ":""}${h}:${mm} ${pm?"PM":"AM"}`);}
-const scDates=()=>[...new Set(SCHEDULE.map(x=>x.date).filter(Boolean))].sort();
 function scDefault(){return isoD(new Date());}
 function scDayTitle(d){const x=new Date(d+"T00:00:00");return bi(`${DV_DAYS[x.getDay()]}، ${nDate(d).match(/<span class="dv">(.*?)<\/span><span class="en">/)[1]}`,`${EN_DAYS[x.getDay()]}, ${EN_MONTHS[x.getMonth()]} ${x.getDate()}, ${x.getFullYear()}`);}
 var SCG="all";
 function scBody(){
   const now=new Date(),today=isoD(now),nm=now.getHours()*60+now.getMinutes();
-  let L=SCHEDULE.filter(x=>x.date===SCD).sort((a,b)=>toMin(a.start)-toMin(b.start)||toMin(a.end)-toMin(b.end));
+  if(!SCD_ROWS[SCD])return SCF===SCD?empty("ތާވަލު ލިބޭނެ ނުވި. އިންޓަނެޓް ބައްލަވާފައި އަލުން މަސައްކަތްކުރައްވާ.","Could not load the schedule. Check your internet and try again."):loadingHTML();
+  let L=SCD_ROWS[SCD].slice().sort((a,b)=>toMin(a.start)-toMin(b.start)||toMin(a.end)-toMin(b.end));
   const venues=[...new Set(L.map(x=>x.venue_dv).filter(Boolean))];
 
   const grades=[...new Set(L.map(x=>x.grade_dv).filter(Boolean))];
@@ -1735,26 +1741,26 @@ function scBody(){
   ${L.length?`<div class="sc-list">${L.map(x=>{const s0=st(x),dur=toMin(x.end)-toMin(x.start),gd=x.grade_dv||x.grade_en;
     const durT=dur>0?bi(dur>=60?`<span class="num">${Math.floor(dur/60)}</span> ގަޑިއިރު${dur%60?` <span class="num">${dur%60}</span> މިނެޓް`:""}`:`<span class="num">${dur}</span> މިނެޓް`,dur>=60?`${Math.floor(dur/60)} h${dur%60?` ${dur%60} min`:""}`:`${dur} min`):"";
     const row=(ic,lbl,val)=>`<div class="scd-r"><span class="scd-ic">${icS(ic,16)}</span><small>${lbl}</small><b>${val}</b></div>`;
-    return `<div class="sc2 ${s0}"><button type="button" class="sc2-h" data-sctog>
+    return `<div class="sc2 ${s0}" data-id="${esc(x.id)}"><button type="button" class="sc2-h" data-sctog>
       <span class="sc2-m"><b class="h">${L2(x,"activity")}${gd?` <span class="sc2-g">- ${L2(x,"grade")}</span>`:""}</b><span class="sc2-tm">${tRange(x.start,x.end)}</span><span class="sc-st ${s0}">${bi(lab[s0][0],lab[s0][1])}</span></span>
       <span class="sc2-c"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
       ${s0==="now"?`<div class="sc-prog"><i style="width:${Math.min(100,Math.max(0,(nm-toMin(x.start))/Math.max(1,dur)*100))}%"></i></div>`:""}
       <div class="sc2-d">${gd?row("cal",bi("ގްރޭޑް","Grade"),L2(x,"grade")):""}${x.staff_dv||x.staff_en?row("users",bi("ދަރިވަރުން ބަލަހައްޓާނީ","Supervised by"),L2(x,"staff")):""}${x.venue_dv||x.venue_en?row("pin",bi("ތަން","Venue"),L2(x,"venue")):""}${row("cal",bi("ފަށާ ގަޑި","Starts"),t12(x.start,"f"))+row("cal",bi("ނިމޭ ގަޑި","Ends"),t12(x.end,"t"))+(durT?row("cal",bi("ދިގުމިން","Duration"),durT):"")}</div></div>`;}).join("")}</div>`
    :empty("މި ދުވަހަށް ތާވަލެއް ނެތް","No schedule for this day")}`;}
 function schedulePage(){SCD=scDefault();SCV="all";SCG="all";
-  const D=scDates(),today=isoD(new Date());
+  scFetch(SCD);
   return pageHead("ދުވަހުގެ ތާވަލު","Daily schedule")+`<div class="pb"><div class="wrap"><div class="panel">
     <div class="sc-nav"><button type="button" class="chv-b" data-scd="-1" aria-label="Previous day">${IC.back}</button>
       <label class="sc-date sc-pick"><b class="h" id="scTitle">${scDayTitle(SCD)}</b><span class="sc-pk">${icS("cal",16)}${bi("ތާރީޚު ހޮވާ","Choose a date")}</span><input type="date" id="scPick" value="${SCD}" aria-label="Date"></label>
       <button type="button" class="chv-b" data-scd="1" aria-label="Next day">${IC.arr}</button></div>
     <div id="scBody">${scBody()}</div></div></div></div>`;}
-function scGo(d){SCD=d;const t=document.getElementById("scTitle");if(!t)return;t.innerHTML=scDayTitle(d);document.getElementById("scPick").value=d;document.querySelectorAll("[data-scgo]").forEach(b=>b.classList.toggle("on",b.dataset.scgo===d&&b!==document.querySelector("[data-scgo]")));SCV="all";document.getElementById("scBody").innerHTML=scBody();}
+function scGo(d){SCD=d;const t=document.getElementById("scTitle");if(!t)return;t.innerHTML=scDayTitle(d);document.getElementById("scPick").value=d;document.querySelectorAll("[data-scgo]").forEach(b=>b.classList.toggle("on",b.dataset.scgo===d&&b!==document.querySelector("[data-scgo]")));SCV="all";document.getElementById("scBody").innerHTML=scBody();scFetch(d);}
 document.addEventListener("click",e=>{
   const n=e.target.closest("[data-scd]");if(n){const d=new Date(SCD+"T00:00:00");d.setDate(d.getDate()+(+n.dataset.scd));scGo(isoD(d));return;}
   const g=e.target.closest("[data-scgo]");if(g){scGo(g.dataset.scgo);return;}
   const v=e.target.closest("[data-scv]");if(v){SCV=v.dataset.scv;document.getElementById("scBody").innerHTML=scBody();}const stg=e.target.closest("[data-sctog]");if(stg){stg.parentNode.classList.toggle("open");return;}const gb=e.target.closest("[data-scg]");if(gb){SCG=gb.dataset.scg;document.getElementById("scBody").innerHTML=scBody();}});
 document.addEventListener("change",e=>{if(e.target.id==="scPick"&&e.target.value)scGo(e.target.value);});document.addEventListener("click",e=>{const p=e.target.closest(".sc-pick");if(p&&e.target.id!=="scPick"){const i=document.getElementById("scPick");try{i.showPicker&&i.showPicker();}catch(_){}}});
-setInterval(()=>{if(document.getElementById("scBody")&&SCD===isoD(new Date()))document.getElementById("scBody").innerHTML=scBody();},60000);
+setInterval(()=>{if(document.getElementById("scBody")&&!document.hidden){if(SCD===isoD(new Date()))scDraw();scFetch(SCD);}},60000);
 function contactBlock(){const ph=(INFO.phone||"").replace(/\D/g,"");
   return `<div class="sec-h"><div><h2 class="h">${bi("އަޅުގަނޑުމެންނަށް ގުޅުއްވާ","Contact us")}</h2></div></div>
   <div class="ct"><a class="cti reveal" href="tel:+960${esc(ph)}"><span class="st-ic">${IC.phone}</span><small>${bi("ފޯނު","Phone")}</small><b><span class="num">${esc(INFO.phone)}</span></b></a>${INFO.hotline?`<a class="cti reveal" href="tel:+960${esc(String(INFO.hotline).replace(/\D/g,""))}"><span class="st-ic">${IC.phone}</span><small>${bi("ހޮޓްލައިން","Hotline")}</small><b><span class="num">${esc(INFO.hotline)}</span></b></a>`:""}
@@ -1950,13 +1956,15 @@ document.addEventListener("input",e=>{if(e.target.id==="chQ"){CHQ=e.target.value
 const TT=document.getElementById("totop");const onSc=()=>TT.classList.toggle("show",sY()>500);addEventListener("scroll",onSc,{passive:true});document.body.addEventListener("scroll",onSc,{passive:true});TT.onclick=()=>sTo({top:0,behavior:"smooth"});
 
 const PTA=[],SCOUNCIL=[],ATT=[],COMMITTEES=[];
-const DB={downloads:DOWNLOADS,committees:COMMITTEES,attendance:ATT,pta:PTA,scouncil:SCOUNCIL,news:NEWS,notices:NOTICES,staff:STAFF,albums:ALBUMS,events:EVENTS,classes:CLASSES,chsec:CHSEC,chsvc:CHSVC,schedule:SCHEDULE};
+const DB={downloads:DOWNLOADS,committees:COMMITTEES,attendance:ATT,pta:PTA,scouncil:SCOUNCIL,news:NEWS,notices:NOTICES,staff:STAFF,albums:ALBUMS,events:EVENTS,classes:CLASSES,chsec:CHSEC,chsvc:CHSVC};
+const dbClean=v=>typeof v==="string"?v.replace(/<[^>]*>/g,""):Array.isArray(v)?v.map(dbClean):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,dbClean(x)])):v;
 async function loadDB(){
   if(!DB_LOADING) return;
-  try{const r=await fetch(`${SB_URL}/rest/v1/school_content?select=section,data&published=eq.true&order=position.asc&limit=5000`,{headers:{apikey:SB_KEY}});
-    if(!r.ok) return; const rows=await r.json(); if(!rows.length) return;
-    const clean=v=>typeof v==="string"?v.replace(/<[^>]*>/g,""):Array.isArray(v)?v.map(clean):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,clean(x)])):v;
-    const by={}; rows.forEach(x=>(by[x.section]=by[x.section]||[]).push(clean(x.data)));
+  try{const rows=[];/* the server gives at most 1000 rows at a time */
+    for(let o=0;;o+=1000){const r=await fetch(`${SB_URL}/rest/v1/school_content?select=section,data&published=eq.true&section=neq.schedule&order=position.asc,id.asc&limit=1000&offset=${o}`,{headers:{apikey:SB_KEY}});
+      if(!r.ok) return; const p=await r.json(); rows.push(...p); if(p.length<1000) break;}
+    if(!rows.length) return;
+    const by={}; rows.forEach(x=>(by[x.section]=by[x.section]||[]).push(dbClean(x.data)));
     for(const [k,arr] of Object.entries(DB)) if(by[k]) arr.splice(0,arr.length,...by[k]);
     if(by.info&&by.info[0]) INFO={...INFO,...by.info[0]};
     DB_LOADING=false; header(); setLang(document.documentElement.lang); route();
