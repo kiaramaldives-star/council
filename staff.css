@@ -624,6 +624,7 @@ html[lang=dv] .archips.stkf+.pct{font-family:Waheed,ExoL,Faruma,sans-serif;font-
 html[lang=dv] .stkh button .dv,html[lang=dv] .stkf button .dv{font-family:ExoL,Waheed,Faruma,sans-serif!important;font-weight:400!important}
 .po3{grid-template-columns:1fr 1fr 1fr}.po3 .sp2{grid-column:span 2}.podel{color:var(--err)!important;margin-inline-end:auto}.po3 .full{grid-column:span 3}.po3 label:nth-child(1){grid-column:span 3}
 .pol{display:grid;grid-template-columns:70px 1fr 100px 100px 38px;gap:6px;margin-bottom:6px;align-items:center}.polh{font-size:14px;color:var(--muted);margin-top:14px}.pol input{padding:9px 10px;border:1px solid var(--g300);border-radius:9px;font:14px ExoL,"Faruma",sans-serif;min-width:0}.pol .poa{text-align:center;font-weight:600}
+.poadd{display:flex;flex-wrap:wrap;gap:8px}.poadd .btn{width:auto}
 .potot{margin-top:12px;margin-inline-start:auto;max-width:360px;display:grid;gap:6px}.potot div{display:flex;align-items:center;gap:8px;justify-content:space-between}.potot input{width:90px;padding:7px 9px;border:1px solid var(--g300);border-radius:8px;font:14px "Exo 2",sans-serif}.potot .big b{font-size:18px;color:#A50E28}.potot b{direction:ltr;unicode-bidi:isolate}
 .dvin{font-family:ExoL,Waheed,Faruma,sans-serif!important}html[lang=dv] .potot span,html[lang=dv] .polh span{font-family:ExoL,Waheed,Faruma,sans-serif}
 @media(max-width:600px){.po3{grid-template-columns:1fr}.po3 .sp2,.po3 .full,.po3 label:nth-child(1){grid-column:auto}.pol{grid-template-columns:54px 1fr 70px 30px}.pol .poa{display:none}.polh span:nth-child(4){display:none}}

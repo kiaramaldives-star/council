@@ -391,7 +391,7 @@ function poEdit(id,pre){const S=PO.d.settings||{},p0=id?(PO.d.list||[]).find(x=>
    <label class="full"><span>${LG("ވެންޑަރ (މުދާ ގަންނަ ފަރާތް)","Vendor (Supplier)")}</span><div class="povd"><select id="po_vendor_id"><option value="">${TX("ވެންޑަރ ހޮވާ","Choose a vendor")}</option>${(VD.list||[]).filter(v=>v.active||String(v.id)===String(p.vendor_id)).map(v=>`<option value="${v.id}" ${String(v.id)===String(p.vendor_id)?"selected":""}>${esc(v.name)}</option>`).join("")}${!p.vendor_id&&p.supplier?`<option value="" selected>${esc(p.supplier)} (${TX("ވެންޑަރ ލިސްޓުގައި ނެތް","not in vendor list")})</option>`:""}</select><button type="button" class="btn sm ghost" data-povdnew>${IC("plus")} ${LG("އައު ވެންޑަރ","New Vendor")}</button></div><input type="hidden" id="po_supplier" value="${esc(p.supplier||"")}"></label>${f("po_no","އޯޑަރު ނަންބަރު","Order no.")}${f("po_date","ތާރީޚް","Date","","date")}
    ${f("requisition_no","ރިކުއިސިޝަން ނަންބަރު","Requisition no.")}${f("quotation_no","ކޯޓޭޝަން ނަންބަރު","Quotation no.")}${f("delivery","ތަކެތި ފޮނުވަންވީ ތަން","Delivery address","sp2")}</div>
    <div class="pol polh"><span>${LG("ޢަދަދު","Qty")}</span><span>${LG("ތަފްޞީލް","Particulars")}</span><span>${LG("ރޭޓް","Rate")}</span><span>${LG("ޖުމްލަ","Amount")}</span><span></span></div>
-   <div id="poLines">${(p.items&&p.items.length?p.items:[null,null]).map(poRow).join("")}</div><button type="button" class="btn sm ghost" data-poadd>${IC("plus")} ${LG("ލައިނެއް އިތުރުކުރޭ","Add Line")}</button>
+   <div id="poLines">${(p.items&&p.items.length?p.items:[null,null]).map(poRow).join("")}</div><div class="poadd"><button type="button" class="btn sm ghost" data-poadd>${IC("plus")} ${LG("ލައިނެއް އިތުރުކުރޭ","Add Line")}</button><button type="button" class="btn sm ghost" data-poxl>${LG("އެކްސެލް ފައިލުން ގެންނަވާ","Import From Excel")}</button><button type="button" class="btn sm ghost" data-poxltpl>${IC("down")} ${LG("އެކްސެލް ޓެމްޕްލޭޓް","Excel Template")}</button><input type="file" id="poXls" accept=".xlsx,.xls" hidden></div><div class="msg" role="status" aria-live="polite" id="poXm"></div>
    <div class="potot"><div><span>${LG("ޖުމްލަ","Subtotal")}</span><b class="num" id="poSub">0.00</b></div><div><span>${LG("ޑިސްކައުންޓް","Discount")}</span><input type="number" id="po_discount" step="any" min="0" value="${p.discount??0}"></div>
     <div><span>${LG("ޖީ.އެސް.ޓީ %","GST %")}</span><input type="number" id="po_gst_rate" step="any" min="0" value="${p.gst_rate??8}"><b class="num" id="poGst">0.00</b></div><div class="big"><span>${LG("ޖުމްލަ","Total")}</span><b class="num" id="poTot">0.00</b></div></div>
    <div class="shf2 uq"><label class="full"><span>${LG("ޖުމްލަ އަގު ލިޔުމުން (އަމިއްލައަށް ލިޔެވޭ، ބަދަލުކުރެވޭނެ)","Total in words (filled automatically, you can edit)")}</span><input id="po_words" dir="rtl" class="dvin" value="${esc(p.words||"")}" data-auto="${p.words?"0":"1"}"></label>
@@ -404,6 +404,43 @@ function poGather(){const v=k=>{const x=$("#po_"+k);return x?x.value.trim():"";}
   const o={id:PO.edit&&PO.edit.id||"",items};const vs=$("#po_vendor_id");o.vendor_id=vs?vs.value:"";["po_no","po_date","supplier","delivery","requisition_no","quotation_no","discount","gst_rate","words","note","voucher_no","auth_name","auth_desig","prep_name","prep_desig","status"].forEach(k=>o[k]=v(k));if(o.vendor_id){const vv=(VD.list||[]).find(x=>String(x.id)===String(o.vendor_id));if(vv)o.supplier=vv.name;}return o;}
 function poRecalc(){if(!$("#poLines"))return;document.querySelectorAll("#poLines .pol").forEach(l=>{l.querySelector(".poa").textContent=poMoney((+l.querySelector(".poq").value||0)*(+l.querySelector(".por").value||0));});
   const c=poCalc(poGather());$("#poSub").textContent=poMoney(c.sub);$("#poGst").textContent=poMoney(c.gst);$("#poTot").textContent=poMoney(c.total);const w=$("#po_words");if(w&&w.dataset.auto==="1")w.value=c.total?dvWords(c.total):"";}
+/* Excel import: finds the heading row (Qty / Particulars / Rate or similar names) and reads the items under it */
+const POMAX=18,POXH={
+  amount:[/amount|total|ޖުމްލަ/],
+  rate:[/^rate|unit ?(price|rate|cost)|price ?(per|\/|each)/,/rate|price|cost|ރޭޓް|އަގު/],
+  qty:[/qty|quantity|ޢަދަދު|އަދަދު/,/^(nos|pcs|count)$/],
+  particulars:[/particular|description|ތަފްޞީލް|ތަފްސީލް/,/^(item|product|material)s? ?names?$|އައިޓަމް/,/^(items?|products?|materials?|goods|details?)$/,/^names?$/]};
+const poXlTxt=v=>String(v??"").replace(/\s+/g," ").trim();
+function poXlNum(v){if(typeof v==="number")return Math.round(v*1e4)/1e4;const m=poXlTxt(v).replace(/(\d),(?=\d{3})/g,"$1").match(/-?\d+(\.\d+)?|-?\.\d+/);return m?+m[0]:null;}
+function poXlCols(row){const h=row.map(v=>typeof v==="number"?"":poXlTxt(v).toLowerCase().replace(/[.:*]/g,"").trim()),used=new Set(),c={};
+  for(const k of ["amount","rate","qty","particulars"]){c[k]=-1;for(const re of POXH[k]){const i=h.findIndex((x,j)=>x&&x.length<40&&!used.has(j)&&re.test(x));if(i>-1){c[k]=i;used.add(i);break;}}}
+  return c.particulars>-1&&(c.qty>-1||c.rate>-1)?c:null;}
+function poXlParse(wb){let found=false;
+  for(const n of wb.SheetNames){const A=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null,blankrows:false});let c=null,h=0;
+    for(;h<Math.min(A.length,40);h++){c=poXlCols(A[h]);if(c)break;}
+    if(!c)continue;found=true;const items=[],skip=[];
+    for(const r of A.slice(h+1)){const name=poXlTxt(r[c.particulars]),g=k=>c[k]>-1?poXlNum(r[c[k]]):null,qty=g("qty"),amt=g("amount");let rate=g("rate");
+      if(r.some(x=>typeof x==="string"&&/^((sub ?-?|grand |net )?total|gst|discount)( ?\(?(amount|payable|mvr|rf|incl\.? gst)\)?)*[\s:().%\d]*$|^ޖުމްލަ/i.test(poXlTxt(x))))continue;
+      if(!name&&qty==null&&rate==null)continue;
+      if(!name||(qty==null&&rate==null&&amt==null)||qty<0||rate<0){skip.push(name);continue;}
+      if(rate==null&&amt!=null&&qty>0)rate=Math.round(amt/qty*1e4)/1e4;
+      items.push({qty,particulars:name,rate});}
+    if(items.length)return {items,skip};}
+  throw new Error(found?TX("ފައިލުގައި އައިޓަމެއް ނެތް","No items were found under the headings in this file."):TX("Qty، Particulars، Rate މި ސުރުޚީތައް ފައިލުން ނުފެނުނު. އެކްސެލް ޓެމްޕްލޭޓް ބޭނުންކުރައްވާ.","Could not find the Qty, Particulars and Rate headings. Use the Excel Template."));}
+const poXlMsg=(t,ok)=>{const m=$("#poXm");if(m){m.textContent=t;m.className="msg "+(ok?"ok":"err");}};
+async function poXlImport(file){const box=$("#poLines");if(!box)return;const bt=$("[data-poxl]");bt.disabled=true;
+  try{await xlLoad();let wb;try{wb=XLSX.read(await file.arrayBuffer(),{type:"array"});}catch(x){throw new Error(TX("މި ފައިލެއް ނުހުޅުވުނު","This file could not be opened. Choose an Excel file (.xlsx or .xls)."));}
+    const {items,skip}=poXlParse(wb);if(!box.isConnected)return;
+    const blank=[...box.children].filter(l=>![...l.querySelectorAll("input")].some(i=>i.value.trim())),room=POMAX-(box.children.length-blank.length),add=items.slice(0,room),left=items.slice(room);
+    if(add.length){blank.forEach(l=>l.remove());box.insertAdjacentHTML("beforeend",add.map(poRow).join(""));poRecalc();}
+    const T=[TX(`${add.length} އައިޓަމް އިތުރުކުރެވިއްޖެ.`,`${add.length} ${add.length===1?"item":"items"} added.`)],nq=add.filter(x=>x.qty==null||x.rate==null).length;
+    if(left.length)T.push(TX(`އެއް ފޯމުގައި ޖެހޭނީ ${POMAX} ލައިން. ${left.length} އައިޓަމް ނުޖެހުނު، ފެށެނީ: ${left[0].particulars}`,`One form holds ${POMAX} lines, so ${left.length} did not fit, starting from "${left[0].particulars}". Put them on another order.`));
+    if(nq)T.push(TX(`${nq} ލައިނެއްގައި ޢަދަދު ނުވަތަ ރޭޓް ނެތް.`,`${nq} ${nq===1?"line has":"lines have"} no quantity or rate.`));
+    if(skip.length)T.push(TX(`${skip.length} ރޯ ދޫކޮށްލެވިއްޖެ.`,`${skip.length} incomplete ${skip.length===1?"row was":"rows were"} skipped.`));
+    poXlMsg(T.join(" "),T.length===1);
+  }catch(x){poXlMsg(x.message);}finally{bt.disabled=false;}}
+async function poXlTpl(){try{await xlLoad();const ws=XLSX.utils.aoa_to_sheet([["Qty","Particulars","Rate"]]);ws["!cols"]=[{wch:10},{wch:50},{wch:14}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Items");XLSX.writeFile(wb,"Purchase-Order-Items.xlsx");}catch(x){poXlMsg(x.message);}}
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="poXls"&&t.files[0]){const f=t.files[0];poXlImport(f);t.value="";}});
 function poSettings(){const S=PO.d.settings||{};rgClose();const m=document.createElement("div");m.id="rgModal";m.className="mdl";const f=(k,dv,en,cls)=>`<label class="${cls||""}"><span>${LG(dv,en)}</span><input id="ps_${k}" value="${esc(S[k]??"")}"></label>`;
   m.innerHTML=`<div class="mdlb" data-rcecancel></div><div class="mdlc u9" role="dialog" aria-modal="true"><div class="mdlh"><div><b class="h">${LG("ޕީއޯ ސެޓިންގްސް","Purchase Order Settings")}</b><small>${LG("އައު ޕީއޯއަކަށް ޑިފޯލްޓްކޮށް ލިބޭ މަޢުލޫމާތު","Defaults for new purchase orders")}</small></div><button type="button" class="mdlx" data-rcecancel aria-label="Close">${IC("x")}</button></div>
   <div class="mdlbd"><div class="shf2">${f("prefix","ނަންބަރުގެ ފެށުން","Number prefix")}${f("start","މި އަހަރު ފެށޭ ނަންބަރު","First number this year")}${f("gst","ޖީ.އެސް.ޓީ %","GST %")}${f("delivery","ތަކެތި ފޮނުވަންވީ ތަން","Delivery address")}${f("auth_name","ހުއްދަދިން ފަރާތް","Authorised by")}${f("auth_desig","މަޤާމް","Designation")}${f("prep_name","ތައްޔާރުކުރި ފަރާތް","Prepared by")}${f("prep_desig","މަޤާމް","Designation")}</div>
@@ -441,7 +478,9 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
   if(t.closest("[data-pocfg]")){poSettings();return;}
   if(b=t.closest("[data-poprint]")){e.stopPropagation();const p=(PO.d.list||[]).find(x=>String(x.id)===b.dataset.poprint);if(p)poPrint(p);return;}
   if(b=t.closest("[data-poedit]")){try{await poVendors();}catch(x){}poEdit(b.dataset.poedit);return;}
-  if(t.closest("[data-poadd]")){if($("#poLines").children.length>=18)return stkMsg(TX("އެންމެ ގިނަވެގެން 18 ލައިން","At most 18 lines fit on one form."));$("#poLines").insertAdjacentHTML("beforeend",poRow());return;}
+  if(t.closest("[data-poadd]")){if($("#poLines").children.length>=POMAX)return stkMsg(TX("އެންމެ ގިނަވެގެން 18 ލައިން","At most 18 lines fit on one form."));$("#poLines").insertAdjacentHTML("beforeend",poRow());return;}
+  if(t.closest("[data-poxl]")){$("#poXls").click();return;}
+  if(t.closest("[data-poxltpl]")){poXlTpl();return;}
   if(b=t.closest("[data-porm]")){const l=b.closest(".pol");if($("#poLines").children.length>1)l.remove();else l.querySelectorAll("input").forEach(i=>i.value="");poRecalc();return;}
   if(b=t.closest("[data-posave]")){const o=poGather(),pr=b.dataset.posave==="print";if(!o.vendor_id&&!o.id)return stkMsg(TX("ވެންޑަރ ހޮވާ","Choose a vendor."));stkDo(b,async()=>{const r=await rpc("po_save",{p:o});rgClose();PO.d=await rpc("po_list");render();if(pr){const p=PO.d.list.find(x=>x.id===r.id);if(p)poPrint(p);}});return;}
   if(b=t.closest("[data-podel]")){if(!(await uiAsk(TX("މި ޕީއޯ ފޮހެލަންވީތޯ؟ އަނބުރާ ނުގެނެވޭނެ.","Delete this purchase order? This cannot be undone."),TX("ޕީއޯ ފޮހެލާ","Delete Order"))))return;stkDo(b,async()=>{await rpc("po_delete",{p_id:+b.dataset.podel});rgClose();poLoad();});return;}
