@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).has("embed")&&top!==self)document.documentElement.className="emb";</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Application For Leaving Certificate · Kon'dey School</title>
 <meta name="description" content="Apply online for a leaving certificate from Kon'dey School.">
@@ -49,6 +50,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 28px}
 footer a{color:inherit}
 [hidden]{display:none!important}
+html.emb,html.emb body{background:#fff}html.emb header,html.emb footer{display:none}html.emb main{max-width:none;padding:8px 6px 6px}html.emb .card{border:0;padding:8px 0 14px;margin-bottom:6px}html.emb .card+.card{border-top:1px solid var(--line);border-radius:0;padding-top:18px}
 @media(max-width:560px){.grid,.opts,.acts{grid-template-columns:1fr}h1{font-size:21px}}
 </style>
 </head>
@@ -99,13 +101,14 @@ footer a{color:inherit}
   <p>Your reference number</p>
   <div class="ref" id="ref"></div>
   <p>Keep this number. The school office will review your application and contact you.</p>
-  <div class="acts"><a class="btn sec" href="/" style="display:grid;place-items:center;text-decoration:none">Back To Website</a><button class="btn" id="again" type="button">Submit Another</button></div>
+  <div class="acts"><a class="btn sec" href="/" target="_top" style="display:grid;place-items:center;text-decoration:none">Back To Website</a><button class="btn" id="again" type="button">Submit Another</button></div>
 </div>
 </main>
 <footer>Kon'dey School · Ga. Kon'dey · <a href="tel:6820097">6820097</a> · <a href="mailto:admin@kondeyschool.edu.mv">admin@kondeyschool.edu.mv</a></footer>
 <script>
 "use strict";
 const SB_URL="https://tmjjrhdwuoencmtmolvs.supabase.co",SB_KEY="sb_publishable_BG4KiDiwGlQUmMb9vDqG2g_KvrRmhdx";
+const EMB=document.documentElement.classList.contains("emb");
 const $=id=>document.getElementById(id),f=$("f"),err=$("err"),go=$("go");
 const GR=["LKG","UKG","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"];
 for(const id of ["grade_admitted","last_class"]){const s=$(id);s.add(new Option("Select",""));GR.forEach(g=>s.add(new Option(g,g)));}
@@ -132,10 +135,11 @@ f.addEventListener("submit",async e=>{e.preventDefault();
     const r=await fetch(SB_URL+"/rest/v1/rpc/lc_apply",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p})});
     const j=await r.json().catch(()=>null);
     if(!r.ok)throw new Error((j&&j.message)||"The application could not be sent. Please try again.");
-    $("ref").textContent=j.ref;f.hidden=true;$("done").hidden=false;$("done").focus();scrollTo(0,0);
+    $("ref").textContent=j.ref;f.hidden=true;$("done").hidden=false;$("done").focus({preventScroll:EMB});scrollTo(0,0);if(EMB)parent.postMessage({lcTop:1},location.origin);
   }catch(x){fail(/fetch|network/i.test(x.message)?"No connection. Check your internet and try again.":x.message);}
   go.disabled=false;go.textContent=old;});
-$("again").addEventListener("click",()=>{f.reset();err.classList.remove("on");$("done").hidden=true;f.hidden=false;scrollTo(0,0);$("full_name").focus();});
+$("again").addEventListener("click",()=>{f.reset();err.classList.remove("on");$("done").hidden=true;f.hidden=false;scrollTo(0,0);if(EMB)parent.postMessage({lcTop:1},location.origin);$("full_name").focus({preventScroll:EMB});});
+if(EMB){const say=()=>parent.postMessage({lcH:document.body.scrollHeight},location.origin);new ResizeObserver(say).observe(document.body);say();}
 </script>
 </body>
 </html>
