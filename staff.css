@@ -2532,3 +2532,9 @@ div.dpmain{cursor:default}.acmain .acs{justify-self:start}.acty{font-style:norma
 @media(min-width:1000px){.achd,.acmain{grid-template-columns:200px minmax(0,2fr) minmax(0,1.5fr) minmax(0,1.2fr) 150px!important}.aced .achd{padding-inline-end:196px}.aced .acact{width:170px}}
 .dpw .dpg>.acck{grid-column:1/-1!important}
 @media(min-width:1000px){.dphd{padding-inline-end:68px}.achd{padding-inline-end:26px}.aced .achd{padding-inline-end:202px}}
+
+/* Leaving certificate applications */
+.lcc{display:block;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}.lcc:hover{background:#FAFAFB}
+.lcd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:0 0 16px}.lcd .w{grid-column:1/-1}.lcd dt{font-size:12.5px;font-weight:600;color:#64748B}.lcd dd{margin:2px 0 0;font-size:15.5px;overflow-wrap:anywhere;white-space:pre-wrap}
+.lcs{padding-top:14px;border-top:1px solid var(--line)}.lcst{margin:0;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){.lcd{grid-template-columns:1fr}}

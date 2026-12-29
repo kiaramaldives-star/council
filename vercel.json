@@ -226,6 +226,10 @@
     {
       "source": "/display",
       "destination": "/display.html"
+    },
+    {
+      "source": "/leaving-certificate",
+      "destination": "/leaving-certificate.html"
     }
   ],
   "redirects": [
