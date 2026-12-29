@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).has("embed")&&top!==self)document.documentElement.className="emb";</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Form · Kon'dey School</title>
+<meta name="description" content="Online application forms of Kon'dey School.">
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:"Exo 2";src:url("/Exo2-VariableFont_wght.woff2") format("woff2"),url("/Exo2-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--p:#C8102E;--pd:#A50E28;--ps:#FCE8EB;--ink:#16181D;--muted:#5B6270;--line:#DADDE3;--bg:#F5F5F7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Exo 2",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--p);color:#fff;padding:22px 16px 24px}
+.hin{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.hin img{width:56px;height:56px;object-fit:contain;flex:none}
+.hin small{display:block;font-size:14px;opacity:.9;letter-spacing:.02em}
+h1{margin:2px 0 0;font-size:24px;line-height:1.25;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 12px;font-size:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.w{grid-column:1/-1}
+label,.lab{display:block;font-size:15px;font-weight:600;margin-bottom:5px}
+label i,.lab i{font-style:normal;color:var(--p)}
+.hint{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-top:4px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;color:inherit;background:#fff;border:1px solid #B9BEC8;border-radius:8px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.opt input:focus-visible+span{outline:3px solid #F4A3AF;outline-offset:1px;border-color:var(--p)}
+[aria-invalid=true]{border-color:var(--p);background:#FFF7F8}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;margin:0;font-weight:500;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 14px;border:1px solid #B9BEC8;border-radius:8px;background:#fff}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #8B919C;background:#fff}
+.opt input:checked+span{border-color:var(--p);background:var(--ps)}
+.opt input:checked+span::before{border-color:var(--p);background:radial-gradient(var(--p) 45%,#fff 50%)}
+.btn{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--p);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--pd)}.btn:disabled{opacity:.6;cursor:default}
+.btn.sec{background:#fff;color:var(--p);border:1px solid var(--p)}
+.err{display:none;background:var(--ps);color:#7A0A1C;border:1px solid #F1B5BE;border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.err.on{display:block}
+.note{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+.done{text-align:center}
+.done h2{font-size:22px;margin-bottom:6px}
+.ref{font-size:28px;font-weight:700;color:var(--p);letter-spacing:.03em;margin:10px 0 4px}
+.done p{margin:6px 0;color:var(--muted)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 28px}
+footer a{color:inherit}
+[hidden]{display:none!important}
+html.emb,html.emb body{background:#fff}html.emb header,html.emb footer{display:none}html.emb main{max-width:none;padding:8px 6px 6px}html.emb .card{border:0;padding:8px 0 14px;margin-bottom:6px}html.emb .card+.card{border-top:1px solid var(--line);border-radius:0;padding-top:18px}
+@media(max-width:560px){.grid,.opts,.acts{grid-template-columns:1fr}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="hin"><img src="/logo-white.png" alt=""><div><small>Kon'dey School · Online Form</small><h1 id="ttl"></h1></div></div></header>
+<main>
+<form id="f" novalidate>
+  <div class="err" id="err" role="alert" tabindex="-1"></div>
+  <p class="note">Fields marked <b style="color:var(--p)">*</b> are required. The school office will review your application and contact you on the mobile number you give.</p>
+  <div id="secs"></div>
+  <button class="btn" id="go" type="submit"></button>
+</form>
+
+<div class="card done" id="done" hidden tabindex="-1">
+  <h2>Application Received</h2>
+  <p>Your reference number</p>
+  <div class="ref" id="ref"></div>
+  <p>Keep this number. The school office will review your application and contact you.</p>
+  <div class="acts"><a class="btn sec" href="/" target="_top" style="display:grid;place-items:center;text-decoration:none">Back To Website</a><button class="btn" id="again" type="button">Submit Another</button></div>
+</div>
+</main>
+<footer>Kon'dey School · Ga. Kon'dey · <a href="tel:6820097">6820097</a> · <a href="mailto:admin@kondeyschool.edu.mv">admin@kondeyschool.edu.mv</a></footer>
+<script>
+"use strict";
+const SB_URL="https://tmjjrhdwuoencmtmolvs.supabase.co",SB_KEY="sb_publishable_BG4KiDiwGlQUmMb9vDqG2g_KvrRmhdx";
+const EMB=document.documentElement.classList.contains("emb");
+const $=id=>document.getElementById(id),f=$("f"),err=$("err"),go=$("go");
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GR=["LKG","UKG","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"];
+/* field: k key, l label, t type (text|area|date|dob|year|grade|phone|email|id|idx|radio), r required, w full width, ph placeholder, h hint, m max length, o options */
+const GUARD=["Parent / Guardian Details",[{k:"guardian_name",l:"Parent / Guardian Full Name",t:"text",r:1,w:1,m:150,ac:"name"},{k:"phone",l:"Parent / Guardian Phone Number",t:"phone",r:1},{k:"email",l:"Parent / Guardian Email Address",t:"email",m:150}]];
+const FORMS={
+ leaving:{title:"Application For Leaving Certificate",submit:"Submit Leaving Certificate Application",secs:[
+  ["Request Details",[{k:"reason_request",l:"Reason For Request",t:"radio",r:1,o:[["completed","Completed Studies"],["lost","Lost / Replacement Request"]]}]],
+  ["Student Information",[{k:"full_name",l:"Full Name In English",t:"text",r:1,w:1,m:150,ac:"name"},{k:"id_card",l:"National Identity Card No",t:"id",r:1,ph:"A123456"},{k:"index_no",l:"Index No",t:"text",m:20},
+   {k:"dob",l:"Date Of Birth",t:"dob",r:1},{k:"phone",l:"Mobile Number",t:"phone",r:1},{k:"present_address",l:"Present Address",t:"text",w:1,m:200},{k:"permanent_address",l:"Permanent Address",t:"text",w:1,m:200},
+   {k:"year_admitted",l:"Year Of Admission",t:"year",ph:"e.g. 2016"},{k:"grade_admitted",l:"Grade Admitted",t:"grade"},{k:"last_class",l:"Last Class Attended",t:"grade",r:1},{k:"date_leaving",l:"Date Of Leaving",t:"date"},
+   {k:"reason_leaving",l:"Reason For Leaving",t:"text",w:1,m:500},{k:"positions",l:"Special Position Or Ranks You Hold",t:"area",w:1,m:1000,h:"For example: School Captain, Prefect, House Captain."},
+   {k:"activities",l:"Extracurricular Activities You Took Part In",t:"area",w:1,m:1000},{k:"achievements",l:"Special Achievements",t:"area",w:1,m:1000}]]]},
+ attendance:{title:"Application For Student Attendance Certificate",submit:"Submit Attendance Certificate Application",secs:[
+  ["Student Details",[{k:"full_name",l:"Student Full Name",t:"text",r:1,w:1,m:150},{k:"id_card",l:"National ID / Index Number",t:"idx",r:1},{k:"grade_class",l:"Grade And Class",t:"grade",r:1}]],
+  ["Certificate Details",[{k:"period",l:"Academic Year / Attendance Period",t:"text",r:1,w:1,m:100,ph:"e.g. 2026, or January To June 2026"},{k:"purpose",l:"Purpose Of Attendance Certificate",t:"area",r:1,w:1,m:500},
+   {k:"addressed_to",l:"Certificate Addressed To",t:"text",m:200},{k:"required_by",l:"Required By Date",t:"date"}]],GUARD]},
+ reference:{title:"Application For Student Reference Letter",submit:"Submit Reference Letter Application",secs:[
+  ["Student Details",[{k:"full_name",l:"Student Full Name",t:"text",r:1,w:1,m:150},{k:"id_card",l:"National ID / Index Number",t:"idx",r:1},{k:"grade_class",l:"Grade And Class",t:"grade",r:1},{k:"dob",l:"Date Of Birth",t:"dob",r:1}]],
+  ["Letter Details",[{k:"purpose",l:"Purpose Of Reference Letter",t:"area",r:1,w:1,m:500},{k:"addressed_to",l:"Letter Addressed To",t:"text",m:200},{k:"required_by",l:"Required By Date",t:"date"},{k:"notes",l:"Additional Notes",t:"area",w:1,m:1000}]],GUARD]}};
+const PATHS={"leaving-certificate":"leaving","attendance-certificate":"attendance","reference-letter":"reference"};
+const FK=PATHS[location.pathname.replace(/^\/+|\/+$|\.html$/g,"")]||new URLSearchParams(location.search).get("f")||"leaving",F=FORMS[FK]||FORMS.leaving,FORM=FORMS[FK]?FK:"leaving";
+const td=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const FL=F.secs.flatMap(s=>s[1]);
+function field(x){const req=x.r?" <i>*</i>":"",a=`id="${x.k}" name="${x.k}"${x.r?" required":""}`,hint=x.h?`<span class="hint">${E(x.h)}</span>`:"";
+  if(x.t==="radio")return `<fieldset class="w" style="border:0;padding:0;margin:0"><legend class="lab" style="padding:0">${E(x.l)}${req}</legend><div class="opts">${x.o.map(([v,l])=>`<label class="opt"><input type="radio" name="${x.k}" value="${v}"><span>${E(l)}</span></label>`).join("")}</div></fieldset>`;
+  let c;
+  if(x.t==="area")c=`<textarea ${a} maxlength="${x.m||1000}"></textarea>`;
+  else if(x.t==="grade")c=`<select ${a}><option value="">Select</option>${GR.map(g=>`<option>${g}</option>`).join("")}</select>`;
+  else if(x.t==="date"||x.t==="dob")c=`<input ${a} type="date"${x.t==="dob"?` max="${iso(td)}"`:""}>`;
+  else if(x.t==="year")c=`<input ${a} type="number" inputmode="numeric" min="1960" max="${td.getFullYear()}" placeholder="${E(x.ph||"")}">`;
+  else if(x.t==="phone")c=`<input ${a} type="tel" inputmode="numeric" maxlength="7" placeholder="7 digits" autocomplete="tel-national">`;
+  else if(x.t==="email")c=`<input ${a} type="email" maxlength="${x.m||150}" autocomplete="email">`;
+  else if(x.t==="id"||x.t==="idx")c=`<input ${a} maxlength="20" placeholder="${E(x.ph||"")}" autocapitalize="characters" autocomplete="off">`;
+  else c=`<input ${a} maxlength="${x.m||200}" placeholder="${E(x.ph||"")}" autocomplete="${x.ac||"off"}">`;
+  return `<div class="${x.w?"w":""}"><label for="${x.k}">${E(x.l)}${req}</label>${c}${hint}</div>`;}
+document.title=F.title+" · Kon'dey School";$("ttl").textContent=F.title;go.textContent=F.submit;
+$("secs").innerHTML=F.secs.map(([h,fs])=>`<div class="card"><h2>${E(h)}</h2><div class="grid">${fs.map(field).join("")}</div></div>`).join("");
+f.addEventListener("input",e=>{const x=FL.find(y=>y.k===e.target.name);if(!x)return;
+  if(x.t==="phone")e.target.value=e.target.value.replace(/\D/g,"").slice(0,7);
+  if(x.t==="id"||x.t==="idx")e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");});
+function fail(msg,el){err.textContent=msg;err.classList.add("on");f.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
+  if(el){if(el.type!=="radio")el.setAttribute("aria-invalid","true");el.focus();el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}else{err.focus({preventScroll:EMB});if(EMB)parent.postMessage({lcTop:1},location.origin);}}
+function check(p){for(const x of FL){const v=p[x.k]||"",el=x.t==="radio"?f.querySelector(`[name="${x.k}"]`):$(x.k),n=x.l.toLowerCase();
+    if(!v){if(x.r)return [(x.t==="radio"||x.t==="grade"||x.t==="date"||x.t==="dob"?"Choose the ":"Write the ")+n+".",el];continue;}
+    if(x.t==="text"&&x.r&&/name/i.test(x.k)&&v.length<3)return ["Write the "+n+".",el];
+    if(x.t==="id"&&!/^[A-Z0-9]{5,20}$/.test(v))return ["Write the National Identity Card number, for example A123456.",el];
+    if(x.t==="idx"&&!/^[A-Z0-9]{1,20}$/.test(v))return ["Write the National ID or index number.",el];
+    if(x.t==="dob"&&v>=iso(td))return ["Choose the date of birth.",el];
+    if(x.t==="phone"&&!/^\d{7}$/.test(v))return ["Enter a 7-digit mobile number.",el];
+    if(x.t==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return ["Check the email address.",el];
+    if(x.t==="year"&&(+v<1960||+v>td.getFullYear()))return ["Check the year of admission.",el];}
+  return null;}
+f.addEventListener("submit",async e=>{e.preventDefault();
+  const p={};new FormData(f).forEach((v,k)=>{p[k]=String(v).trim();});
+  const bad=check(p);if(bad)return fail(bad[0],bad[1]);
+  err.classList.remove("on");const old=go.textContent;go.disabled=true;go.textContent="Sending…";
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/rpc/of_apply",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_form:FORM,p})});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok)throw new Error((j&&j.message)||"The application could not be sent. Please try again.");
+    $("ref").textContent=j.ref;f.hidden=true;$("done").hidden=false;$("done").focus({preventScroll:EMB});scrollTo(0,0);if(EMB)parent.postMessage({lcTop:1},location.origin);
+  }catch(x){fail(/fetch|network/i.test(x.message)?"No connection. Check your internet and try again.":x.message);}
+  go.disabled=false;go.textContent=old;});
+$("again").addEventListener("click",()=>{f.reset();err.classList.remove("on");$("done").hidden=true;f.hidden=false;scrollTo(0,0);if(EMB)parent.postMessage({lcTop:1},location.origin);const a=f.querySelector("input:not([type=radio]),select,textarea");if(a)a.focus({preventScroll:EMB});});
+if(EMB){const say=()=>parent.postMessage({lcH:document.body.scrollHeight},location.origin);new ResizeObserver(say).observe(document.body);say();}
+</script>
+</body>
+</html>

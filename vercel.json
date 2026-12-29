@@ -229,7 +229,15 @@
     },
     {
       "source": "/leaving-certificate",
-      "destination": "/leaving-certificate.html"
+      "destination": "/online-form.html"
+    },
+    {
+      "source": "/attendance-certificate",
+      "destination": "/online-form.html"
+    },
+    {
+      "source": "/reference-letter",
+      "destination": "/online-form.html"
     }
   ],
   "redirects": [
